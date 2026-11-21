@@ -92,7 +92,8 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);verti
 th{font-weight:600}
 td.n{text-align:right;white-space:nowrap}
 .notice{font-size:.9rem;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin-top:20px}
-footer{border-top:1px solid #d9d7d0;padding:32px 0 40px;font-size:.88rem;color:var(--muted)}
+footer{padding:0 0 40px;font-size:.88rem;color:var(--muted)}
+footer .wrap::before{content:"";display:block;border-top:1px solid #d9d7d0;margin-bottom:32px}
 footer p{margin:0 0 6px}
 ol.steps li{margin-bottom:14px}
 @media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:1.8rem}h2{margin-top:64px}.card{padding:22px}.baro{padding:26px 20px}.baro-num{font-size:3.4rem}}
