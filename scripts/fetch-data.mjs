@@ -10,11 +10,12 @@ import { beregn } from './lib/barometer.mjs';
 const cfg = readJson('config/barometer.json');
 const nyhedCfg = readJson('config/nyheder.json');
 const fag = readdirSync(p('content/fag')).filter((f) => f.endsWith('.json')).map((f) => readJson(`content/fag/${f}`));
-const status = readJson('data/status.json', { kilder: {} });
+const forrigeStatus = readJson('data/status.json', { kilder: {} });
+const status = { kilder: {} }; // kun kilder fra denne kørsel – gamle, fjernede kilder forsvinder
 const nu = new Date().toISOString();
 
 async function kilde(navn, fn) {
-  const s = (status.kilder[navn] ??= {});
+  const s = (status.kilder[navn] = { senesteSucces: forrigeStatus.kilder[navn]?.senesteSucces ?? null });
   try {
     const info = await fn();
     Object.assign(s, { ok: true, senesteSucces: nu, fejl: null, info });
