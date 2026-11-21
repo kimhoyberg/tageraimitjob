@@ -2,33 +2,33 @@
   "kilder": {
     "Danmarks Statistik – ledige pr. a-kasse (AUF01)": {
       "ok": true,
-      "senesteSucces": "2026-11-21T09:54:38.469Z",
+      "senesteSucces": "2026-11-21T09:55:36.062Z",
       "fejl": null,
       "info": "2026M09"
     },
     "Danmarks Statistik – ledighed i procent (AUP01)": {
       "ok": true,
-      "senesteSucces": "2026-11-21T09:54:38.469Z",
+      "senesteSucces": "2026-11-21T09:55:36.062Z",
       "fejl": null,
       "info": "2026M09"
     },
     "Danmarks Statistik – ledige stillinger (LSK11)": {
       "ok": false,
-      "senesteFejl": "2026-11-21T09:54:38.469Z",
+      "senesteFejl": "2026-11-21T09:55:36.062Z",
       "fejl": "Fandt ingen branchevariabel"
     },
     "Nyheder (RSS)": {
       "ok": true,
-      "senesteSucces": "2026-11-21T09:54:38.469Z",
+      "senesteSucces": "2026-11-21T09:55:36.062Z",
       "fejl": null,
-      "info": "4 nye artikler"
+      "info": "0 nye artikler"
     },
     "Beregning af barometeret": {
       "ok": true,
-      "senesteSucces": "2026-11-21T09:54:38.469Z",
+      "senesteSucces": "2026-11-21T09:55:36.062Z",
       "fejl": null,
-      "info": "86 (Ophedet)"
+      "info": "86 (Ophedet), før 86"
     }
   },
-  "senesteKoersel": "2026-11-21T09:54:38.469Z"
+  "senesteKoersel": "2026-11-21T09:55:36.062Z"
 }
