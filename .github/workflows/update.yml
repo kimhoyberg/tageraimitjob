@@ -5,7 +5,7 @@ on:
     - cron: '17 */6 * * *'   # hver 6. time (UTC)
   workflow_dispatch:          # kør manuelt fra fanen Actions
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
     paths-ignore: ['data/**', '**.md']
 
 permissions:
