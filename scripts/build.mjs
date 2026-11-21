@@ -49,6 +49,7 @@ function side({ url, title, description, body, jsonld = [], opdateret }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.className='js'</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
@@ -67,8 +68,10 @@ ${ld}${gc}
 <body>
 <header class="top"><div class="wrap"><div class="bar">
 <a class="logo" href="/">${esc(site.navn)}</a>
-<nav class="main" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
+<button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Menu"><span></span></button>
+<nav class="main" id="hovedmenu" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
 </div></div></header>
+<script>(function(){var k=document.querySelector('.menu-knap'),b=k.parentNode;k.addEventListener('click',function(){var aaben=b.classList.toggle('open');k.setAttribute('aria-expanded',aaben)})})()</script>
 <main><div class="wrap">
 ${body}
 ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time datetime="${opdateret}">${datoTekst(opdateret)}</time></p>` : ''}
