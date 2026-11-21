@@ -58,7 +58,8 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="da_DK">
-<meta name="theme-color" content="#faf9f6">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${css}</style>
 ${ld}${gc}
