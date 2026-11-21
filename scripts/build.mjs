@@ -52,6 +52,7 @@ function side({ url, title, description, body, jsonld = [], opdateret }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
+${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -81,7 +82,8 @@ ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time da
   const fil = url === '/' ? 'index.html' : url === '/404.html' ? '404.html' : `${url.replace(/^\/|\/$/g, '')}/index.html`;
   const ud = `${DIST}/${fil}`;
   mkdirSync(dirname(ud), { recursive: true });
-  writeFileSync(ud, html);
+  // Interne links får basePath foran, så siden også virker på en undermappe (fx GitHub Pages uden eget domæne).
+  writeFileSync(ud, html.replace(/(href|src)="\//g, `$1="${site.basePath || ''}/`));
   if (url !== '/404.html') sitemap.push({ loc: canonical, lastmod: (opdateret || dataDato).slice(0, 10) });
 }
 
@@ -345,9 +347,9 @@ ${kildeStatus()}
 side({ url: '/404.html', title: 'Siden findes ikke – Tager AI mit job?', description: 'Siden findes ikke.', body: `<h1>Siden findes ikke</h1><p><a href="/">Gå til AI-barometeret</a></p>` });
 
 // Filer
-writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+writeFileSync(`${DIST}/robots.txt`, `User-agent: *\n${site.indeksering ? 'Allow: /' : 'Disallow: /'}\n\nSitemap: ${site.url}/sitemap.xml\n`);
 writeFileSync(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((s) => `<url><loc>${s.loc}</loc><lastmod>${s.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(`${DIST}/CNAME`, site.domæne + '\n');
+if (site.domæne) writeFileSync(`${DIST}/CNAME`, site.domæne + '\n');
 copyFileSync(p('src/favicon.svg'), `${DIST}/favicon.svg`);
 mkdirSync(`${DIST}/data`, { recursive: true });
 if (existsSync(p('data/barometer.json'))) copyFileSync(p('data/barometer.json'), `${DIST}/data/barometer.json`);

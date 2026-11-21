@@ -40,6 +40,8 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 
 ## Sådan publicerer du siden
 
+Siden kører midlertidigt på https://kimhoyberg.github.io/tageraimitjob/ og er skjult for Google (`noindex`). Når domænet er købt, ret `config/site.json`: sæt `url` til `https://tageraimitjob.dk`, `basePath` til `""`, `domæne` til `tageraimitjob.dk` og `indeksering` til `true`. Følg derefter trinene nedenfor.
+
 Én gang:
 
 1. Flet koden ind i `main`.

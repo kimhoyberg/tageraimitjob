@@ -1,7 +1,10 @@
 {
   "navn": "Tager AI mit job?",
-  "url": "https://tageraimitjob.dk",
-  "domæne": "tageraimitjob.dk",
+  "url": "https://kimhoyberg.github.io/tageraimitjob",
+  "basePath": "/tageraimitjob",
+  "domæne": "",
+  "indeksering": false,
+  "_midlertidig": "Midlertidig opsætning på GitHub Pages. Når domænet er købt: sæt url til https://tageraimitjob.dk, basePath til \"\", domæne til tageraimitjob.dk og indeksering til true.",
   "goatcounter": "",
   "_goatcounter": "Skriv din GoatCounter-kode her (fx 'tageraimitjob'), så slås cookiefri statistik til."
 }
