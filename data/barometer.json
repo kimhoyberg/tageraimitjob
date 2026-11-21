@@ -1,11 +1,11 @@
 {
-  "beregnet": "2026-11-21T09:57:39.578Z",
-  "vaerdi": 82,
+  "beregnet": "2026-11-21T09:58:21.782Z",
+  "vaerdi": 75,
   "niveau": "Varm",
   "periode": "2026M09",
   "forrige": {
     "periode": "2026M08",
-    "vaerdi": 76,
+    "vaerdi": 71,
     "niveau": "Varm"
   },
   "komponenter": [
@@ -25,6 +25,15 @@
       }
     },
     {
+      "id": "stillinger",
+      "navn": "Ledige stillinger",
+      "vaegt": 30,
+      "periode": "2026K2",
+      "udsatte": -5.657163349471039,
+      "lidtUdsatte": -1.7332772402187668,
+      "score": 59.80971527313068
+    },
+    {
       "id": "nyheder",
       "navn": "Nyhedstryk",
       "vaegt": 20,
@@ -38,63 +47,63 @@
   "historik": [
     {
       "periode": "2023M01",
-      "vaerdi": 27
+      "vaerdi": 21
     },
     {
       "periode": "2023M02",
-      "vaerdi": 22
+      "vaerdi": 17
     },
     {
       "periode": "2023M03",
-      "vaerdi": 19
+      "vaerdi": 15
     },
     {
       "periode": "2023M04",
-      "vaerdi": 25
-    },
-    {
-      "periode": "2023M05",
-      "vaerdi": 28
-    },
-    {
-      "periode": "2023M06",
-      "vaerdi": 29
-    },
-    {
-      "periode": "2023M07",
-      "vaerdi": 29
-    },
-    {
-      "periode": "2023M08",
       "vaerdi": 41
     },
     {
+      "periode": "2023M05",
+      "vaerdi": 43
+    },
+    {
+      "periode": "2023M06",
+      "vaerdi": 44
+    },
+    {
+      "periode": "2023M07",
+      "vaerdi": 34
+    },
+    {
+      "periode": "2023M08",
+      "vaerdi": 43
+    },
+    {
       "periode": "2023M09",
-      "vaerdi": 45
-    },
-    {
-      "periode": "2023M10",
-      "vaerdi": 42
-    },
-    {
-      "periode": "2023M11",
-      "vaerdi": 52
-    },
-    {
-      "periode": "2023M12",
-      "vaerdi": 48
-    },
-    {
-      "periode": "2024M01",
-      "vaerdi": 38
-    },
-    {
-      "periode": "2024M02",
       "vaerdi": 46
     },
     {
+      "periode": "2023M10",
+      "vaerdi": 41
+    },
+    {
+      "periode": "2023M11",
+      "vaerdi": 48
+    },
+    {
+      "periode": "2023M12",
+      "vaerdi": 45
+    },
+    {
+      "periode": "2024M01",
+      "vaerdi": 45
+    },
+    {
+      "periode": "2024M02",
+      "vaerdi": 51
+    },
+    {
       "periode": "2024M03",
-      "vaerdi": 54
+      "vaerdi": 56
     },
     {
       "periode": "2024M04",
@@ -102,119 +111,119 @@
     },
     {
       "periode": "2024M05",
-      "vaerdi": 51
+      "vaerdi": 52
     },
     {
       "periode": "2024M06",
-      "vaerdi": 51
+      "vaerdi": 52
     },
     {
       "periode": "2024M07",
-      "vaerdi": 48
+      "vaerdi": 42
     },
     {
       "periode": "2024M08",
-      "vaerdi": 46
+      "vaerdi": 40
     },
     {
       "periode": "2024M09",
-      "vaerdi": 50
-    },
-    {
-      "periode": "2024M10",
-      "vaerdi": 55
-    },
-    {
-      "periode": "2024M11",
-      "vaerdi": 56
-    },
-    {
-      "periode": "2024M12",
-      "vaerdi": 66
-    },
-    {
-      "periode": "2025M01",
-      "vaerdi": 73
-    },
-    {
-      "periode": "2025M02",
-      "vaerdi": 60
-    },
-    {
-      "periode": "2025M03",
-      "vaerdi": 61
-    },
-    {
-      "periode": "2025M04",
-      "vaerdi": 60
-    },
-    {
-      "periode": "2025M05",
-      "vaerdi": 60
-    },
-    {
-      "periode": "2025M06",
-      "vaerdi": 58
-    },
-    {
-      "periode": "2025M07",
-      "vaerdi": 54
-    },
-    {
-      "periode": "2025M08",
-      "vaerdi": 57
-    },
-    {
-      "periode": "2025M09",
-      "vaerdi": 61
-    },
-    {
-      "periode": "2025M10",
-      "vaerdi": 60
-    },
-    {
-      "periode": "2025M11",
-      "vaerdi": 65
-    },
-    {
-      "periode": "2025M12",
-      "vaerdi": 58
-    },
-    {
-      "periode": "2026M01",
-      "vaerdi": 49
-    },
-    {
-      "periode": "2026M02",
       "vaerdi": 43
     },
     {
+      "periode": "2024M10",
+      "vaerdi": 42
+    },
+    {
+      "periode": "2024M11",
+      "vaerdi": 43
+    },
+    {
+      "periode": "2024M12",
+      "vaerdi": 50
+    },
+    {
+      "periode": "2025M01",
+      "vaerdi": 52
+    },
+    {
+      "periode": "2025M02",
+      "vaerdi": 43
+    },
+    {
+      "periode": "2025M03",
+      "vaerdi": 43
+    },
+    {
+      "periode": "2025M04",
+      "vaerdi": 48
+    },
+    {
+      "periode": "2025M05",
+      "vaerdi": 48
+    },
+    {
+      "periode": "2025M06",
+      "vaerdi": 47
+    },
+    {
+      "periode": "2025M07",
+      "vaerdi": 48
+    },
+    {
+      "periode": "2025M08",
+      "vaerdi": 50
+    },
+    {
+      "periode": "2025M09",
+      "vaerdi": 52
+    },
+    {
+      "periode": "2025M10",
+      "vaerdi": 58
+    },
+    {
+      "periode": "2025M11",
+      "vaerdi": 61
+    },
+    {
+      "periode": "2025M12",
+      "vaerdi": 57
+    },
+    {
+      "periode": "2026M01",
+      "vaerdi": 43
+    },
+    {
+      "periode": "2026M02",
+      "vaerdi": 39
+    },
+    {
       "periode": "2026M03",
-      "vaerdi": 62
+      "vaerdi": 52
     },
     {
       "periode": "2026M04",
-      "vaerdi": 72
+      "vaerdi": 68
     },
     {
       "periode": "2026M05",
-      "vaerdi": 73
+      "vaerdi": 69
     },
     {
       "periode": "2026M06",
-      "vaerdi": 78
+      "vaerdi": 72
     },
     {
       "periode": "2026M07",
-      "vaerdi": 75
+      "vaerdi": 70
     },
     {
       "periode": "2026M08",
-      "vaerdi": 76
+      "vaerdi": 71
     },
     {
       "periode": "2026M09",
-      "vaerdi": 82
+      "vaerdi": 75
     }
   ],
   "noegletal": {

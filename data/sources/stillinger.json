@@ -1,5 +1,5 @@
 {
-  "hentet": "2026-11-21T09:57:25.578Z",
+  "hentet": "2026-11-21T09:58:13.147Z",
   "tabel": "LSK14",
   "opdateretHosKilden": "2026-08-25T08:00:00",
   "perioder": [
@@ -425,13 +425,6 @@
         "2026K1": 5654,
         "2026K2": 6491
       }
-    },
-    "R": {
-      "navn": "Sundheds- og socialvæsen",
-      "values": {
-        "2026K1": 12759,
-        "2026K2": 12728
-      }
     }
   },
   "udsatte": [
@@ -441,8 +434,7 @@
   ],
   "lidtUdsatte": [
     "F",
-    "C",
-    "R"
+    "C"
   ],
   "itKode": "K"
 }
