@@ -21,7 +21,7 @@ nav.main a[aria-current]{color:var(--text)}
 .js header.top{position:relative;z-index:10;height:76px}
 .js header.top .wrap{position:relative}
 .js .bar{position:absolute;top:0;left:20px;right:20px;padding:8px 8px 8px 18px;border-radius:22px}
-.js .open{position:fixed;top:16px;bottom:16px;align-content:flex-start;overflow-y:auto;box-shadow:0 1px 2px rgba(31,36,40,.06),0 16px 40px rgba(31,36,40,.16)}
+.js .open{position:fixed;top:16px;bottom:16px;align-content:flex-start;overflow-y:auto;box-shadow:none}
 .menu-aaben{overflow:hidden}
 .js .menu-knap{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:14px;background:none;color:var(--text);cursor:pointer}
 @media (hover:hover){.js .menu-knap:hover{background:var(--bg)}}
