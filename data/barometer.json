@@ -1,11 +1,11 @@
 {
-  "beregnet": "2026-11-21T09:55:42.604Z",
-  "vaerdi": 86,
-  "niveau": "Ophedet",
+  "beregnet": "2026-11-21T09:57:39.578Z",
+  "vaerdi": 82,
+  "niveau": "Varm",
   "periode": "2026M09",
   "forrige": {
     "periode": "2026M08",
-    "vaerdi": 80,
+    "vaerdi": 76,
     "niveau": "Varm"
   },
   "komponenter": [
@@ -14,15 +14,21 @@
       "navn": "Ledighed",
       "vaegt": 50,
       "periode": "2026M09",
-      "udsatte": 15.22363758260703,
-      "lidtUdsatte": -4.875090953189421,
-      "score": 100
+      "udsatte": 11.726485010780019,
+      "lidtUdsatte": -6.279419649426943,
+      "score": 95.01476165051741,
+      "procent": {
+        "udsatte": 4.0083404845961885,
+        "udsatteFoer": 3.5876367937373494,
+        "lidtUdsatte": 2.3644221474751794,
+        "lidtUdsatteFoer": 2.5228419826582114
+      }
     },
     {
       "id": "nyheder",
       "navn": "Nyhedstryk",
       "vaegt": 20,
-      "seneste30": 4,
+      "seneste30": 3,
       "normal": null,
       "score": 50,
       "neutral": true,
@@ -32,183 +38,183 @@
   "historik": [
     {
       "periode": "2023M01",
-      "vaerdi": 26
+      "vaerdi": 27
     },
     {
       "periode": "2023M02",
-      "vaerdi": 24
+      "vaerdi": 22
     },
     {
       "periode": "2023M03",
-      "vaerdi": 24
+      "vaerdi": 19
     },
     {
       "periode": "2023M04",
-      "vaerdi": 23
+      "vaerdi": 25
     },
     {
       "periode": "2023M05",
-      "vaerdi": 26
+      "vaerdi": 28
     },
     {
       "periode": "2023M06",
-      "vaerdi": 32
+      "vaerdi": 29
     },
     {
       "periode": "2023M07",
-      "vaerdi": 30
+      "vaerdi": 29
     },
     {
       "periode": "2023M08",
-      "vaerdi": 38
+      "vaerdi": 41
     },
     {
       "periode": "2023M09",
-      "vaerdi": 42
+      "vaerdi": 45
     },
     {
       "periode": "2023M10",
-      "vaerdi": 43
+      "vaerdi": 42
     },
     {
       "periode": "2023M11",
-      "vaerdi": 49
+      "vaerdi": 52
     },
     {
       "periode": "2023M12",
-      "vaerdi": 51
+      "vaerdi": 48
     },
     {
       "periode": "2024M01",
-      "vaerdi": 40
+      "vaerdi": 38
     },
     {
       "periode": "2024M02",
-      "vaerdi": 53
+      "vaerdi": 46
     },
     {
       "periode": "2024M03",
-      "vaerdi": 56
-    },
-    {
-      "periode": "2024M04",
-      "vaerdi": 59
-    },
-    {
-      "periode": "2024M05",
-      "vaerdi": 60
-    },
-    {
-      "periode": "2024M06",
-      "vaerdi": 56
-    },
-    {
-      "periode": "2024M07",
-      "vaerdi": 53
-    },
-    {
-      "periode": "2024M08",
-      "vaerdi": 53
-    },
-    {
-      "periode": "2024M09",
-      "vaerdi": 59
-    },
-    {
-      "periode": "2024M10",
-      "vaerdi": 63
-    },
-    {
-      "periode": "2024M11",
-      "vaerdi": 66
-    },
-    {
-      "periode": "2024M12",
-      "vaerdi": 71
-    },
-    {
-      "periode": "2025M01",
-      "vaerdi": 83
-    },
-    {
-      "periode": "2025M02",
-      "vaerdi": 69
-    },
-    {
-      "periode": "2025M03",
-      "vaerdi": 69
-    },
-    {
-      "periode": "2025M04",
-      "vaerdi": 68
-    },
-    {
-      "periode": "2025M05",
-      "vaerdi": 65
-    },
-    {
-      "periode": "2025M06",
-      "vaerdi": 64
-    },
-    {
-      "periode": "2025M07",
-      "vaerdi": 63
-    },
-    {
-      "periode": "2025M08",
-      "vaerdi": 63
-    },
-    {
-      "periode": "2025M09",
-      "vaerdi": 66
-    },
-    {
-      "periode": "2025M10",
-      "vaerdi": 66
-    },
-    {
-      "periode": "2025M11",
-      "vaerdi": 67
-    },
-    {
-      "periode": "2025M12",
-      "vaerdi": 66
-    },
-    {
-      "periode": "2026M01",
       "vaerdi": 54
     },
     {
+      "periode": "2024M04",
+      "vaerdi": 54
+    },
+    {
+      "periode": "2024M05",
+      "vaerdi": 51
+    },
+    {
+      "periode": "2024M06",
+      "vaerdi": 51
+    },
+    {
+      "periode": "2024M07",
+      "vaerdi": 48
+    },
+    {
+      "periode": "2024M08",
+      "vaerdi": 46
+    },
+    {
+      "periode": "2024M09",
+      "vaerdi": 50
+    },
+    {
+      "periode": "2024M10",
+      "vaerdi": 55
+    },
+    {
+      "periode": "2024M11",
+      "vaerdi": 56
+    },
+    {
+      "periode": "2024M12",
+      "vaerdi": 66
+    },
+    {
+      "periode": "2025M01",
+      "vaerdi": 73
+    },
+    {
+      "periode": "2025M02",
+      "vaerdi": 60
+    },
+    {
+      "periode": "2025M03",
+      "vaerdi": 61
+    },
+    {
+      "periode": "2025M04",
+      "vaerdi": 60
+    },
+    {
+      "periode": "2025M05",
+      "vaerdi": 60
+    },
+    {
+      "periode": "2025M06",
+      "vaerdi": 58
+    },
+    {
+      "periode": "2025M07",
+      "vaerdi": 54
+    },
+    {
+      "periode": "2025M08",
+      "vaerdi": 57
+    },
+    {
+      "periode": "2025M09",
+      "vaerdi": 61
+    },
+    {
+      "periode": "2025M10",
+      "vaerdi": 60
+    },
+    {
+      "periode": "2025M11",
+      "vaerdi": 65
+    },
+    {
+      "periode": "2025M12",
+      "vaerdi": 58
+    },
+    {
+      "periode": "2026M01",
+      "vaerdi": 49
+    },
+    {
       "periode": "2026M02",
-      "vaerdi": 47
+      "vaerdi": 43
     },
     {
       "periode": "2026M03",
-      "vaerdi": 69
+      "vaerdi": 62
     },
     {
       "periode": "2026M04",
-      "vaerdi": 75
+      "vaerdi": 72
     },
     {
       "periode": "2026M05",
-      "vaerdi": 80
+      "vaerdi": 73
     },
     {
       "periode": "2026M06",
-      "vaerdi": 83
+      "vaerdi": 78
     },
     {
       "periode": "2026M07",
-      "vaerdi": 77
+      "vaerdi": 75
     },
     {
       "periode": "2026M08",
-      "vaerdi": 80
+      "vaerdi": 76
     },
     {
       "periode": "2026M09",
-      "vaerdi": 86
+      "vaerdi": 82
     }
   ],
   "noegletal": {
@@ -219,8 +225,20 @@
     },
     "udsatte": {
       "periode": "2026M09",
-      "udsatte": 15.22363758260703,
-      "lidtUdsatte": -4.875090953189421
+      "udsatte": 11.726485010780019,
+      "lidtUdsatte": -6.279419649426943,
+      "procent": {
+        "udsatte": 4.0083404845961885,
+        "udsatteFoer": 3.5876367937373494,
+        "lidtUdsatte": 2.3644221474751794,
+        "lidtUdsatteFoer": 2.5228419826582114
+      }
+    },
+    "itStillinger": {
+      "periode": "2026K2",
+      "navn": "IT og telekommunikation",
+      "vaerdi": 2840,
+      "aendring": -4.601948270070544
     }
   },
   "fag": {
@@ -228,31 +246,46 @@
       "periode": "2026M09",
       "ledige": 13299,
       "aendring": 22.10999908181066,
-      "landsAendring": 5.991843057522184
+      "landsAendring": 5.991843057522184,
+      "procent": 4,
+      "procentFoer": 3.5,
+      "landsProcent": 3.3
     },
     "kundeservice": {
       "periode": "2026M09",
       "ledige": 6351,
       "aendring": 8.194207836456568,
-      "landsAendring": 5.991843057522184
+      "landsAendring": 5.991843057522184,
+      "procent": 3.6,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
     },
     "laerere": {
       "periode": "2026M09",
       "ledige": 1399,
       "aendring": -17.02253855278766,
-      "landsAendring": 5.991843057522184
+      "landsAendring": 5.991843057522184,
+      "procent": 2,
+      "procentFoer": 2.4,
+      "landsProcent": 3.3
     },
     "programmoerer": {
       "periode": "2026M09",
       "ledige": 13299,
       "aendring": 22.10999908181066,
-      "landsAendring": 5.991843057522184
+      "landsAendring": 5.991843057522184,
+      "procent": 4,
+      "procentFoer": 3.5,
+      "landsProcent": 3.3
     },
     "revisorer": {
       "periode": "2026M09",
       "ledige": 2894,
       "aendring": 11.094049904030712,
-      "landsAendring": 5.991843057522184
+      "landsAendring": 5.991843057522184,
+      "procent": 4.3,
+      "procentFoer": 3.8,
+      "landsProcent": 3.3
     }
   }
 }
