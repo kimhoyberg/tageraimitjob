@@ -134,6 +134,17 @@ function fejlNotits() {
   return `<p class="notice">Nogle data kunne ikke hentes ved seneste opdatering. Barometeret viser de seneste gyldige tal.</p>`;
 }
 
+// Konkrete tal i almindeligt sprog under "Hvad betyder det?".
+function talTekst() {
+  const pr = baro.noegletal?.udsatte?.procent;
+  if (!pr) return '';
+  const retning = (nu, foer) => {
+    if (Math.abs(nu - foer) < 0.05) return `ligget stille på ${tal(nu, 1)} %`;
+    return `${nu > foer ? 'steget' : 'faldet'} fra ${tal(foer, 1)} % til ${tal(nu, 1)} %`;
+  };
+  return `<p class="muted">På et år er ledigheden i fag, hvor AI kan klare mange af opgaverne, ${retning(pr.udsatte, pr.udsatteFoer)}. I andre fag er den ${retning(pr.lidtUdsatte, pr.lidtUdsatteFoer)}.</p>`;
+}
+
 function barometerKort() {
   if (!baro) {
     return `<section class="card baro"><p class="baro-label">AI-barometeret</p><p>Barometeret er ved at blive beregnet. Kom tilbage lidt senere.</p></section>`;
@@ -144,6 +155,7 @@ function barometerKort() {
 ${skala(baro.vaerdi)}
 <h2>Hvad betyder det?</h2>
 <p>${betydning[baro.niveau]}</p>
+${talTekst()}
 <div class="meta">
 <span>${udvikling()}</span>
 <span>Opdateret <time datetime="${baro.beregnet}">${datoTekst(baro.beregnet)}</time></span>
@@ -185,16 +197,13 @@ function nyheder() {
 }
 
 function linkListe() {
-  const fagLinks = fag.map((f) => `<li><a href="${URL.fag(f)}">Vil AI erstatte ${esc(f.fag)}?</a></li>`).join('');
   return `<h2>Læs mere</h2>
 <ul class="links">
 <li><a href="${URL.fagOversigt}">Vil AI overtage dit fag?<small>Kort svar for ${fag.length} fag</small></a></li>
 <li><a href="${URL.jobIkkeAI}">Job AI ikke kan overtage<small>Hvor er mennesker sværest at erstatte?</small></a></li>
 <li><a href="${URL.laerAI}">Lær at bruge AI på arbejdet<small>Fem enkle trin</small></a></li>
 <li><a href="${URL.metode}">Sådan beregnes barometeret<small>Kilder, metode og forbehold</small></a></li>
-</ul>
-<h3>Fag</h3>
-<ul class="links">${fagLinks}</ul>`;
+</ul>`;
 }
 
 // ---------- Sider ----------

@@ -69,8 +69,8 @@ export const laerAI = {
 
 // Forklaringer under barometeret ("Hvad betyder det?") pr. niveau.
 export const betydning = {
-  Rolig: 'Det går lige så godt eller bedre i de fag, hvor AI kan overtage mange opgaver, som i andre fag. Der er ingen tegn på, at AI koster mange job i Danmark lige nu.',
-  Lunken: 'Der er ingen tydelig forskel på fag, der er meget og lidt udsat for AI. AI ændrer opgaverne, men vi kan endnu ikke se det tydeligt på ledigheden.',
-  Varm: 'Ledigheden udvikler sig dårligere i de fag, hvor AI kan overtage mange opgaver. Det kan skyldes AI, men også andre ting som økonomien. De fleste i fagene har stadig job.',
-  Ophedet: 'Ledigheden udvikler sig markant dårligere i de fag, hvor AI kan overtage mange opgaver. Det passer med, at AI påvirker jobmarkedet, men andre ting som økonomien kan også spille ind. De fleste i fagene har stadig job.',
+  Rolig: 'Det går lige så godt eller bedre i de fag, hvor AI kan klare mange af opgaverne, som i andre fag. Der er ingen tegn på, at AI koster mange job lige nu.',
+  Lunken: 'Der er ingen tydelig forskel på de fag, hvor AI kan klare mange af opgaverne, og andre fag. AI ændrer arbejdet, men det kan endnu ikke ses på ledigheden.',
+  Varm: 'Flere bliver ledige i de fag, hvor AI kan klare mange af opgaverne, end i andre fag. Det kan være et tidligt tegn på, at AI koster job. Vi kan ikke udelukke, at økonomien også spiller ind.',
+  Ophedet: 'Langt flere bliver ledige i de fag, hvor AI kan klare mange af opgaverne, end i andre fag. Det er et tydeligt tegn på, at AI påvirker jobmarkedet – men økonomien kan også spille ind.',
 };
