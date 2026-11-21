@@ -59,16 +59,16 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="da_DK">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#e9e8e3">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${css}</style>
 ${ld}${gc}
 </head>
 <body>
-<header class="top"><div class="wrap">
+<header class="top"><div class="wrap"><div class="bar">
 <a class="logo" href="/">${esc(site.navn)}</a>
 <nav class="main" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
-</div></header>
+</div></div></header>
 <main><div class="wrap">
 ${body}
 ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time datetime="${opdateret}">${datoTekst(opdateret)}</time></p>` : ''}
