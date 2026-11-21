@@ -194,7 +194,9 @@ function nyheder() {
   const items = arkiv.items.slice(0, 10);
   if (!items.length) return `<h2>Nyheder om AI og job</h2><p class="muted">Der er ingen nyheder endnu.</p>`;
   const li = items.map((it) => `<li><a href="${esc(it.link)}" rel="noopener">${esc(it.title)}</a><span class="src">${esc(it.source)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`).join('');
-  return `<h2>Nyheder om AI og job</h2><ul class="news">${li}</ul><p class="muted small">De 10 nyeste artikler om AI og arbejde fra danske medier. Udvalgt automatisk efter nøgleord.</p>`;
+  return `<h2>Nyheder om AI og job</h2><ul class="news">${li}</ul><p class="muted small">${items.length >= 10
+    ? 'De 10 nyeste artikler om AI og arbejde fra danske medier.'
+    : `Vi begyndte at samle nyheder ${datoTekst(arkiv.startet)} og har fundet ${items.length === 1 ? 'én artikel' : `${items.length} artikler`} indtil videre. Listen vokser, efterhånden som medierne skriver om emnet, og viser altid de 10 nyeste.`} Artiklerne udvælges automatisk efter nøgleord.</p>`;
 }
 
 function linkListe() {
