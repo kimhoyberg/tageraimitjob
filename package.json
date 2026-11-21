@@ -1,0 +1,13 @@
+{
+  "name": "tageraimitjob",
+  "private": true,
+  "type": "module",
+  "description": "Tager AI mit job? – AI-barometeret for Danmark",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-status.mjs",
+    "serve": "npx --yes serve dist"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "revisorer",
+  "fag": "revisorer",
+  "title": "Vil AI erstatte revisorer? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej, men mange rutineopgaver forsvinder. Se hvad AI betyder for revisorer, og hvordan ledigheden udvikler sig i Danmark.",
+  "kortSvar": "Nej, men mange rutineopgaver i faget bliver automatiseret.",
+  "tekst": [
+    "AI er god til at læse bilag, bogføre og finde fejl i store mængder tal. Det er opgaver, som før tog meget af en revisors tid.",
+    "Til gengæld skal nogen stadig vurdere, rådgive og stå inde for regnskabet. Det ansvar kan en maskine ikke tage.",
+    "Revisorer, der lærer at bruge værktøjerne, kan nå mere. Det er især de rene rutinejob, der er under pres."
+  ],
+  "faq": [
+    { "q": "Vil AI erstatte revisorer?", "a": "Nej, ikke helt. AI overtager rutineopgaver som bogføring og afstemning, men rådgivning, vurdering og ansvar for regnskabet kræver stadig mennesker." },
+    { "q": "Hvilke opgaver overtager AI fra revisorer?", "a": "Især indtastning, bogføring, afstemning og gennemgang af mange bilag for fejl." },
+    { "q": "Hvad kan revisorer gøre for at være klar?", "a": "Lære at bruge AI-værktøjer i det daglige og bruge den sparede tid på rådgivning og kontakt med kunderne." }
+  ],
+  "akasse": { "kode": "39", "navn": "Økonomernes a-kasse (CA)", "forbehold": "Revisorer er medlem af mange forskellige a-kasser. CA dækker mange økonomer og er derfor kun et groft billede." },
+  "opdateret": "2026-11-21"
+}

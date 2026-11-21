@@ -1,0 +1,27 @@
+{
+  "_forklaring": "Her styres barometerets beregning. Ændringer slår igennem ved næste kørsel.",
+  "ledighed": {
+    "vaegt": 50,
+    "tabel": "AUF01",
+    "udsatte": { "15": "HK", "39": "Økonomer (CA)", "41": "Journalistik, Kommunikation og Sprog", "48": "Akademikerne" },
+    "lidtUdsatte": { "43": "3F", "44": "FOA", "06": "Din Sundhedsfaglige A-kasse", "26": "Metalarbejdere" }
+  },
+  "stillinger": {
+    "vaegt": 30,
+    "tabel": "LSK11",
+    "udsatte": ["Information og kommunikation", "Finansiering", "Erhvervsservice"],
+    "lidtUdsatte": ["Bygge og anlæg", "Industri"]
+  },
+  "nyheder": {
+    "vaegt": 20,
+    "minDageHistorik": 90
+  },
+  "pointPrProcentpoint": 2.5,
+  "skala": [
+    { "fra": 0, "til": 34, "navn": "Rolig" },
+    { "fra": 35, "til": 64, "navn": "Lunken" },
+    { "fra": 65, "til": 84, "navn": "Varm" },
+    { "fra": 85, "til": 100, "navn": "Ophedet" }
+  ],
+  "kurveFra": "2023M01"
+}

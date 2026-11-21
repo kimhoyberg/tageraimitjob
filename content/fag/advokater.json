@@ -1,0 +1,19 @@
+{
+  "slug": "advokater",
+  "fag": "advokater",
+  "title": "Vil AI erstatte advokater? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej, men AI overtager meget af læse- og skrivearbejdet. Se hvad AI betyder for advokater i Danmark.",
+  "kortSvar": "Nej, men AI overtager meget af det tunge læse- og skrivearbejde.",
+  "tekst": [
+    "AI kan hurtigt gennemgå kontrakter, finde domme og skrive første udkast. Det er opgaver, der før tog mange timer.",
+    "En advokat skal stadig rådgive, forhandle, møde i retten og stå inde for sit arbejde. Kunderne vil have et menneske, de kan stole på.",
+    "Det er især opgaverne for yngre jurister og advokatsekretærer, der ændrer sig mest."
+  ],
+  "faq": [
+    { "q": "Vil AI erstatte advokater?", "a": "Nej. AI hjælper med at læse og skrive, men rådgivning, forhandling og ansvar kræver stadig en advokat." },
+    { "q": "Hvilke juridiske opgaver kan AI løse?", "a": "Gennemgang af kontrakter, søgning i love og domme og første udkast til dokumenter." },
+    { "q": "Kan man stole på juridiske svar fra AI?", "a": "Ikke uden kontrol. AI kan tage fejl og finde på kilder, så en jurist skal altid tjekke svaret." }
+  ],
+  "akasse": { "kode": "48", "navn": "Akademikernes a-kasse", "forbehold": "Advokater og jurister er typisk i Akademikernes a-kasse, men den dækker også mange andre faggrupper." },
+  "opdateret": "2026-11-21"
+}

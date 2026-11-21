@@ -1,0 +1,19 @@
+{
+  "slug": "programmoerer",
+  "fag": "programmører",
+  "title": "Vil AI erstatte programmører? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej, men måden at programmere på ændrer sig hurtigt. Se hvad AI betyder for programmører i Danmark.",
+  "kortSvar": "Nej, men arbejdet ændrer sig hurtigt, og der er mere pres på de nyuddannede.",
+  "tekst": [
+    "AI kan skrive kode, finde fejl og forklare gammel kode. Mange programmører bruger det allerede hver dag.",
+    "Men nogen skal stadig forstå, hvad der skal bygges, tjekke at koden virker og tage ansvar for den. Det kræver erfaring.",
+    "Det er især de simple begynderopgaver, AI overtager. Derfor kan det blive sværere at få det første job."
+  ],
+  "faq": [
+    { "q": "Vil AI erstatte programmører?", "a": "Nej, ikke helt. AI skriver meget kode, men mennesker skal stadig forstå behovet, kontrollere resultatet og tage ansvar." },
+    { "q": "Bliver det sværere at få job som ny programmør?", "a": "Det kan det. Simple opgaver, som nyuddannede før fik, kan nu ofte løses med AI." },
+    { "q": "Hvad skal programmører lære nu?", "a": "At bruge AI-værktøjer godt, at læse og vurdere kode kritisk og at forstå de problemer, koden skal løse." }
+  ],
+  "akasse": { "kode": "48", "navn": "Akademikernes a-kasse", "forbehold": "Programmører er spredt på mange a-kasser. Akademikerne dækker mange it-uddannede, men også mange andre faggrupper." },
+  "opdateret": "2026-11-21"
+}

@@ -1,0 +1,14 @@
+{
+  "_forklaring": "RSS-kilder og nøgleord. En artikel tages med, hvis titel eller manchet matcher både et AI-ord og et job-ord.",
+  "kilder": [
+    { "navn": "DR", "url": "https://www.dr.dk/nyheder/service/feeds/senestenyt" },
+    { "navn": "DR", "url": "https://www.dr.dk/nyheder/service/feeds/penge" },
+    { "navn": "Version2", "url": "https://www.version2.dk/rss" },
+    { "navn": "Computerworld", "url": "https://www.computerworld.dk/rss/all" },
+    { "navn": "Berlingske", "url": "https://www.berlingske.dk/content/rss" },
+    { "navn": "Politiken", "url": "https://politiken.dk/rss/senestenyt.rss" }
+  ],
+  "aiOrd": ["kunstig intelligens", "ChatGPT", "generativ", "sprogmodel", "chatbot", "Copilot", "OpenAI", "automatiser", "robot"],
+  "aiOrdStoreBogstaver": ["AI"],
+  "jobOrd": ["job", "arbejd", "fyring", "fyret", "afskedig", "ansat", "ansætte", "medarbejder", "stilling", "ledig", "fagforening", "løn", "karriere", "kollega", "opsig"]
+}

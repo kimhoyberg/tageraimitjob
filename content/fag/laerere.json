@@ -1,0 +1,19 @@
+{
+  "slug": "laerere",
+  "fag": "lærere",
+  "title": "Vil AI erstatte lærere? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej. Lærerjobbet handler om mennesker. Se hvad AI betyder for lærere, og hvordan ledigheden udvikler sig.",
+  "kortSvar": "Nej. Undervisning handler om mennesker, men AI ændrer forberedelse og opgaver.",
+  "tekst": [
+    "AI kan hjælpe med at forberede timer, lave opgaver og give feedback. Det kan spare lærere for tid.",
+    "Men en lærer skal se den enkelte elev, skabe ro i klassen og samarbejde med forældre. Det kan AI ikke.",
+    "Den største ændring er, at eleverne også bruger AI. Lærerne skal finde nye måder at stille opgaver og give karakterer på."
+  ],
+  "faq": [
+    { "q": "Vil AI erstatte lærere?", "a": "Nej. AI kan hjælpe med forberedelse og feedback, men relationen til eleverne og ledelsen af klassen kræver en lærer." },
+    { "q": "Hvordan kan lærere bruge AI?", "a": "Til at forberede undervisning, lave opgaver i forskellige sværhedsgrader og give hurtig feedback." },
+    { "q": "Hvad betyder det, at elever bruger AI?", "a": "At skriftlige afleveringer ændrer sig, og at lærere skal lære eleverne at bruge AI med omtanke." }
+  ],
+  "akasse": { "kode": "22", "navn": "Lærernes a-kasse (DLF-A)", "forbehold": "DLF-A dækker primært folkeskolelærere og giver et rimeligt godt billede af faget." },
+  "opdateret": "2026-11-21"
+}

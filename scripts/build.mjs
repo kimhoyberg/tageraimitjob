@@ -1,0 +1,351 @@
+// Bygger hele hjemmesiden som statiske HTML-filer i dist/.
+import { readFileSync, readdirSync, rmSync, mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, tal, pct } from './lib/util.mjs';
+import { jobIkkeAI, laerAI, betydning } from '../content/sider.mjs';
+
+const site = readJson('config/site.json');
+const cfg = readJson('config/barometer.json');
+const nyhedCfg = readJson('config/nyheder.json');
+const baro = readJson('data/barometer.json');
+const status = readJson('data/status.json', { kilder: {} });
+const arkiv = readJson('data/news-archive.json', { items: [] });
+const lsk11 = readJson('data/sources/lsk11.json');
+const fag = readdirSync(p('content/fag')).filter((f) => f.endsWith('.json'))
+  .map((f) => readJson(`content/fag/${f}`)).sort((a, b) => a.fag.localeCompare(b.fag, 'da'));
+const css = readFileSync(p('src/style.css'), 'utf8').replace(/\n/g, '');
+const DIST = p('dist');
+const sitemap = [];
+
+const URL = {
+  forside: '/',
+  metode: '/sadan-beregnes-barometeret/',
+  fagOversigt: '/vil-ai-overtage/',
+  fag: (f) => `/vil-ai-overtage/${f.slug}/`,
+  jobIkkeAI: `/${jobIkkeAI.slug}/`,
+  laerAI: `/${laerAI.slug}/`,
+};
+
+const NAV = [
+  ['AI-barometeret', URL.forside],
+  ['Dit fag', URL.fagOversigt],
+  ['Sikre job', URL.jobIkkeAI],
+  ['Lær AI', URL.laerAI],
+  ['Metode', URL.metode],
+];
+
+const dataDato = baro ? baro.beregnet : new Date().toISOString();
+const fejlKilder = Object.entries(status.kilder).filter(([, s]) => !s.ok);
+
+function side({ url, title, description, body, jsonld = [], opdateret }) {
+  const canonical = site.url + url;
+  const nav = NAV.map(([t, h]) => `<li><a href="${h}"${h === url ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
+  const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('');
+  const gc = site.goatcounter
+    ? `<script data-goatcounter="https://${esc(site.goatcounter)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
+    : '';
+  const html = `<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:locale" content="da_DK">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>${css}</style>
+${ld}${gc}
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">${esc(site.navn)}</a>
+<nav class="main" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
+</div></header>
+<main><div class="wrap">
+${body}
+${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time datetime="${opdateret}">${datoTekst(opdateret)}</time></p>` : ''}
+</div></main>
+<footer><div class="wrap">
+<p>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0). Nyheder linker til de oprindelige medier.</p>
+<p>Ingen cookies og ingen sporing. <a href="${URL.metode}">Sådan beregnes barometeret</a>.</p>
+</div></footer>
+</body>
+</html>
+`;
+  const fil = url === '/' ? 'index.html' : url === '/404.html' ? '404.html' : `${url.replace(/^\/|\/$/g, '')}/index.html`;
+  const ud = `${DIST}/${fil}`;
+  mkdirSync(dirname(ud), { recursive: true });
+  writeFileSync(ud, html);
+  if (url !== '/404.html') sitemap.push({ loc: canonical, lastmod: (opdateret || dataDato).slice(0, 10) });
+}
+
+// ---------- Byggeklodser ----------
+
+function skala(vaerdi) {
+  const farver = ['var(--z1)', 'var(--z2)', 'var(--z3)', 'var(--z4)'];
+  const seg = cfg.skala.map((s, i) => `<span style="width:${s.til - s.fra + (i === cfg.skala.length - 1 ? 0 : 1)}%;background:${farver[i]}"></span>`).join('');
+  const navne = cfg.skala.map((s, i) => `<span style="width:${s.til - s.fra + (i === cfg.skala.length - 1 ? 0 : 1)}%">${s.navn}</span>`).join('');
+  return `<div class="scale-wrap" role="img" aria-label="Skala fra 0 til 100. Værdien ${vaerdi} er markeret.">
+<div class="scale">${seg}</div>
+<div class="scale-marker" style="left:${vaerdi}%"></div>
+</div>
+<div class="scale-names" aria-hidden="true">${navne}</div>`;
+}
+
+function kurve(historik) {
+  if (!historik || historik.length < 2) return '';
+  const W = 420, H = 130, pl = 26, pr = 8, pt = 10, pb = 24;
+  const x = (i) => pl + (i / (historik.length - 1)) * (W - pl - pr);
+  const y = (v) => pt + (1 - v / 100) * (H - pt - pb);
+  const pts = historik.map((h, i) => `${x(i).toFixed(1)},${y(h.vaerdi).toFixed(1)}`).join(' ');
+  const last = historik.at(-1);
+  const grid = [0, 50, 100].map((v) => `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v === 50 ? 'stroke-dasharray="4 4"' : ''}/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  return `<figure class="chart" style="margin:22px 0 0">
+<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="kurve-titel">
+<title id="kurve-titel">Barometerets udvikling fra ${periodeTekst(historik[0].periode)} til ${periodeTekst(last.periode)}</title>
+${grid}
+<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="${x(historik.length - 1)}" cy="${y(last.vaerdi)}" r="4.5" fill="var(--accent)"/>
+<text x="${pl}" y="${H - 4}">${kortPeriode(historik[0].periode)}</text>
+<text x="${W - pr}" y="${H - 4}" text-anchor="end">${kortPeriode(last.periode)}</text>
+</svg>
+<figcaption class="muted small">Barometeret måned for måned. 50 betyder ingen forskel mellem fagene.</figcaption>
+</figure>`;
+}
+
+function udvikling() {
+  if (!baro.forrige) return '';
+  const d = baro.vaerdi - baro.forrige.vaerdi;
+  const siden = `siden ${periodeTekst(baro.forrige.periode)}`;
+  if (d === 0) return `Uændret ${siden}`;
+  return `${d > 0 ? 'Op' : 'Ned'} ${Math.abs(d)} point ${siden}`;
+}
+
+function fejlNotits() {
+  if (!fejlKilder.length) return '';
+  return `<p class="notice">Nogle data kunne ikke hentes ved seneste opdatering. Barometeret viser de seneste gyldige tal.</p>`;
+}
+
+function barometerKort() {
+  if (!baro) {
+    return `<section class="card baro"><p class="baro-label">AI-barometeret</p><p>Barometeret er ved at blive beregnet. Kom tilbage lidt senere.</p></section>`;
+  }
+  return `<section class="card baro" aria-labelledby="baro-titel">
+<p class="baro-label" id="baro-titel">AI-barometeret</p>
+<div class="baro-value"><span class="baro-num">${baro.vaerdi}</span><span class="baro-max">af 100</span><span class="baro-level">${baro.niveau}</span></div>
+${skala(baro.vaerdi)}
+<h2>Hvad betyder det?</h2>
+<p>${betydning[baro.niveau]}</p>
+<div class="meta">
+<span>${udvikling()}</span>
+<span>Opdateret <time datetime="${baro.beregnet}">${datoTekst(baro.beregnet)}</time></span>
+<span>Seneste ledighedstal: ${periodeTekst(baro.periode)}</span>
+</div>
+${fejlNotits()}
+${kurve(baro.historik)}
+<p class="small" style="margin:14px 0 0"><a href="${URL.metode}">Sådan beregnes barometeret →</a></p>
+</section>`;
+}
+
+function noegletal() {
+  if (!baro) return '';
+  const n = baro.noegletal;
+  const kort = [];
+  if (n.ledighed) {
+    const diff = n.ledighed.aaretFoer != null ? n.ledighed.vaerdi - n.ledighed.aaretFoer : null;
+    const foer = diff == null ? '' : Math.abs(diff) < 0.05 ? 'Samme som for et år siden.' : `${diff > 0 ? 'Op' : 'Ned'} fra ${tal(n.ledighed.aaretFoer, 1)} % for et år siden.`;
+    kort.push(`<div class="card stat"><p class="lbl">Ledighed i Danmark</p><p class="num">${tal(n.ledighed.vaerdi, 1)} %</p><p class="lbl muted">${foer}</p><p class="src">Danmarks Statistik, ${periodeTekst(n.ledighed.periode)}</p></div>`);
+  }
+  if (n.udsatte) {
+    kort.push(`<div class="card stat"><p class="lbl">Ledige i fag meget udsat for AI</p><p class="num">${pct(n.udsatte.udsatte)}</p><p class="lbl muted">på et år. I fag lidt udsat for AI: ${pct(n.udsatte.lidtUdsatte)}.</p><p class="src">Danmarks Statistik, ${periodeTekst(n.udsatte.periode)}</p></div>`);
+  }
+  if (n.itStillinger) {
+    kort.push(`<div class="card stat"><p class="lbl">Ledige stillinger i it og kommunikation</p><p class="num">${pct(n.itStillinger.aendring)}</p><p class="lbl muted">på et år (${tal(n.itStillinger.vaerdi)} stillinger).</p><p class="src">Danmarks Statistik, ${periodeTekst(n.itStillinger.periode)}</p></div>`);
+  }
+  return `<h2>De seneste målinger</h2><div class="stats">${kort.join('')}</div>`;
+}
+
+function nyheder() {
+  const items = arkiv.items.slice(0, 10);
+  if (!items.length) return `<h2>Nyheder om AI og job</h2><p class="muted">Der er ingen nyheder endnu.</p>`;
+  const li = items.map((it) => `<li><a href="${esc(it.link)}" rel="noopener">${esc(it.title)}</a><span class="src">${esc(it.source)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`).join('');
+  return `<h2>Nyheder om AI og job</h2><ul class="news">${li}</ul><p class="muted small">De 10 nyeste artikler om AI og arbejde fra danske medier. Udvalgt automatisk efter nøgleord.</p>`;
+}
+
+function linkListe() {
+  const fagLinks = fag.map((f) => `<li><a href="${URL.fag(f)}">Vil AI erstatte ${esc(f.fag)}?</a></li>`).join('');
+  return `<h2>Læs mere</h2>
+<ul class="links">
+<li><a href="${URL.fagOversigt}">Vil AI overtage dit fag?<small>Kort svar for ${fag.length} fag</small></a></li>
+<li><a href="${URL.jobIkkeAI}">Job AI ikke kan overtage<small>Hvor er mennesker sværest at erstatte?</small></a></li>
+<li><a href="${URL.laerAI}">Lær at bruge AI på arbejdet<small>Fem enkle trin</small></a></li>
+<li><a href="${URL.metode}">Sådan beregnes barometeret<small>Kilder, metode og forbehold</small></a></li>
+</ul>
+<h3>Fag</h3>
+<ul class="links">${fagLinks}</ul>`;
+}
+
+// ---------- Sider ----------
+
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(DIST, { recursive: true });
+
+// Forside
+side({
+  url: URL.forside,
+  title: 'Tager AI dit job? Se barometeret for Danmark',
+  description: 'AI-barometeret viser, om AI koster job i Danmark. Opdateres automatisk med tal fra Danmarks Statistik. Enkelt, roligt og ærligt.',
+  opdateret: null,
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }],
+  body: `<h1>Tager AI dit job?</h1>
+<p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
+${barometerKort()}
+${noegletal()}
+${nyheder()}
+${linkListe()}`,
+});
+
+// Fagsider
+function fagTal(f) {
+  const t = baro?.fag?.[f.slug];
+  if (!t) return `<p class="muted">Der er ingen tal for faget endnu.</p>`;
+  const sammenlign = t.landsAendring == null ? '' : ` For alle ledige i Danmark er ændringen ${pct(t.landsAendring)}.`;
+  return `<div class="card">
+<p style="margin:0 0 4px">Fuldtidsledige i ${esc(f.akasse.navn)}: <strong>${tal(t.ledige)}</strong> i ${periodeTekst(t.periode)}.</p>
+<p style="margin:0">Det er ${pct(t.aendring)} på et år.${sammenlign}</p>
+<p class="muted small" style="margin:10px 0 0">${esc(f.akasse.forbehold)} Kilde: Danmarks Statistik (AUF01).</p>
+</div>`;
+}
+
+for (const f of fag) {
+  const opd = [f.opdateret, dataDato.slice(0, 10)].sort().at(-1);
+  side({
+    url: URL.fag(f),
+    title: f.title,
+    description: f.description,
+    opdateret: opd,
+    jsonld: [{
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: f.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+    }],
+    body: `<div class="prose">
+<h1>Vil AI erstatte ${esc(f.fag)}?</h1>
+<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>
+${f.tekst.map((t) => `<p>${esc(t)}</p>`).join('\n')}
+<h2>Tal for faget</h2>
+${fagTal(f)}
+<h2>Spørgsmål og svar</h2>
+${f.faq.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('\n')}
+<p style="margin-top:32px"><a href="/">← Se AI-barometeret for hele Danmark</a></p>
+</div>`,
+  });
+}
+
+// Oversigt over fag
+side({
+  url: URL.fagOversigt,
+  title: 'Vil AI overtage dit fag? Kort svar for hvert fag',
+  description: 'Vil AI erstatte dit job? Få et kort og ærligt svar for revisorer, programmører, advokater, lærere, kundeservice og flere fag.',
+  opdateret: dataDato.slice(0, 10),
+  body: `<h1>Vil AI overtage dit fag?</h1>
+<p class="lede">Vælg dit fag og få et kort svar, en forklaring og tal fra Danmarks Statistik.</p>
+<ul class="links">${fag.map((f) => `<li><a href="${URL.fag(f)}">Vil AI erstatte ${esc(f.fag)}?<small>${esc(f.kortSvar)}</small></a></li>`).join('')}</ul>
+<p class="muted small" style="margin-top:20px">Mangler dit fag? Vi tilføjer løbende flere.</p>`,
+});
+
+// Faste sider
+for (const s of [jobIkkeAI, laerAI]) {
+  side({ url: `/${s.slug}/`, title: s.title, description: s.description, opdateret: s.opdateret, body: `<div class="prose"><h1>${esc(s.h1)}</h1>${s.body}<p style="margin-top:32px"><a href="/">← Se AI-barometeret</a></p></div>` });
+}
+
+// Metode
+function metodeTabel() {
+  if (!baro) return '';
+  const rows = baro.komponenter.map((k) => {
+    let detalje = '';
+    if (k.id === 'nyheder') {
+      detalje = k.neutral
+        ? `${k.seneste30} artikler de seneste 30 dage. Tæller neutralt, indtil der er ${cfg.nyheder.minDageHistorik} dages historik (nu ${k.dageHistorik}).`
+        : `${k.seneste30} artikler de seneste 30 dage. Normalt: ${tal(k.normal, 0)}.`;
+    } else {
+      detalje = `Meget udsatte: ${pct(k.udsatte, 1)}. Lidt udsatte: ${pct(k.lidtUdsatte, 1)}. (${periodeTekst(k.periode)})`;
+    }
+    return `<tr><td>${k.navn}</td><td class="n">${k.vaegt} %</td><td>${detalje}</td><td class="n"><strong>${Math.round(k.score)}</strong></td></tr>`;
+  }).join('');
+  return `<table><thead><tr><th>Indikator</th><th class="n">Vægt</th><th>Seneste tal</th><th class="n">Point</th></tr></thead><tbody>${rows}
+<tr><td><strong>AI-barometeret</strong></td><td></td><td>${baro.niveau}</td><td class="n"><strong>${baro.vaerdi}</strong></td></tr></tbody></table>`;
+}
+
+function kildeStatus() {
+  const rows = Object.entries(status.kilder).filter(([n]) => !n.startsWith('Beregning')).map(([navn, s]) =>
+    `<tr><td>${esc(navn)}</td><td>${s.ok ? 'OK' : 'Fejl ved seneste forsøg'}</td><td>${s.senesteSucces ? datoTekst(s.senesteSucces) : 'aldrig'}</td></tr>`).join('');
+  return rows ? `<table><thead><tr><th>Kilde</th><th>Status</th><th>Senest hentet</th></tr></thead><tbody>${rows}</tbody></table>` : '';
+}
+
+const udsatteAkasser = Object.values(cfg.ledighed.udsatte).join(', ');
+const lidtAkasser = Object.values(cfg.ledighed.lidtUdsatte).join(', ');
+const branchenavne = (koder) => (lsk11 ? koder.map((k) => lsk11.brancher[k]?.navn).filter(Boolean) : []).join(', ');
+side({
+  url: URL.metode,
+  title: 'Sådan beregnes AI-barometeret – kilder, metode og forbehold',
+  description: 'Sådan beregnes AI-barometeret: åbne tal fra Danmarks Statistik og danske nyhedsmedier, samlet til én værdi fra 0 til 100. Kilder og forbehold.',
+  opdateret: dataDato.slice(0, 10),
+  body: `<div class="prose">
+<h1>Sådan beregnes barometeret</h1>
+<p class="lede">Barometeret beregnes automatisk ud fra åbne data. Ingen sætter værdien med hånden.</p>
+
+<h2>Kort fortalt</h2>
+<p>Vi sammenligner fag, hvor AI kan overtage mange opgaver, med fag, hvor AI kun kan overtage få. Hver indikator giver 50 point, hvis det går lige godt for begge grupper. For hvert procentpoint det går dårligere for de udsatte fag, stiger den med ${tal(cfg.pointPrProcentpoint, 1)} point (højst 100). Barometeret er gennemsnittet af indikatorerne, vægtet som vist nedenfor.</p>
+
+<h2>Skalaen</h2>
+<table><tbody>${cfg.skala.map((s) => `<tr><td>${s.fra}–${s.til}</td><td><strong>${s.navn}</strong></td><td>${esc(betydning[s.navn])}</td></tr>`).join('')}</tbody></table>
+
+<h2>Indikatorerne lige nu</h2>
+${metodeTabel()}
+
+<h3>1. Ledighed (${cfg.ledighed.vaegt} %)</h3>
+<p>Ændringen på et år i antallet af fuldtidsledige i a-kasser for fag, der er meget udsat for AI (${esc(udsatteAkasser)}), sammenlignet med a-kasser for fag, der er lidt udsat (${esc(lidtAkasser)}). Kilde: Danmarks Statistik, tabel <a href="https://www.statistikbanken.dk/AUF01">AUF01</a>. Opdateres hver måned.</p>
+
+<h3>2. Ledige stillinger (${cfg.stillinger.vaegt} %)</h3>
+<p>Ændringen på et år i antallet af ledige stillinger i brancher, der er meget udsat for AI (${esc(branchenavne(lsk11?.udsatte ?? []) || cfg.stillinger.udsatte.join(', '))}), sammenlignet med brancher, der er lidt udsat (${esc(branchenavne(lsk11?.lidtUdsatte ?? []) || cfg.stillinger.lidtUdsatte.join(', '))}). Færre stillinger i de udsatte brancher giver højere temperatur. Kilde: Danmarks Statistik, tabel <a href="https://www.statistikbanken.dk/LSK11">LSK11</a>. Opdateres hvert kvartal.</p>
+
+<h3>3. Nyhedstryk (${cfg.nyheder.vaegt} %)</h3>
+<p>Antal artikler om AI og arbejde de seneste 30 dage sammenlignet med det normale niveau. Dobbelt så mange artikler som normalt giver 75 point. Indikatoren tæller neutralt (50), indtil vi har samlet ${cfg.nyheder.minDageHistorik} dages historik. Kilder: RSS fra ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. En artikel tælles med, hvis titel eller manchet indeholder både et AI-ord (fx “AI” eller “kunstig intelligens”) og et job-ord (fx “job”, “fyring” eller “medarbejder”).</p>
+
+<h2>Kurven</h2>
+<p>Kurven på forsiden regner barometeret ud måned for måned med de samme regler. Nyhedstrykket findes kun for den aktuelle måned og tæller neutralt bagud i tid.</p>
+
+<h2>Forbehold</h2>
+<ul>
+<li>En a-kasse svarer kun groft til et fag. Mange a-kasser har medlemmer fra flere fag.</li>
+<li>Ledighed og ledige stillinger påvirkes af økonomien, renten og mange andre ting – ikke kun af AI. Derfor sammenligner vi to grupper af fag i stedet for at se på det samlede niveau.</li>
+<li>Hvilke fag der er “meget” og “lidt” udsat for AI, er et skøn baseret på, hvor meget af arbejdet der foregår ved en skærm med tekst og tal.</li>
+<li>Tallene fra Danmarks Statistik er foreløbige og kan blive justeret.</li>
+<li>Nyhedstrykket måler omtale, ikke virkelighed. Derfor vejer det mindst.</li>
+</ul>
+
+<h2>Opdatering og datakilder</h2>
+<p>Data hentes automatisk flere gange i døgnet. Hvis en kilde ikke svarer, bruger vi de seneste gyldige tal og viser deres dato.</p>
+${kildeStatus()}
+<p>Alle tal fra Danmarks Statistik er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. Du kan hente barometerets data som <a href="/data/barometer.json">JSON</a>.</p>
+</div>`,
+});
+
+// 404
+side({ url: '/404.html', title: 'Siden findes ikke – Tager AI mit job?', description: 'Siden findes ikke.', body: `<h1>Siden findes ikke</h1><p><a href="/">Gå til AI-barometeret</a></p>` });
+
+// Filer
+writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+writeFileSync(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((s) => `<url><loc>${s.loc}</loc><lastmod>${s.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(`${DIST}/CNAME`, site.domæne + '\n');
+copyFileSync(p('src/favicon.svg'), `${DIST}/favicon.svg`);
+mkdirSync(`${DIST}/data`, { recursive: true });
+if (existsSync(p('data/barometer.json'))) copyFileSync(p('data/barometer.json'), `${DIST}/data/barometer.json`);
+
+console.log(`Bygget ${sitemap.length + 1} sider i dist/`);

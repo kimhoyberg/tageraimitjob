@@ -1,0 +1,128 @@
+// Henter data fra alle kilder, gemmer dem i data/ og regner barometeret ud.
+// Fejler en kilde, beholdes de senest gemte data for den, og fejlen skrives i data/status.json.
+// Scriptet afslutter altid uden fejl, så siden kan bygges. scripts/check-status.mjs melder fejl bagefter.
+import { readdirSync } from 'node:fs';
+import { readJson, writeJson, p, sortPerioder } from './lib/util.mjs';
+import { hentTabel, tabelInfo } from './lib/dst.mjs';
+import { hentFeed, lavFilter } from './lib/news.mjs';
+import { beregn } from './lib/barometer.mjs';
+
+const cfg = readJson('config/barometer.json');
+const nyhedCfg = readJson('config/nyheder.json');
+const fag = readdirSync(p('content/fag')).filter((f) => f.endsWith('.json')).map((f) => readJson(`content/fag/${f}`));
+const status = readJson('data/status.json', { kilder: {} });
+const nu = new Date().toISOString();
+
+async function kilde(navn, fn) {
+  const s = (status.kilder[navn] ??= {});
+  try {
+    const info = await fn();
+    Object.assign(s, { ok: true, senesteSucces: nu, fejl: null, info });
+    console.log(`✓ ${navn}${info ? ': ' + info : ''}`);
+  } catch (e) {
+    Object.assign(s, { ok: false, senesteFejl: nu, fejl: String(e.message || e) });
+    console.log(`✗ ${navn}: ${e.message || e}`);
+  }
+}
+
+// 1) Fuldtidsledige pr. a-kasse (måned).
+await kilde('Danmarks Statistik – ledige pr. a-kasse (AUF01)', async () => {
+  const koder = new Set(['TOT', ...Object.keys(cfg.ledighed.udsatte), ...Object.keys(cfg.ledighed.lidtUdsatte)]);
+  fag.forEach((f) => f.akasse && koder.add(f.akasse.kode));
+  const { info, rows } = await hentTabel(cfg.ledighed.tabel, { AKASSE: [...koder] });
+  const series = {};
+  for (const r of rows) (series[r.AKASSE] ??= {})[r.tid] = r.vaerdi;
+  for (const k of koder) if (!series[k]) throw new Error(`A-kasse ${k} mangler i svaret`);
+  const perioder = sortPerioder(new Set(rows.map((r) => r.tid)));
+  writeJson('data/sources/auf01.json', { hentet: nu, opdateretHosKilden: info.updated, perioder, series });
+  return `${perioder.at(-1)}`;
+});
+
+// 2) Ledighed i procent, hele landet (måned).
+await kilde('Danmarks Statistik – ledighed i procent (AUP01)', async () => {
+  const { info, rows } = await hentTabel('AUP01');
+  const series = Object.fromEntries(rows.map((r) => [r.tid, r.vaerdi]));
+  const perioder = sortPerioder(Object.keys(series));
+  writeJson('data/sources/aup01.json', { hentet: nu, opdateretHosKilden: info.updated, perioder, series });
+  return perioder.at(-1);
+});
+
+// 3) Ledige stillinger pr. branche (kvartal).
+await kilde('Danmarks Statistik – ledige stillinger (LSK11)', async () => {
+  const info = await tabelInfo(cfg.stillinger.tabel);
+  const brancheVar = info.variables.find((v) => !v.time && v.values.some((x) => /kommunikation/i.test(x.text)));
+  if (!brancheVar) throw new Error('Fandt ingen branchevariabel');
+  const find = (navne) => navne.map((n) => {
+    const v = brancheVar.values.find((x) => x.text.toLowerCase().includes(n.toLowerCase()));
+    if (!v) throw new Error(`Branchen "${n}" findes ikke i ${cfg.stillinger.tabel}`);
+    return v;
+  });
+  const udsatte = find(cfg.stillinger.udsatte), lidtUdsatte = find(cfg.stillinger.lidtUdsatte);
+  const alle = [...udsatte, ...lidtUdsatte];
+  const { rows } = await hentTabel(cfg.stillinger.tabel, { [brancheVar.id]: alle.map((v) => v.id) });
+  const key = brancheVar.id.toUpperCase();
+  const brancher = Object.fromEntries(alle.map((v) => [v.id, { navn: v.text.replace(/^[\d-]+\s*/, ''), values: {} }]));
+  for (const r of rows) if (brancher[r[key]]) brancher[r[key]].values[r.tid] = r.vaerdi;
+  const perioder = sortPerioder(new Set(rows.map((r) => r.tid)));
+  writeJson('data/sources/lsk11.json', {
+    hentet: nu, opdateretHosKilden: info.updated, perioder, brancher,
+    udsatte: udsatte.map((v) => v.id), lidtUdsatte: lidtUdsatte.map((v) => v.id),
+    itKode: udsatte.find((v) => /kommunikation/i.test(v.text))?.id ?? null,
+  });
+  return perioder.at(-1);
+});
+
+// 4) Nyheder fra RSS.
+await kilde('Nyheder (RSS)', async () => {
+  const arkiv = readJson('data/news-archive.json', { startet: nu, items: [] });
+  const kendte = new Set(arkiv.items.map((i) => i.link));
+  const match = lavFilter(nyhedCfg);
+  const fejl = [];
+  let nye = 0, okFeeds = 0;
+  for (const k of nyhedCfg.kilder) {
+    try {
+      const items = await hentFeed(k.url);
+      okFeeds++;
+      for (const it of items) {
+        if (kendte.has(it.link) || !match(it)) continue;
+        kendte.add(it.link);
+        arkiv.items.push({ title: it.title, link: it.link, source: k.navn, date: it.date, firstSeen: nu });
+        nye++;
+      }
+    } catch (e) {
+      fejl.push(`${k.navn} (${k.url}): ${e.message}`);
+    }
+  }
+  // Behold et års historik.
+  const graense = Date.now() - 400 * 86_400_000;
+  arkiv.items = arkiv.items
+    .filter((i) => Date.parse(i.date || i.firstSeen) >= graense)
+    .sort((a, b) => Date.parse(b.date || b.firstSeen) - Date.parse(a.date || a.firstSeen));
+  writeJson('data/news-archive.json', arkiv);
+  if (!okFeeds) throw new Error('Ingen feeds kunne hentes: ' + fejl.join('; '));
+  if (fejl.length) throw new Error(`${nye} nye artikler, men nogle feeds fejlede: ${fejl.join('; ')}`);
+  return `${nye} nye artikler`;
+});
+
+// 5) Beregn barometeret ud fra de gemte data (også hvis en kilde fejlede ovenfor).
+await kilde('Beregning af barometeret', async () => {
+  const res = beregn({
+    auf01: readJson('data/sources/auf01.json'),
+    aup01: readJson('data/sources/aup01.json'),
+    lsk11: readJson('data/sources/lsk11.json'),
+    arkiv: readJson('data/news-archive.json'),
+    cfg, fag,
+  });
+  const gammel = readJson('data/barometer.json');
+  writeJson('data/barometer.json', res);
+  // Daglig log over den aktuelle værdi.
+  const log = readJson('data/history.json', []);
+  const dag = nu.slice(0, 10);
+  const post = { dato: dag, vaerdi: res.vaerdi, niveau: res.niveau, dataPeriode: res.periode };
+  if (log.at(-1)?.dato === dag) log[log.length - 1] = post; else log.push(post);
+  writeJson('data/history.json', log);
+  return `${res.vaerdi} (${res.niveau})${gammel ? `, før ${gammel.vaerdi}` : ''}`;
+});
+
+status.senesteKoersel = nu;
+writeJson('data/status.json', status);

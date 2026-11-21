@@ -1,0 +1,71 @@
+name: Opdater data og publicér
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # hver 6. time (UTC)
+  workflow_dispatch:          # kør manuelt fra fanen Actions
+  push:
+    branches: [main, 'claude/**']
+    paths-ignore: ['data/**', '**.md']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      built: ${{ steps.build.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Hent data og beregn barometeret
+        run: node scripts/fetch-data.mjs
+
+      - name: Gem data i repoet
+        run: |
+          git config user.name "barometer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Ingen ændringer i data."
+          else
+            git commit -m "Data: automatisk opdatering $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Byg siden
+        id: build
+        run: node scripts/build.mjs
+
+      - name: Upload side
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      # Sidste trin: bliver rødt, hvis en kilde fejlede. Siden er allerede bygget med de seneste gyldige data.
+      - name: Tjek datakilder
+        run: node scripts/check-status.mjs
+
+  deploy:
+    needs: update
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.update.outputs.built == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
