@@ -165,9 +165,9 @@ function noegletal() {
   if (n.udsatte) {
     const pr = n.udsatte.procent;
     const tekst = pr
-      ? `Ledighed i fag meget udsat for AI. For et år siden: ${tal(pr.udsatteFoer, 1)} %. I fag lidt udsat for AI: ${tal(pr.lidtUdsatte, 1)} %.`
+      ? `For et år siden: ${tal(pr.udsatteFoer, 1)} %. I fag lidt udsat for AI: ${tal(pr.lidtUdsatte, 1)} %.`
       : `Ændring i antal ledige i fag meget udsat for AI. I fag lidt udsat: ${pct(n.udsatte.lidtUdsatte)}.`;
-    kort.push(`<div class="card stat"><p class="lbl">Fag meget udsat for AI</p><p class="num">${pr ? tal(pr.udsatte, 1) + ' %' : pct(n.udsatte.udsatte)}</p><p class="lbl muted">${tekst}</p><p class="src">Danmarks Statistik, ${periodeTekst(n.udsatte.periode)}</p></div>`);
+    kort.push(`<div class="card stat"><p class="lbl">Ledighed i fag meget udsat for AI</p><p class="num">${pr ? tal(pr.udsatte, 1) + ' %' : pct(n.udsatte.udsatte)}</p><p class="lbl muted">${tekst}</p><p class="src">Danmarks Statistik, ${periodeTekst(n.udsatte.periode)}</p></div>`);
   }
   if (n.itStillinger) {
     kort.push(`<div class="card stat"><p class="lbl">Ledige stillinger i ${esc(n.itStillinger.navn.toLowerCase().replace(/^it/, 'it'))}</p><p class="num">${pct(n.itStillinger.aendring)}</p><p class="lbl muted">på et år (${tal(n.itStillinger.vaerdi)} stillinger).</p><p class="src">Danmarks Statistik, ${periodeTekst(n.itStillinger.periode)}</p></div>`);
@@ -319,7 +319,7 @@ ${metodeTabel()}
 <p>Ændringen på et år i antallet af ledige stillinger i brancher, der er meget udsat for AI (${esc(Object.values(cfg.stillinger.udsatte).join(', '))}), sammenlignet med brancher, der er lidt udsat (${esc(Object.values(cfg.stillinger.lidtUdsatte).join(', '))}). Færre stillinger i de udsatte brancher giver højere temperatur. Kilde: Danmarks Statistik, tabel <a href="https://www.statistikbanken.dk/${cfg.stillinger.tabel}">${cfg.stillinger.tabel}</a>. Opdateres hvert kvartal.</p>
 
 <h3>3. Nyhedstryk (${cfg.nyheder.vaegt} %)</h3>
-<p>Antal artikler om AI og arbejde de seneste 30 dage sammenlignet med det normale niveau. Dobbelt så mange artikler som normalt giver 75 point. Indikatoren tæller neutralt (50), indtil vi har samlet ${cfg.nyheder.minDageHistorik} dages historik. Kilder: RSS fra ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. En artikel tælles med, hvis titel eller manchet indeholder både et AI-ord (fx “AI” eller “kunstig intelligens”) og et job-ord (fx “job”, “fyring” eller “medarbejder”).</p>
+<p>Antal artikler om AI og arbejde de seneste 30 dage sammenlignet med det normale niveau. Dobbelt så mange artikler som normalt giver 75 point. Indikatoren tæller neutralt (50), indtil vi har samlet ${cfg.nyheder.minDageHistorik} dages historik. Kilder: RSS fra ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. En artikel tælles med, hvis overskriften indeholder et AI-ord (fx “AI” eller “kunstig intelligens”), og overskrift eller manchet indeholder et job-ord (fx “job”, “fyring” eller “medarbejder”). Udvælgelsen er automatisk og kan tage fejl.</p>
 
 <h2>Kurven</h2>
 <p>Kurven på forsiden regner barometeret ud måned for måned med de samme regler. Nyhedstrykket findes kun for den aktuelle måned og tæller neutralt bagud i tid.</p>
