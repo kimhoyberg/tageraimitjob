@@ -39,7 +39,7 @@ const fejlKilder = Object.entries(status.kilder).filter(([, s]) => !s.ok);
 
 function side({ url, title, description, body, jsonld = [], opdateret }) {
   const canonical = site.url + url;
-  const nav = NAV.map(([t, h]) => `<li><a href="${h}"${h === url ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
+  const nav = NAV.map(([t, h]) => `<li><a href="${h}"${h === url ? ' aria-current="page"' : h !== '/' && url.startsWith(h) ? ' aria-current="true"' : ''}>${t}</a></li>`).join('');
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('');
   const gc = site.goatcounter
     ? `<script data-goatcounter="https://${esc(site.goatcounter)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
