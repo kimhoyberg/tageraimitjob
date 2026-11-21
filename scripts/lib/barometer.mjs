@@ -17,18 +17,36 @@ export function niveau(vaerdi, skala) {
   return skala.find((s) => vaerdi >= s.fra && vaerdi <= s.til + 0.999)?.navn ?? skala.at(-1).navn;
 }
 
-// Ledighed: ændring på et år i udsatte vs. lidt udsatte a-kasser.
-export function ledighedFor(auf01, cfg, periode) {
+// Ledighedsprocent for en gruppe a-kasser: samlet antal ledige delt med samlet arbejdsstyrke.
+// Arbejdsstyrken pr. a-kasse findes som ledige / ledighedsprocent.
+function gruppeProcent(auf01, aup03, koder, periode) {
+  let ledige = 0, styrke = 0;
+  for (const k of koder) {
+    const l = auf01.series[k]?.[periode], r = aup03.series[k]?.[periode];
+    if (l == null || !r) return null;
+    ledige += l;
+    styrke += l / r;
+  }
+  return ledige / styrke;
+}
+
+// Ledighed: ændring på et år i ledighedsprocenten i udsatte vs. lidt udsatte a-kasser.
+export function ledighedFor(auf01, aup03, cfg, periode) {
   const u = Object.keys(cfg.ledighed.udsatte);
   const l = Object.keys(cfg.ledighed.lidtUdsatte);
   const foer = aaretFoer(periode);
-  const uNu = sum(auf01.series, u, periode), uFoer = sum(auf01.series, u, foer);
-  const lNu = sum(auf01.series, l, periode), lFoer = sum(auf01.series, l, foer);
+  const v = aup03
+    ? (koder, per) => gruppeProcent(auf01, aup03, koder, per)
+    : (koder, per) => sum(auf01.series, koder, per); // reserve, hvis procenttabellen aldrig er hentet
+  const uNu = v(u, periode), uFoer = v(u, foer), lNu = v(l, periode), lFoer = v(l, foer);
   if ([uNu, uFoer, lNu, lFoer].includes(null)) return null;
   const udsatte = aendring(uNu, uFoer), lidtUdsatte = aendring(lNu, lFoer);
-  // Flere ledige i udsatte fag end i lidt udsatte fag => højere temperatur.
+  // Ledigheden stiger mere i udsatte fag end i lidt udsatte fag => højere temperatur.
   const score = clamp(50 + cfg.pointPrProcentpoint * (udsatte - lidtUdsatte));
-  return { periode, udsatte, lidtUdsatte, score };
+  return {
+    periode, udsatte, lidtUdsatte, score,
+    ...(aup03 && { procent: { udsatte: uNu, udsatteFoer: uFoer, lidtUdsatte: lNu, lidtUdsatteFoer: lFoer } }),
+  };
 }
 
 // Ledige stillinger: ændring på et år i udsatte vs. lidt udsatte brancher.
@@ -80,7 +98,7 @@ function samlet(dele) {
   return Math.round(brugbare.reduce((a, d) => a + d.score * d.vaegt, 0) / vaegt);
 }
 
-export function beregn({ auf01, aup01, lsk11, arkiv, cfg, fag, nu = Date.now() }) {
+export function beregn({ auf01, aup01, aup03, lsk11, arkiv, cfg, fag, nu = Date.now() }) {
   if (!auf01) throw new Error('Mangler ledighedsdata – kan ikke beregne barometeret.');
   const maaneder = sortPerioder(auf01.perioder);
   const vaegt = { ledighed: cfg.ledighed.vaegt, stillinger: cfg.stillinger.vaegt, nyheder: cfg.nyheder.vaegt };
@@ -89,7 +107,7 @@ export function beregn({ auf01, aup01, lsk11, arkiv, cfg, fag, nu = Date.now() }
   const historik = [];
   for (const m of maaneder) {
     if (m < cfg.kurveFra) continue;
-    const led = ledighedFor(auf01, cfg, m);
+    const led = ledighedFor(auf01, aup03, cfg, m);
     if (!led) continue;
     const q = lsk11 ? senesteKvartalFoer(lsk11, m) : null;
     const st = q ? stillingerFor(lsk11, cfg, q) : null;
@@ -103,7 +121,7 @@ export function beregn({ auf01, aup01, lsk11, arkiv, cfg, fag, nu = Date.now() }
   if (!historik.length) throw new Error('Kunne ikke beregne nogen måneder.');
 
   const sidste = historik.at(-1).periode;
-  const led = ledighedFor(auf01, cfg, sidste);
+  const led = ledighedFor(auf01, aup03, cfg, sidste);
   const q = lsk11 ? senesteKvartalFoer(lsk11, sidste) : null;
   const st = q ? stillingerFor(lsk11, cfg, q) : null;
   const ny = arkiv ? nyhederFor(arkiv, cfg, nu) : null;
@@ -124,7 +142,7 @@ export function beregn({ auf01, aup01, lsk11, arkiv, cfg, fag, nu = Date.now() }
     const per = sortPerioder(aup01.perioder).at(-1);
     noegletal.ledighed = { periode: per, vaerdi: aup01.series[per], aaretFoer: aup01.series[aaretFoer(per)] ?? null };
   }
-  noegletal.udsatte = { periode: sidste, udsatte: led.udsatte, lidtUdsatte: led.lidtUdsatte };
+  noegletal.udsatte = { periode: sidste, udsatte: led.udsatte, lidtUdsatte: led.lidtUdsatte, procent: led.procent ?? null };
   if (lsk11 && q) {
     const it = lsk11.itKode && lsk11.brancher[lsk11.itKode];
     if (it && it.values[q] != null) {
@@ -145,6 +163,9 @@ export function beregn({ auf01, aup01, lsk11, arkiv, cfg, fag, nu = Date.now() }
       ledige: s[per],
       aendring: aendring(s[per], s[aaretFoer(per)]),
       landsAendring: tot ? aendring(tot[per], tot[aaretFoer(per)]) : null,
+      procent: aup03?.series[f.akasse.kode]?.[per] ?? null,
+      procentFoer: aup03?.series[f.akasse.kode]?.[aaretFoer(per)] ?? null,
+      landsProcent: aup03?.series.TOT?.[per] ?? null,
     };
   }
 

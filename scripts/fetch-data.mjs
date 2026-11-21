@@ -47,32 +47,41 @@ await kilde('Danmarks Statistik – ledighed i procent (AUP01)', async () => {
   return perioder.at(-1);
 });
 
-// 3) Ledige stillinger pr. branche (kvartal).
-await kilde('Danmarks Statistik – ledige stillinger (LSK11)', async () => {
-  const info = await tabelInfo(cfg.stillinger.tabel);
-  const brancheVar = info.variables.find((v) => !v.time && v.values.some((x) => /kommunikation/i.test(x.text)));
-  if (!brancheVar) throw new Error('Fandt ingen branchevariabel');
-  const find = (navne) => navne.map((n) => {
-    const v = brancheVar.values.find((x) => x.text.toLowerCase().includes(n.toLowerCase()));
-    if (!v) throw new Error(`Branchen "${n}" findes ikke i ${cfg.stillinger.tabel}`);
-    return v;
-  });
-  const udsatte = find(cfg.stillinger.udsatte), lidtUdsatte = find(cfg.stillinger.lidtUdsatte);
-  const alle = [...udsatte, ...lidtUdsatte];
-  const { rows } = await hentTabel(cfg.stillinger.tabel, { [brancheVar.id]: alle.map((v) => v.id) });
+// 3) Ledighed i procent pr. a-kasse (måned) – bruges i barometeret, så a-kassernes størrelse ikke forstyrrer.
+await kilde('Danmarks Statistik – ledighed i procent pr. a-kasse (AUP03)', async () => {
+  const koder = new Set(['TOT', ...Object.keys(cfg.ledighed.udsatte), ...Object.keys(cfg.ledighed.lidtUdsatte)]);
+  fag.forEach((f) => f.akasse && koder.add(f.akasse.kode));
+  const { info, rows } = await hentTabel(cfg.ledighed.procentTabel, { AKASSE: [...koder] });
+  const series = {};
+  for (const r of rows) (series[r.AKASSE] ??= {})[r.tid] = r.vaerdi;
+  for (const k of koder) if (!series[k]) throw new Error(`A-kasse ${k} mangler i svaret`);
+  const perioder = sortPerioder(new Set(rows.map((r) => r.tid)));
+  writeJson('data/sources/aup03.json', { hentet: nu, opdateretHosKilden: info.updated, perioder, series });
+  return perioder.at(-1);
+});
+
+// 4) Ledige stillinger pr. branche (kvartal).
+await kilde('Danmarks Statistik – ledige stillinger (LSK14)', async () => {
+  const st = cfg.stillinger;
+  const alle = { ...st.udsatte, ...st.lidtUdsatte };
+  const info = await tabelInfo(st.tabel);
+  const brancheVar = info.variables.find((v) => !v.time && Object.keys(alle).every((k) => v.values.some((x) => x.id === k)));
+  if (!brancheVar) throw new Error(`Fandt ikke branchekoderne ${Object.keys(alle).join(', ')} i ${st.tabel}`);
+  const { rows } = await hentTabel(st.tabel, { [brancheVar.id]: Object.keys(alle) });
   const key = brancheVar.id.toUpperCase();
-  const brancher = Object.fromEntries(alle.map((v) => [v.id, { navn: v.text.replace(/^[\d-]+\s*/, ''), values: {} }]));
+  const brancher = Object.fromEntries(Object.keys(alle).map((k) => [k, {
+    navn: brancheVar.values.find((x) => x.id === k).text.replace(/^\S+\s+/, ''), values: {},
+  }]));
   for (const r of rows) if (brancher[r[key]]) brancher[r[key]].values[r.tid] = r.vaerdi;
   const perioder = sortPerioder(new Set(rows.map((r) => r.tid)));
-  writeJson('data/sources/lsk11.json', {
-    hentet: nu, opdateretHosKilden: info.updated, perioder, brancher,
-    udsatte: udsatte.map((v) => v.id), lidtUdsatte: lidtUdsatte.map((v) => v.id),
-    itKode: udsatte.find((v) => /kommunikation/i.test(v.text))?.id ?? null,
+  writeJson('data/sources/stillinger.json', {
+    hentet: nu, tabel: st.tabel, opdateretHosKilden: info.updated, perioder, brancher,
+    udsatte: Object.keys(st.udsatte), lidtUdsatte: Object.keys(st.lidtUdsatte), itKode: st.itKode,
   });
   return perioder.at(-1);
 });
 
-// 4) Nyheder fra RSS.
+// 5) Nyheder fra RSS.
 await kilde('Nyheder (RSS)', async () => {
   const arkiv = readJson('data/news-archive.json', { startet: nu, items: [] });
   const kendte = new Set(arkiv.items.map((i) => i.link));
@@ -104,12 +113,13 @@ await kilde('Nyheder (RSS)', async () => {
   return `${nye} nye artikler`;
 });
 
-// 5) Beregn barometeret ud fra de gemte data (også hvis en kilde fejlede ovenfor).
+// 6) Beregn barometeret ud fra de gemte data (også hvis en kilde fejlede ovenfor).
 await kilde('Beregning af barometeret', async () => {
   const res = beregn({
     auf01: readJson('data/sources/auf01.json'),
     aup01: readJson('data/sources/aup01.json'),
-    lsk11: readJson('data/sources/lsk11.json'),
+    aup03: readJson('data/sources/aup03.json'),
+    lsk11: readJson('data/sources/stillinger.json'),
     arkiv: readJson('data/news-archive.json'),
     cfg, fag,
   });

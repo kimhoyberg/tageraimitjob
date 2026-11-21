@@ -3,14 +3,34 @@
   "ledighed": {
     "vaegt": 50,
     "tabel": "AUF01",
-    "udsatte": { "15": "HK", "39": "Økonomer (CA)", "41": "Journalistik, Kommunikation og Sprog", "48": "Akademikerne" },
-    "lidtUdsatte": { "43": "3F", "44": "FOA", "06": "Din Sundhedsfaglige A-kasse", "26": "Metalarbejdere" }
+    "udsatte": {
+      "15": "HK",
+      "39": "Økonomer (CA)",
+      "41": "Journalistik, Kommunikation og Sprog",
+      "48": "Akademikerne"
+    },
+    "lidtUdsatte": {
+      "43": "3F",
+      "44": "FOA",
+      "06": "Din Sundhedsfaglige A-kasse",
+      "26": "Metalarbejdere"
+    },
+    "procentTabel": "AUP03"
   },
   "stillinger": {
     "vaegt": 30,
-    "tabel": "LSK11",
-    "udsatte": ["Information og kommunikation", "Finansiering", "Erhvervsservice"],
-    "lidtUdsatte": ["Bygge og anlæg", "Industri"]
+    "tabel": "LSK14",
+    "udsatte": {
+      "K": "IT og telekommunikation",
+      "L": "Finansiering og forsikring",
+      "N": "Rådgivning, forskning og udvikling"
+    },
+    "lidtUdsatte": {
+      "F": "Byggeri og anlæg",
+      "C": "Industri",
+      "R": "Sundheds- og socialvæsen"
+    },
+    "itKode": "K"
   },
   "nyheder": {
     "vaegt": 20,
@@ -18,10 +38,26 @@
   },
   "pointPrProcentpoint": 2.5,
   "skala": [
-    { "fra": 0, "til": 34, "navn": "Rolig" },
-    { "fra": 35, "til": 64, "navn": "Lunken" },
-    { "fra": 65, "til": 84, "navn": "Varm" },
-    { "fra": 85, "til": 100, "navn": "Ophedet" }
+    {
+      "fra": 0,
+      "til": 34,
+      "navn": "Rolig"
+    },
+    {
+      "fra": 35,
+      "til": 64,
+      "navn": "Lunken"
+    },
+    {
+      "fra": 65,
+      "til": 84,
+      "navn": "Varm"
+    },
+    {
+      "fra": 85,
+      "til": 100,
+      "navn": "Ophedet"
+    }
   ],
   "kurveFra": "2023M01"
 }

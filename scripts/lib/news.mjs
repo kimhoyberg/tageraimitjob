@@ -43,8 +43,8 @@ export function lavFilter(cfg) {
   const aiStore = new RegExp(`(^|[^${BOGSTAV}])(${cfg.aiOrdStoreBogstaver.map(escRe).join('|')})(?![${BOGSTAV}])`);
   const job = start(cfg.jobOrd, 'i');
   return (item) => {
-    const tekst = `${item.title} ${item.description}`;
-    return (ai.test(tekst) || aiStore.test(tekst)) && job.test(tekst);
+    // AI-ordet skal stå i overskriften; job-ordet må stå i overskrift eller manchet.
+    return (ai.test(item.title) || aiStore.test(item.title)) && job.test(`${item.title} ${item.description}`);
   };
 }
 
