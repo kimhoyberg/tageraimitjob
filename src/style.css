@@ -41,7 +41,8 @@ li{margin-bottom:6px}
 .chart text{fill:var(--muted);font-size:12px;font-family:inherit}
 .chart figcaption{margin-top:6px}
 .stats{display:grid;gap:16px;grid-template-columns:1fr}
-@media (min-width:640px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:640px){.stats{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,auto)}.stat{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}.stat .lbl:first-child{align-self:end}.stat .src{align-self:end}}
+@supports not (grid-template-rows:subgrid){@media (min-width:640px){.stat .lbl:first-child{min-height:3em}}}
 .stat{padding:24px}
 .stat .num{font-size:1.9rem;font-weight:700;line-height:1.2;margin:6px 0 10px}
 .stat .lbl{font-size:.95rem;margin:0;line-height:1.5}
