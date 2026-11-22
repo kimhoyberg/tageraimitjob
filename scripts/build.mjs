@@ -61,6 +61,12 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="da_DK">
+<meta property="og:site_name" content="${esc(site.navn)}">
+<meta property="og:image" content="${site.url}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tager AI dit job? AI-barometeret for Danmark">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#e9e8e3">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -425,6 +431,7 @@ writeFileSync(`${DIST}/robots.txt`, `User-agent: *\n${site.indeksering ? 'Allow:
 writeFileSync(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((s) => `<url><loc>${s.loc}</loc><lastmod>${s.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 if (site.domæne) writeFileSync(`${DIST}/CNAME`, site.domæne + '\n');
 copyFileSync(p('src/favicon.svg'), `${DIST}/favicon.svg`);
+copyFileSync(p('src/og-image.png'), `${DIST}/og-image.png`);
 mkdirSync(`${DIST}/data`, { recursive: true });
 if (existsSync(p('data/barometer.json'))) copyFileSync(p('data/barometer.json'), `${DIST}/data/barometer.json`);
 
