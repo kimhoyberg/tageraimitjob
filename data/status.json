@@ -33,14 +33,14 @@
       "senesteSucces": "2026-11-22",
       "foersteFejl": null,
       "fejl": null,
-      "info": "alle feeds svarede"
+      "info": "8 af 9 feeds svarede"
     },
     "Beregning af barometeret": {
       "ok": true,
       "senesteSucces": "2026-11-22",
       "foersteFejl": null,
       "fejl": null,
-      "info": "75 (Varm)"
+      "info": "71 (Varm)"
     }
   },
   "feeds": {
@@ -75,10 +75,10 @@
       "fejl": null
     },
     "Politiken (https://politiken.dk/rss/senestenyt.rss)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-11-22",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-11-22T08:20:39.586Z",
+      "fejl": "HTTP 503"
     },
     "Altinget (https://www.altinget.dk/arbejdsmarked/rss)": {
       "ok": true,

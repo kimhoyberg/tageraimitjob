@@ -1,11 +1,11 @@
 {
-  "beregnet": "2026-11-22T08:08:26.556Z",
-  "vaerdi": 75,
+  "beregnet": "2026-11-22T08:21:03.077Z",
+  "vaerdi": 71,
   "niveau": "Varm",
   "periode": "2026M09",
   "forrige": {
     "periode": "2026M08",
-    "vaerdi": 71,
+    "vaerdi": 67,
     "niveau": "Varm"
   },
   "komponenter": [
@@ -29,9 +29,10 @@
       "navn": "Ledige stillinger",
       "vaegt": 30,
       "periode": "2026K2",
-      "udsatte": -5.657163349471039,
-      "lidtUdsatte": -1.7332772402187668,
-      "score": 59.80971527313068
+      "periodeFra": "2025K3",
+      "udsatte": -4.518406678804565,
+      "lidtUdsatte": -6.716866798850452,
+      "score": 44.50384969988528
     },
     {
       "id": "nyheder",
@@ -47,183 +48,183 @@
   "historik": [
     {
       "periode": "2023M01",
-      "vaerdi": 21
+      "vaerdi": 23
     },
     {
       "periode": "2023M02",
-      "vaerdi": 17
+      "vaerdi": 20
     },
     {
       "periode": "2023M03",
-      "vaerdi": 15
+      "vaerdi": 18
     },
     {
       "periode": "2023M04",
-      "vaerdi": 41
+      "vaerdi": 30
     },
     {
       "periode": "2023M05",
-      "vaerdi": 43
+      "vaerdi": 32
     },
     {
       "periode": "2023M06",
-      "vaerdi": 44
+      "vaerdi": 32
     },
     {
       "periode": "2023M07",
-      "vaerdi": 34
+      "vaerdi": 33
     },
     {
       "periode": "2023M08",
-      "vaerdi": 43
+      "vaerdi": 42
     },
     {
       "periode": "2023M09",
-      "vaerdi": 46
+      "vaerdi": 45
     },
     {
       "periode": "2023M10",
-      "vaerdi": 41
+      "vaerdi": 42
     },
     {
       "periode": "2023M11",
-      "vaerdi": 48
+      "vaerdi": 49
     },
     {
       "periode": "2023M12",
-      "vaerdi": 45
+      "vaerdi": 46
     },
     {
       "periode": "2024M01",
-      "vaerdi": 45
+      "vaerdi": 43
     },
     {
       "periode": "2024M02",
-      "vaerdi": 51
+      "vaerdi": 49
     },
     {
       "periode": "2024M03",
-      "vaerdi": 56
+      "vaerdi": 55
     },
     {
       "periode": "2024M04",
-      "vaerdi": 54
+      "vaerdi": 53
     },
     {
       "periode": "2024M05",
-      "vaerdi": 52
+      "vaerdi": 51
     },
     {
       "periode": "2024M06",
-      "vaerdi": 52
+      "vaerdi": 50
     },
     {
       "periode": "2024M07",
-      "vaerdi": 42
-    },
-    {
-      "periode": "2024M08",
-      "vaerdi": 40
-    },
-    {
-      "periode": "2024M09",
-      "vaerdi": 43
-    },
-    {
-      "periode": "2024M10",
-      "vaerdi": 42
-    },
-    {
-      "periode": "2024M11",
-      "vaerdi": 43
-    },
-    {
-      "periode": "2024M12",
-      "vaerdi": 50
-    },
-    {
-      "periode": "2025M01",
-      "vaerdi": 52
-    },
-    {
-      "periode": "2025M02",
-      "vaerdi": 43
-    },
-    {
-      "periode": "2025M03",
-      "vaerdi": 43
-    },
-    {
-      "periode": "2025M04",
-      "vaerdi": 48
-    },
-    {
-      "periode": "2025M05",
-      "vaerdi": 48
-    },
-    {
-      "periode": "2025M06",
       "vaerdi": 47
     },
     {
-      "periode": "2025M07",
-      "vaerdi": 48
+      "periode": "2024M08",
+      "vaerdi": 46
     },
     {
-      "periode": "2025M08",
+      "periode": "2024M09",
+      "vaerdi": 49
+    },
+    {
+      "periode": "2024M10",
       "vaerdi": 50
     },
     {
-      "periode": "2025M09",
-      "vaerdi": 52
+      "periode": "2024M11",
+      "vaerdi": 51
     },
     {
-      "periode": "2025M10",
+      "periode": "2024M12",
       "vaerdi": 58
     },
     {
-      "periode": "2025M11",
-      "vaerdi": 61
+      "periode": "2025M01",
+      "vaerdi": 59
     },
     {
-      "periode": "2025M12",
-      "vaerdi": 57
+      "periode": "2025M02",
+      "vaerdi": 50
     },
     {
-      "periode": "2026M01",
+      "periode": "2025M03",
+      "vaerdi": 50
+    },
+    {
+      "periode": "2025M04",
+      "vaerdi": 47
+    },
+    {
+      "periode": "2025M05",
+      "vaerdi": 47
+    },
+    {
+      "periode": "2025M06",
+      "vaerdi": 46
+    },
+    {
+      "periode": "2025M07",
       "vaerdi": 43
     },
     {
+      "periode": "2025M08",
+      "vaerdi": 45
+    },
+    {
+      "periode": "2025M09",
+      "vaerdi": 48
+    },
+    {
+      "periode": "2025M10",
+      "vaerdi": 50
+    },
+    {
+      "periode": "2025M11",
+      "vaerdi": 53
+    },
+    {
+      "periode": "2025M12",
+      "vaerdi": 49
+    },
+    {
+      "periode": "2026M01",
+      "vaerdi": 45
+    },
+    {
       "periode": "2026M02",
-      "vaerdi": 39
+      "vaerdi": 41
     },
     {
       "periode": "2026M03",
-      "vaerdi": 52
+      "vaerdi": 54
     },
     {
       "periode": "2026M04",
-      "vaerdi": 68
+      "vaerdi": 64
     },
     {
       "periode": "2026M05",
-      "vaerdi": 69
+      "vaerdi": 65
     },
     {
       "periode": "2026M06",
-      "vaerdi": 72
+      "vaerdi": 68
     },
     {
       "periode": "2026M07",
-      "vaerdi": 70
+      "vaerdi": 66
     },
     {
       "periode": "2026M08",
-      "vaerdi": 71
+      "vaerdi": 67
     },
     {
       "periode": "2026M09",
-      "vaerdi": 75
+      "vaerdi": 71
     }
   ],
   "noegletal": {
@@ -245,9 +246,10 @@
     },
     "itStillinger": {
       "periode": "2026K2",
+      "periodeFra": "2025K3",
       "navn": "IT og telekommunikation",
-      "vaerdi": 2840,
-      "aendring": -4.601948270070544
+      "vaerdi": 3306,
+      "aendring": 2.511433222230841
     }
   },
   "fag": {
@@ -264,20 +266,23 @@
     "chauffoerer": {
       "type": "stillinger",
       "periode": "2026K2",
-      "stillinger": 3974,
-      "aendring": 6.94294940796556
+      "periodeFra": "2025K3",
+      "stillinger": 3833,
+      "aendring": -6.932556304255444
     },
     "grafikere": {
       "type": "stillinger",
       "periode": "2026K2",
-      "stillinger": 575,
-      "aendring": -50.60137457044674
+      "periodeFra": "2025K3",
+      "stillinger": 1248,
+      "aendring": 4.218880534670011
     },
     "haandvaerkere": {
       "type": "stillinger",
       "periode": "2026K2",
-      "stillinger": 5188,
-      "aendring": 8.740306015510368
+      "periodeFra": "2025K3",
+      "stillinger": 4327,
+      "aendring": -1.0010296304770572
     },
     "journalister": {
       "type": "akasse",
@@ -322,8 +327,9 @@
     "programmoerer": {
       "type": "stillinger",
       "periode": "2026K2",
-      "stillinger": 2840,
-      "aendring": -4.601948270070544
+      "periodeFra": "2025K3",
+      "stillinger": 3306,
+      "aendring": 2.511433222230841
     },
     "revisorer": {
       "type": "akasse",
@@ -338,8 +344,9 @@
     "saelgere": {
       "type": "stillinger",
       "periode": "2026K2",
-      "stillinger": 10367,
-      "aendring": -5.985308787521538
+      "periodeFra": "2025K3",
+      "stillinger": 9729,
+      "aendring": -10.745412844036695
     },
     "sygeplejersker": {
       "type": "akasse",
