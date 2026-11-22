@@ -1,5 +1,5 @@
 {
-  "beregnet": "2026-11-22T08:05:42.092Z",
+  "beregnet": "2026-11-22T08:08:26.556Z",
   "vaerdi": 75,
   "niveau": "Varm",
   "periode": "2026M09",
@@ -252,6 +252,7 @@
   },
   "fag": {
     "advokater": {
+      "type": "akasse",
       "periode": "2026M09",
       "ledige": 13299,
       "aendring": 22.10999908181066,
@@ -260,7 +261,36 @@
       "procentFoer": 3.5,
       "landsProcent": 3.3
     },
+    "chauffoerer": {
+      "type": "stillinger",
+      "periode": "2026K2",
+      "stillinger": 3974,
+      "aendring": 6.94294940796556
+    },
+    "grafikere": {
+      "type": "stillinger",
+      "periode": "2026K2",
+      "stillinger": 575,
+      "aendring": -50.60137457044674
+    },
+    "haandvaerkere": {
+      "type": "stillinger",
+      "periode": "2026K2",
+      "stillinger": 5188,
+      "aendring": 8.740306015510368
+    },
+    "journalister": {
+      "type": "akasse",
+      "periode": "2026M09",
+      "ledige": 1517,
+      "aendring": 0.06596306068602509,
+      "landsAendring": 5.991843057522184,
+      "procent": 6.3,
+      "procentFoer": 6.2,
+      "landsProcent": 3.3
+    },
     "kundeservice": {
+      "type": "akasse",
       "periode": "2026M09",
       "ledige": 6351,
       "aendring": 8.194207836456568,
@@ -270,6 +300,7 @@
       "landsProcent": 3.3
     },
     "laerere": {
+      "type": "akasse",
       "periode": "2026M09",
       "ledige": 1399,
       "aendring": -17.02253855278766,
@@ -278,22 +309,46 @@
       "procentFoer": 2.4,
       "landsProcent": 3.3
     },
-    "programmoerer": {
+    "paedagoger": {
+      "type": "akasse",
       "periode": "2026M09",
-      "ledige": 13299,
-      "aendring": 22.10999908181066,
+      "ledige": 853,
+      "aendring": -12.1524201853759,
       "landsAendring": 5.991843057522184,
-      "procent": 4,
-      "procentFoer": 3.5,
+      "procent": 1.5,
+      "procentFoer": 1.7,
       "landsProcent": 3.3
     },
+    "programmoerer": {
+      "type": "stillinger",
+      "periode": "2026K2",
+      "stillinger": 2840,
+      "aendring": -4.601948270070544
+    },
     "revisorer": {
+      "type": "akasse",
       "periode": "2026M09",
       "ledige": 2894,
       "aendring": 11.094049904030712,
       "landsAendring": 5.991843057522184,
       "procent": 4.3,
       "procentFoer": 3.8,
+      "landsProcent": 3.3
+    },
+    "saelgere": {
+      "type": "stillinger",
+      "periode": "2026K2",
+      "stillinger": 10367,
+      "aendring": -5.985308787521538
+    },
+    "sygeplejersker": {
+      "type": "akasse",
+      "periode": "2026M09",
+      "ledige": 1452,
+      "aendring": 1.680672268907557,
+      "landsAendring": 5.991843057522184,
+      "procent": 1.5,
+      "procentFoer": 1.5,
       "landsProcent": 3.3
     }
   }
