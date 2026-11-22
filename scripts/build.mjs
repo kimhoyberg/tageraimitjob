@@ -88,7 +88,7 @@ ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time da
 </div></main>
 <footer><div class="wrap">
 <p>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0). Nyheder linker til de oprindelige medier.</p>
-<p class="fod-linje"><span><a href="${URL.metode}">Sådan beregnes barometeret</a></span><span>Ingen cookies og ingen sporing.</span><span><a href="https://offmode.co">OffMode</a></span></p>
+<p class="fod-linje"><span><a href="${URL.metode}">Sådan beregnes barometeret</a></span><span>Ingen cookies og ingen sporing</span><span><a href="https://offmode.co">OffMode</a></span></p>
 </div></footer>
 </body>
 </html>
