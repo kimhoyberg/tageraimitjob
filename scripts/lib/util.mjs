@@ -42,6 +42,14 @@ export function aaretFoer(periode) {
   return m ? `${Number(m[1]) - 1}${m[2]}` : null;
 }
 
+// De 4 kvartaler, der slutter med kvartal q (ældste først).
+export function fireKvartaler(q) {
+  let [y, k] = q.split('K').map(Number);
+  const ud = [];
+  for (let i = 0; i < 4; i++) { ud.unshift(`${y}K${k}`); if (--k === 0) { k = 4; y--; } }
+  return ud;
+}
+
 // Kvartalet en måned ligger i.
 export function kvartalFor(maaned) {
   const m = /^(\d{4})M(\d{2})$/.exec(maaned);

@@ -1,5 +1,5 @@
 // Ren beregning: tager de gemte kildedata og regner barometeret ud. Henter intet selv.
-import { clamp, aaretFoer, kvartalFor, sortPerioder } from './util.mjs';
+import { clamp, aaretFoer, kvartalFor, sortPerioder, fireKvartaler } from './util.mjs';
 
 const aendring = (nu, foer) => (foer > 0 ? (nu / foer - 1) * 100 : null);
 
@@ -49,13 +49,20 @@ export function ledighedFor(auf01, aup03, cfg, periode) {
   };
 }
 
-// Ledige stillinger: ændring på et år i udsatte vs. lidt udsatte brancher.
+// Gennemsnit af ledige stillinger over de 4 kvartaler, der slutter med q. Tallene bygger på en
+// stikprøve og svinger meget fra kvartal til kvartal, så et års gennemsnit giver et roligere billede.
+export function snit4(values, q) {
+  const v = fireKvartaler(q).map((x) => values?.[x]);
+  return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0) / 4;
+}
+
+// Ledige stillinger: de seneste 4 kvartaler mod de 4 kvartaler før, udsatte vs. lidt udsatte brancher.
 export function stillingerFor(lsk11, cfg, periode) {
   const foer = aaretFoer(periode);
   const s = (koder, per) => {
     let t = 0;
     for (const k of koder) {
-      const v = lsk11.brancher[k]?.values[per];
+      const v = snit4(lsk11.brancher[k]?.values, per);
       if (v == null) return null;
       t += v;
     }
@@ -67,7 +74,7 @@ export function stillingerFor(lsk11, cfg, periode) {
   const udsatte = aendring(uNu, uFoer), lidtUdsatte = aendring(lNu, lFoer);
   // Færre stillinger i udsatte brancher end i lidt udsatte => højere temperatur.
   const score = clamp(50 + cfg.pointPrProcentpoint * (lidtUdsatte - udsatte));
-  return { periode, udsatte, lidtUdsatte, score };
+  return { periode, periodeFra: fireKvartaler(periode)[0], udsatte, lidtUdsatte, score };
 }
 
 // Nyhedstryk: artikler de seneste 30 dage sammenlignet med det normale niveau.
@@ -145,8 +152,9 @@ export function beregn({ auf01, aup01, aup03, lsk11, arkiv, cfg, fag, nu = Date.
   noegletal.udsatte = { periode: sidste, udsatte: led.udsatte, lidtUdsatte: led.lidtUdsatte, procent: led.procent ?? null };
   if (lsk11 && q) {
     const it = lsk11.itKode && lsk11.brancher[lsk11.itKode];
-    if (it && it.values[q] != null) {
-      noegletal.itStillinger = { periode: q, navn: it.navn, vaerdi: it.values[q], aendring: aendring(it.values[q], it.values[aaretFoer(q)]) };
+    const nu4 = it && snit4(it.values, q), foer4 = it && snit4(it.values, aaretFoer(q));
+    if (nu4 != null && foer4 != null) {
+      noegletal.itStillinger = { periode: q, periodeFra: fireKvartaler(q)[0], navn: it.navn, vaerdi: Math.round(nu4), aendring: aendring(nu4, foer4) };
     }
   }
 
@@ -155,9 +163,10 @@ export function beregn({ auf01, aup01, aup03, lsk11, arkiv, cfg, fag, nu = Date.
   for (const f of fag) {
     if (f.stillinger && lsk11) {
       const b = lsk11.brancher[f.stillinger.kode];
-      const per = b && sortPerioder(Object.keys(b.values)).filter((q) => b.values[aaretFoer(q)] != null).at(-1);
+      const per = b && sortPerioder(Object.keys(b.values)).filter((x) => snit4(b.values, x) != null && snit4(b.values, aaretFoer(x)) != null).at(-1);
       if (per) {
-        fagTal[f.slug] = { type: 'stillinger', periode: per, stillinger: b.values[per], aendring: aendring(b.values[per], b.values[aaretFoer(per)]) };
+        const nu4 = snit4(b.values, per), foer4 = snit4(b.values, aaretFoer(per));
+        fagTal[f.slug] = { type: 'stillinger', periode: per, periodeFra: fireKvartaler(per)[0], stillinger: Math.round(nu4), aendring: aendring(nu4, foer4) };
       }
       continue;
     }

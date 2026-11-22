@@ -198,7 +198,7 @@ function noegletal() {
     kort.push(`<div class="card stat"><p class="lbl">Ledighed i fag meget udsat for AI</p><p class="num">${pr ? tal(pr.udsatte, 1) + ' %' : pct(n.udsatte.udsatte)}</p><p class="lbl muted">${tekst}</p><p class="src">Danmarks Statistik, ${periodeTekst(n.udsatte.periode)}</p></div>`);
   }
   if (n.itStillinger) {
-    kort.push(`<div class="card stat"><p class="lbl">Ledige stillinger i ${esc(n.itStillinger.navn.toLowerCase().replace(/^it/, 'it'))}</p><p class="num">${pct(n.itStillinger.aendring)}</p><p class="lbl muted">på et år (${tal(n.itStillinger.vaerdi)} stillinger).</p><p class="src">Danmarks Statistik, ${periodeTekst(n.itStillinger.periode)}</p></div>`);
+    kort.push(`<div class="card stat"><p class="lbl">Ledige stillinger i ${esc(n.itStillinger.navn.toLowerCase().replace(/^it/, 'it'))}</p><p class="num">${pct(n.itStillinger.aendring)}</p><p class="lbl muted">på et år. I gennemsnit ${tal(n.itStillinger.vaerdi)} ledige stillinger pr. kvartal.</p><p class="src">Danmarks Statistik, ${periodeTekst(n.itStillinger.periodeFra)} – ${periodeTekst(n.itStillinger.periode)}</p></div>`);
   }
   return `<h2>De seneste målinger</h2><div class="stats">${kort.join('')}</div>`;
 }
@@ -305,9 +305,9 @@ function fagTal(f) {
   if (!t) return `<p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">AI-barometeret</a> for hele Danmark.</p>`;
   if (t.type === 'stillinger') {
     return `<div class="card">
-<p style="margin:0 0 4px">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: <strong>${tal(t.stillinger)}</strong> i ${periodeTekst(t.periode)}.</p>
-<p style="margin:0">Det er ${pct(t.aendring)} på et år.</p>
-<p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)} Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
+<p style="margin:0 0 4px">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: i gennemsnit <strong>${tal(t.stillinger)}</strong> pr. kvartal fra ${periodeTekst(t.periodeFra)} til ${periodeTekst(t.periode)}.</p>
+<p style="margin:0">Det er ${pct(t.aendring)} i forhold til de 4 kvartaler før.</p>
+<p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)} Tallene bygger på en stikprøve og svinger meget fra kvartal til kvartal, derfor viser vi et gennemsnit for et helt år. Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
 </div>`;
   }
   const sammenlign = t.landsAendring == null ? '' : ` I hele Danmark: ${pct(t.landsAendring)}.`;
@@ -415,7 +415,7 @@ function metodeTabel() {
         ? `${k.seneste30} artikler de seneste 30 dage. Tæller neutralt, indtil der er ${cfg.nyheder.minDageHistorik} dages historik (nu ${k.dageHistorik}).`
         : `${k.seneste30} artikler de seneste 30 dage. Normalt: ${tal(k.normal, 0)}.`;
     } else {
-      detalje = `Meget udsatte: ${pct(k.udsatte, 1)}. Lidt udsatte: ${pct(k.lidtUdsatte, 1)}. (${periodeTekst(k.periode)})`;
+      detalje = `Meget udsatte: ${pct(k.udsatte, 1)}. Lidt udsatte: ${pct(k.lidtUdsatte, 1)}. (${k.periodeFra ? `${periodeTekst(k.periodeFra)} – ` : ""}${periodeTekst(k.periode)})`;
     }
     return `<tr><td>${k.navn}</td><td class="n">${k.vaegt} %</td><td>${detalje}</td><td class="n"><strong>${Math.round(k.score)}</strong></td></tr>`;
   }).join('');
@@ -454,7 +454,7 @@ ${metodeTabel()}
 <p>Ændringen på et år i ledighedsprocenten i a-kasser for fag, der er meget udsat for AI (${esc(udsatteAkasser)}), sammenlignet med a-kasser for fag, der er lidt udsat (${esc(lidtAkasser)}). Hvis ledigheden fx stiger med 10 % i de udsatte fag og falder med 5 % i de lidt udsatte, er forskellen 15 procentpoint. Kilde: Danmarks Statistik, tabel <a href="https://www.statistikbanken.dk/AUP03">AUP03</a> og <a href="https://www.statistikbanken.dk/AUF01">AUF01</a>. Opdateres hver måned.</p>
 
 <h3>2. Ledige stillinger (${cfg.stillinger.vaegt} %)</h3>
-<p>Ændringen på et år i antallet af ledige stillinger i brancher, der er meget udsat for AI (${esc(Object.values(cfg.stillinger.udsatte).join(', '))}), sammenlignet med brancher, der er lidt udsat (${esc(Object.values(cfg.stillinger.lidtUdsatte).join(', '))}). Færre stillinger i de udsatte brancher giver højere temperatur. Kilde: Danmarks Statistik, tabel <a href="https://www.statistikbanken.dk/${cfg.stillinger.tabel}">${cfg.stillinger.tabel}</a>. Opdateres hvert kvartal.</p>
+<p>Antallet af ledige stillinger de seneste 4 kvartaler sammenlignet med de 4 kvartaler før i brancher, der er meget udsat for AI (${esc(Object.values(cfg.stillinger.udsatte).join(', '))}), sammenlignet med brancher, der er lidt udsat (${esc(Object.values(cfg.stillinger.lidtUdsatte).join(', '))}). Færre stillinger i de udsatte brancher giver højere temperatur. Vi bruger et helt års tal, fordi tallene bygger på en stikprøve og svinger meget fra kvartal til kvartal. Kilde: Danmarks Statistik, tabel <a href="https://www.statistikbanken.dk/${cfg.stillinger.tabel}">${cfg.stillinger.tabel}</a>. Opdateres hvert kvartal.</p>
 
 <h3>3. Nyhedstryk (${cfg.nyheder.vaegt} %)</h3>
 <p>Antal artikler om AI og arbejde de seneste 30 dage sammenlignet med det normale niveau. Dobbelt så mange artikler som normalt giver 75 point. Indikatoren tæller neutralt (50), indtil vi har samlet ${cfg.nyheder.minDageHistorik} dages historik. Kilder: RSS fra ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. En artikel tælles med, hvis overskriften indeholder et AI-ord (fx “AI” eller “kunstig intelligens”), og overskrift eller manchet indeholder et job-ord (fx “job”, “fyring” eller “medarbejder”). Udvælgelsen er automatisk og kan tage fejl.</p>
