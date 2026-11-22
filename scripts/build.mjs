@@ -333,7 +333,7 @@ mkdirSync(DIST, { recursive: true });
 // Forside
 side({
   url: URL.forside,
-  title: 'Tager AI dit job? Se barometeret for Danmark',
+  title: 'Tager AI mit job?',
   description: 'AI-barometeret viser, om AI koster job i Danmark. Opdateres automatisk med tal fra Danmarks Statistik. Enkelt, roligt og ærligt.',
   opdateret: null,
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd()].filter(Boolean),
