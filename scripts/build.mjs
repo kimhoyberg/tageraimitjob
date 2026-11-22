@@ -156,6 +156,9 @@ function fejlNotits() {
   return `<p class="notice">Nogle data kunne ikke hentes ved seneste opdatering. Barometeret viser de seneste gyldige tal.</p>`;
 }
 
+// Linjeskift efter hver sætning (punktum efterfulgt af stort bogstav).
+const linjeskift = (tekst) => tekst.replace(/\. (?=[A-ZÆØÅ])/g, '.<br>');
+
 // Konkrete tal i almindeligt sprog under "Hvad betyder det?".
 function talTekst() {
   const pr = baro.noegletal?.udsatte?.procent;
@@ -164,7 +167,7 @@ function talTekst() {
     if (Math.abs(nu - foer) < 0.05) return `ligget stille på ${tal(nu, 1)} %`;
     return `${nu > foer ? 'steget' : 'faldet'} fra ${tal(foer, 1)} % til ${tal(nu, 1)} %`;
   };
-  return `<p class="muted">På et år er ledigheden i fag, hvor AI kan klare mange af opgaverne, ${retning(pr.udsatte, pr.udsatteFoer)}. I andre fag er den ${retning(pr.lidtUdsatte, pr.lidtUdsatteFoer)}.</p>`;
+  return `<p class="muted">På et år er ledigheden i fag, hvor AI kan klare mange af opgaverne, ${retning(pr.udsatte, pr.udsatteFoer)}.<br>I andre fag er den ${retning(pr.lidtUdsatte, pr.lidtUdsatteFoer)}.</p>`;
 }
 
 function barometerKort() {
@@ -176,7 +179,7 @@ function barometerKort() {
 <div class="baro-value"><span class="baro-num">${baro.vaerdi}</span><span class="baro-max">af 100</span><span class="baro-level">${baro.niveau}</span></div>
 ${skala(baro.vaerdi)}
 <h2>Hvad betyder det?</h2>
-<p>${betydning[baro.niveau]}</p>
+<p>${linjeskift(betydning[baro.niveau])}</p>
 ${talTekst()}
 <div class="meta">
 <span>${udvikling()}</span>
@@ -309,7 +312,7 @@ side({
   bred: true,
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd()].filter(Boolean),
   body: `<h1>Tager AI dit job?</h1>
-<p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
+<p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver.<br>Det opdateres automatisk med tal fra Danmarks Statistik.</p>
 ${barometerKort()}
 ${noegletal()}
 <div class="smal">

@@ -9,7 +9,7 @@ a{color:var(--accent);text-underline-offset:3px}
 /* Forsiden: bredere top (barometer og målinger) på desktop; nyheder og links bevarer den normale bredde. */
 .wrap-bred{max-width:940px}
 .smal{max-width:680px;margin:0 auto}
-.wrap-bred .lede,.wrap-bred .baro p{max-width:680px}
+
 
 header.top{padding-top:16px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;background:var(--card);border-radius:24px;padding:10px 10px 10px 22px;box-shadow:0 1px 2px rgba(31,36,40,.05),0 8px 24px rgba(31,36,40,.07)}
