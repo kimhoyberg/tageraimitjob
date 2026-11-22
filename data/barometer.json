@@ -1,5 +1,5 @@
 {
-  "beregnet": "2026-11-22T07:32:19.801Z",
+  "beregnet": "2026-11-22T07:33:49.767Z",
   "vaerdi": 75,
   "niveau": "Varm",
   "periode": "2026M09",
@@ -37,7 +37,7 @@
       "id": "nyheder",
       "navn": "Nyhedstryk",
       "vaegt": 20,
-      "seneste30": 3,
+      "seneste30": 5,
       "normal": null,
       "score": 50,
       "neutral": true,
