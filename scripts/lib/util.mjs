@@ -68,6 +68,6 @@ export function kortDato(iso) {
 
 export const tal = (x, dec = 0) => x.toLocaleString('da-DK', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
-export const pct = (x, dec = 0) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${tal(Math.abs(x), dec)} %`;
+export const pct = (x, dec = 0) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${tal(Math.abs(x), dec)}\u00a0%`;
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
