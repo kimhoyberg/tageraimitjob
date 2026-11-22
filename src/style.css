@@ -111,5 +111,7 @@ td.n{text-align:right;white-space:nowrap}
 footer{padding:0 0 40px;font-size:.88rem;color:var(--muted)}
 footer .wrap::before{content:"";display:block;border-top:1px solid #d9d7d0;margin-bottom:32px}
 footer p{margin:0 0 6px}
+.fod-linje span{display:block;margin-bottom:6px}
+@media (min-width:640px){.fod-linje span{display:inline;margin:0}.fod-linje span+span::before{content:"·";margin:0 10px;color:#a9aeb3}}
 ol.steps li{margin-bottom:14px}
 @media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:2.3rem}h2{margin-top:64px}.card{padding:22px}.baro{padding:26px 20px}.baro-num{font-size:3.4rem}}
