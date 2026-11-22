@@ -67,6 +67,7 @@ li{margin-bottom:6px}
 .baro-level{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--niv-bg);color:var(--niv);font-size:1rem;font-weight:600;line-height:1.2}
 .baro-top{display:flex;align-items:flex-end;gap:20px 32px;flex-wrap:wrap;margin-top:8px}
 .baro-top .baro-value{padding-bottom:2px}
+@media (max-width:639px){.baro-top{gap:18px}.baro-top .maaler{width:100%}.baro-top .baro-value{width:100%;justify-content:center}.zoner{justify-content:center}}
 .maaler{display:block;height:auto;overflow:visible}
 .viser{transform-box:view-box;transform-origin:100px 100px}
 .viser.animer{animation:viser 1.6s cubic-bezier(.22,.9,.3,1) .15s both}
@@ -127,4 +128,4 @@ footer p{margin:0 0 6px}
 .fod-linje span{display:block;margin-bottom:6px}
 @media (min-width:640px){.fod-linje span{display:inline;margin:0}.fod-linje span+span::before{content:"·";margin:0 10px;color:#a9aeb3}}
 ol.steps li{margin-bottom:14px}
-@media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:2.45rem}.baro-top .maaler{width:200px}h2{margin-top:64px}.card{padding:22px}.baro{padding:26px 20px}.baro-num{font-size:4.6rem}}
+@media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:2.45rem}h2{margin-top:64px}.card{padding:22px}.baro{padding:26px 20px}.baro-num{font-size:4.6rem}}
