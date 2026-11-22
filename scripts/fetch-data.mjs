@@ -85,7 +85,11 @@ await kilde('Danmarks Statistik – ledige stillinger (LSK14)', async () => {
 // 5) Nyheder fra RSS.
 await kilde('Nyheder (RSS)', async () => {
   const arkiv = readJson('data/news-archive.json', { startet: nu, items: [] });
-  const kendte = new Set(arkiv.items.map((i) => i.link));
+  // Samme artikel kan stå hos flere medier (fx Version2 og Ingeniøren) – kendes på link eller overskrift.
+  const noegle = (t) => t.toLowerCase().replace(/[^a-z0-9æøå]+/g, ' ').trim();
+  const set = new Set();
+  arkiv.items = arkiv.items.filter((i) => { const k = noegle(i.title); if (set.has(k)) return false; set.add(k); return true; });
+  const kendte = new Set(arkiv.items.flatMap((i) => [i.link, noegle(i.title)]));
   const match = lavFilter(nyhedCfg);
   const fejl = [];
   let nye = 0, okFeeds = 0;
@@ -94,8 +98,8 @@ await kilde('Nyheder (RSS)', async () => {
       const items = await hentFeed(k.url);
       okFeeds++;
       for (const it of items) {
-        if (kendte.has(it.link) || !match(it)) continue;
-        kendte.add(it.link);
+        if (kendte.has(it.link) || kendte.has(noegle(it.title)) || !match(it)) continue;
+        kendte.add(it.link); kendte.add(noegle(it.title));
         arkiv.items.push({ title: it.title, link: it.link, source: k.navn, date: it.date, firstSeen: nu });
         nye++;
       }
