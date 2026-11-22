@@ -33,7 +33,7 @@
       "senesteSucces": "2026-11-22",
       "foersteFejl": null,
       "fejl": null,
-      "info": "alle feeds svarede"
+      "info": "7 af 9 feeds svarede"
     },
     "Beregning af barometeret": {
       "ok": true,
@@ -45,16 +45,16 @@
   },
   "feeds": {
     "DR (https://www.dr.dk/nyheder/service/feeds/senestenyt)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-11-22",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-11-22T12:25:56.453Z",
+      "fejl": "HTTP 403"
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/penge)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-11-22",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-11-22T12:25:56.453Z",
+      "fejl": "HTTP 403"
     },
     "Version2 (https://www.version2.dk/rss)": {
       "ok": true,
