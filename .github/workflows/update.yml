@@ -50,6 +50,9 @@ jobs:
         id: build
         run: node scripts/build.mjs
 
+      - name: Lav delingsbillede
+        run: node scripts/og-image.mjs
+
       - name: Upload side
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3

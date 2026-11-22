@@ -63,10 +63,10 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="da_DK">
 <meta property="og:site_name" content="${esc(site.navn)}">
-<meta property="og:image" content="${site.url}/og-image.png">
+<meta property="og:image" content="${site.url}/og-image.png${baro ? `?v=${baro.vaerdi}` : ''}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tager AI dit job? AI-barometeret for Danmark">
+<meta property="og:image:alt" content="Tager AI mit job? AI-barometeret for Danmark${baro ? ` står på ${baro.vaerdi} af 100 (${baro.niveau})` : ''}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
@@ -536,7 +536,39 @@ writeFileSync(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<u
 if (site.domæne) writeFileSync(`${DIST}/CNAME`, site.domæne + '\n');
 // Favicon: samme måler som logoet, på hvid baggrund.
 writeFileSync(`${DIST}/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><g transform="translate(2 6) scale(.14)">${logoMaaler().replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/var\(--mark\)/g, '#1f2428').replace(/ class="viser"/, '').replace(/style="[^"]*"/, (m) => `transform="rotate(${m.match(/rotate\(([-\d.]+)deg\)/)[1]} 100 100)"`)}</g></svg>`);
+// Delingsbillede: reserven fra src/ kopieres først. scripts/og-image.mjs tager bagefter et skærmbillede
+// af dist/og.html, så billedet altid følger sidens design og barometerets aktuelle værdi.
 copyFileSync(p('src/og-image.png'), `${DIST}/og-image.png`);
+{
+  const v = baro?.vaerdi ?? 50;
+  const ogCss = `${css.replace(/url\(\/fonts\//g, 'url(fonts/')}
+html,body{width:1200px;height:630px;overflow:hidden;min-height:0}
+body{display:block;background:#fff linear-gradient(180deg,var(--tint) 0,#fff 520px) no-repeat}
+.og{box-sizing:border-box;width:1200px;height:630px;padding:64px 72px;display:grid;grid-template-columns:1fr 460px;gap:40px;align-items:center}
+.og-venstre{display:flex;flex-direction:column;height:100%}
+.og-logo{display:flex;align-items:center;gap:14px;font-weight:700;font-size:26px}
+.og h1{font-size:92px;line-height:1.02;margin:auto 0 18px}
+.og-sub{font-size:28px;color:var(--muted);margin:0 0 auto}
+.og-url{font-size:26px;font-weight:600;color:var(--text);margin:0}
+.og-hoejre{display:flex;flex-direction:column;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:36px;padding:40px 36px 36px}
+.og-hoejre .baro-value{justify-content:center}
+.og-hoejre .baro-num{font-size:120px}
+.og-hoejre .baro-max{font-size:26px}
+.og-hoejre .baro-level{font-size:24px;padding:8px 20px}`;
+  writeFileSync(`${DIST}/og.html`, `<!doctype html><html lang="da"><head><meta charset="utf-8"><style>${ogCss}</style></head>
+<body${baro ? ` data-niveau="${NIVEAU_KLASSE[baro.niveau]}"` : ''}><div class="og">
+<div class="og-venstre">
+<div class="og-logo">${logoMaaler(52)}<span>AI-barometeret for Danmark</span></div>
+<h1>Tager AI mit job?</h1>
+<p class="og-sub">Opdateres automatisk med tal fra Danmarks Statistik</p>
+<p class="og-url">tageraimitjob.dk</p>
+</div>
+<div class="og-hoejre">
+${maalerSvg({ vaerdi: v, bredde: 380, streg: 26 })}
+${baro ? `<div class="baro-value"><span class="tal"><span class="baro-num">${v}</span><span class="baro-max">af 100</span></span><span class="baro-level">${baro.niveau}</span></div>` : ''}
+</div>
+</div></body></html>`);
+}
 mkdirSync(`${DIST}/fonts`, { recursive: true });
 copyFileSync(p('src/fonts/inter.woff2'), `${DIST}/fonts/inter.woff2`);
 copyFileSync(p('src/fonts/newsreader.woff2'), `${DIST}/fonts/newsreader.woff2`);

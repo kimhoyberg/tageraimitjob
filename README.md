@@ -15,7 +15,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 | `content/sider.mjs` | Tekster til "Job AI ikke kan overtage", "Lær at bruge AI" og "Hvad betyder det?" |
 | `data/` | Hentede data og beregnet barometer (skrives automatisk – ret ikke i hånden) |
 | `scripts/` | Hentning (`fetch-data.mjs`), byg (`build.mjs`) og tjek (`check-status.mjs`) |
-| `src/` | CSS, skrifttyperne Inter og Newsreader (`fonts/`, SIL Open Font License) og delingsbillede. Logo og favicon tegnes af `build.mjs` (måleren) (`og-image.png`, laves ud fra `og-image.html` – åbn filen i en browser i 1200×630 og tag et skærmbillede) |
+| `src/` | CSS og skrifttyperne Inter og Newsreader (`fonts/`, SIL Open Font License). Logo og favicon tegnes af `build.mjs` (måleren). `og-image.png` er kun en reserve – se nedenfor. |
 
 ## Sådan kører dataopdateringen
 
@@ -66,6 +66,10 @@ Teksten vises øverst på nyhedssiden og over nyhederne på forsiden. Er teksten
 5. Kør workflowet manuelt én gang (*Actions → Run workflow*).
 
 Derefter publiceres siden automatisk ved hver opdatering.
+
+## Delingsbilledet
+
+Billedet, der vises, når siden deles på fx LinkedIn og Facebook, laves automatisk ved hver opdatering: `build.mjs` skriver `dist/og.html` i sidens design med barometerets aktuelle værdi, og `scripts/og-image.mjs` tager et skærmbillede af den med Chrome. Ændrer du designet, følger billedet med. Fejler det, bruges reservebilledet `src/og-image.png`.
 
 ## Cookiefri statistik (valgfrit)
 
