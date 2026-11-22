@@ -141,9 +141,10 @@ function skala(vaerdi) {
   const forklaring = cfg.skala.map((z, i) => `<li><span class="prik" style="background:${ZONEFARVER[i]}"></span>${z.navn} <span class="muted">${z.fra}–${z.til}</span></li>`).join('');
   return `<div class="baro-top">
 ${maalerSvg({ vaerdi, bredde: 240, streg: 22, animer: true, titel: `Måler fra 0 til 100. Viseren står på ${vaerdi}.` })}
-<div class="baro-value"><span class="tal"><span class="baro-num">${vaerdi}</span><span class="baro-max">af 100</span></span><span class="baro-level">${baro.niveau}</span></div>
+<div class="baro-value"><span class="tal"><span class="baro-num" data-vaerdi="${vaerdi}">${vaerdi}</span><span class="baro-max">af 100</span></span><span class="baro-level">${baro.niveau}</span></div>
 </div>
-<ul class="zoner">${forklaring}</ul>`;
+<ul class="zoner">${forklaring}</ul>
+<script>(function(){var e=document.querySelector('.baro-num');if(!e||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var m=+e.dataset.vaerdi,t0=null,d=1600,f=150;e.textContent='0';function s(t){if(t0===null)t0=t;var p=Math.min(Math.max((t-t0-f)/d,0),1);e.textContent=Math.round(m*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)}requestAnimationFrame(s)})()</script>`;
 }
 
 // Kurve: linjerne tegnes i SVG og strækkes til bredden; akseteksterne er almindelig HTML,
