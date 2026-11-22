@@ -1,5 +1,5 @@
 {
-  "beregnet": "2026-11-22T08:21:03.077Z",
+  "beregnet": "2026-11-22T12:23:36.052Z",
   "vaerdi": 71,
   "niveau": "Varm",
   "periode": "2026M09",
@@ -42,7 +42,7 @@
       "normal": null,
       "score": 50,
       "neutral": true,
-      "dageHistorik": 0
+      "dageHistorik": 1
     }
   ],
   "historik": [

@@ -33,7 +33,7 @@
       "senesteSucces": "2026-11-22",
       "foersteFejl": null,
       "fejl": null,
-      "info": "8 af 9 feeds svarede"
+      "info": "alle feeds svarede"
     },
     "Beregning af barometeret": {
       "ok": true,
@@ -75,10 +75,10 @@
       "fejl": null
     },
     "Politiken (https://politiken.dk/rss/senestenyt.rss)": {
-      "ok": false,
+      "ok": true,
       "senesteSucces": "2026-11-22",
-      "foersteFejl": "2026-11-22T08:20:39.586Z",
-      "fejl": "HTTP 503"
+      "foersteFejl": null,
+      "fejl": null
     },
     "Altinget (https://www.altinget.dk/arbejdsmarked/rss)": {
       "ok": true,
