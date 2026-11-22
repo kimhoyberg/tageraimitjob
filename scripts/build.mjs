@@ -78,7 +78,7 @@ ${ld}${gc}
 </head>
 <body${baro ? ` data-niveau="${NIVEAU_KLASSE[baro.niveau]}"` : ''}>
 <header class="top"><div class="wrap"><div class="bar">
-<a class="logo" href="/">${logoMaaler()}<span>${esc(site.navn)}</span></a>
+<a class="logo" href="/" aria-label="${esc(site.navn)} – til forsiden">${logoMaaler(44)}</a>
 <button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Menu"><span></span></button>
 <nav class="main" id="hovedmenu" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
 </div></div></header>
@@ -135,13 +135,13 @@ ${zoner}
 }
 
 // Lille, fast måler til logoet (viser altid samme sted, så logoet er genkendeligt).
-const logoMaaler = () => maalerSvg({ vaerdi: 62, bredde: 32, streg: 30, mellemrum: 4 });
+const logoMaaler = (bredde = 32) => maalerSvg({ vaerdi: 62, bredde, streg: 30, mellemrum: 4 });
 
 function skala(vaerdi) {
   const forklaring = cfg.skala.map((z, i) => `<li><span class="prik" style="background:${ZONEFARVER[i]}"></span>${z.navn} <span class="muted">${z.fra}–${z.til}</span></li>`).join('');
   return `<div class="baro-top">
 ${maalerSvg({ vaerdi, bredde: 240, streg: 22, animer: true, titel: `Måler fra 0 til 100. Viseren står på ${vaerdi}.` })}
-<div class="baro-value"><span class="baro-num">${vaerdi}</span><span class="baro-max">af 100</span><span class="baro-level">${baro.niveau}</span></div>
+<div class="baro-value"><span class="tal"><span class="baro-num">${vaerdi}</span><span class="baro-max">af 100</span></span><span class="baro-level">${baro.niveau}</span></div>
 </div>
 <ul class="zoner">${forklaring}</ul>`;
 }
@@ -336,7 +336,7 @@ side({
   description: 'AI-barometeret viser, om AI koster job i Danmark. Opdateres automatisk med tal fra Danmarks Statistik. Enkelt, roligt og ærligt.',
   opdateret: null,
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd()].filter(Boolean),
-  body: `<h1>Tager AI dit job?</h1>
+  body: `<h1>Tager AI mit job?</h1>
 <p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
 ${barometerKort()}
 ${noegletal()}
