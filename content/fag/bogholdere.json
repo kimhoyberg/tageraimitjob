@@ -1,0 +1,42 @@
+{
+  "slug": "bogholdere",
+  "fag": "bogholdere",
+  "title": "Vil AI erstatte bogholdere? Kort svar og forklaring",
+  "description": "Kort svar: Delvist. Rutinebogføring automatiseres hurtigt, men overblik og kontrol kræver stadig mennesker. Se hvad AI betyder for bogholdere.",
+  "kortSvar": "Delvist. Meget af det daglige bogholderi bliver automatiseret.",
+  "tekst": [
+    "Bogholderi er et af de fag, hvor automatisering allerede er langt fremme. Mange regnskabsprogrammer kan læse bilag og bogføre selv.",
+    "Der er stadig brug for nogen, der har overblikket, finder fejlene og forstår virksomhedens økonomi.",
+    "Rollen flytter sig fra indtastning til kontrol, rådgivning og opfølgning."
+  ],
+  "kanAI": [
+    "Læse bilag og bogføre automatisk.",
+    "Afstemme bank og konti.",
+    "Sende rykkere og følge op på betalinger."
+  ],
+  "kanIkkeAI": [
+    "Have overblik over en virksomheds økonomi.",
+    "Finde og forklare fejl, der ikke passer i et mønster.",
+    "Rådgive ledelsen om tal og budgetter."
+  ],
+  "goer": [
+    "Lær de automatiske funktioner i jeres regnskabsprogram at kende.",
+    "Byg ovenpå med budget, analyse eller løn.",
+    "Bliv den, der forstår tallene – ikke kun den, der taster dem."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte bogholdere?",
+      "a": "Delvist. Rutinebogføring automatiseres, men kontrol, overblik og rådgivning kræver stadig mennesker."
+    },
+    {
+      "q": "Hvilke bogholderiopgaver forsvinder?",
+      "a": "Især indtastning af bilag, afstemning og simple rykkere."
+    },
+    {
+      "q": "Hvad bør en bogholder lære nu?",
+      "a": "De automatiske værktøjer og mere analyse, budget og rådgivning."
+    }
+  ],
+  "opdateret": "2026-11-22"
+}

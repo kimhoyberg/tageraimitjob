@@ -1,0 +1,42 @@
+{
+  "slug": "marketing",
+  "fag": "marketingfolk",
+  "title": "Vil AI erstatte marketingfolk? Kort svar og forklaring",
+  "description": "Kort svar: Nej, men AI overtager meget tekst- og indholdsproduktion. Se hvad AI betyder for job i marketing og kommunikation.",
+  "kortSvar": "Nej, men AI tager mange af produktionsopgaverne.",
+  "tekst": [
+    "AI kan skrive tekster til sociale medier, nyhedsbreve og annoncer på få sekunder. Det ændrer mange marketingjob.",
+    "Strategi, idéer og forståelse af kunderne kræver stadig mennesker. Det gør også ansvaret for, hvad et firma siger.",
+    "Folk i marketing, der bruger AI godt, kan nå meget mere. De rene produktionsjob er mest under pres."
+  ],
+  "kanAI": [
+    "Skrive tekster til sociale medier og annoncer.",
+    "Lave billeder og små videoer.",
+    "Analysere data om kampagner."
+  ],
+  "kanIkkeAI": [
+    "Lægge en strategi og vælge, hvad der er vigtigst.",
+    "Forstå kunderne og finde den gode idé.",
+    "Tage ansvar for brandet og tonen."
+  ],
+  "goer": [
+    "Brug AI til produktion, så du får tid til strategi og idéer.",
+    "Bliv god til at forstå data og kunder.",
+    "Hold øje med regler om at mærke AI-indhold."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte folk i marketing?",
+      "a": "Nej, men AI tager meget af produktionen af tekst og indhold. Strategi og idéer kræver stadig mennesker."
+    },
+    {
+      "q": "Hvilke marketingjob er mest udsat?",
+      "a": "Job, der mest handler om at producere standardtekster og simple grafikker."
+    },
+    {
+      "q": "Hvad skal man kunne i marketing fremover?",
+      "a": "Bruge AI-værktøjer, forstå data og kunder og tænke strategisk."
+    }
+  ],
+  "opdateret": "2026-11-22"
+}

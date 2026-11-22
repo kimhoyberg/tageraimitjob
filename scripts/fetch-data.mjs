@@ -78,6 +78,8 @@ await kilde('Danmarks Statistik – ledighed i procent pr. a-kasse (AUP03)', asy
 await kilde('Danmarks Statistik – ledige stillinger (LSK14)', async () => {
   const st = cfg.stillinger;
   const alle = { ...st.udsatte, ...st.lidtUdsatte };
+  // Brancher, som fagsiderne bruger (fx IT for programmører).
+  fag.forEach((f) => { if (f.stillinger) alle[f.stillinger.kode] ??= f.stillinger.navn; });
   const info = await tabelInfo(st.tabel);
   const brancheVar = info.variables.find((v) => !v.time && Object.keys(alle).every((k) => v.values.some((x) => x.id === k)));
   if (!brancheVar) throw new Error(`Fandt ikke branchekoderne ${Object.keys(alle).join(', ')} i ${st.tabel}`);

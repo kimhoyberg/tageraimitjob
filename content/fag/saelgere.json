@@ -1,0 +1,47 @@
+{
+  "slug": "saelgere",
+  "fag": "sælgere",
+  "title": "Vil AI erstatte sælgere? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej, men AI ændrer salget, især online og i butikker. Se hvad AI betyder for sælgere og butiksansatte i Danmark.",
+  "kortSvar": "Nej, men AI ændrer måden at sælge på – især online.",
+  "tekst": [
+    "AI bruges allerede til at anbefale varer online, skrive produkttekster og svare kunder i chat.",
+    "I butikker og ved større salg har kunderne stadig brug for et menneske, der kan rådgive og skabe tillid.",
+    "Sælgere, der bruger AI til forberedelse og opfølgning, kan bruge mere tid på kunderne."
+  ],
+  "kanAI": [
+    "Anbefale varer ud fra kundens tidligere køb.",
+    "Skrive produkttekster og tilbud.",
+    "Forberede salgsmøder og følge op."
+  ],
+  "kanIkkeAI": [
+    "Opbygge tillid og relationer til kunder.",
+    "Rådgive om større og svære køb.",
+    "Mærke, hvad kunden egentlig har brug for."
+  ],
+  "goer": [
+    "Brug AI til forberedelse og opfølgning.",
+    "Bliv endnu bedre til rådgivning og relationer.",
+    "Lær de digitale salgskanaler at kende."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte sælgere?",
+      "a": "Nej, men AI tager mange opgaver i onlinesalg. Rådgivning og relationer kræver stadig mennesker."
+    },
+    {
+      "q": "Forsvinder butiksjob på grund af AI?",
+      "a": "Nogle opgaver automatiseres, fx selvbetjening. Rådgivning og service i butikken består."
+    },
+    {
+      "q": "Hvordan kan sælgere bruge AI?",
+      "a": "Til at forberede møder, skrive tilbud og følge op på kunder."
+    }
+  ],
+  "stillinger": {
+    "kode": "G",
+    "navn": "Engroshandel og detailhandel",
+    "forbehold": "Tallet dækker alle ledige stillinger i handelsbranchen, ikke kun sælgere."
+  },
+  "opdateret": "2026-11-22"
+}

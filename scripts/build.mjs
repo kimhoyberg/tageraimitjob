@@ -254,6 +254,29 @@ function linkListe() {
 </ul>`;
 }
 
+// Strukturerede data (schema.org/Dataset), så barometeret kan findes i fx Google Dataset Search.
+function datasetLd() {
+  if (!baro) return null;
+  const tabeller = ['AUF01', 'AUP03', cfg.stillinger.tabel];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'AI-barometeret for Danmark',
+    description: 'Månedligt indeks fra 0 til 100, der sammenligner ledighed og ledige stillinger i fag, der er meget udsat for AI, med fag, der er lidt udsat. Beregnet automatisk ud fra tal fra Danmarks Statistik.',
+    url: site.url + URL.metode,
+    inLanguage: 'da',
+    keywords: ['kunstig intelligens', 'AI', 'arbejdsmarked', 'ledighed', 'Danmark'],
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    isAccessibleForFree: true,
+    creator: { '@type': 'Person', name: om.afsender.navn || site.navn, url: site.url + URL.om },
+    isBasedOn: tabeller.map((t) => `https://www.statistikbanken.dk/${t}`),
+    spatialCoverage: { '@type': 'Place', name: 'Danmark' },
+    temporalCoverage: `${baro.historik[0].periode.replace('M', '-')}/${baro.periode.replace('M', '-')}`,
+    dateModified: baro.beregnet,
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site.url}/data/barometer.json` }],
+  };
+}
+
 // ---------- Sider ----------
 
 rmSync(DIST, { recursive: true, force: true });
@@ -265,7 +288,7 @@ side({
   title: 'Tager AI dit job? Se barometeret for Danmark',
   description: 'AI-barometeret viser, om AI koster job i Danmark. Opdateres automatisk med tal fra Danmarks Statistik. Enkelt, roligt og ærligt.',
   opdateret: null,
-  jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }],
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd()].filter(Boolean),
   body: `<h1>Tager AI dit job?</h1>
 <p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
 ${barometerKort()}
@@ -276,8 +299,17 @@ ${linkListe()}`,
 
 // Fagsider
 function fagTal(f) {
-  const t = baro?.fag?.[f.slug];
-  if (!t) return `<p class="muted">Der er ingen tal for faget endnu.</p>`;
+  let t = baro?.fag?.[f.slug];
+  // Data skal passe til fagets kilde (kan være ude af trit lige efter, at et fag er ændret).
+  if (t && (t.type === 'stillinger' ? !f.stillinger : !f.akasse)) t = null;
+  if (!t) return `<p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">AI-barometeret</a> for hele Danmark.</p>`;
+  if (t.type === 'stillinger') {
+    return `<div class="card">
+<p style="margin:0 0 4px">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: <strong>${tal(t.stillinger)}</strong> i ${periodeTekst(t.periode)}.</p>
+<p style="margin:0">Det er ${pct(t.aendring)} på et år.</p>
+<p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)} Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
+</div>`;
+  }
   const sammenlign = t.landsAendring == null ? '' : ` I hele Danmark: ${pct(t.landsAendring)}.`;
   return `<div class="card">
 <p style="margin:0 0 4px">Ledighed i ${esc(f.akasse.navn)}: <strong>${t.procent != null ? tal(t.procent, 1) + ' %' : '–'}</strong> i ${periodeTekst(t.periode)}${t.procentFoer != null ? ` (${tal(t.procentFoer, 1)} % for et år siden)` : ''}.${t.landsProcent != null ? ` For hele Danmark er den ${tal(t.landsProcent, 1)} %.` : ''}</p>
@@ -285,6 +317,8 @@ function fagTal(f) {
 <p class="muted small" style="margin:10px 0 0">${esc(f.akasse.forbehold)} Kilde: Danmarks Statistik (AUF01 og AUP03).</p>
 </div>`;
 }
+
+const liste = (titel, punkter) => (punkter?.length ? `<h2>${titel}</h2><ul>${punkter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 
 for (const f of fag) {
   const opd = [f.opdateret, dataDato.slice(0, 10)].sort().at(-1);
@@ -301,10 +335,15 @@ for (const f of fag) {
 <h1>Vil AI erstatte ${esc(f.fag)}?</h1>
 <p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>
 ${f.tekst.map((t) => `<p>${esc(t)}</p>`).join('\n')}
+${liste('Det kan AI allerede', f.kanAI)}
+${liste('Det er svært for AI', f.kanIkkeAI)}
+${liste('Hvad kan du gøre?', f.goer)}
 <h2>Tal for faget</h2>
 ${fagTal(f)}
 <h2>Spørgsmål og svar</h2>
 ${f.faq.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('\n')}
+<h2>Andre fag</h2>
+<p>${fag.filter((x) => x !== f).map((x) => `<a href="${URL.fag(x)}">${esc(x.fag[0].toUpperCase() + x.fag.slice(1))}</a>`).join(' · ')}</p>
 <p style="margin-top:32px"><a href="/">← Se AI-barometeret for hele Danmark</a></p>
 </div>`,
   });
@@ -314,7 +353,7 @@ ${f.faq.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('\n')}
 side({
   url: URL.fagOversigt,
   title: 'Vil AI overtage dit fag? Kort svar for hvert fag',
-  description: 'Vil AI erstatte dit job? Få et kort og ærligt svar for revisorer, programmører, advokater, lærere, kundeservice og flere fag.',
+  description: `Vil AI erstatte dit job? Få et kort og ærligt svar for ${fag.length} fag – fra sygeplejersker og håndværkere til programmører og revisorer.`,
   opdateret: dataDato.slice(0, 10),
   body: `<h1>Vil AI overtage dit fag?</h1>
 <p class="lede">Vælg dit fag og få et kort svar, en forklaring og tal fra Danmarks Statistik.</p>
@@ -395,6 +434,7 @@ const lidtAkasser = Object.values(cfg.ledighed.lidtUdsatte).join(', ');
 side({
   url: URL.metode,
   title: 'Sådan beregnes AI-barometeret – kilder, metode og forbehold',
+  jsonld: [datasetLd()].filter(Boolean),
   description: 'Sådan beregnes AI-barometeret: åbne tal fra Danmarks Statistik og danske nyhedsmedier, samlet til én værdi fra 0 til 100. Kilder og forbehold.',
   opdateret: dataDato.slice(0, 10),
   body: `<div class="prose">

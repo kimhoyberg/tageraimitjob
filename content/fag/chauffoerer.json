@@ -1,0 +1,47 @@
+{
+  "slug": "chauffoerer",
+  "fag": "chauffører",
+  "title": "Vil AI erstatte chauffører? Kort svar og tal for Danmark",
+  "description": "Kort svar: Ikke foreløbig. Selvkørende lastbiler og busser er stadig på forsøgsstadiet. Se hvad AI betyder for chauffører i Danmark.",
+  "kortSvar": "Ikke foreløbig. Selvkørende køretøjer er stadig langt fra at overtage danske veje.",
+  "tekst": [
+    "Selvkørende biler er blevet testet i mange år, men de kører stadig kun i begrænset omfang og under særlige forhold.",
+    "En chauffør gør også mere end at køre: læsser, hjælper kunder og håndterer uventede situationer.",
+    "AI bruges allerede til ruteplanlægning og til at hjælpe chauffører med at køre sikkert og økonomisk."
+  ],
+  "kanAI": [
+    "Planlægge ruter og leveringer.",
+    "Hjælpe med at holde afstand og bane.",
+    "Overvåge køretøjet og varsle om fejl."
+  ],
+  "kanIkkeAI": [
+    "Køre sikkert i trafik, sne og byggeri.",
+    "Læsse og levere varer og hjælpe kunder.",
+    "Håndtere uheld og uventede situationer."
+  ],
+  "goer": [
+    "Bliv fortrolig med de nye hjælpesystemer i bilen.",
+    "Hold øje med forsøg med selvkørende kørsel i din branche.",
+    "Overvej efteruddannelse, fx i logistik eller farligt gods."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte chauffører?",
+      "a": "Ikke foreløbig. Selvkørende køretøjer er stadig på forsøgsstadiet, og chauffører gør meget mere end at køre."
+    },
+    {
+      "q": "Hvornår kommer selvkørende lastbiler til Danmark?",
+      "a": "Det er usikkert. De kræver både bedre teknik og nye regler, og det tager formentlig mange år."
+    },
+    {
+      "q": "Hvordan bruges AI i transport i dag?",
+      "a": "Til ruteplanlægning, hjælpesystemer i bilen og overvågning af køretøjer."
+    }
+  ],
+  "stillinger": {
+    "kode": "H",
+    "navn": "Transport",
+    "forbehold": "Tallet dækker alle ledige stillinger i transportbranchen, ikke kun chauffører."
+  },
+  "opdateret": "2026-11-22"
+}

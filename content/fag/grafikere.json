@@ -1,0 +1,47 @@
+{
+  "slug": "grafikere",
+  "fag": "grafikere",
+  "title": "Vil AI erstatte grafikere? Kort svar og tal for Danmark",
+  "description": "Kort svar: Ikke helt, men billed-AI overtager mange enkle opgaver. Se hvad AI betyder for grafikere og designere i Danmark.",
+  "kortSvar": "Ikke helt, men AI overtager mange enkle designopgaver.",
+  "tekst": [
+    "AI kan i dag lave billeder, illustrationer og layout på få sekunder. Det presser især de enkle og billige opgaver.",
+    "Kunder har stadig brug for nogen, der forstår deres brand, kan sige nej til dårlige idéer og skabe en helhed.",
+    "Grafikere, der bruger AI som værktøj, kan levere hurtigere. Dem, der kun laver enkle opgaver, er mest under pres."
+  ],
+  "kanAI": [
+    "Lave billeder og illustrationer ud fra en beskrivelse.",
+    "Lave mange varianter af et design hurtigt.",
+    "Fjerne baggrunde og rette billeder."
+  ],
+  "kanIkkeAI": [
+    "Forstå en kundes brand og behov.",
+    "Skabe en sammenhængende visuel identitet.",
+    "Vurdere, hvad der virker, og forklare hvorfor."
+  ],
+  "goer": [
+    "Brug AI-værktøjerne til skitser og varianter.",
+    "Flyt dig mod koncepter, strategi og rådgivning.",
+    "Hold øje med ophavsret ved brug af AI-billeder."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte grafikere?",
+      "a": "Ikke helt. AI overtager mange enkle opgaver, men kunder har stadig brug for designere, der forstår deres brand og kan skabe en helhed."
+    },
+    {
+      "q": "Må man bruge AI-billeder kommercielt?",
+      "a": "Det afhænger af værktøjet og dets vilkår. Tjek altid licensen, og vær varsom med genkendelige personer og varemærker."
+    },
+    {
+      "q": "Hvilke designopgaver er mest udsat?",
+      "a": "Enkle opgaver som standardillustrationer, simple bannere og billedredigering."
+    }
+  ],
+  "stillinger": {
+    "kode": "J",
+    "navn": "Udgivelse og produktion af medieindhold",
+    "forbehold": "Tallet dækker alle ledige stillinger i medie- og udgivelsesbranchen, ikke kun grafikere."
+  },
+  "opdateret": "2026-11-22"
+}

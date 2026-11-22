@@ -10,10 +10,38 @@
     "Der bliver formentlig færre job med rene rutinesvar. De job, der er tilbage, kræver mere erfaring og overblik."
   ],
   "faq": [
-    { "q": "Vil AI erstatte kundeservice?", "a": "Delvist. Simple henvendelser klares i stigende grad af chatbots, men svære sager og utilfredse kunder kræver stadig mennesker." },
-    { "q": "Forsvinder job i kundeservice?", "a": "Nogle gør. Især job med mange ens henvendelser er under pres. Job med svære sager og rådgivning består." },
-    { "q": "Hvad kan man gøre, hvis man arbejder i kundeservice?", "a": "Lære at arbejde sammen med AI-værktøjerne og blive god til de svære sager, som chatbots ikke kan løse." }
+    {
+      "q": "Vil AI erstatte kundeservice?",
+      "a": "Delvist. Simple henvendelser klares i stigende grad af chatbots, men svære sager og utilfredse kunder kræver stadig mennesker."
+    },
+    {
+      "q": "Forsvinder job i kundeservice?",
+      "a": "Nogle gør. Især job med mange ens henvendelser er under pres. Job med svære sager og rådgivning består."
+    },
+    {
+      "q": "Hvad kan man gøre, hvis man arbejder i kundeservice?",
+      "a": "Lære at arbejde sammen med AI-værktøjerne og blive god til de svære sager, som chatbots ikke kan løse."
+    }
   ],
-  "akasse": { "kode": "15", "navn": "HK's a-kasse", "forbehold": "Mange i kundeservice er medlem af HK, men HK dækker også kontor, handel og meget andet." },
-  "opdateret": "2026-11-21"
+  "akasse": {
+    "kode": "15",
+    "navn": "HK's a-kasse",
+    "forbehold": "Mange i kundeservice er medlem af HK, men HK dækker også kontor, handel og meget andet."
+  },
+  "opdateret": "2026-11-22",
+  "kanAI": [
+    "Svare på enkle spørgsmål døgnet rundt via chat.",
+    "Finde den rigtige information i en stor vidensbase.",
+    "Sortere henvendelser og sende dem til den rette."
+  ],
+  "kanIkkeAI": [
+    "Håndtere en utilfreds eller ked af det kunde.",
+    "Løse svære sager, der ikke står i manualen.",
+    "Træffe beslutninger, der kræver skøn."
+  ],
+  "goer": [
+    "Lær at arbejde sammen med chatbots i stedet for imod dem.",
+    "Bliv god til de svære sager og samtaler.",
+    "Spørg din arbejdsgiver om efteruddannelse i de nye værktøjer."
+  ]
 }

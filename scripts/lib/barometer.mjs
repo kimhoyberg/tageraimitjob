@@ -150,15 +150,24 @@ export function beregn({ auf01, aup01, aup03, lsk11, arkiv, cfg, fag, nu = Date.
     }
   }
 
-  // Tal pr. fag (fra a-kassen, der passer bedst).
+  // Tal pr. fag: fra a-kassen, der passer bedst, eller ledige stillinger i fagets branche.
   const fagTal = {};
   for (const f of fag) {
+    if (f.stillinger && lsk11) {
+      const b = lsk11.brancher[f.stillinger.kode];
+      const per = b && sortPerioder(Object.keys(b.values)).filter((q) => b.values[aaretFoer(q)] != null).at(-1);
+      if (per) {
+        fagTal[f.slug] = { type: 'stillinger', periode: per, stillinger: b.values[per], aendring: aendring(b.values[per], b.values[aaretFoer(per)]) };
+      }
+      continue;
+    }
     if (!f.akasse) continue;
     const s = auf01.series[f.akasse.kode];
     const tot = auf01.series.TOT;
     const per = sortPerioder(Object.keys(s ?? {})).at(-1);
     if (!per) continue;
     fagTal[f.slug] = {
+      type: 'akasse',
       periode: per,
       ledige: s[per],
       aendring: aendring(s[per], s[aaretFoer(per)]),

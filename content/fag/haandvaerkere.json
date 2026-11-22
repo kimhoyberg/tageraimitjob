@@ -1,0 +1,47 @@
+{
+  "slug": "haandvaerkere",
+  "fag": "håndværkere",
+  "title": "Vil AI erstatte håndværkere? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej. Håndværk er blandt de job, AI er længst fra at kunne overtage. Se hvad AI betyder for håndværkere i Danmark.",
+  "kortSvar": "Nej. Håndværk kræver hænder og dømmekraft på stedet.",
+  "tekst": [
+    "Elektrikere, tømrere, VVS'ere og murere arbejder med fysiske ting på steder, der aldrig er helt ens. Det er meget svært for robotter.",
+    "AI kan hjælpe med tilbud, planlægning og papirarbejde, så der bliver mere tid til selve håndværket.",
+    "Samtidig mangler mange brancher faglærte. Håndværk er derfor et af de mest sikre valg i en tid med AI."
+  ],
+  "kanAI": [
+    "Skrive tilbud og fakturaer.",
+    "Planlægge opgaver og bestille materialer.",
+    "Finde regler og vejledninger hurtigt."
+  ],
+  "kanIkkeAI": [
+    "Arbejde med hænderne i virkelige bygninger.",
+    "Løse uventede problemer på stedet.",
+    "Rådgive kunden om den bedste løsning."
+  ],
+  "goer": [
+    "Brug AI til tilbud og papirarbejde.",
+    "Hold dig opdateret på nye teknologier som varmepumper og smarte installationer.",
+    "Overvej at tage lærlinge – der mangler faglærte."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte håndværkere?",
+      "a": "Nej. Håndværk kræver fysisk arbejde og vurderinger på stedet, som AI og robotter er langt fra at kunne klare."
+    },
+    {
+      "q": "Er håndværk et sikkert valg i fremtiden?",
+      "a": "Ja, det regnes for et af de mest sikre. Der er stor efterspørgsel efter faglærte."
+    },
+    {
+      "q": "Hvad kan håndværkere bruge AI til?",
+      "a": "Til tilbud, fakturaer, planlægning og til hurtigt at finde regler og vejledninger."
+    }
+  ],
+  "stillinger": {
+    "kode": "F",
+    "navn": "Byggeri og anlæg",
+    "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen. Elektrikere og VVS'ere er kun delvist med."
+  },
+  "opdateret": "2026-11-22"
+}

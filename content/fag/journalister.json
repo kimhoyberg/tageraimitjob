@@ -1,0 +1,47 @@
+{
+  "slug": "journalister",
+  "fag": "journalister",
+  "title": "Vil AI erstatte journalister? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej, men AI overtager rutineopgaver og presser mediernes økonomi. Se hvad AI betyder for journalister i Danmark.",
+  "kortSvar": "Nej, men AI ændrer arbejdet, og nogle opgaver forsvinder.",
+  "tekst": [
+    "AI kan skrive korte nyheder, resumeer og overskrifter. Nogle medier bruger det allerede til fx sportsresultater og vejrudsigter.",
+    "Men god journalistik kræver, at nogen opsøger kilder, stiller kritiske spørgsmål og vurderer, hvad der er sandt. Det kan AI ikke.",
+    "Den største risiko er indirekte: Når folk får svar fra AI i stedet for at klikke på artikler, falder mediernes indtægter."
+  ],
+  "kanAI": [
+    "Skrive korte nyheder ud fra tal og pressemeddelelser.",
+    "Lave resumeer, overskrifter og forslag til vinkler.",
+    "Transskribere interviews."
+  ],
+  "kanIkkeAI": [
+    "Opsøge kilder og få folk til at fortælle.",
+    "Afsløre noget, nogen helst vil skjule.",
+    "Vurdere, hvad der er sandt, og stå på mål for det."
+  ],
+  "goer": [
+    "Brug AI til de tunge rutineopgaver, så der er mere tid til research.",
+    "Styrk det, AI ikke kan: kilder, vurdering og originale historier.",
+    "Lær at afsløre AI-genererede falske billeder og tekster."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte journalister?",
+      "a": "Nej, men AI overtager rutineopgaver, og mediernes økonomi er under pres. Original og kritisk journalistik kræver stadig mennesker."
+    },
+    {
+      "q": "Bruger danske medier AI?",
+      "a": "Ja, fx til transskribering, resumeer og forslag til overskrifter. De fleste har regler for, hvordan AI må bruges."
+    },
+    {
+      "q": "Hvordan kan journalister fremtidssikre sig?",
+      "a": "Ved at fokusere på kilder, research og egne historier – og ved at kunne bruge AI-værktøjerne."
+    }
+  ],
+  "akasse": {
+    "kode": "41",
+    "navn": "a-kassen for Journalistik, Kommunikation og Sprog",
+    "forbehold": "A-kassen dækker både journalister, kommunikatører og sprogfolk, så tallet er kun et groft billede."
+  },
+  "opdateret": "2026-11-22"
+}

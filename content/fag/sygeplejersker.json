@@ -1,0 +1,47 @@
+{
+  "slug": "sygeplejersker",
+  "fag": "sygeplejersker",
+  "title": "Vil AI erstatte sygeplejersker? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej. AI kan lette dokumentationen, men omsorg og behandling kræver sygeplejersker. Se hvad AI betyder for faget i Danmark.",
+  "kortSvar": "Nej. AI kan hjælpe med papirarbejdet, men pleje og behandling kræver mennesker.",
+  "tekst": [
+    "Sygeplejersker bruger meget tid på at dokumentere. Her kan AI hjælpe, fx ved at skrive notater ud fra tale.",
+    "Selve arbejdet med patienterne er noget andet. Det kræver hænder, nærvær og hurtige vurderinger, som AI ikke kan klare.",
+    "Der mangler sygeplejersker i Danmark. AI bliver derfor mest et værktøj, der kan frigøre tid – ikke en erstatning."
+  ],
+  "kanAI": [
+    "Skrive notater og journaler ud fra tale.",
+    "Hjælpe med at planlægge vagter.",
+    "Holde øje med målinger og give besked ved afvigelser."
+  ],
+  "kanIkkeAI": [
+    "Pleje og omsorg for patienter.",
+    "Vurdere en patient, der pludselig får det dårligt.",
+    "Tale med pårørende i svære situationer."
+  ],
+  "goer": [
+    "Vær nysgerrig på de nye værktøjer til dokumentation.",
+    "Vær med, når din arbejdsplads tester AI – din erfaring er vigtig.",
+    "Hold fast i, at AI skal give mere tid til patienterne."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte sygeplejersker?",
+      "a": "Nej. AI kan hjælpe med dokumentation og planlægning, men pleje, behandling og vurdering af patienter kræver sygeplejersker."
+    },
+    {
+      "q": "Hvordan bruges AI i sundhedsvæsenet?",
+      "a": "Fx til at skrive notater ud fra tale, til planlægning og til at hjælpe læger med at læse billeder og prøver."
+    },
+    {
+      "q": "Er det sikkert at bruge AI med patientdata?",
+      "a": "Kun i godkendte systemer. Følg altid arbejdspladsens regler for persondata."
+    }
+  ],
+  "akasse": {
+    "kode": "06",
+    "navn": "Din Sundhedsfaglige A-kasse (DSA)",
+    "forbehold": "DSA dækker sygeplejersker og andre sundhedsfaglige grupper og giver et rimeligt billede af faget."
+  },
+  "opdateret": "2026-11-22"
+}

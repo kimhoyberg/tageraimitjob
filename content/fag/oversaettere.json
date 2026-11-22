@@ -1,0 +1,42 @@
+{
+  "slug": "oversaettere",
+  "fag": "oversættere",
+  "title": "Vil AI erstatte oversættere? Kort svar og forklaring",
+  "description": "Kort svar: Delvist. AI oversætter enkle tekster godt, men juridiske, medicinske og kreative tekster kræver mennesker. Se hvad AI betyder for oversættere.",
+  "kortSvar": "Delvist. Maskinoversættelse tager mange enkle opgaver, men vigtige tekster kræver stadig mennesker.",
+  "tekst": [
+    "Oversættelse er et af de fag, AI har påvirket mest. Enkle tekster kan i dag oversættes hurtigt og godt nok til mange formål.",
+    "Når fejl kan få alvorlige følger, fx i kontrakter, medicin eller retssager, er der stadig brug for en menneskelig oversætter.",
+    "Mange oversættere arbejder nu med at rette og kvalitetssikre maskinoversættelser."
+  ],
+  "kanAI": [
+    "Oversætte almindelige tekster hurtigt.",
+    "Lave første udkast til længere oversættelser.",
+    "Oversætte tale i realtid i enkle situationer."
+  ],
+  "kanIkkeAI": [
+    "Oversætte juridiske og medicinske tekster, hvor fejl er alvorlige.",
+    "Ramme tone, humor og kultur i kreative tekster.",
+    "Tage ansvar for, at oversættelsen er korrekt."
+  ],
+  "goer": [
+    "Bliv ekspert inden for et fagområde, fx jura eller medicin.",
+    "Lær at rette og kvalitetssikre maskinoversættelser effektivt.",
+    "Fokuser på kreative og kulturelle opgaver."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte oversættere?",
+      "a": "Delvist. Enkle oversættelser klares af AI, men vigtige, faglige og kreative tekster kræver stadig mennesker."
+    },
+    {
+      "q": "Hvor god er maskinoversættelse?",
+      "a": "God til almindelige tekster, men den kan lave alvorlige fejl i fagsprog og miste tonen i kreative tekster."
+    },
+    {
+      "q": "Hvad laver oversættere i fremtiden?",
+      "a": "Mere kvalitetssikring, fagoversættelse og kreativ tilpasning af tekster."
+    }
+  ],
+  "opdateret": "2026-11-22"
+}

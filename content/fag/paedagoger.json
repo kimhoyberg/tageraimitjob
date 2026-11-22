@@ -1,0 +1,47 @@
+{
+  "slug": "paedagoger",
+  "fag": "pædagoger",
+  "title": "Vil AI erstatte pædagoger? Kort svar og tal for Danmark",
+  "description": "Kort svar: Nej. Pædagogers arbejde handler om relationer og nærvær. Se hvad AI betyder for pædagoger i Danmark.",
+  "kortSvar": "Nej. Arbejdet med børn kræver nærvær, som AI ikke kan give.",
+  "tekst": [
+    "Pædagoger arbejder med børn og unge, og det er et af de job, AI er længst fra at kunne overtage.",
+    "AI kan dog hjælpe med det administrative: planlægning, beskeder til forældre og dokumentation.",
+    "Børn bruger også selv AI i stigende grad. Det giver pædagoger en ny opgave i at lære dem at bruge det fornuftigt."
+  ],
+  "kanAI": [
+    "Skrive beskeder og nyhedsbreve til forældre.",
+    "Hjælpe med planlægning af aktiviteter.",
+    "Komme med idéer til lege og forløb."
+  ],
+  "kanIkkeAI": [
+    "Skabe tryghed og relationer til børnene.",
+    "Se, når et barn har brug for hjælp.",
+    "Håndtere konflikter og følelser i en børnegruppe."
+  ],
+  "goer": [
+    "Brug AI til administration, så der bliver mere tid til børnene.",
+    "Tal med børn og unge om, hvordan de bruger AI.",
+    "Del erfaringer med kolleger om, hvad der virker."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte pædagoger?",
+      "a": "Nej. Arbejdet med børn kræver nærvær, omsorg og relationer, som AI ikke kan give."
+    },
+    {
+      "q": "Hvad kan pædagoger bruge AI til?",
+      "a": "Til administration, fx beskeder til forældre, planlægning og idéer til aktiviteter."
+    },
+    {
+      "q": "Skal pædagoger lære børn om AI?",
+      "a": "Det bliver en stadig vigtigere opgave, især for de lidt større børn, der selv bruger AI."
+    }
+  ],
+  "akasse": {
+    "kode": "05",
+    "navn": "BUPL's a-kasse",
+    "forbehold": "BUPL-A dækker primært pædagoger og giver et godt billede af faget."
+  },
+  "opdateret": "2026-11-22"
+}

@@ -10,10 +10,38 @@
     "Revisorer, der lærer at bruge værktøjerne, kan nå mere. Det er især de rene rutinejob, der er under pres."
   ],
   "faq": [
-    { "q": "Vil AI erstatte revisorer?", "a": "Nej, ikke helt. AI overtager rutineopgaver som bogføring og afstemning, men rådgivning, vurdering og ansvar for regnskabet kræver stadig mennesker." },
-    { "q": "Hvilke opgaver overtager AI fra revisorer?", "a": "Især indtastning, bogføring, afstemning og gennemgang af mange bilag for fejl." },
-    { "q": "Hvad kan revisorer gøre for at være klar?", "a": "Lære at bruge AI-værktøjer i det daglige og bruge den sparede tid på rådgivning og kontakt med kunderne." }
+    {
+      "q": "Vil AI erstatte revisorer?",
+      "a": "Nej, ikke helt. AI overtager rutineopgaver som bogføring og afstemning, men rådgivning, vurdering og ansvar for regnskabet kræver stadig mennesker."
+    },
+    {
+      "q": "Hvilke opgaver overtager AI fra revisorer?",
+      "a": "Især indtastning, bogføring, afstemning og gennemgang af mange bilag for fejl."
+    },
+    {
+      "q": "Hvad kan revisorer gøre for at være klar?",
+      "a": "Lære at bruge AI-værktøjer i det daglige og bruge den sparede tid på rådgivning og kontakt med kunderne."
+    }
   ],
-  "akasse": { "kode": "39", "navn": "Økonomernes a-kasse (CA)", "forbehold": "Revisorer er medlem af mange forskellige a-kasser. CA dækker mange økonomer og er derfor kun et groft billede." },
-  "opdateret": "2026-11-21"
+  "akasse": {
+    "kode": "39",
+    "navn": "Økonomernes a-kasse (CA)",
+    "forbehold": "Revisorer er medlem af mange forskellige a-kasser. CA dækker mange økonomer og er derfor kun et groft billede."
+  },
+  "opdateret": "2026-11-22",
+  "kanAI": [
+    "Læse og sortere bilag og fakturaer.",
+    "Bogføre og afstemme konti automatisk.",
+    "Gennemgå store mængder tal og finde afvigelser."
+  ],
+  "kanIkkeAI": [
+    "Vurdere, om et regnskab giver et retvisende billede.",
+    "Stå inde for regnskabet med sin underskrift og sit ansvar.",
+    "Rådgive kunder om skat, økonomi og svære valg."
+  ],
+  "goer": [
+    "Brug AI-værktøjerne i dit daglige arbejde, så du sparer tid på rutinerne.",
+    "Brug den sparede tid på rådgivning og kontakt med kunderne.",
+    "Hold dig opdateret på nye regler for brug af AI i revision."
+  ]
 }

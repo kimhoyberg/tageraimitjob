@@ -10,10 +10,38 @@
     "Det er især opgaverne for yngre jurister og advokatsekretærer, der ændrer sig mest."
   ],
   "faq": [
-    { "q": "Vil AI erstatte advokater?", "a": "Nej. AI hjælper med at læse og skrive, men rådgivning, forhandling og ansvar kræver stadig en advokat." },
-    { "q": "Hvilke juridiske opgaver kan AI løse?", "a": "Gennemgang af kontrakter, søgning i love og domme og første udkast til dokumenter." },
-    { "q": "Kan man stole på juridiske svar fra AI?", "a": "Ikke uden kontrol. AI kan tage fejl og finde på kilder, så en jurist skal altid tjekke svaret." }
+    {
+      "q": "Vil AI erstatte advokater?",
+      "a": "Nej. AI hjælper med at læse og skrive, men rådgivning, forhandling og ansvar kræver stadig en advokat."
+    },
+    {
+      "q": "Hvilke juridiske opgaver kan AI løse?",
+      "a": "Gennemgang af kontrakter, søgning i love og domme og første udkast til dokumenter."
+    },
+    {
+      "q": "Kan man stole på juridiske svar fra AI?",
+      "a": "Ikke uden kontrol. AI kan tage fejl og finde på kilder, så en jurist skal altid tjekke svaret."
+    }
   ],
-  "akasse": { "kode": "48", "navn": "Akademikernes a-kasse", "forbehold": "Advokater og jurister er typisk i Akademikernes a-kasse, men den dækker også mange andre faggrupper." },
-  "opdateret": "2026-11-21"
+  "akasse": {
+    "kode": "48",
+    "navn": "Akademikernes a-kasse",
+    "forbehold": "Advokater og jurister er typisk i Akademikernes a-kasse, men den dækker også mange andre faggrupper."
+  },
+  "opdateret": "2026-11-22",
+  "kanAI": [
+    "Gennemgå kontrakter og finde vigtige punkter.",
+    "Søge i love, domme og praksis.",
+    "Skrive første udkast til breve og dokumenter."
+  ],
+  "kanIkkeAI": [
+    "Rådgive en klient i en svær situation.",
+    "Forhandle og møde i retten.",
+    "Tage det juridiske ansvar for et svar."
+  ],
+  "goer": [
+    "Brug AI til research og udkast, men tjek altid kilderne.",
+    "Fokuser på rådgivning og relationen til klienten.",
+    "Hold dig opdateret på regler for brug af AI i advokatbranchen."
+  ]
 }
