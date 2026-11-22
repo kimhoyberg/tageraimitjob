@@ -67,6 +67,44 @@ export const laerAI = {
 `,
 };
 
+// "Om siden". Udfyld afsender, så vises afsnittet "Hvem står bag?".
+export const om = {
+  slug: 'om',
+  title: 'Om Tager AI mit job – hvem står bag, og hvordan arbejder vi?',
+  description: 'Hvorfor Tager AI mit job findes, hvem der står bag, hvor tallene kommer fra, og hvad siden ikke er.',
+  h1: 'Om siden',
+  opdateret: '2026-11-22',
+  afsender: {
+    navn: '',      // fx 'Anne Jensen'
+    tekst: '',     // et par linjer om dig selv og hvorfor du laver siden
+    kontakt: '',   // fx 'kontakt@tageraimitjob.dk'
+  },
+  body: `
+<p class="lede">Mange kan mærke, at AI ændrer arbejdslivet, men det er svært at få overblikket. Tager AI mit job giver et roligt og ærligt billede af, hvordan det står til i Danmark.</p>
+
+<h2>Hvad siden gør</h2>
+<ul>
+<li><strong>AI-barometeret</strong> sammenligner ledighed og ledige stillinger i fag, hvor AI kan klare mange af opgaverne, med fag, hvor AI kun kan klare få. Det beregnes automatisk ud fra tal fra Danmarks Statistik.</li>
+<li><strong>Nyhederne</strong> samler danske artikler om AI og arbejde, så du kan følge med ét sted.</li>
+<li><strong>Fagsiderne</strong> giver et kort svar på, hvad AI betyder for netop dit fag.</li>
+</ul>
+
+<h2>Sådan arbejder vi</h2>
+<ul>
+<li>Ingen sætter barometerets værdi med hånden. Den beregnes efter faste regler, som du kan læse på <a href="/sadan-beregnes-barometeret/">Sådan beregnes barometeret</a>.</li>
+<li>Vi bruger kun åbne tal, som alle kan tjekke.</li>
+<li>Vi viser kun overskrift og link til nyhederne. Hele artiklen læser du hos mediet.</li>
+<li>Vi forsøger at undgå både skræmmekampagner og hype.</li>
+</ul>
+
+<h2>Hvad siden ikke er</h2>
+<p>Siden er ikke personlig rådgivning. Er du bekymret for dit job, så tal med din a-kasse, fagforening eller leder.</p>
+
+<h2>Privatliv</h2>
+<p>Siden bruger ingen cookies og sporer ikke de besøgende. Der er ingen reklamer.</p>
+`,
+};
+
 // Forklaringer under barometeret ("Hvad betyder det?") pr. niveau.
 export const betydning = {
   Rolig: 'Det går lige så godt eller bedre i de fag, hvor AI kan klare mange af opgaverne, som i andre fag. Der er ingen tegn på, at AI koster mange job lige nu.',

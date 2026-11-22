@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, rmSync, mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, tal, pct } from './lib/util.mjs';
-import { jobIkkeAI, laerAI, betydning } from '../content/sider.mjs';
+import { jobIkkeAI, laerAI, om, betydning } from '../content/sider.mjs';
 
 const site = readJson('config/site.json');
 const cfg = readJson('config/barometer.json');
@@ -25,6 +25,7 @@ const URL = {
   jobIkkeAI: `/${jobIkkeAI.slug}/`,
   laerAI: `/${laerAI.slug}/`,
   nyheder: '/nyheder/',
+  om: `/${om.slug}/`,
 };
 
 const NAV = [
@@ -86,7 +87,7 @@ ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time da
 </div></main>
 <footer><div class="wrap">
 <p>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0). Nyheder linker til de oprindelige medier.</p>
-<p>Ingen cookies og ingen sporing. <a href="${URL.metode}">Sådan beregnes barometeret</a>.</p>
+<p>Ingen cookies og ingen sporing. <a href="${URL.metode}">Sådan beregnes barometeret</a> · <a href="${URL.om}">Om siden</a></p>
 </div></footer>
 </body>
 </html>
@@ -321,6 +322,20 @@ side({
 });
 
 // Faste sider
+// Om siden
+{
+  const a = om.afsender;
+  const bag = a.navn || a.tekst
+    ? `<h2>Hvem står bag?</h2>${a.navn ? `<p><strong>${esc(a.navn)}</strong></p>` : ''}${a.tekst ? `<p>${esc(a.tekst)}</p>` : ''}` : '';
+  const kontakt = a.kontakt
+    ? `<h2>Kontakt</h2><p>Har du rettelser, idéer eller spørgsmål? Skriv til <a href="mailto:${esc(a.kontakt)}">${esc(a.kontakt)}</a>.</p>` : '';
+  side({
+    url: URL.om, title: om.title, description: om.description, opdateret: om.opdateret,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: om.h1, url: site.url + URL.om, inLanguage: 'da' }],
+    body: `<div class="prose"><h1>${esc(om.h1)}</h1>${om.body}${bag}${kontakt}<p style="margin-top:32px"><a href="/">← Se AI-barometeret</a></p></div>`,
+  });
+}
+
 for (const s of [jobIkkeAI, laerAI]) {
   side({ url: `/${s.slug}/`, title: s.title, description: s.description, opdateret: s.opdateret, body: `<div class="prose"><h1>${esc(s.h1)}</h1>${s.body}<p style="margin-top:32px"><a href="/">← Se AI-barometeret</a></p></div>` });
 }
