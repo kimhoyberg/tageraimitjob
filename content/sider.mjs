@@ -67,20 +67,20 @@ export const laerAI = {
 `,
 };
 
-// "Om siden". Udfyld afsender, så vises afsnittet "Hvem står bag?".
+// "Om". Afsnittene "Hvem står bag?" og "Kontakt" bygges ud fra afsender. HTML er tilladt i tekst.
 export const om = {
   slug: 'om',
   title: 'Om Tager AI mit job – hvem står bag, og hvordan arbejder vi?',
   description: 'Hvorfor Tager AI mit job findes, hvem der står bag, hvor tallene kommer fra, og hvad siden ikke er.',
-  h1: 'Om siden',
+  h1: 'Om Tager AI mit job',
   opdateret: '2026-11-22',
+  lede: 'Mange kan mærke, at AI ændrer arbejdslivet, men det er svært at få overblikket. Tager AI mit job giver et roligt og ærligt billede af, hvordan det står til i Danmark.',
   afsender: {
-    navn: '',      // fx 'Anne Jensen'
-    tekst: '',     // et par linjer om dig selv og hvorfor du laver siden
-    kontakt: '',   // fx 'kontakt@tageraimitjob.dk'
+    navn: 'Kim',
+    tekst: 'Jeg hedder Kim og laver projekter inden for AI, automatisering og webudvikling. I dag bygger jeg mest med hjælp fra AI – såkaldt vibe coding – og tidligere arbejdede jeg i Framer. Tager AI mit job er et af projekterne. Resten samler jeg på <a href="https://offmode.co">OffMode</a>.',
+    kontakt: 'kim@offmode.co',
   },
   body: `
-<p class="lede">Mange kan mærke, at AI ændrer arbejdslivet, men det er svært at få overblikket. Tager AI mit job giver et roligt og ærligt billede af, hvordan det står til i Danmark.</p>
 
 <h2>Hvad siden gør</h2>
 <ul>

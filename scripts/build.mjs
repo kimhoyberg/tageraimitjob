@@ -34,7 +34,7 @@ const NAV = [
   ['Dit fag', URL.fagOversigt],
   ['Sikre job', URL.jobIkkeAI],
   ['Lær AI', URL.laerAI],
-  ['Metode', URL.metode],
+  ['Om', URL.om],
 ];
 
 const dataDato = baro ? baro.beregnet : new Date().toISOString();
@@ -87,7 +87,8 @@ ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time da
 </div></main>
 <footer><div class="wrap">
 <p>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0). Nyheder linker til de oprindelige medier.</p>
-<p>Ingen cookies og ingen sporing. <a href="${URL.metode}">Sådan beregnes barometeret</a> · <a href="${URL.om}">Om siden</a></p>
+<p>Ingen cookies og ingen sporing. <a href="${URL.metode}">Sådan beregnes barometeret</a></p>
+<p>Et projekt fra <a href="https://offmode.co">OffMode</a>.</p>
 </div></footer>
 </body>
 </html>
@@ -326,13 +327,13 @@ side({
 {
   const a = om.afsender;
   const bag = a.navn || a.tekst
-    ? `<h2>Hvem står bag?</h2>${a.navn ? `<p><strong>${esc(a.navn)}</strong></p>` : ''}${a.tekst ? `<p>${esc(a.tekst)}</p>` : ''}` : '';
+    ? `<h2>Hvem står bag?</h2>${a.tekst ? `<p>${a.tekst}</p>` : ''}` : '';
   const kontakt = a.kontakt
     ? `<h2>Kontakt</h2><p>Har du rettelser, idéer eller spørgsmål? Skriv til <a href="mailto:${esc(a.kontakt)}">${esc(a.kontakt)}</a>.</p>` : '';
   side({
     url: URL.om, title: om.title, description: om.description, opdateret: om.opdateret,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: om.h1, url: site.url + URL.om, inLanguage: 'da' }],
-    body: `<div class="prose"><h1>${esc(om.h1)}</h1>${om.body}${bag}${kontakt}<p style="margin-top:32px"><a href="/">← Se AI-barometeret</a></p></div>`,
+    body: `<div class="prose"><h1>${esc(om.h1)}</h1><p class="lede">${om.lede}</p>${bag}${om.body}${kontakt}<p style="margin-top:32px"><a href="/">← Se AI-barometeret</a></p></div>`,
   });
 }
 
