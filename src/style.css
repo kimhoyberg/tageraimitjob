@@ -38,7 +38,7 @@ nav.main a[aria-current]{color:var(--text)}
 .js nav.main a{padding:12px 10px;font-size:1.6rem;font-weight:600;line-height:1.3;letter-spacing:-.01em}
 }
 main{flex:1;padding:80px 0 96px}
-h1{font-size:2.1rem;line-height:1.2;margin:0 0 16px;letter-spacing:-.015em}
+h1{font-size:2.9rem;line-height:1.1;margin:0 0 20px;letter-spacing:-.025em}
 h2{font-size:1.4rem;line-height:1.3;margin:80px 0 20px}
 h3{font-size:1.1rem;margin:36px 0 8px}
 p{margin:0 0 18px}
@@ -96,4 +96,4 @@ footer{padding:0 0 40px;font-size:.88rem;color:var(--muted)}
 footer .wrap::before{content:"";display:block;border-top:1px solid #d9d7d0;margin-bottom:32px}
 footer p{margin:0 0 6px}
 ol.steps li{margin-bottom:14px}
-@media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:1.8rem}h2{margin-top:64px}.card{padding:22px}.baro{padding:26px 20px}.baro-num{font-size:3.4rem}}
+@media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:2.3rem}h2{margin-top:64px}.card{padding:22px}.baro{padding:26px 20px}.baro-num{font-size:3.4rem}}
