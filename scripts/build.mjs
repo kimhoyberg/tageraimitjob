@@ -40,7 +40,7 @@ const NAV = [
 const dataDato = baro ? baro.beregnet : new Date().toISOString();
 const fejlKilder = Object.entries(status.kilder).filter(([, s]) => !s.ok);
 
-function side({ url, title, description, body, jsonld = [], opdateret }) {
+function side({ url, title, description, body, jsonld = [], opdateret, bred = false }) {
   const canonical = site.url + url;
   const nav = NAV.map(([t, h]) => `<li><a href="${h}"${h === url ? ' aria-current="page"' : h !== '/' && url.startsWith(h) ? ' aria-current="true"' : ''}>${t}</a></li>`).join('');
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('');
@@ -82,7 +82,7 @@ ${ld}${gc}
 <nav class="main" id="hovedmenu" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
 </div></div></header>
 <script>(function(){var k=document.querySelector('.menu-knap'),b=k.parentNode;function s(a){b.classList.toggle('open',a);document.documentElement.classList.toggle('menu-aaben',a);k.setAttribute('aria-expanded',a)}k.addEventListener('click',function(){s(!b.classList.contains('open'))});document.addEventListener('click',function(e){if(!b.contains(e.target))s(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('open')){s(false);k.focus()}})})()</script>
-<main><div class="wrap">
+<main><div class="wrap${bred ? ' wrap-bred' : ''}">
 ${body}
 ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time datetime="${opdateret}">${datoTekst(opdateret)}</time></p>` : ''}
 </div></main>
@@ -116,23 +116,29 @@ function skala(vaerdi) {
 <div class="scale-names" aria-hidden="true">${navne}</div>`;
 }
 
+// Kurve: linjerne tegnes i SVG og strækkes til bredden; akseteksterne er almindelig HTML,
+// så de har samme størrelse på mobil og på den brede forside.
 function kurve(historik) {
   if (!historik || historik.length < 2) return '';
-  const W = 420, H = 130, pl = 26, pr = 8, pt = 10, pb = 24;
-  const x = (i) => pl + (i / (historik.length - 1)) * (W - pl - pr);
-  const y = (v) => pt + (1 - v / 100) * (H - pt - pb);
+  const W = 600, H = 120;
+  const x = (i) => (i / (historik.length - 1)) * W;
+  const y = (v) => (1 - v / 100) * H;
   const pts = historik.map((h, i) => `${x(i).toFixed(1)},${y(h.vaerdi).toFixed(1)}`).join(' ');
   const last = historik.at(-1);
-  const grid = [0, 50, 100].map((v) => `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v === 50 ? 'stroke-dasharray="4 4"' : ''}/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
-  return `<figure class="chart" style="margin:22px 0 0">
-<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="kurve-titel">
-<title id="kurve-titel">Barometerets udvikling fra ${periodeTekst(historik[0].periode)} til ${periodeTekst(last.periode)}</title>
+  const grid = [0, 50, 100].map((v) => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" vector-effect="non-scaling-stroke" ${v === 50 ? 'stroke-dasharray="4 4"' : ''}/>`).join('');
+  return `<figure class="chart">
+<div class="chart-plot">
+<div class="chart-y" aria-hidden="true"><span style="top:0">100</span><span style="top:50%">50</span><span style="top:100%">0</span></div>
+<div class="chart-area">
+<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-labelledby="kurve-titel">
+<title id="kurve-titel">Barometerets udvikling fra ${periodeTekst(historik[0].periode)} til ${periodeTekst(last.periode)}. Seneste værdi: ${last.vaerdi}.</title>
 ${grid}
-<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="${x(historik.length - 1)}" cy="${y(last.vaerdi)}" r="4.5" fill="var(--accent)"/>
-<text x="${pl}" y="${H - 4}">${kortPeriode(historik[0].periode)}</text>
-<text x="${W - pr}" y="${H - 4}" text-anchor="end">${kortPeriode(last.periode)}</text>
+<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
 </svg>
+<span class="chart-dot" style="top:${(100 - last.vaerdi).toFixed(1)}%"></span>
+</div>
+</div>
+<div class="chart-x" aria-hidden="true"><span>${kortPeriode(historik[0].periode)}</span><span>${kortPeriode(last.periode)}</span></div>
 <figcaption class="muted small">Barometeret måned for måned. 50 betyder ingen forskel mellem fagene.</figcaption>
 </figure>`;
 }
@@ -300,13 +306,16 @@ side({
   title: 'Tager AI dit job? Se barometeret for Danmark',
   description: 'AI-barometeret viser, om AI koster job i Danmark. Opdateres automatisk med tal fra Danmarks Statistik. Enkelt, roligt og ærligt.',
   opdateret: null,
+  bred: true,
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd()].filter(Boolean),
   body: `<h1>Tager AI dit job?</h1>
 <p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
 ${barometerKort()}
 ${noegletal()}
+<div class="smal">
 ${nyheder()}
-${linkListe()}`,
+${linkListe()}
+</div>`,
 });
 
 // Fagsider

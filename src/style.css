@@ -6,6 +6,10 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var
 a{color:var(--accent);text-underline-offset:3px}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 .prose{max-width:620px}
+/* Forsiden: bredere top (barometer og målinger) på desktop; nyheder og links bevarer den normale bredde. */
+.wrap-bred{max-width:940px}
+.smal{max-width:680px;margin:0 auto}
+.wrap-bred .lede,.wrap-bred .baro p{max-width:680px}
 
 header.top{padding-top:16px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;background:var(--card);border-radius:24px;padding:10px 10px 10px 22px;box-shadow:0 1px 2px rgba(31,36,40,.05),0 8px 24px rgba(31,36,40,.07)}
@@ -64,9 +68,15 @@ li{margin-bottom:6px}
 .baro p{margin-bottom:12px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.88rem;color:var(--muted);margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .chart{margin:32px 0 0}
-.chart svg{display:block;width:100%;height:auto}
-.chart text{fill:var(--muted);font-size:12px;font-family:inherit}
-.chart figcaption{margin-top:6px}
+.chart-plot{display:grid;grid-template-columns:32px 1fr;padding:8px 0}
+.chart-y{position:relative;font-size:.78rem;color:var(--muted)}
+.chart-y span{position:absolute;right:10px;transform:translateY(-50%);line-height:1}
+.chart-area{position:relative;height:150px}
+.chart-area svg{display:block;width:100%;height:100%;overflow:visible}
+.chart-dot{position:absolute;right:0;width:10px;height:10px;margin:-5px -5px 0 0;border-radius:50%;background:var(--accent)}
+.chart-x{display:flex;justify-content:space-between;margin:6px 0 0 32px;font-size:.78rem;color:var(--muted)}
+.chart figcaption{margin-top:10px}
+.wrap-bred .chart-area{height:190px}
 .stats{display:grid;gap:16px;grid-template-columns:1fr}
 @media (min-width:640px){.stats{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,auto)}.stat{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}.stat .lbl:first-child{align-self:start}.stat .src{align-self:end}}
 @supports not (grid-template-rows:subgrid){@media (min-width:640px){.stat .lbl:first-child{min-height:3em}}}
