@@ -23,9 +23,9 @@ jobs:
     outputs:
       built: ${{ steps.build.outcome }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -37,8 +37,8 @@ jobs:
           git config user.name "barometer-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          # Gem kun, når der er nye data – ikke hvis blot tidsstemplerne i status og beregning er ændret.
-          if git diff --cached --quiet -- . ':!data/status.json' ':!data/barometer.json'; then
+          # Gem kun, når der er nye data – ikke hvis blot beregningstidspunktet er ændret.
+          if git diff --cached --quiet -- . ':!data/barometer.json'; then
             echo "Ingen nye data."
           else
             git commit -m "Data: automatisk opdatering $(date -u +%Y-%m-%dT%H:%MZ)"
@@ -56,7 +56,7 @@ jobs:
         with:
           path: dist
 
-      # Sidste trin: bliver rødt, hvis en kilde fejlede. Siden er allerede bygget med de seneste gyldige data.
+      # Sidste trin: bliver rødt, hvis en kilde har fejlet i over et døgn. Siden er allerede bygget.
       - name: Tjek datakilder
         run: node scripts/check-status.mjs
 

@@ -10,18 +10,31 @@ import { beregn } from './lib/barometer.mjs';
 const cfg = readJson('config/barometer.json');
 const nyhedCfg = readJson('config/nyheder.json');
 const fag = readdirSync(p('content/fag')).filter((f) => f.endsWith('.json')).map((f) => readJson(`content/fag/${f}`));
-const forrigeStatus = readJson('data/status.json', { kilder: {} });
-const status = { kilder: {} }; // kun kilder fra denne kørsel – gamle, fjernede kilder forsvinder
+const forrigeStatus = readJson('data/status.json', { kilder: {}, feeds: {} });
+// Kun kilder fra denne kørsel – gamle, fjernede kilder forsvinder.
+// Filen ændres kun, når en kilde skifter tilstand, så robotten ikke gemmer et commit hver time.
+const status = { kilder: {}, feeds: {} };
 const nu = new Date().toISOString();
+const idag = nu.slice(0, 10);
+
+// Tilstand for én kilde: hvornår den sidst virkede (dato), og hvornår den begyndte at fejle (tidspunkt).
+function tilstand(forrige = {}, fejl = null, info) {
+  if (!fejl) return { ok: true, senesteSucces: idag, foersteFejl: null, fejl: null, ...(info !== undefined && { info }) };
+  return {
+    ok: false,
+    senesteSucces: forrige.senesteSucces ?? null,
+    foersteFejl: forrige.ok === false && forrige.foersteFejl ? forrige.foersteFejl : nu,
+    fejl,
+  };
+}
 
 async function kilde(navn, fn) {
-  const s = (status.kilder[navn] = { senesteSucces: forrigeStatus.kilder[navn]?.senesteSucces ?? null });
   try {
     const info = await fn();
-    Object.assign(s, { ok: true, senesteSucces: nu, fejl: null, info });
+    status.kilder[navn] = tilstand(forrigeStatus.kilder?.[navn], null, info);
     console.log(`✓ ${navn}${info ? ': ' + info : ''}`);
   } catch (e) {
-    Object.assign(s, { ok: false, senesteFejl: nu, fejl: String(e.message || e) });
+    status.kilder[navn] = tilstand(forrigeStatus.kilder?.[navn], String(e.message || e));
     console.log(`✗ ${navn}: ${e.message || e}`);
   }
 }
@@ -94,9 +107,11 @@ await kilde('Nyheder (RSS)', async () => {
   const fejl = [];
   let nye = 0, okFeeds = 0;
   for (const k of nyhedCfg.kilder) {
+    const feedNavn = `${k.navn} (${k.url})`;
     try {
       const items = await hentFeed(k.url);
       okFeeds++;
+      status.feeds[feedNavn] = tilstand(forrigeStatus.feeds?.[feedNavn]);
       for (const it of items) {
         if (kendte.has(it.link) || kendte.has(noegle(it.title)) || !match(it)) continue;
         kendte.add(it.link); kendte.add(noegle(it.title));
@@ -104,7 +119,8 @@ await kilde('Nyheder (RSS)', async () => {
         nye++;
       }
     } catch (e) {
-      fejl.push(`${k.navn} (${k.url}): ${e.message}`);
+      fejl.push(feedNavn);
+      status.feeds[feedNavn] = tilstand(forrigeStatus.feeds?.[feedNavn], e.message);
     }
   }
   // Behold et års historik.
@@ -114,8 +130,8 @@ await kilde('Nyheder (RSS)', async () => {
     .sort((a, b) => Date.parse(b.date || b.firstSeen) - Date.parse(a.date || a.firstSeen));
   writeJson('data/news-archive.json', arkiv);
   if (!okFeeds) throw new Error('Ingen feeds kunne hentes: ' + fejl.join('; '));
-  if (fejl.length) throw new Error(`${nye} nye artikler, men nogle feeds fejlede: ${fejl.join('; ')}`);
-  return `${nye} nye artikler`;
+  // Enkelte feeds, der fejler, gør ikke hele kilden rød – de følges hver for sig i status.feeds.
+  return fejl.length ? `${okFeeds} af ${nyhedCfg.kilder.length} feeds svarede` : 'alle feeds svarede';
 });
 
 // 6) Beregn barometeret ud fra de gemte data (også hvis en kilde fejlede ovenfor).
@@ -128,7 +144,6 @@ await kilde('Beregning af barometeret', async () => {
     arkiv: readJson('data/news-archive.json'),
     cfg, fag,
   });
-  const gammel = readJson('data/barometer.json');
   writeJson('data/barometer.json', res);
   // Daglig log over den aktuelle værdi.
   const log = readJson('data/history.json', []);
@@ -136,8 +151,7 @@ await kilde('Beregning af barometeret', async () => {
   const post = { dato: dag, vaerdi: res.vaerdi, niveau: res.niveau, dataPeriode: res.periode };
   if (log.at(-1)?.dato === dag) log[log.length - 1] = post; else log.push(post);
   writeJson('data/history.json', log);
-  return `${res.vaerdi} (${res.niveau})${gammel ? `, før ${gammel.vaerdi}` : ''}`;
+  return `${res.vaerdi} (${res.niveau})`;
 });
 
-status.senesteKoersel = nu;
 writeJson('data/status.json', status);

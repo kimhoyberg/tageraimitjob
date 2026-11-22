@@ -11,7 +11,7 @@ header.top{padding-top:16px}
 .logo{font-weight:700;color:var(--text);text-decoration:none;font-size:1.02rem;padding:6px 0}
 nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;font-size:.93rem;white-space:nowrap}
 nav.main li{margin:0}
-nav.main a{display:block;padding:8px 12px;color:#7a828a;text-decoration:none;font-weight:500;border-radius:14px}
+nav.main a{display:block;padding:8px 12px;color:#687078;text-decoration:none;font-weight:500;border-radius:14px}
 nav.main a:hover{color:var(--text)}
 nav.main a[aria-current]{color:var(--text)}
 @media (min-width:640px){header.top{position:sticky;top:0;z-index:10;padding-top:18px}}
