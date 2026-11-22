@@ -72,12 +72,13 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 ${ld}${gc}
 </head>
-<body>
+<body${baro ? ` data-niveau="${NIVEAU_KLASSE[baro.niveau]}"` : ''}>
 <header class="top"><div class="wrap"><div class="bar">
-<a class="logo" href="/">${esc(site.navn)}</a>
+<a class="logo" href="/">${logoMaaler()}<span>${esc(site.navn)}</span></a>
 <button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Menu"><span></span></button>
 <nav class="main" id="hovedmenu" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
 </div></div></header>
@@ -103,15 +104,46 @@ ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time da
 
 // ---------- Byggeklodser ----------
 
+// ---------- Måleren (bruges i barometeret, logoet og favicon) ----------
+const ZONEFARVER = ['#8fc4b1', '#e5cd7f', '#e9a26a', '#d26a50'];
+const NIVEAU_KLASSE = { Rolig: 'rolig', Lunken: 'lunken', Varm: 'varm', Ophedet: 'ophedet' };
+
+// Punkt på en halvcirkel med centrum (cx, cy): v=0 er yderst til venstre, v=100 yderst til højre.
+function punkt(cx, cy, r, v) {
+  const a = Math.PI * (1 - v / 100);
+  return [cx + r * Math.cos(a), cy - r * Math.sin(a)].map((n) => n.toFixed(2)).join(' ');
+}
+const bue = (cx, cy, r, fra, til) => `M ${punkt(cx, cy, r, fra)} A ${r} ${r} 0 0 1 ${punkt(cx, cy, r, til)}`;
+
+// Halvcirkel i fire farvezoner med en viser. mellemrum = lille afstand mellem zonerne (i point på skalaen).
+function maalerSvg({ vaerdi, bredde, streg, mellemrum = 1.2, animer = false, titel = '' }) {
+  const cx = 100, cy = 100, r = 100 - streg / 2 - 2;
+  const zoner = cfg.skala.map((z, i) => {
+    const fra = i === 0 ? 0 : z.fra - 0.5 + mellemrum / 2;
+    const til = i === cfg.skala.length - 1 ? 100 : z.til + 0.5 - mellemrum / 2;
+    return `<path d="${bue(cx, cy, r, fra, til)}" stroke="${ZONEFARVER[i]}" stroke-width="${streg}" fill="none"/>`;
+  }).join('');
+  const vinkel = (vaerdi / 100) * 180 - 90;
+  const laengde = r - streg / 2 - 6;
+  return `<svg class="maaler" viewBox="0 0 200 ${cy + 12}" width="${bredde}" ${titel ? `role="img" aria-label="${esc(titel)}"` : 'aria-hidden="true"'}>
+${zoner}
+<g class="viser${animer ? ' animer' : ''}" style="--slut:${vinkel.toFixed(1)}deg;transform:rotate(${vinkel.toFixed(1)}deg)">
+<path d="M ${cx - 5} ${cy} L ${cx} ${cy - laengde} L ${cx + 5} ${cy} Z" fill="var(--mark)"/>
+</g>
+<circle cx="${cx}" cy="${cy}" r="9" fill="var(--mark)"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="#fff"/>
+</svg>`;
+}
+
+// Lille, fast måler til logoet (viser altid samme sted, så logoet er genkendeligt).
+const logoMaaler = () => maalerSvg({ vaerdi: 62, bredde: 32, streg: 30, mellemrum: 4 });
+
 function skala(vaerdi) {
-  const farver = ['var(--z1)', 'var(--z2)', 'var(--z3)', 'var(--z4)'];
-  const seg = cfg.skala.map((s, i) => `<span style="width:${s.til - s.fra + (i === cfg.skala.length - 1 ? 0 : 1)}%;background:${farver[i]}"></span>`).join('');
-  const navne = cfg.skala.map((s, i) => `<span style="width:${s.til - s.fra + (i === cfg.skala.length - 1 ? 0 : 1)}%">${s.navn}</span>`).join('');
-  return `<div class="scale-wrap" role="img" aria-label="Skala fra 0 til 100. Værdien ${vaerdi} er markeret.">
-<div class="scale">${seg}</div>
-<div class="scale-marker" style="left:${vaerdi}%"></div>
+  const forklaring = cfg.skala.map((z, i) => `<li><span class="prik" style="background:${ZONEFARVER[i]}"></span>${z.navn} <span class="muted">${z.fra}–${z.til}</span></li>`).join('');
+  return `<div class="baro-top">
+${maalerSvg({ vaerdi, bredde: 240, streg: 22, animer: true, titel: `Måler fra 0 til 100. Viseren står på ${vaerdi}.` })}
+<div class="baro-value"><span class="baro-num">${vaerdi}</span><span class="baro-max">af 100</span><span class="baro-level">${baro.niveau}</span></div>
 </div>
-<div class="scale-names" aria-hidden="true">${navne}</div>`;
+<ul class="zoner">${forklaring}</ul>`;
 }
 
 // Kurve: linjerne tegnes i SVG og strækkes til bredden; akseteksterne er almindelig HTML,
@@ -171,7 +203,6 @@ function barometerKort() {
   }
   return `<section class="card baro" aria-labelledby="baro-titel">
 <p class="baro-label" id="baro-titel">AI-barometeret</p>
-<div class="baro-value"><span class="baro-num">${baro.vaerdi}</span><span class="baro-max">af 100</span><span class="baro-level">${baro.niveau}</span></div>
 ${skala(baro.vaerdi)}
 <h2>Hvad betyder det?</h2>
 <p>${betydning[baro.niveau]}</p>
@@ -502,10 +533,12 @@ side({ url: '/404.html', title: 'Siden findes ikke – Tager AI mit job?', descr
 writeFileSync(`${DIST}/robots.txt`, `User-agent: *\n${site.indeksering ? 'Allow: /' : 'Disallow: /'}\n\nSitemap: ${site.url}/sitemap.xml\n`);
 writeFileSync(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((s) => `<url><loc>${s.loc}</loc><lastmod>${s.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 if (site.domæne) writeFileSync(`${DIST}/CNAME`, site.domæne + '\n');
-copyFileSync(p('src/favicon.svg'), `${DIST}/favicon.svg`);
+// Favicon: samme måler som logoet, på hvid baggrund.
+writeFileSync(`${DIST}/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><g transform="translate(2 6) scale(.14)">${logoMaaler().replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/var\(--mark\)/g, '#1f2428').replace(/ class="viser"/, '').replace(/style="[^"]*"/, (m) => `transform="rotate(${m.match(/rotate\(([-\d.]+)deg\)/)[1]} 100 100)"`)}</g></svg>`);
 copyFileSync(p('src/og-image.png'), `${DIST}/og-image.png`);
 mkdirSync(`${DIST}/fonts`, { recursive: true });
 copyFileSync(p('src/fonts/inter.woff2'), `${DIST}/fonts/inter.woff2`);
+copyFileSync(p('src/fonts/newsreader.woff2'), `${DIST}/fonts/newsreader.woff2`);
 mkdirSync(`${DIST}/data`, { recursive: true });
 if (existsSync(p('data/barometer.json'))) copyFileSync(p('data/barometer.json'), `${DIST}/data/barometer.json`);
 
