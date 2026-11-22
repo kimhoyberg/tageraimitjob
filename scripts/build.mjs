@@ -71,6 +71,7 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#e9e8e3">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 ${ld}${gc}
 </head>
@@ -499,6 +500,8 @@ writeFileSync(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<u
 if (site.domæne) writeFileSync(`${DIST}/CNAME`, site.domæne + '\n');
 copyFileSync(p('src/favicon.svg'), `${DIST}/favicon.svg`);
 copyFileSync(p('src/og-image.png'), `${DIST}/og-image.png`);
+mkdirSync(`${DIST}/fonts`, { recursive: true });
+copyFileSync(p('src/fonts/inter.woff2'), `${DIST}/fonts/inter.woff2`);
 mkdirSync(`${DIST}/data`, { recursive: true });
 if (existsSync(p('data/barometer.json'))) copyFileSync(p('data/barometer.json'), `${DIST}/data/barometer.json`);
 

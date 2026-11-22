@@ -15,7 +15,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 | `content/sider.mjs` | Tekster til "Job AI ikke kan overtage", "Lær at bruge AI" og "Hvad betyder det?" |
 | `data/` | Hentede data og beregnet barometer (skrives automatisk – ret ikke i hånden) |
 | `scripts/` | Hentning (`fetch-data.mjs`), byg (`build.mjs`) og tjek (`check-status.mjs`) |
-| `src/` | CSS, favicon og delingsbillede (`og-image.png`, laves ud fra `og-image.html` – åbn filen i en browser i 1200×630 og tag et skærmbillede) |
+| `src/` | CSS, skrifttypen Inter (`fonts/`, SIL Open Font License), favicon og delingsbillede (`og-image.png`, laves ud fra `og-image.html` – åbn filen i en browser i 1200×630 og tag et skærmbillede) |
 
 ## Sådan kører dataopdateringen
 
