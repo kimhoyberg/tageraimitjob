@@ -77,7 +77,7 @@ export const om = {
   lede: 'Mange kan mærke, at AI ændrer arbejdslivet, men det er svært at få overblikket. Tager AI mit job giver et roligt og ærligt billede af, hvordan det står til i Danmark.',
   afsender: {
     navn: 'Kim',
-    tekst: 'Jeg hedder Kim. Ved siden af mit fuldtidsjob laver jeg projekter inden for AI, automatisering og webudvikling. I dag bygger jeg mest med hjælp fra AI – såkaldt vibe coding – og tidligere arbejdede jeg i Framer. Tager AI mit job er et af projekterne.',
+    tekst: 'Jeg hedder Kim. Ved siden af mit fuldtidsjob laver jeg projekter inden for AI, automatisering og webudvikling. I dag bygger jeg mest med hjælp fra AI (vibe coding). Før ville jeg have lavet en hjemmeside som denne manuelt i et grafisk værktøj som Framer. Tager AI mit job er et af mine egne projekter.',
     kontakt: 'kim@offmode.co',
   },
   body: `
