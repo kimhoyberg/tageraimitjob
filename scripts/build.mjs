@@ -24,10 +24,12 @@ const URL = {
   fag: (f) => `/vil-ai-overtage/${f.slug}/`,
   jobIkkeAI: `/${jobIkkeAI.slug}/`,
   laerAI: `/${laerAI.slug}/`,
+  nyheder: '/nyheder/',
 };
 
 const NAV = [
-  ['AI-barometeret', URL.forside],
+  ['Barometer', URL.forside],
+  ['Nyheder', URL.nyheder],
   ['Dit fag', URL.fagOversigt],
   ['Sikre job', URL.jobIkkeAI],
   ['Lær AI', URL.laerAI],
@@ -193,13 +195,45 @@ function noegletal() {
   return `<h2>De seneste målinger</h2><div class="stats">${kort.join('')}</div>`;
 }
 
+// Ugens overblik: skrives i content/ugens-overblik.md. Tom tekst = vises ikke.
+function laesOverblik() {
+  const fil = p('content/ugens-overblik.md');
+  if (!existsSync(fil)) return null;
+  const raa = readFileSync(fil, 'utf8');
+  const m = /^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/.exec(raa);
+  const dato = m ? (/dato:\s*(\S+)/.exec(m[1])?.[1] ?? null) : null;
+  const tekst = (m ? m[2] : raa).trim();
+  if (!tekst) return null;
+  // Lille Markdown: afsnit, **fed** og [links](https://...).
+  const html = tekst.split(/\n\s*\n/).map((afsnit) => `<p>${esc(afsnit.replace(/\s*\n\s*/g, ' '))
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')}</p>`).join('\n');
+  return { dato, html };
+}
+const overblik = laesOverblik();
+
+function overblikKort() {
+  if (!overblik) return '';
+  const dato = overblik.dato && !Number.isNaN(Date.parse(overblik.dato))
+    ? `<p class="small muted" style="margin:0">Skrevet <time datetime="${overblik.dato}">${datoTekst(overblik.dato)}</time></p>` : '';
+  return `<section class="card overblik" aria-labelledby="overblik-titel"><p class="baro-label" id="overblik-titel">Ugens overblik</p>${overblik.html}${dato}</section>`;
+}
+
+const nyhedLi = (it) => `<li><a href="${esc(it.link)}" rel="noopener">${esc(it.title)}</a><span class="src">${esc(it.source)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`;
+
 function nyheder() {
   const items = arkiv.items.slice(0, 10);
-  if (!items.length) return `<h2>Nyheder om AI og job</h2><p class="muted">Der er ingen nyheder endnu.</p>`;
-  const li = items.map((it) => `<li><a href="${esc(it.link)}" rel="noopener">${esc(it.title)}</a><span class="src">${esc(it.source)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`).join('');
-  return `<h2>Nyheder om AI og job</h2><ul class="news">${li}</ul><p class="muted small">${items.length >= 10
+  const liste = items.length
+    ? `<ul class="news">${items.map(nyhedLi).join('')}</ul>`
+    : '<p class="muted">Der er ingen nyheder endnu.</p>';
+  const note = items.length >= 10
     ? 'De 10 nyeste artikler om AI og arbejde fra danske medier.'
-    : `Vi begyndte at samle nyheder ${datoTekst(arkiv.startet)} og har fundet ${items.length === 1 ? 'én artikel' : `${items.length} artikler`} indtil videre. Listen vokser, efterhånden som medierne skriver om emnet, og viser altid de 10 nyeste.`} Artiklerne udvælges automatisk efter nøgleord.</p>`;
+    : `Vi begyndte at samle nyheder ${datoTekst(arkiv.startet)} og har fundet ${items.length === 1 ? 'én artikel' : `${items.length} artikler`} indtil videre. Listen vokser, efterhånden som medierne skriver om emnet.`;
+  return `<h2>Nyheder om AI og job</h2>
+${overblikKort()}
+${liste}
+<p class="muted small">${note} Artiklerne udvælges automatisk efter nøgleord.</p>
+<p><a href="${URL.nyheder}">Se alle nyheder →</a></p>`;
 }
 
 function linkListe() {
@@ -283,6 +317,31 @@ side({
 // Faste sider
 for (const s of [jobIkkeAI, laerAI]) {
   side({ url: `/${s.slug}/`, title: s.title, description: s.description, opdateret: s.opdateret, body: `<div class="prose"><h1>${esc(s.h1)}</h1>${s.body}<p style="margin-top:32px"><a href="/">← Se AI-barometeret</a></p></div>` });
+}
+
+// Nyhedsside
+{
+  const items = arkiv.items.slice(0, 100);
+  const maaneder = new Map();
+  for (const it of items) {
+    const d = new Date(it.date || it.firstSeen);
+    const k = d.toLocaleDateString('da-DK', { month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
+    if (!maaneder.has(k)) maaneder.set(k, []);
+    maaneder.get(k).push(it);
+  }
+  const grupper = [...maaneder].map(([k, arr]) => `<h2>${k[0].toUpperCase() + k.slice(1)}</h2><ul class="news">${arr.map(nyhedLi).join('')}</ul>`).join('\n');
+  const nyhedStatus = status.kilder['Nyheder (RSS)'];
+  side({
+    url: URL.nyheder,
+    title: 'Nyheder om AI og job i Danmark',
+    description: 'De seneste danske nyheder om kunstig intelligens, arbejde og fyringer – samlet ét sted og opdateret hver time.',
+    opdateret: (nyhedStatus?.senesteSucces || dataDato).slice(0, 10),
+    body: `<h1>Nyheder om AI og job</h1>
+<p class="lede">Artikler fra danske medier om AI, arbejde og fyringer. Listen opdateres hver time.</p>
+${overblikKort()}
+${grupper || '<p class="muted">Der er ingen nyheder endnu.</p>'}
+<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi viser kun overskrift og link – læs hele artiklen hos mediet.</p>`,
+  });
 }
 
 // Metode

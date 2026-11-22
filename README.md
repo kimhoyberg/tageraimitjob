@@ -19,8 +19,8 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 
 ## Sådan kører dataopdateringen
 
-- Workflowet `.github/workflows/update.yml` kører **hver 6. time**, ved hvert push og manuelt via *Actions → Opdater data og publicér → Run workflow*.
-- Det henter fra Danmarks Statistik (AUF01, AUP01, LSK11) og RSS fra DR, Version2, Computerworld, Berlingske og Politiken.
+- Workflowet `.github/workflows/update.yml` kører **hver time**, ved hvert push og manuelt via *Actions → Opdater data og publicér → Run workflow*.
+- Det henter fra Danmarks Statistik (AUF01, AUP01, LSK11) og RSS fra DR, Version2, Computerworld, Berlingske, Politiken, Altinget (arbejdsmarked), Ingeniøren og Børsen.
 - Resultatet gemmes i `data/` og committes automatisk. Derefter bygges og publiceres siden.
 - Fejler en kilde, bruges de senest gemte data for den kilde. Siden går ikke i stykker.
 
@@ -30,6 +30,22 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 - GitHub sender som standard en mail, når et planlagt workflow fejler.
 - `data/status.json` viser for hver kilde, hvornår den sidst virkede, og den seneste fejl.
 - Undersiden "Sådan beregnes barometeret" viser også status for hver kilde.
+
+## Sådan skriver du ugens overblik
+
+Ret filen `content/ugens-overblik.md` – det kan gøres direkte på GitHub (blyantikonet):
+
+```
+---
+dato: 2026-11-23
+---
+
+Et par linjer om ugens vigtigste nyheder. **Fed tekst** og [links](https://eksempel.dk) virker.
+
+Tom linje giver nyt afsnit.
+```
+
+Teksten vises øverst på nyhedssiden og over nyhederne på forsiden. Er teksten tom, vises feltet ikke. Siden opdateres automatisk ved næste kørsel (højst en time), eller med det samme når du gemmer.
 
 ## Sådan tilføjer du et nyt fag
 
