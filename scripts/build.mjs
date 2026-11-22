@@ -259,9 +259,9 @@ function linkListe() {
   return `<h2>Læs mere</h2>
 <ul class="links">
 ${kort(URL.fagOversigt, 'fag', 'Vil AI overtage dit fag?', `Kort svar for ${fag.length} fag`)}
-${kort(URL.jobIkkeAI, 'haandvaerk', 'Job AI ikke kan overtage', 'Hvor er mennesker sværest at erstatte?')}
-${kort(URL.laerAI, 'laer', 'Lær at bruge AI på arbejdet', 'Fem enkle trin')}
-${kort(URL.metode, 'maaler', 'Sådan beregnes barometeret', 'Kilder, metode og forbehold')}
+${kort(URL.jobIkkeAI, 'haandvaerk', 'Job AI ikke kan overtage', 'De sikreste fag')}
+${kort(URL.laerAI, 'laer', 'Lær at bruge AI', 'Fem enkle trin')}
+${kort(URL.metode, 'maaler', 'Metoden bag barometeret', 'Kilder og forbehold')}
 </ul>`;
 }
 
