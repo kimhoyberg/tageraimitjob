@@ -446,7 +446,7 @@ for (const s of [jobIkkeAI, laerAI]) {
     description: 'De seneste danske nyheder om kunstig intelligens, arbejde og fyringer – samlet ét sted og opdateret hver time.',
     opdateret: (nyhedStatus?.senesteSucces || dataDato).slice(0, 10),
     body: `<h1>Nyheder om AI og job</h1>
-<p class="lede">Artikler fra danske medier om AI, arbejde og fyringer. Listen opdateres hver time.</p>
+<p class="lede">Artikler fra danske medier om AI, arbejde og fyringer.<br>Listen opdateres hver time.</p>
 ${overblikKort()}
 ${grupper || '<p class="muted">Der er ingen nyheder endnu.</p>'}
 <p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi viser kun overskrift og link – læs hele artiklen hos mediet.</p>`,
