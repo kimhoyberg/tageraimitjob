@@ -40,7 +40,7 @@ const NAV = [
 const dataDato = baro ? baro.beregnet : new Date().toISOString();
 const fejlKilder = Object.entries(status.kilder).filter(([, s]) => !s.ok);
 
-function side({ url, title, description, body, jsonld = [], opdateret, bred = false }) {
+function side({ url, title, description, body, jsonld = [], opdateret }) {
   const canonical = site.url + url;
   const nav = NAV.map(([t, h]) => `<li><a href="${h}"${h === url ? ' aria-current="page"' : h !== '/' && url.startsWith(h) ? ' aria-current="true"' : ''}>${t}</a></li>`).join('');
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('');
@@ -69,7 +69,7 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta property="og:image:alt" content="Tager AI dit job? AI-barometeret for Danmark">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#e9e8e3">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
@@ -82,7 +82,7 @@ ${ld}${gc}
 <nav class="main" id="hovedmenu" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
 </div></div></header>
 <script>(function(){var k=document.querySelector('.menu-knap'),b=k.parentNode;function s(a){b.classList.toggle('open',a);document.documentElement.classList.toggle('menu-aaben',a);k.setAttribute('aria-expanded',a)}k.addEventListener('click',function(){s(!b.classList.contains('open'))});document.addEventListener('click',function(e){if(!b.contains(e.target))s(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('open')){s(false);k.focus()}})})()</script>
-<main><div class="wrap${bred ? ' wrap-bred' : ''}">
+<main><div class="wrap">
 ${body}
 ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time datetime="${opdateret}">${datoTekst(opdateret)}</time></p>` : ''}
 </div></main>
@@ -156,10 +156,6 @@ function fejlNotits() {
   return `<p class="notice">Nogle data kunne ikke hentes ved seneste opdatering. Barometeret viser de seneste gyldige tal.</p>`;
 }
 
-// Linjeskift efter første sætning – kun på desktop (skjules på mobil via CSS).
-const BR = ' <br class="kun-desktop">';
-const linjeskift = (tekst) => tekst.replace(/\. (?=[A-ZÆØÅ])/, `.${BR}`);
-
 // Konkrete tal i almindeligt sprog under "Hvad betyder det?".
 function talTekst() {
   const pr = baro.noegletal?.udsatte?.procent;
@@ -168,7 +164,7 @@ function talTekst() {
     if (Math.abs(nu - foer) < 0.05) return `ligget stille på ${tal(nu, 1)}&nbsp;%`;
     return `${nu > foer ? 'steget' : 'faldet'} fra ${tal(foer, 1)}&nbsp;% til ${tal(nu, 1)}&nbsp;%`;
   };
-  return `<p class="muted">På et år er ledigheden i fag, hvor AI kan klare mange af opgaverne, ${retning(pr.udsatte, pr.udsatteFoer)}.${BR}I andre fag er den ${retning(pr.lidtUdsatte, pr.lidtUdsatteFoer)}.</p>`;
+  return `<p class="muted">På et år er ledigheden i fag, hvor AI kan klare mange af opgaverne, ${retning(pr.udsatte, pr.udsatteFoer)}. I andre fag er den ${retning(pr.lidtUdsatte, pr.lidtUdsatteFoer)}.</p>`;
 }
 
 function barometerKort() {
@@ -180,7 +176,7 @@ function barometerKort() {
 <div class="baro-value"><span class="baro-num">${baro.vaerdi}</span><span class="baro-max">af 100</span><span class="baro-level">${baro.niveau}</span></div>
 ${skala(baro.vaerdi)}
 <h2>Hvad betyder det?</h2>
-<p>${linjeskift(betydning[baro.niveau])}</p>
+<p>${betydning[baro.niveau]}</p>
 ${talTekst()}
 <div class="meta">
 <span>${udvikling()}</span>
@@ -310,16 +306,13 @@ side({
   title: 'Tager AI dit job? Se barometeret for Danmark',
   description: 'AI-barometeret viser, om AI koster job i Danmark. Opdateres automatisk med tal fra Danmarks Statistik. Enkelt, roligt og ærligt.',
   opdateret: null,
-  bred: true,
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd()].filter(Boolean),
   body: `<h1>Tager AI dit job?</h1>
-<p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver.${BR}Det opdateres automatisk med tal fra Danmarks Statistik.</p>
+<p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
 ${barometerKort()}
 ${noegletal()}
-<div class="smal">
 ${nyheder()}
-${linkListe()}
-</div>`,
+${linkListe()}`,
 });
 
 // Fagsider
