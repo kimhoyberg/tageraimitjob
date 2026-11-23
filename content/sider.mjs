@@ -62,9 +62,68 @@ export const laerAI = {
 <li>Brug ikke svaret direkte, før du har læst det igennem.</li>
 </ul>
 
+<h2>Brug AI til din jobansøgning</h2>
+<p>AI kan hjælpe dig med at komme i gang med en ansøgning. Se trin for trin, hvordan du gør, i guiden <a href="/laer-at-bruge-ai/ansoegning/">Kan AI skrive en ansøgning?</a></p>
+
 <h2>Hjælp til at lære mere</h2>
 <p>Spørg din fagforening eller a-kasse. Mange tilbyder gratis kurser i AI. Din arbejdsplads kan også have kurser eller en kollega, der er god til det.</p>
 `,
+};
+
+// Guide: AI til jobansøgning (/laer-at-bruge-ai/ansoegning/).
+export const ansoegning = {
+  slug: 'laer-at-bruge-ai/ansoegning',
+  title: 'Kan AI skrive en ansøgning? Sådan gør du',
+  description: 'Kort svar: Ja, AI kan skrive et udkast til din ansøgning – men du skal selv gøre den personlig og tjekke den. Se fem enkle trin og en prompt, du kan bruge.',
+  h1: 'Kan AI skrive en ansøgning? Sådan gør du',
+  opdateret: '2026-11-23',
+  kortSvar: 'Ja, AI kan skrive et godt første udkast til en ansøgning. Men du skal selv gøre den personlig og tjekke, at alt passer.',
+  body: `
+<h2>Sådan gør du – fem trin</h2>
+<ol class="steps">
+<li><strong>Læs stillingsopslaget grundigt.</strong> Find de tre ting, arbejdsgiveren lægger mest vægt på.</li>
+<li><strong>Fjern personlige oplysninger fra dit CV.</strong> Del ikke CPR-nummer, adresse eller helbredsoplysninger med en chatbot.</li>
+<li><strong>Bed om et kort udkast.</strong> Giv AI'en stillingsopslaget og dit CV, og brug fx prompten nedenfor.</li>
+<li><strong>Skriv det om med dine egne ord.</strong> Tilføj et eller to konkrete eksempler fra dit arbejdsliv, som kun du kender.</li>
+<li><strong>Tjek det hele selv.</strong> Brug tjeklisten nedenfor, før du sender.</li>
+</ol>
+
+<h2>Eksempel på en prompt</h2>
+<p>Kopiér teksten, og udskift det i kantede parenteser:</p>
+<pre class="prompt">Her er et stillingsopslag og mit CV. Skriv et udkast til en ansøgning på dansk på højst én side.
+Brug et enkelt og venligt sprog uden store ord.
+Fremhæv tre ting fra mit CV, der passer til jobbet, og forklar kort, hvorfor jeg gerne vil have netop dette job.
+Opfind ikke noget, der ikke står i mit CV.
+
+Stillingsopslag:
+[indsæt stillingsopslaget]
+
+Mit CV:
+[indsæt dit CV uden CPR-nummer og adresse]</pre>
+
+<h2>Det skal du selv tjekke</h2>
+<ul>
+<li><strong>Er alt sandt?</strong> AI kan finde på erfaring eller kompetencer, du ikke har. Slet det.</li>
+<li><strong>Lyder det som dig?</strong> Generiske AI-tekster er lette at genkende. Brug dine egne ord og eksempler.</li>
+<li><strong>Er navne og fakta rigtige?</strong> Tjek virksomhedens navn, stillingens titel og kontaktpersonen.</li>
+<li><strong>Er den kort og konkret?</strong> Én side er nok. Skær ud i alt, der ikke handler om jobbet.</li>
+<li><strong>Har du delt for meget?</strong> Del kun det, der er nødvendigt, og brug gerne din arbejdsplads' godkendte værktøj.</li>
+</ul>
+
+<h2>Spørgsmål og svar</h2>
+<h3>Må man bruge AI til at skrive en ansøgning?</h3>
+<p>Ja. Det er dit ansvar, at indholdet er sandt, og at ansøgningen viser, hvem du er.</p>
+<h3>Kan en arbejdsgiver se, at ansøgningen er skrevet med AI?</h3>
+<p>Ikke altid, men tekster uden personlige eksempler virker ofte ens og upersonlige. Derfor er det vigtigt, at du selv skriver udkastet om.</p>
+<h3>Kan AI også hjælpe med CV og jobsamtale?</h3>
+<p>Ja. AI kan foreslå bedre formuleringer i dit CV og stille dig typiske spørgsmål, så du kan øve dig til en jobsamtale.</p>
+`,
+  faq: [
+    { q: 'Kan AI skrive en ansøgning?', a: 'Ja, AI kan skrive et godt første udkast. Men du skal selv gøre den personlig og tjekke, at alt passer.' },
+    { q: 'Må man bruge AI til at skrive en ansøgning?', a: 'Ja. Det er dit ansvar, at indholdet er sandt, og at ansøgningen viser, hvem du er.' },
+    { q: 'Kan en arbejdsgiver se, at ansøgningen er skrevet med AI?', a: 'Ikke altid, men tekster uden personlige eksempler virker ofte ens og upersonlige. Derfor er det vigtigt, at du selv skriver udkastet om.' },
+    { q: 'Kan AI også hjælpe med CV og jobsamtale?', a: 'Ja. AI kan foreslå bedre formuleringer i dit CV og stille dig typiske spørgsmål, så du kan øve dig til en jobsamtale.' },
+  ],
 };
 
 // "Om". Afsnittene "Hvem står bag?" og "Kontakt" bygges ud fra afsender. HTML er tilladt i tekst.

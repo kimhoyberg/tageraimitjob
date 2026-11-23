@@ -1,5 +1,5 @@
 {
-  "_forklaring": "RSS-kilder og nøgleord. En artikel tages med, hvis titel eller manchet matcher både et AI-ord og et job-ord.",
+  "_forklaring": "Kun mediernes egne, offentlige RSS-feeds. Vi viser kun overskrift, kilde, dato og link. En artikel tages med, når overskriften handler om AI, og overskrift eller manchet handler om job, arbejde, fyringer eller ledighed – og ingen udelukkelsesord står i overskriften.",
   "kilder": [
     {
       "navn": "DR",
@@ -8,6 +8,10 @@
     {
       "navn": "DR",
       "url": "https://www.dr.dk/nyheder/service/feeds/penge"
+    },
+    {
+      "navn": "TV 2",
+      "url": "https://feeds.services.tv2.dk/api/feeds/nyheder/rss"
     },
     {
       "navn": "Version2",
@@ -67,6 +71,22 @@
     "løn",
     "karriere",
     "kollega",
-    "opsig"
+    "opsig",
+    "jobs",
+    "fyringer",
+    "ledighed",
+    "arbejdsløs",
+    "beskæftig",
+    "arbejdsmarked",
+    "afskedigelse"
+  ],
+  "udelukOrd": [
+    "GTA",
+    "computerspil",
+    "videospil",
+    "PlayStation",
+    "Xbox",
+    "Nintendo",
+    "fodbold"
   ]
 }

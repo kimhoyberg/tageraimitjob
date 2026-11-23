@@ -20,7 +20,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 ## Sådan kører dataopdateringen
 
 - Workflowet `.github/workflows/update.yml` kører **hver time**, ved hvert push og manuelt via *Actions → Opdater data og publicér → Run workflow*.
-- Det henter fra Danmarks Statistik (AUF01, AUP01, LSK11) og RSS fra DR, Version2, Computerworld, Berlingske, Politiken, Altinget (arbejdsmarked), Ingeniøren og Børsen.
+- Det henter fra Danmarks Statistik (AUF01, AUP01, LSK11) og RSS fra DR, Version2, Computerworld, Berlingske, Politiken, TV 2, Altinget (arbejdsmarked), Ingeniøren og Børsen – kun mediernes egne, offentlige RSS-feeds.
 - Resultatet gemmes i `data/` og committes automatisk. Derefter bygges og publiceres siden.
 - Fejler en kilde, bruges de senest gemte data for den kilde. Siden går ikke i stykker.
 
@@ -48,6 +48,9 @@ Tom linje giver nyt afsnit.
 Teksten vises øverst på nyhedssiden og over nyhederne på forsiden. Er teksten tom, vises feltet ikke. Siden opdateres automatisk ved næste kørsel (højst en time), eller med det samme når du gemmer.
 
 ## Sådan tilføjer du et nyt fag
+
+Sæt `gruppe` til `delvist` eller `nej` (styrer overskriften på oversigten "Hvilke job kan AI erstatte?"), og brug evt. `seOgsaa` med andre fags slugs for et "Se også"-link. FAQ-spørgsmålet "Kan AI erstatte [fag]?" tilføjes automatisk. Deler faget a-kasse eller branche med et andet fag, forklarer siden selv, hvorfor tallene er ens.
+
 
 1. Kopiér en fil i `content/fag/`, fx `revisorer.json`, til `content/fag/sygeplejersker.json`.
 2. Ret `slug` (bruges i URL'en – kun små bogstaver, tal og bindestreg; skriv `oe` for ø osv.), `fag`, `title`, `description`, `kortSvar`, `tekst` og `faq`.

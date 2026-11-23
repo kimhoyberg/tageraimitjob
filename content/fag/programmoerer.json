@@ -43,5 +43,6 @@
     "kode": "K",
     "navn": "IT og telekommunikation",
     "forbehold": "Tallet dækker alle ledige stillinger i it-branchen, ikke kun programmører. Der findes ingen a-kasse, der dækker programmører alene."
-  }
+  },
+  "gruppe": "nej"
 }

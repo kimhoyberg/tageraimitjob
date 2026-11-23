@@ -43,5 +43,6 @@
     "navn": "Din Sundhedsfaglige A-kasse (DSA)",
     "forbehold": "DSA dækker sygeplejersker og andre sundhedsfaglige grupper og giver et rimeligt billede af faget."
   },
-  "opdateret": "2026-11-22"
+  "opdateret": "2026-11-22",
+  "gruppe": "nej"
 }

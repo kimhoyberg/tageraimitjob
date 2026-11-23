@@ -4,7 +4,7 @@
 import { readdirSync } from 'node:fs';
 import { readJson, writeJson, p, sortPerioder } from './lib/util.mjs';
 import { hentTabel, tabelInfo } from './lib/dst.mjs';
-import { hentFeed, lavFilter } from './lib/news.mjs';
+import { hentFeed, lavFilter, lavUdeluk } from './lib/news.mjs';
 import { beregn } from './lib/barometer.mjs';
 
 const cfg = readJson('config/barometer.json');
@@ -103,7 +103,8 @@ await kilde('Nyheder (RSS)', async () => {
   // Samme artikel kan stå hos flere medier (fx Version2 og Ingeniøren) – kendes på link eller overskrift.
   const noegle = (t) => t.toLowerCase().replace(/[^a-z0-9æøå]+/g, ' ').trim();
   const set = new Set();
-  arkiv.items = arkiv.items.filter((i) => { const k = noegle(i.title); if (set.has(k)) return false; set.add(k); return true; });
+  const udelukket = lavUdeluk(nyhedCfg);
+  arkiv.items = arkiv.items.filter((i) => { const k = noegle(i.title); if (udelukket(i.title)) return false; if (set.has(k)) return false; set.add(k); return true; });
   const kendte = new Set(arkiv.items.flatMap((i) => [i.link, noegle(i.title)]));
   const match = lavFilter(nyhedCfg);
   const fejl = [];

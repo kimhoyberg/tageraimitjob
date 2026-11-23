@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, rmSync, mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, tal, pct } from './lib/util.mjs';
-import { jobIkkeAI, laerAI, om, betydning } from '../content/sider.mjs';
+import { jobIkkeAI, laerAI, ansoegning, om, betydning } from '../content/sider.mjs';
 
 const site = readJson('config/site.json');
 const cfg = readJson('config/barometer.json');
@@ -25,6 +25,7 @@ const URL = {
   jobIkkeAI: `/${jobIkkeAI.slug}/`,
   laerAI: `/${laerAI.slug}/`,
   nyheder: '/nyheder/',
+  ansoegning: `/${ansoegning.slug}/`,
   om: `/${om.slug}/`,
 };
 
@@ -284,6 +285,8 @@ ${liste}
 
 // Enkle stregikoner (24×24), tegnet til siden.
 const IKON = {
+  pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  avis: '<rect x="3" y="5" width="14" height="15" rx="2"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h6M7 13h6M7 16h4"/>',
   fag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 13h18"/>',
   haandvaerk: '<path d="M14.5 5.5a4 4 0 0 0-4.9 5.3L4 16.4a1.9 1.9 0 0 0 2.7 2.7l5.6-5.6a4 4 0 0 0 5.3-4.9l-2.4 2.4-2.1-.6-.6-2.1z"/>',
   laer: '<path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v10.5a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v10.5a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
@@ -295,10 +298,12 @@ function linkListe() {
   const kort = (href, ik, titel, under) => `<li><a class="med-ikon" href="${href}">${ikon(ik)}<span>${titel}<small>${under}</small></span></a></li>`;
   return `<h2>Læs mere</h2>
 <ul class="links">
-${kort(URL.fagOversigt, 'fag', 'Vil AI overtage dit fag?', `Kort svar for ${fag.length} fag`)}
+${kort(URL.fagOversigt, 'fag', 'Hvilke job kan AI erstatte?', `Kort svar for ${fag.length} fag`)}
 ${kort(URL.jobIkkeAI, 'haandvaerk', 'Job AI ikke kan overtage', 'De sikreste fag')}
 ${kort(URL.laerAI, 'laer', 'Lær at bruge AI', 'Fem enkle trin')}
+${kort(URL.ansoegning, 'pen', 'Skriv ansøgning med AI', 'Guide med prompt')}
 ${kort(URL.metode, 'maaler', 'Metoden bag barometeret', 'Kilder og forbehold')}
+${kort(URL.nyheder, 'avis', 'Nyheder om AI og job', 'Fra danske medier')}
 </ul>`;
 }
 
@@ -325,6 +330,21 @@ function datasetLd() {
   };
 }
 
+// Kort FAQ på forsiden (med FAQPage JSON-LD). Svarene henviser til barometerets aktuelle værdi.
+function forsideFaq() {
+  const status = baro ? `AI-barometeret står lige nu på ${baro.vaerdi} af 100 (${baro.niveau}). ${betydning[baro.niveau].split('. ')[0].replace(/\.$/, '')}.` : 'AI-barometeret følger udviklingen måned for måned.';
+  return [
+    { q: 'Kan AI erstatte mennesker?', a: 'Kunstig intelligens kan overtage mange opgaver, især skærmarbejde med tekst og tal, men sjældent hele job. Mennesker er stadig nødvendige, når der skal tages ansvar, vurderes og arbejdes med hænder og relationer. AI-barometeret følger, om det begynder at koste job i Danmark.' },
+    { q: 'Tager AI vores jobs?', a: `Det er for tidligt at sige, at AI tager vores jobs i stor stil. ${status} Barometeret sammenligner fag, der er meget og lidt udsat for AI.` },
+    { q: 'Vil AI overtage mit job?', a: 'Det afhænger af, hvor meget af dit arbejde der foregår ved en skærm med tekst og tal. Se det korte svar for dit fag under Hvilke job kan AI erstatte?, og lær at bruge AI, så du står stærkere.' },
+  ];
+}
+function forsideFaqHtml() {
+  const links = { 'Vil AI overtage mit job?': (t) => t.replace('Hvilke job kan AI erstatte?', `<a href="${URL.fagOversigt}">Hvilke job kan AI erstatte?</a>`).replace('lær at bruge AI', `<a href="${URL.laerAI}">lær at bruge AI</a>`) };
+  return `<h2>Spørgsmål og svar</h2>
+${forsideFaq().map((x) => `<h3>${esc(x.q)}</h3><p>${(links[x.q] ?? ((t) => t))(esc(x.a))}</p>`).join('\n')}`;
+}
+
 // ---------- Sider ----------
 
 rmSync(DIST, { recursive: true, force: true });
@@ -336,16 +356,40 @@ side({
   title: 'Tager AI mit job? AI-barometeret for Danmark',
   description: 'AI-barometeret viser, om AI koster job i Danmark. Opdateres automatisk med tal fra Danmarks Statistik. Enkelt, roligt og ærligt.',
   opdateret: null,
-  jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd()].filter(Boolean),
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd(), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: forsideFaq().map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }].filter(Boolean),
   body: `<h1>Tager AI mit job?</h1>
-<p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor AI kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
+<p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor kunstig intelligens (AI) kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
 ${barometerKort()}
 ${noegletal()}
 ${nyheder()}
+${forsideFaqHtml()}
 ${linkListe()}`,
 });
 
 // Fagsider
+// Når flere fag bruger samme a-kasse eller branche, viser de samme tal. Det siger vi åbent.
+function deltKilde(f) {
+  const samme = fag.filter((x) => x !== f && (f.akasse ? x.akasse?.kode === f.akasse.kode : f.stillinger && x.stillinger?.kode === f.stillinger.kode));
+  if (!samme.length) return '';
+  const navne = samme.map((x) => `<a href="${URL.fag(x)}">${esc(x.fag)}</a>`);
+  const liste = navne.length > 1 ? `${navne.slice(0, -1).join(', ')} og ${navne.at(-1)}` : navne[0];
+  const hvad = f.akasse ? 'a-kasse' : 'branche';
+  return ` Tallene er de samme som for ${liste}, fordi Danmarks Statistik kun opgør tallene pr. ${hvad} og ikke pr. fag.`;
+}
+
+// Ekstra FAQ: "Kan AI erstatte [fag]?" bygges ud fra fagets eget indhold.
+function fagFaq(f) {
+  const faq = [...f.faq];
+  if (!faq.some((x) => /^Kan AI erstatte/i.test(x.q))) {
+    const smaa = (t) => t.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
+    const svar = [`${f.kortSvar}`];
+    if (f.kanAI?.length) svar.push(`AI kan allerede fx ${smaa(f.kanAI[0])}.`);
+    if (f.kanIkkeAI?.length) svar.push(`Men det er svært for AI: ${smaa(f.kanIkkeAI[0])}.`);
+    faq.splice(1, 0, { q: `Kan AI erstatte ${f.fag}?`, a: svar.join(' ') });
+  }
+  return faq;
+}
+
 function fagTal(f) {
   let t = baro?.fag?.[f.slug];
   // Data skal passe til fagets kilde (kan være ude af trit lige efter, at et fag er ændret).
@@ -355,14 +399,14 @@ function fagTal(f) {
     return `<div class="card">
 <p style="margin:0 0 4px">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: i gennemsnit <strong>${tal(t.stillinger)}</strong> pr. kvartal fra ${periodeTekst(t.periodeFra)} til ${periodeTekst(t.periode)}.</p>
 <p style="margin:0">Det er ${pct(t.aendring)} i forhold til de 4 kvartaler før.</p>
-<p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)} Tallene bygger på en stikprøve og svinger meget fra kvartal til kvartal, derfor viser vi et gennemsnit for et helt år. Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
+<p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)}${deltKilde(f)} Tallene bygger på en stikprøve og svinger meget fra kvartal til kvartal, derfor viser vi et gennemsnit for et helt år. Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
 </div>`;
   }
   const sammenlign = t.landsAendring == null ? '' : ` I hele Danmark: ${pct(t.landsAendring)}.`;
   return `<div class="card">
 <p style="margin:0 0 4px">Ledighed i ${esc(f.akasse.navn)}: <strong>${t.procent != null ? tal(t.procent, 1) + ' %' : '–'}</strong> i ${periodeTekst(t.periode)}${t.procentFoer != null ? ` (${tal(t.procentFoer, 1)} % for et år siden)` : ''}.${t.landsProcent != null ? ` For hele Danmark er den ${tal(t.landsProcent, 1)} %.` : ''}</p>
 <p style="margin:0">Antal fuldtidsledige: ${tal(t.ledige)}, ${pct(t.aendring)} på et år.${sammenlign}</p>
-<p class="muted small" style="margin:10px 0 0">${esc(f.akasse.forbehold)} Kilde: Danmarks Statistik (AUF01 og AUP03).</p>
+<p class="muted small" style="margin:10px 0 0">${esc(f.akasse.forbehold)}${deltKilde(f)} Kilde: Danmarks Statistik (AUF01 og AUP03).</p>
 </div>`;
 }
 
@@ -377,11 +421,12 @@ for (const f of fag) {
     opdateret: opd,
     jsonld: [{
       '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: f.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+      mainEntity: fagFaq(f).map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
     }],
     body: `<div class="prose">
 <h1>Vil AI erstatte ${esc(f.fag)}?</h1>
 <p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>
+${f.seOgsaa?.length ? `<p class="muted">Se også: ${f.seOgsaa.map((slug) => fag.find((x) => x.slug === slug)).filter(Boolean).map((x) => `<a href="${URL.fag(x)}">Vil AI erstatte ${esc(x.fag)}?</a>`).join(' · ')}</p>` : ''}
 ${f.tekst.map((t) => `<p>${esc(t)}</p>`).join('\n')}
 ${liste('Det kan AI allerede', f.kanAI)}
 ${liste('Det er svært for AI', f.kanIkkeAI)}
@@ -389,7 +434,7 @@ ${liste('Hvad kan du gøre?', f.goer)}
 <h2>Tal for faget</h2>
 ${fagTal(f)}
 <h2>Spørgsmål og svar</h2>
-${f.faq.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('\n')}
+${fagFaq(f).map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('\n')}
 <h2>Andre fag</h2>
 <p>${fag.filter((x) => x !== f).map((x) => `<a href="${URL.fag(x)}">${esc(x.fag[0].toUpperCase() + x.fag.slice(1))}</a>`).join(' · ')}</p>
 <p style="margin-top:32px"><a href="/">← Se AI-barometeret for hele Danmark</a></p>
@@ -397,19 +442,39 @@ ${f.faq.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('\n')}
   });
 }
 
-// Oversigt over fag
-side({
-  url: URL.fagOversigt,
-  title: 'Vil AI overtage dit fag? Kort svar for hvert fag',
-  description: `Vil AI erstatte dit job? Få et kort og ærligt svar for ${fag.length} fag – fra sygeplejersker og håndværkere til programmører og revisorer.`,
-  opdateret: dataDato.slice(0, 10),
-  body: `<h1>Vil AI overtage dit fag?</h1>
-<p class="lede">Vælg dit fag og få et kort svar, en forklaring og tal fra Danmarks Statistik.</p>
-<ul class="links">${fag.map((f) => `<li><a href="${URL.fag(f)}">Vil AI erstatte ${esc(f.fag)}?<small>${esc(f.kortSvar)}</small></a></li>`).join('')}</ul>
-<p class="muted small" style="margin-top:20px">Mangler dit fag? Vi tilføjer løbende flere.</p>`,
-});
+// Oversigt over fag, grupperet efter det korte svar
+{
+  const kort = (f) => `<li><a href="${URL.fag(f)}">Vil AI erstatte ${esc(f.fag)}?<small>${esc(f.kortSvar)}</small></a></li>`;
+  const grupper = [
+    ['delvist', 'Delvist', 'I disse fag kan AI allerede overtage en stor del af opgaverne. Jobbene forsvinder ikke, men der bliver brug for færre til rutinearbejdet.'],
+    ['nej', 'Nej, men arbejdet ændrer sig', 'I disse fag kan AI ikke erstatte mennesker, men værktøjerne ændrer, hvordan arbejdet bliver gjort.'],
+  ];
+  side({
+    url: URL.fagOversigt,
+    title: 'Hvilke job kan AI erstatte?',
+    description: `Hvilke job kan AI erstatte, og hvilke er sikre? Kort og ærligt svar for ${fag.length} fag – med tal fra Danmarks Statistik.`,
+    opdateret: dataDato.slice(0, 10),
+    body: `<h1>Hvilke job kan AI erstatte?</h1>
+<p class="lede">Kunstig intelligens kan overtage nogle opgaver i næsten alle fag, men meget få job forsvinder helt. Her er et kort svar for ${fag.length} fag, sorteret efter hvor meget AI kan overtage.</p>
+${grupper.map(([id, titel, tekst]) => {
+  const fg = fag.filter((f) => (f.gruppe || 'nej') === id);
+  return fg.length ? `<h2>${titel}</h2><p>${tekst}</p><ul class="links">${fg.map(kort).join('')}</ul>` : '';
+}).join('\n')}
+<p class="muted small" style="margin-top:28px">Mangler dit fag? Vi tilføjer løbende flere. Se også <a href="${URL.jobIkkeAI}">job AI ikke kan overtage</a>.</p>`,
+  });
+}
 
 // Faste sider
+// Guide: AI til jobansøgning
+side({
+  url: URL.ansoegning, title: ansoegning.title, description: ansoegning.description, opdateret: ansoegning.opdateret,
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ansoegning.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+  body: `<div class="prose"><h1>${esc(ansoegning.h1)}</h1>
+<p class="answer"><strong>Kort svar:</strong> ${esc(ansoegning.kortSvar)}</p>
+${ansoegning.body}
+<p style="margin-top:32px"><a href="${URL.laerAI}">← Lær at bruge AI på arbejdet</a></p></div>`,
+});
+
 // Om siden
 {
   const a = om.afsender;
@@ -449,7 +514,7 @@ for (const s of [jobIkkeAI, laerAI]) {
 <p class="lede">Artikler fra danske medier om AI, arbejde og fyringer. <br class="kun-desktop">Listen opdateres hver time.</p>
 ${overblikKort()}
 ${grupper || '<p class="muted">Der er ingen nyheder endnu.</p>'}
-<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi viser kun overskrift og link – læs hele artiklen hos mediet.</p>`,
+<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi bruger kun mediernes egne, offentlige RSS-feeds og viser kun overskrift, kilde, dato og link – læs hele artiklen hos mediet.</p>`,
   });
 }
 

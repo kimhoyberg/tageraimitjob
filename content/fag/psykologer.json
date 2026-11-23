@@ -1,0 +1,48 @@
+{
+  "slug": "psykologer",
+  "fag": "psykologer",
+  "gruppe": "nej",
+  "title": "Vil AI erstatte psykologer?",
+  "description": "Kort svar: Nej. Terapi bygger på tillid og relationen mellem mennesker. Se hvad AI betyder for psykologer i Danmark.",
+  "kortSvar": "Nej. Terapi bygger på tillid og relationen mellem mennesker, men AI ændrer noget af arbejdet omkring samtalerne.",
+  "tekst": [
+    "Mange bruger i dag chatbots til at tale om, hvordan de har det. Det kan føles som hjælp, men en chatbot er ikke en psykolog.",
+    "En psykolog kan opdage, når noget er alvorligt, tage ansvar og bygge en relation over tid. Det er kernen i behandling, og det kan AI ikke overtage.",
+    "AI kan dog hjælpe med det praktiske: notater, journaler og at forberede forløb, så der bliver mere tid til klienterne."
+  ],
+  "kanAI": [
+    "Skrive notater og journaler ud fra samtaler (med samtykke).",
+    "Hjælpe med at forberede forløb og materialer.",
+    "Give generel viden om fx søvn, stress og angst."
+  ],
+  "kanIkkeAI": [
+    "Opbygge tillid og en relation over tid.",
+    "Vurdere risiko og handle, når nogen har det rigtig skidt.",
+    "Tage fagligt ansvar for en behandling."
+  ],
+  "goer": [
+    "Brug kun AI i godkendte systemer, når du arbejder med følsomme oplysninger.",
+    "Tal med klienter om, hvordan de selv bruger chatbots.",
+    "Brug den tid, AI sparer, på samtalerne."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte psykologer?",
+      "a": "Nej. Behandling bygger på tillid, relation og fagligt ansvar, som AI ikke kan overtage. AI kan hjælpe med notater og forberedelse."
+    },
+    {
+      "q": "Kan en chatbot bruges som terapi?",
+      "a": "En chatbot kan give generel viden og støtte, men den er ikke en psykolog. Har du det svært, så tal med din læge eller en psykolog."
+    },
+    {
+      "q": "Er det sikkert at bruge AI med følsomme oplysninger?",
+      "a": "Kun i systemer, der er godkendt til det. Del ikke helbredsoplysninger i almindelige chatbots."
+    }
+  ],
+  "akasse": {
+    "kode": "23",
+    "navn": "Magistrenes a-kasse (MA)",
+    "forbehold": "Mange psykologer er i Magistrenes a-kasse, men den dækker også mange andre akademikere, fx inden for kultur og humaniora."
+  },
+  "opdateret": "2026-11-23"
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "jurister",
+  "fag": "jurister",
+  "gruppe": "nej",
+  "seOgsaa": [
+    "advokater"
+  ],
+  "title": "Vil AI erstatte jurister?",
+  "description": "Kort svar: Nej, men AI overtager meget af juristers læse- og skrivearbejde. Se hvad AI betyder for jurister i Danmark, og hvordan ledigheden udvikler sig.",
+  "kortSvar": "Nej, men AI overtager meget af det tunge læse- og skrivearbejde.",
+  "tekst": [
+    "Jurister arbejder i ministerier, kommuner, virksomheder, fagforeninger og forsikringsselskaber. Meget af arbejdet handler om at læse regler, skrive notater og vurdere sager.",
+    "AI kan finde regler og domme, opsummere lange dokumenter og skrive udkast. Det sparer tid, men AI kan tage fejl og opfinde kilder.",
+    "Derfor er der stadig brug for jurister, der kan vurdere, tage ansvar og forklare jura, så andre forstår den."
+  ],
+  "kanAI": [
+    "Finde love, regler og domme hurtigt.",
+    "Opsummere lange dokumenter og høringssvar.",
+    "Skrive første udkast til notater, breve og kontrakter."
+  ],
+  "kanIkkeAI": [
+    "Vurdere en konkret sag, hvor reglerne ikke giver et klart svar.",
+    "Tage ansvar for en afgørelse over for borgere og kunder.",
+    "Forhandle og rådgive i svære situationer."
+  ],
+  "goer": [
+    "Brug AI til research og udkast, men tjek altid kilderne.",
+    "Bliv god til at vurdere og forklare – det er svært at automatisere.",
+    "Følg din arbejdsplads' regler for brug af AI med fortrolige oplysninger."
+  ],
+  "faq": [
+    {
+      "q": "Vil AI erstatte jurister?",
+      "a": "Nej. AI tager meget af læse- og skrivearbejdet, men vurdering, ansvar og rådgivning kræver stadig jurister."
+    },
+    {
+      "q": "Hvilke juridiske opgaver kan AI løse?",
+      "a": "Søgning i regler og domme, opsummering af dokumenter og første udkast til notater og kontrakter."
+    },
+    {
+      "q": "Kan man stole på juridiske svar fra AI?",
+      "a": "Ikke uden kontrol. AI kan tage fejl og finde på kilder, så en jurist skal altid tjekke svaret."
+    }
+  ],
+  "akasse": {
+    "kode": "48",
+    "navn": "Akademikernes a-kasse",
+    "forbehold": "Jurister er typisk i Akademikernes a-kasse, men den dækker også mange andre faggrupper."
+  },
+  "opdateret": "2026-11-23"
+}

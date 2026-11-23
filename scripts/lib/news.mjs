@@ -42,10 +42,19 @@ export function lavFilter(cfg) {
   const ai = start(cfg.aiOrd, 'i');
   const aiStore = new RegExp(`(^|[^${BOGSTAV}])(${cfg.aiOrdStoreBogstaver.map(escRe).join('|')})(?![${BOGSTAV}])`);
   const job = start(cfg.jobOrd, 'i');
+  const udeluk = cfg.udelukOrd?.length ? start(cfg.udelukOrd, 'i') : null;
   return (item) => {
+    if (udeluk?.test(item.title)) return false;
     // AI-ordet skal stå i overskriften; job-ordet må stå i overskrift eller manchet.
     return (ai.test(item.title) || aiStore.test(item.title)) && job.test(`${item.title} ${item.description}`);
   };
+}
+
+// Bruges til også at rydde allerede gemte artikler, når udelukkelsesordene ændres.
+export function lavUdeluk(cfg) {
+  if (!cfg.udelukOrd?.length) return () => false;
+  const re = new RegExp(`(^|[^${BOGSTAV}])(${cfg.udelukOrd.map(escRe).join('|')})`, 'i');
+  return (titel) => re.test(titel);
 }
 
 export async function hentFeed(url) {
