@@ -1,5 +1,5 @@
 {
-  "beregnet": "2026-11-23T07:24:11.322Z",
+  "beregnet": "2026-11-23T07:25:44.649Z",
   "vaerdi": 71,
   "niveau": "Varm",
   "periode": "2026M09",
@@ -340,6 +340,16 @@
       "periodeFra": "2025K3",
       "stillinger": 3306,
       "aendring": 2.511433222230841
+    },
+    "psykologer": {
+      "type": "akasse",
+      "periode": "2026M09",
+      "ledige": 4372,
+      "aendring": 5.12142341909112,
+      "landsAendring": 5.991843057522184,
+      "procent": 5.1,
+      "procentFoer": 4.9,
+      "landsProcent": 3.3
     },
     "revisorer": {
       "type": "akasse",
