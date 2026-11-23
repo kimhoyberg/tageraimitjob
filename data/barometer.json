@@ -1,5 +1,5 @@
 {
-  "beregnet": "2026-11-23T07:21:22.965Z",
+  "beregnet": "2026-11-23T07:24:11.322Z",
   "vaerdi": 71,
   "niveau": "Varm",
   "periode": "2026M09",
@@ -38,7 +38,7 @@
       "id": "nyheder",
       "navn": "Nyhedstryk",
       "vaegt": 20,
-      "seneste30": 4,
+      "seneste30": 3,
       "normal": null,
       "score": 50,
       "neutral": true,
@@ -292,6 +292,16 @@
       "landsAendring": 5.991843057522184,
       "procent": 6.3,
       "procentFoer": 6.2,
+      "landsProcent": 3.3
+    },
+    "jurister": {
+      "type": "akasse",
+      "periode": "2026M09",
+      "ledige": 13299,
+      "aendring": 22.10999908181066,
+      "landsAendring": 5.991843057522184,
+      "procent": 4,
+      "procentFoer": 3.5,
       "landsProcent": 3.3
     },
     "kundeservice": {

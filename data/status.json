@@ -1,11 +1,10 @@
 {
   "kilder": {
     "Danmarks Statistik – ledige pr. a-kasse (AUF01)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-11-23",
-      "foersteFejl": null,
-      "fejl": null,
-      "info": "2026M09"
+      "foersteFejl": "2026-11-23T07:23:32.419Z",
+      "fejl": "fetch failed"
     },
     "Danmarks Statistik – ledighed i procent (AUP01)": {
       "ok": true,
@@ -51,6 +50,12 @@
       "fejl": null
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/penge)": {
+      "ok": true,
+      "senesteSucces": "2026-11-23",
+      "foersteFejl": null,
+      "fejl": null
+    },
+    "TV 2 (https://feeds.services.tv2.dk/api/feeds/nyheder/rss)": {
       "ok": true,
       "senesteSucces": "2026-11-23",
       "foersteFejl": null,
