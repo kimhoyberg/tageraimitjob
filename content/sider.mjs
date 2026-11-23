@@ -143,14 +143,14 @@ export const om = {
 
 <h2>Hvad siden gør</h2>
 <ul>
-<li><strong>AI-barometeret</strong> sammenligner ledighed og ledige stillinger i fag, hvor AI kan klare mange af opgaverne, med fag, hvor AI kun kan klare få. Det beregnes automatisk ud fra tal fra Danmarks Statistik.</li>
+<li><strong>Jobtemperaturen</strong> sammenligner ledighed og ledige stillinger i fag, hvor AI kan klare mange af opgaverne, med fag, hvor AI kun kan klare få. Det beregnes automatisk ud fra tal fra Danmarks Statistik.</li>
 <li><strong>Nyhederne</strong> samler danske artikler om AI og arbejde, så du kan følge med ét sted.</li>
 <li><strong>Fagsiderne</strong> giver et kort svar på, hvad AI betyder for netop dit fag.</li>
 </ul>
 
 <h2>Sådan arbejder vi</h2>
 <ul>
-<li>Ingen sætter barometerets værdi med hånden. Den beregnes efter faste regler, som du kan læse på <a href="/sadan-beregnes-barometeret/">Sådan beregnes barometeret</a>.</li>
+<li>Ingen sætter jobtemperaturen med hånden. Den beregnes efter faste regler, som du kan læse på <a href="/sadan-beregnes-barometeret/">Sådan beregner vi jobtemperaturen</a>.</li>
 <li>Vi bruger kun åbne tal, som alle kan tjekke.</li>
 <li>Vi viser kun overskrift og link til nyhederne. Hele artiklen læser du hos mediet.</li>
 <li>Vi forsøger at undgå både skræmmekampagner og hype.</li>

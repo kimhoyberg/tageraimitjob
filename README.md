@@ -1,6 +1,6 @@
 # Tager AI mit job?
 
-Kildekoden til [tageraimitjob.dk](https://tageraimitjob.dk) – en rolig og ærlig oversigt over AI og jobmarkedet i Danmark, med det automatiske **AI-barometeret** på forsiden.
+Kildekoden til [tageraimitjob.dk](https://tageraimitjob.dk) – en rolig og ærlig oversigt over AI og jobmarkedet i Danmark, med den automatiske **jobtemperatur** på forsiden ("Status lige nu").
 
 Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub Action henter data, regner barometeret ud, gemmer resultatet i `data/` og publicerer siden på GitHub Pages.
 

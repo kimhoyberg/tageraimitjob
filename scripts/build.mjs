@@ -30,7 +30,7 @@ const URL = {
 };
 
 const NAV = [
-  ['Barometer', URL.forside],
+  ['Status', URL.forside],
   ['Nyheder', URL.nyheder],
   ['Dit fag', URL.fagOversigt],
   ['Sikre job', URL.jobIkkeAI],
@@ -67,7 +67,7 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta property="og:image" content="${site.url}/og-image.png${baro ? `?v=${baro.vaerdi}` : ''}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tager AI mit job? AI-barometeret for Danmark${baro ? ` står på ${baro.vaerdi} af 100 (${baro.niveau})` : ''}">
+<meta property="og:image:alt" content="Tager AI mit job?${baro ? ` Jobtemperaturen står på ${baro.vaerdi} af 100 (${baro.niveau}).` : ''}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
@@ -90,7 +90,7 @@ ${opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time da
 </div></main>
 <footer><div class="wrap">
 <p>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0). Nyheder linker til de oprindelige medier.</p>
-<p class="fod-linje"><span><a href="${URL.metode}">Sådan beregnes barometeret</a></span><span>Ingen cookies og ingen sporing</span><span><a href="https://offmode.co">OffMode</a></span></p>
+<p class="fod-linje"><span><a href="${URL.metode}">Sådan beregner vi jobtemperaturen</a></span><span>Ingen cookies og ingen sporing</span><span><a href="https://offmode.co">OffMode</a></span></p>
 </div></footer>
 </body>
 </html>
@@ -163,7 +163,7 @@ function kurve(historik) {
 <div class="chart-y" aria-hidden="true"><span style="top:0">100</span><span style="top:50%">50</span><span style="top:100%">0</span></div>
 <div class="chart-area">
 <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-labelledby="kurve-titel">
-<title id="kurve-titel">Barometerets udvikling fra ${periodeTekst(historik[0].periode)} til ${periodeTekst(last.periode)}. Seneste værdi: ${last.vaerdi}.</title>
+<title id="kurve-titel">Jobtemperaturens udvikling fra ${periodeTekst(historik[0].periode)} til ${periodeTekst(last.periode)}. Seneste værdi: ${last.vaerdi}.</title>
 ${grid}
 <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
 </svg>
@@ -171,7 +171,7 @@ ${grid}
 </div>
 </div>
 <div class="chart-x" aria-hidden="true"><span>${kortPeriode(historik[0].periode)}</span><span>${kortPeriode(last.periode)}</span></div>
-<figcaption class="muted small">Barometeret måned for måned. 50 betyder ingen forskel mellem fagene.</figcaption>
+<figcaption class="muted small">Jobtemperaturen måned for måned. 50 betyder ingen forskel mellem fagene.</figcaption>
 </figure>`;
 }
 
@@ -185,7 +185,7 @@ function udvikling() {
 
 function fejlNotits() {
   if (!fejlKilder.length) return '';
-  return `<p class="notice">Nogle data kunne ikke hentes ved seneste opdatering. Barometeret viser de seneste gyldige tal.</p>`;
+  return `<p class="notice">Nogle data kunne ikke hentes ved seneste opdatering. Vi viser de seneste gyldige tal.</p>`;
 }
 
 // Konkrete tal i almindeligt sprog under "Hvad betyder det?".
@@ -201,10 +201,10 @@ function talTekst() {
 
 function barometerKort() {
   if (!baro) {
-    return `<section class="card baro"><p class="baro-label">AI-barometeret</p><p>Barometeret er ved at blive beregnet. Kom tilbage lidt senere.</p></section>`;
+    return `<section class="card baro"><p class="baro-label">Status lige nu</p><p>Jobtemperaturen er ved at blive beregnet. Kom tilbage lidt senere.</p></section>`;
   }
   return `<section class="card baro" aria-labelledby="baro-titel">
-<p class="baro-label" id="baro-titel">AI-barometeret</p>
+<p class="baro-label" id="baro-titel">Status lige nu</p>
 ${skala(baro.vaerdi)}
 <h2>Hvad betyder det?</h2>
 <p>${betydning[baro.niveau]}</p>
@@ -216,7 +216,7 @@ ${talTekst()}
 </div>
 ${fejlNotits()}
 ${kurve(baro.historik)}
-<p class="small" style="margin:14px 0 0"><a href="${URL.metode}">Sådan beregnes barometeret →</a></p>
+<p class="small" style="margin:14px 0 0"><a href="${URL.metode}">Sådan beregner vi jobtemperaturen →</a></p>
 </section>`;
 }
 
@@ -302,7 +302,7 @@ ${kort(URL.fagOversigt, 'fag', 'Hvilke job kan AI erstatte?', `Kort svar for ${f
 ${kort(URL.jobIkkeAI, 'haandvaerk', 'Job AI ikke kan overtage', 'De sikreste fag')}
 ${kort(URL.laerAI, 'laer', 'Lær at bruge AI', 'Fem enkle trin')}
 ${kort(URL.ansoegning, 'pen', 'Skriv ansøgning med AI', 'Guide med prompt')}
-${kort(URL.metode, 'maaler', 'Metoden bag barometeret', 'Kilder og forbehold')}
+${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 ${kort(URL.nyheder, 'avis', 'Nyheder om AI og job', 'Fra danske medier')}
 </ul>`;
 }
@@ -314,7 +314,7 @@ function datasetLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: 'AI-barometeret for Danmark',
+    name: 'Jobtemperaturen – Tager AI mit job?',
     description: 'Månedligt indeks fra 0 til 100, der sammenligner ledighed og ledige stillinger i fag, der er meget udsat for AI, med fag, der er lidt udsat. Beregnet automatisk ud fra tal fra Danmarks Statistik.',
     url: site.url + URL.metode,
     inLanguage: 'da',
@@ -332,10 +332,10 @@ function datasetLd() {
 
 // Kort FAQ på forsiden (med FAQPage JSON-LD). Svarene henviser til barometerets aktuelle værdi.
 function forsideFaq() {
-  const status = baro ? `AI-barometeret står lige nu på ${baro.vaerdi} af 100 (${baro.niveau}). ${betydning[baro.niveau].split('. ')[0].replace(/\.$/, '')}.` : 'AI-barometeret følger udviklingen måned for måned.';
+  const status = baro ? `Jobtemperaturen står lige nu på ${baro.vaerdi} af 100 (${baro.niveau}). ${betydning[baro.niveau].split('. ')[0].replace(/\.$/, '')}.` : 'Jobtemperaturen følger udviklingen måned for måned.';
   return [
-    { q: 'Kan AI erstatte mennesker?', a: 'Kunstig intelligens kan overtage mange opgaver, især skærmarbejde med tekst og tal, men sjældent hele job. Mennesker er stadig nødvendige, når der skal tages ansvar, vurderes og arbejdes med hænder og relationer. AI-barometeret følger, om det begynder at koste job i Danmark.' },
-    { q: 'Tager AI vores jobs?', a: `Det er for tidligt at sige, at AI tager vores jobs i stor stil. ${status} Barometeret sammenligner fag, der er meget og lidt udsat for AI.` },
+    { q: 'Kan AI erstatte mennesker?', a: 'Kunstig intelligens kan overtage mange opgaver, især skærmarbejde med tekst og tal, men sjældent hele job. Mennesker er stadig nødvendige, når der skal tages ansvar, vurderes og arbejdes med hænder og relationer. Jobtemperaturen på forsiden følger, om det begynder at koste job i Danmark.' },
+    { q: 'Tager AI vores jobs?', a: `Det er for tidligt at sige, at AI tager vores jobs i stor stil. ${status} Jobtemperaturen sammenligner fag, der er meget og lidt udsat for AI.` },
     { q: 'Vil AI overtage mit job?', a: 'Det afhænger af, hvor meget af dit arbejde der foregår ved en skærm med tekst og tal. Se det korte svar for dit fag under Hvilke job kan AI erstatte?, og lær at bruge AI, så du står stærkere.' },
   ];
 }
@@ -353,12 +353,12 @@ mkdirSync(DIST, { recursive: true });
 // Forside
 side({
   url: URL.forside,
-  title: 'Tager AI mit job? AI-barometeret for Danmark',
-  description: 'AI-barometeret viser, om AI koster job i Danmark. Opdateres automatisk med tal fra Danmarks Statistik. Enkelt, roligt og ærligt.',
+  title: 'Tager AI mit job? Svar, tal og nyheder om AI og arbejde i Danmark',
+  description: 'Se om AI tager dit job. Kort svar for hvert fag, tal fra Danmarks Statistik og de seneste nyheder.',
   opdateret: null,
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd(), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: forsideFaq().map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }].filter(Boolean),
   body: `<h1>Tager AI mit job?</h1>
-<p class="lede">AI-barometeret viser, om det går dårligere i de fag, hvor kunstig intelligens (AI) kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
+<p class="lede">Jobtemperaturen viser, om det går dårligere i de fag, hvor kunstig intelligens (AI) kan overtage mange opgaver. Det opdateres automatisk med tal fra Danmarks Statistik.</p>
 ${barometerKort()}
 ${noegletal()}
 ${nyheder()}
@@ -394,7 +394,7 @@ function fagTal(f) {
   let t = baro?.fag?.[f.slug];
   // Data skal passe til fagets kilde (kan være ude af trit lige efter, at et fag er ændret).
   if (t && (t.type === 'stillinger' ? !f.stillinger : !f.akasse)) t = null;
-  if (!t) return `<p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">AI-barometeret</a> for hele Danmark.</p>`;
+  if (!t) return `<p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">jobtemperaturen</a> for hele Danmark.</p>`;
   if (t.type === 'stillinger') {
     return `<div class="card">
 <p style="margin:0 0 4px">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: i gennemsnit <strong>${tal(t.stillinger)}</strong> pr. kvartal fra ${periodeTekst(t.periodeFra)} til ${periodeTekst(t.periode)}.</p>
@@ -437,7 +437,7 @@ ${fagTal(f)}
 ${fagFaq(f).map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('\n')}
 <h2>Andre fag</h2>
 <p>${fag.filter((x) => x !== f).map((x) => `<a href="${URL.fag(x)}">${esc(x.fag[0].toUpperCase() + x.fag.slice(1))}</a>`).join(' · ')}</p>
-<p style="margin-top:32px"><a href="/">← Se AI-barometeret for hele Danmark</a></p>
+<p style="margin-top:32px"><a href="/">← Se jobtemperaturen for hele Danmark</a></p>
 </div>`,
   });
 }
@@ -485,12 +485,12 @@ ${ansoegning.body}
   side({
     url: URL.om, title: om.title, description: om.description, opdateret: om.opdateret,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: om.h1, url: site.url + URL.om, inLanguage: 'da' }],
-    body: `<div class="prose"><h1>${esc(om.h1)}</h1><p class="lede">${om.lede}</p>${bag}${om.body}${kontakt}<p style="margin-top:32px"><a href="/">← Se AI-barometeret</a></p></div>`,
+    body: `<div class="prose"><h1>${esc(om.h1)}</h1><p class="lede">${om.lede}</p>${bag}${om.body}${kontakt}<p style="margin-top:32px"><a href="/">← Se jobtemperaturen</a></p></div>`,
   });
 }
 
 for (const s of [jobIkkeAI, laerAI]) {
-  side({ url: `/${s.slug}/`, title: s.title, description: s.description, opdateret: s.opdateret, body: `<div class="prose"><h1>${esc(s.h1)}</h1>${s.body}<p style="margin-top:32px"><a href="/">← Se AI-barometeret</a></p></div>` });
+  side({ url: `/${s.slug}/`, title: s.title, description: s.description, opdateret: s.opdateret, body: `<div class="prose"><h1>${esc(s.h1)}</h1>${s.body}<p style="margin-top:32px"><a href="/">← Se jobtemperaturen</a></p></div>` });
 }
 
 // Nyhedsside
@@ -533,7 +533,7 @@ function metodeTabel() {
     return `<tr><td>${k.navn}</td><td class="n">${k.vaegt} %</td><td>${detalje}</td><td class="n"><strong>${Math.round(k.score)}</strong></td></tr>`;
   }).join('');
   return `<table><thead><tr><th>Indikator</th><th class="n">Vægt</th><th>Seneste tal</th><th class="n">Point</th></tr></thead><tbody>${rows}
-<tr><td><strong>AI-barometeret</strong></td><td></td><td>${baro.niveau}</td><td class="n"><strong>${baro.vaerdi}</strong></td></tr></tbody></table>`;
+<tr><td><strong>Jobtemperaturen</strong></td><td></td><td>${baro.niveau}</td><td class="n"><strong>${baro.vaerdi}</strong></td></tr></tbody></table>`;
 }
 
 function kildeStatus() {
@@ -546,16 +546,16 @@ const udsatteAkasser = Object.values(cfg.ledighed.udsatte).join(', ');
 const lidtAkasser = Object.values(cfg.ledighed.lidtUdsatte).join(', ');
 side({
   url: URL.metode,
-  title: 'Sådan beregnes AI-barometeret – kilder, metode og forbehold',
+  title: 'Sådan beregner vi jobtemperaturen – kilder, metode og forbehold',
   jsonld: [datasetLd()].filter(Boolean),
-  description: 'Sådan beregnes AI-barometeret: åbne tal fra Danmarks Statistik og danske nyhedsmedier, samlet til én værdi fra 0 til 100. Kilder og forbehold.',
+  description: 'Sådan beregner vi jobtemperaturen: åbne tal fra Danmarks Statistik og danske nyhedsmedier, samlet til én værdi fra 0 til 100. Kilder og forbehold.',
   opdateret: dataDato.slice(0, 10),
   body: `<div class="prose">
-<h1>Sådan beregnes barometeret</h1>
-<p class="lede">Barometeret beregnes automatisk ud fra åbne data. Ingen sætter værdien med hånden.</p>
+<h1>Sådan beregner vi jobtemperaturen</h1>
+<p class="lede">Jobtemperaturen beregnes automatisk ud fra åbne data. Ingen sætter værdien med hånden.</p>
 
 <h2>Kort fortalt</h2>
-<p>Vi sammenligner fag, hvor AI kan overtage mange opgaver, med fag, hvor AI kun kan overtage få. Hver indikator giver 50 point, hvis det går lige godt for begge grupper. For hvert procentpoint det går dårligere for de udsatte fag, stiger den med ${tal(cfg.pointPrProcentpoint, 1)} point (højst 100). Barometeret er gennemsnittet af indikatorerne, vægtet som vist nedenfor.</p>
+<p>Vi sammenligner fag, hvor AI kan overtage mange opgaver, med fag, hvor AI kun kan overtage få. Hver indikator giver 50 point, hvis det går lige godt for begge grupper. For hvert procentpoint det går dårligere for de udsatte fag, stiger den med ${tal(cfg.pointPrProcentpoint, 1)} point (højst 100). Jobtemperaturen er gennemsnittet af indikatorerne, vægtet som vist nedenfor.</p>
 
 <h2>Skalaen</h2>
 <table><tbody>${cfg.skala.map((s) => `<tr><td>${s.fra}–${s.til}</td><td><strong>${s.navn}</strong></td><td>${esc(betydning[s.navn])}</td></tr>`).join('')}</tbody></table>
@@ -573,12 +573,12 @@ ${metodeTabel()}
 <p>Antal artikler om AI og arbejde de seneste 30 dage sammenlignet med det normale niveau. Dobbelt så mange artikler som normalt giver 75 point. Indikatoren tæller neutralt (50), indtil vi har samlet ${cfg.nyheder.minDageHistorik} dages historik. Kilder: RSS fra ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. En artikel tælles med, hvis overskriften indeholder et AI-ord (fx “AI” eller “kunstig intelligens”), og overskrift eller manchet indeholder et job-ord (fx “job”, “fyring” eller “medarbejder”). Udvælgelsen er automatisk og kan tage fejl.</p>
 
 <h2>Kurven</h2>
-<p>Kurven på forsiden regner barometeret ud måned for måned med de samme regler. Nyhedstrykket findes kun for den aktuelle måned og tæller neutralt bagud i tid.</p>
+<p>Kurven på forsiden regner jobtemperaturen ud måned for måned med de samme regler. Nyhedstrykket findes kun for den aktuelle måned og tæller neutralt bagud i tid.</p>
 
 <h2>Forbehold</h2>
 <ul>
 <li>En a-kasse svarer kun groft til et fag. Mange a-kasser har medlemmer fra flere fag.</li>
-<li>Barometeret viser, om det går dårligere i fag, der er udsat for AI. Det kan ikke bevise, at AI er årsagen. Fx kan færre offentlige ansættelser eller en svag økonomi også ramme kontor- og akademikerfag.</li>
+<li>Jobtemperaturen viser, om det går dårligere i fag, der er udsat for AI. Det kan ikke bevise, at AI er årsagen. Fx kan færre offentlige ansættelser eller en svag økonomi også ramme kontor- og akademikerfag.</li>
 <li>Ledighed og ledige stillinger påvirkes af økonomien, renten og mange andre ting – ikke kun af AI. Derfor sammenligner vi to grupper af fag i stedet for at se på det samlede niveau.</li>
 <li>Hvilke fag der er “meget” og “lidt” udsat for AI, er et skøn baseret på, hvor meget af arbejdet der foregår ved en skærm med tekst og tal.</li>
 <li>Tallene fra Danmarks Statistik er foreløbige og kan blive justeret.</li>
@@ -588,12 +588,12 @@ ${metodeTabel()}
 <h2>Opdatering og datakilder</h2>
 <p>Data hentes automatisk flere gange i døgnet. Hvis en kilde ikke svarer, bruger vi de seneste gyldige tal og viser deres dato.</p>
 ${kildeStatus()}
-<p>Alle tal fra Danmarks Statistik er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. Du kan hente barometerets data som <a href="/data/barometer.json">JSON</a>.</p>
+<p>Alle tal fra Danmarks Statistik er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. Du kan hente dataene som <a href="/data/barometer.json">JSON</a>.</p>
 </div>`,
 });
 
 // 404
-side({ url: '/404.html', title: 'Siden findes ikke – Tager AI mit job?', description: 'Siden findes ikke.', body: `<h1>Siden findes ikke</h1><p><a href="/">Gå til AI-barometeret</a></p>` });
+side({ url: '/404.html', title: 'Siden findes ikke – Tager AI mit job?', description: 'Siden findes ikke.', body: `<h1>Siden findes ikke</h1><p><a href="/">Gå til forsiden</a></p>` });
 
 // Filer
 writeFileSync(`${DIST}/robots.txt`, `User-agent: *\n${site.indeksering ? 'Allow: /' : 'Disallow: /'}\n\nSitemap: ${site.url}/sitemap.xml\n`);
@@ -617,18 +617,20 @@ body{display:block;background:#fff linear-gradient(180deg,var(--tint) 0,#fff 520
 .og-url{font-size:26px;font-weight:600;color:var(--text);margin:0}
 .og-hoejre{display:flex;flex-direction:column;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:36px;padding:40px 36px 36px}
 .og-hoejre .baro-value{justify-content:center}
+.og-label{align-self:flex-start;font-size:18px;margin:0 0 -4px}
 .og-hoejre .baro-num{font-size:120px}
 .og-hoejre .baro-max{font-size:26px}
 .og-hoejre .baro-level{font-size:24px;padding:8px 20px}`;
   writeFileSync(`${DIST}/og.html`, `<!doctype html><html lang="da"><head><meta charset="utf-8"><style>${ogCss}</style></head>
 <body${baro ? ` data-niveau="${NIVEAU_KLASSE[baro.niveau]}"` : ''}><div class="og">
 <div class="og-venstre">
-<div class="og-logo">${logoMaaler(52)}<span>AI-barometeret for Danmark</span></div>
+<div class="og-logo">${logoMaaler(64)}</div>
 <h1>Tager AI mit job?</h1>
 <p class="og-sub">Opdateres automatisk med tal fra Danmarks Statistik</p>
 <p class="og-url">tageraimitjob.dk</p>
 </div>
 <div class="og-hoejre">
+<p class="baro-label og-label">Status lige nu</p>
 ${maalerSvg({ vaerdi: v, bredde: 380, streg: 26 })}
 ${baro ? `<div class="baro-value"><span class="tal"><span class="baro-num">${v}</span><span class="baro-max">af 100</span></span><span class="baro-level">${baro.niveau}</span></div>` : ''}
 </div>
