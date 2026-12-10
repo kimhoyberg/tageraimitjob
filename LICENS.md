@@ -13,7 +13,7 @@ Al kildekode må frit bruges, kopieres, ændres og deles, også kommercielt, så
 
 ## Teksterne er forbeholdt
 
-Alle tekster og redaktionelt indhold er © Kim / OffMode. Alle rettigheder forbeholdes. Det må ikke kopieres eller genbruges uden tilladelse. Korte citater med kildeangivelse og link til tageraimitjob.dk er i orden. Det gælder:
+Alle tekster og redaktionelt indhold er © Kim Høyberg. Alle rettigheder forbeholdes. Det må ikke kopieres eller genbruges uden tilladelse. Korte citater med kildeangivelse og link til tageraimitjob.dk er i orden. Det gælder:
 
 - `content/` (sidetekster, guides og forklaringer)
 - teksterne i `data/jobs.json`, `data/uddannelser.json` og `data/skift.json`, herunder vurderinger, kendetegn og råd

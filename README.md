@@ -173,4 +173,4 @@ npm run serve   # vis siden lokalt
 
 ## Licens
 
-Koden er fri under MIT-licensen ([LICENSE](LICENSE)). Teksterne er forbeholdt (© Kim / OffMode). Data og skrifttyper fra andre følger deres egne licenser. Se [LICENS.md](LICENS.md) for detaljer.
+Koden er fri under MIT-licensen ([LICENSE](LICENSE)). Teksterne er forbeholdt (© Kim Høyberg). Data og skrifttyper fra andre følger deres egne licenser. Se [LICENS.md](LICENS.md) for detaljer.

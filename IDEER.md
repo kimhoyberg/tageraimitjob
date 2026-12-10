@@ -12,7 +12,6 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 
 ## Åbne beslutninger
 
-- **Dit fulde navn i licensen** (`LICENSE` og `LICENS.md`) i stedet for "Kim / OffMode".
 - **Sidefoden:** fx "Lavet af Kim" med link til "Om", nu hvor OffMode er fjernet.
 - **"Kan kræve abonnement" på Politiken og Berlingske**, hvis betalingsmuren viser sig dér. Én linje i `config/nyheder.json`.
 
@@ -33,6 +32,7 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 - **Del-knap** øverst på job- og uddannelsessider. Åbner telefonens delingsmenu eller kopierer linket.
 - **"Er vurderingen forkert? Skriv til os"** nederst på job- og uddannelsessider med en udfyldt mail.
 - **Bedre 404-side** med "Find dit job" og links til de vigtigste sider.
+- **Fulde navn i licensen** (Kim Høyberg) og kontaktmailen hey@kimhoyberg.com.
 - **Privat mail på GitHub** er slået til, så nye commits ikke viser den. Én gammel commit viser den stadig.
 
 ## Valgt fra
