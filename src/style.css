@@ -251,3 +251,4 @@ h1{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .del-knap:hover{border-color:var(--accent);color:var(--accent)}
 .del-knap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .del-knap[hidden]{display:none}
+@media (max-width:639px){footer{line-height:1.8}footer p,.fod-linje span{margin:0}}
