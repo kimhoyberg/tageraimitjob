@@ -1,0 +1,548 @@
+{
+  "_forklaring": "Kobling mellem a-kasser og ILO's indeks for, hvor udsatte fag er for generativ AI. Hver a-kasse er koblet til 1-6 typiske fag (ISCO-08), og a-kassens udsathed er gennemsnittet af fagenes ILO-score. Tværfaglige a-kasser (fx ASE, Krifa, Det Faglige Hus, Frie, Min A-kasse, A&Til, Din Faglige) indgår ikke, fordi de ikke kan kobles til bestemte fag.",
+  "kilde": "Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K., Troszyński, M. 2025. Generative AI and Jobs: A Refined Global Index of Occupational Exposure, ILO Working Paper 140 (Geneva, ILO). https://doi.org/10.54394/HETP0387. Licens: CC BY 4.0. Tallene er gengivet uændret fra tabel A1.",
+  "akasser": {
+    "15": {
+      "navn": "HK (handel og kontor)",
+      "fag": [
+        {
+          "isco": "4110",
+          "titel": "General Office Clerks"
+        },
+        {
+          "isco": "4120",
+          "titel": "Secretaries (general)"
+        },
+        {
+          "isco": "4311",
+          "titel": "Accounting and Bookkeeping Clerks"
+        },
+        {
+          "isco": "4222",
+          "titel": "Contact Centre Information Clerks"
+        },
+        {
+          "isco": "3341",
+          "titel": "Office Supervisors"
+        },
+        {
+          "isco": "5223",
+          "titel": "Shop Sales Assistants"
+        }
+      ]
+    },
+    "39": {
+      "navn": "Økonomer (CA)",
+      "fag": [
+        {
+          "isco": "2411",
+          "titel": "Accountants"
+        },
+        {
+          "isco": "2412",
+          "titel": "Financial and Investment Advisers"
+        },
+        {
+          "isco": "2413",
+          "titel": "Financial Analysts"
+        },
+        {
+          "isco": "2631",
+          "titel": "Economists"
+        },
+        {
+          "isco": "3313",
+          "titel": "Accounting Associate Professionals"
+        }
+      ]
+    },
+    "41": {
+      "navn": "Journalistik, Kommunikation og Sprog",
+      "fag": [
+        {
+          "isco": "2642",
+          "titel": "Journalists"
+        },
+        {
+          "isco": "2643",
+          "titel": "Translators, Interpreters and Other Linguists"
+        },
+        {
+          "isco": "2431",
+          "titel": "Advertising and Marketing Professionals"
+        },
+        {
+          "isco": "2432",
+          "titel": "Public Relations Professionals"
+        }
+      ]
+    },
+    "48": {
+      "navn": "Akademikerne",
+      "fag": [
+        {
+          "isco": "2611",
+          "titel": "Lawyers"
+        },
+        {
+          "isco": "2512",
+          "titel": "Software Developers"
+        },
+        {
+          "isco": "2142",
+          "titel": "Civil Engineers"
+        },
+        {
+          "isco": "2422",
+          "titel": "Policy Administration Professionals"
+        },
+        {
+          "isco": "2144",
+          "titel": "Mechanical Engineers"
+        }
+      ]
+    },
+    "23": {
+      "navn": "Magistre (MA)",
+      "fag": [
+        {
+          "isco": "2634",
+          "titel": "Psychologists"
+        },
+        {
+          "isco": "2621",
+          "titel": "Archivists and Curators"
+        },
+        {
+          "isco": "2633",
+          "titel": "Philosophers, Historians and Political Scientists"
+        },
+        {
+          "isco": "2310",
+          "titel": "University and Higher Education Teachers"
+        }
+      ]
+    },
+    "21": {
+      "navn": "Ledere",
+      "fag": [
+        {
+          "isco": "1120",
+          "titel": "Managing Directors and Chief Executives"
+        },
+        {
+          "isco": "1211",
+          "titel": "Finance Managers"
+        },
+        {
+          "isco": "1212",
+          "titel": "Human Resource Managers"
+        }
+      ]
+    },
+    "22": {
+      "navn": "Lærere (DLF-A)",
+      "fag": [
+        {
+          "isco": "2341",
+          "titel": "Primary School Teachers"
+        }
+      ]
+    },
+    "05": {
+      "navn": "Børne- og Ungdomspædagoger (BUPL-A)",
+      "fag": [
+        {
+          "isco": "2342",
+          "titel": "Early Childhood Educators"
+        },
+        {
+          "isco": "5311",
+          "titel": "Child Care Workers"
+        }
+      ]
+    },
+    "06": {
+      "navn": "Din Sundhedsfaglige A-kasse (DSA)",
+      "fag": [
+        {
+          "isco": "2221",
+          "titel": "Nursing Professionals"
+        },
+        {
+          "isco": "2264",
+          "titel": "Physiotherapists"
+        }
+      ]
+    },
+    "44": {
+      "navn": "Fag og Arbejde (FOA)",
+      "fag": [
+        {
+          "isco": "5321",
+          "titel": "Health Care Assistants"
+        },
+        {
+          "isco": "5322",
+          "titel": "Home-based Personal Care Workers"
+        },
+        {
+          "isco": "9112",
+          "titel": "Cleaners and Helpers in Offices, Hotels and Other Establishments"
+        }
+      ]
+    },
+    "43": {
+      "navn": "Faglig Fælles a-kasse (3F)",
+      "fag": [
+        {
+          "isco": "7115",
+          "titel": "Carpenters and Joiners"
+        },
+        {
+          "isco": "9313",
+          "titel": "Building Construction Labourers"
+        },
+        {
+          "isco": "8332",
+          "titel": "Heavy Truck and Lorry Drivers"
+        },
+        {
+          "isco": "9329",
+          "titel": "Manufacturing Labourers n.e.c."
+        }
+      ]
+    },
+    "26": {
+      "navn": "Metalarbejdere",
+      "fag": [
+        {
+          "isco": "7223",
+          "titel": "Metal Working Machine Tool Setters and Operators"
+        },
+        {
+          "isco": "7212",
+          "titel": "Welders and Flame Cutters"
+        },
+        {
+          "isco": "7233",
+          "titel": "Agricultural and Industrial Machinery Mechanics and Repairers"
+        }
+      ]
+    },
+    "33": {
+      "navn": "Socialpædagoger (SLA)",
+      "fag": [
+        {
+          "isco": "3412",
+          "titel": "Social Work Associate Professionals"
+        },
+        {
+          "isco": "2635",
+          "titel": "Social Work and Counselling Professionals"
+        }
+      ]
+    },
+    "36": {
+      "navn": "Teknikere",
+      "fag": [
+        {
+          "isco": "3112",
+          "titel": "Civil Engineering Technicians"
+        },
+        {
+          "isco": "3113",
+          "titel": "Electrical Engineering Technicians"
+        },
+        {
+          "isco": "3115",
+          "titel": "Mechanical Engineering Technicians"
+        }
+      ]
+    }
+  },
+  "ilo": {
+    "4110": {
+      "titel": "General Office Clerks",
+      "kategori": "Gradient 4",
+      "snit": 0.6,
+      "sd": 0.1
+    },
+    "4120": {
+      "titel": "Secretaries (general)",
+      "kategori": "Gradient 3",
+      "snit": 0.58,
+      "sd": 0.1
+    },
+    "4311": {
+      "titel": "Accounting and Bookkeeping Clerks",
+      "kategori": "Gradient 4",
+      "snit": 0.64,
+      "sd": 0.07
+    },
+    "4222": {
+      "titel": "Contact Centre Information Clerks",
+      "kategori": "Gradient 3",
+      "snit": 0.58,
+      "sd": 0.06
+    },
+    "3341": {
+      "titel": "Office Supervisors",
+      "kategori": "Gradient 2",
+      "snit": 0.43,
+      "sd": 0.11
+    },
+    "5223": {
+      "titel": "Shop Sales Assistants",
+      "kategori": "Gradient 1",
+      "snit": 0.38,
+      "sd": 0.16
+    },
+    "2411": {
+      "titel": "Accountants",
+      "kategori": "Gradient 3",
+      "snit": 0.51,
+      "sd": 0.08
+    },
+    "2412": {
+      "titel": "Financial and Investment Advisers",
+      "kategori": "Gradient 3",
+      "snit": 0.57,
+      "sd": 0.11
+    },
+    "2413": {
+      "titel": "Financial Analysts",
+      "kategori": "Gradient 4",
+      "snit": 0.62,
+      "sd": 0.06
+    },
+    "2631": {
+      "titel": "Economists",
+      "kategori": "Gradient 3",
+      "snit": 0.55,
+      "sd": 0.08
+    },
+    "3313": {
+      "titel": "Accounting Associate Professionals",
+      "kategori": "Gradient 2",
+      "snit": 0.49,
+      "sd": 0.13
+    },
+    "2642": {
+      "titel": "Journalists",
+      "kategori": "Gradient 3",
+      "snit": 0.54,
+      "sd": 0.1
+    },
+    "2643": {
+      "titel": "Translators, Interpreters and Other Linguists",
+      "kategori": "Gradient 3",
+      "snit": 0.59,
+      "sd": 0.11
+    },
+    "2431": {
+      "titel": "Advertising and Marketing Professionals",
+      "kategori": "Gradient 3",
+      "snit": 0.55,
+      "sd": 0.09
+    },
+    "2432": {
+      "titel": "Public Relations Professionals",
+      "kategori": "Gradient 2",
+      "snit": 0.43,
+      "sd": 0.09
+    },
+    "2611": {
+      "titel": "Lawyers",
+      "kategori": "Minimal Exposure",
+      "snit": 0.36,
+      "sd": 0.09
+    },
+    "2512": {
+      "titel": "Software Developers",
+      "kategori": "Gradient 3",
+      "snit": 0.53,
+      "sd": 0.07
+    },
+    "2142": {
+      "titel": "Civil Engineers",
+      "kategori": "Not Exposed",
+      "snit": 0.3,
+      "sd": 0.06
+    },
+    "2422": {
+      "titel": "Policy Administration Professionals",
+      "kategori": "Minimal Exposure",
+      "snit": 0.42,
+      "sd": 0.06
+    },
+    "2144": {
+      "titel": "Mechanical Engineers",
+      "kategori": "Not Exposed",
+      "snit": 0.32,
+      "sd": 0.07
+    },
+    "2634": {
+      "titel": "Psychologists",
+      "kategori": "Gradient 1",
+      "snit": 0.39,
+      "sd": 0.14
+    },
+    "2621": {
+      "titel": "Archivists and Curators",
+      "kategori": "Gradient 2",
+      "snit": 0.47,
+      "sd": 0.11
+    },
+    "2633": {
+      "titel": "Philosophers, Historians and Political Scientists",
+      "kategori": "Gradient 2",
+      "snit": 0.47,
+      "sd": 0.06
+    },
+    "2310": {
+      "titel": "University and Higher Education Teachers",
+      "kategori": "Minimal Exposure",
+      "snit": 0.37,
+      "sd": 0.12
+    },
+    "1120": {
+      "titel": "Managing Directors and Chief Executives",
+      "kategori": "Minimal Exposure",
+      "snit": 0.38,
+      "sd": 0.06
+    },
+    "1211": {
+      "titel": "Finance Managers",
+      "kategori": "Minimal Exposure",
+      "snit": 0.37,
+      "sd": 0.04
+    },
+    "1212": {
+      "titel": "Human Resource Managers",
+      "kategori": "Minimal Exposure",
+      "snit": 0.36,
+      "sd": 0.05
+    },
+    "2341": {
+      "titel": "Primary School Teachers",
+      "kategori": "Not Exposed",
+      "snit": 0.26,
+      "sd": 0.09
+    },
+    "2342": {
+      "titel": "Early Childhood Educators",
+      "kategori": "Not Exposed",
+      "snit": 0.21,
+      "sd": 0.05
+    },
+    "5311": {
+      "titel": "Child Care Workers",
+      "kategori": "Not Exposed",
+      "snit": 0.19,
+      "sd": 0.09
+    },
+    "2221": {
+      "titel": "Nursing Professionals",
+      "kategori": "Not Exposed",
+      "snit": 0.25,
+      "sd": 0.13
+    },
+    "2264": {
+      "titel": "Physiotherapists",
+      "kategori": "Minimal Exposure",
+      "snit": 0.28,
+      "sd": 0.14
+    },
+    "5321": {
+      "titel": "Health Care Assistants",
+      "kategori": "Not Exposed",
+      "snit": 0.14,
+      "sd": 0.06
+    },
+    "5322": {
+      "titel": "Home-based Personal Care Workers",
+      "kategori": "Minimal Exposure",
+      "snit": 0.25,
+      "sd": 0.18
+    },
+    "9112": {
+      "titel": "Cleaners and Helpers in Offices, Hotels and Other Establishments",
+      "kategori": "Not Exposed",
+      "snit": 0.12,
+      "sd": 0.02
+    },
+    "7115": {
+      "titel": "Carpenters and Joiners",
+      "kategori": "Not Exposed",
+      "snit": 0.13,
+      "sd": 0.02
+    },
+    "9313": {
+      "titel": "Building Construction Labourers",
+      "kategori": "Not Exposed",
+      "snit": 0.09,
+      "sd": 0.02
+    },
+    "8332": {
+      "titel": "Heavy Truck and Lorry Drivers",
+      "kategori": "Minimal Exposure",
+      "snit": 0.24,
+      "sd": 0.22
+    },
+    "9329": {
+      "titel": "Manufacturing Labourers n.e.c.",
+      "kategori": "Not Exposed",
+      "snit": 0.12,
+      "sd": 0.02
+    },
+    "7223": {
+      "titel": "Metal Working Machine Tool Setters and Operators",
+      "kategori": "Not Exposed",
+      "snit": 0.18,
+      "sd": 0.05
+    },
+    "7212": {
+      "titel": "Welders and Flame Cutters",
+      "kategori": "Not Exposed",
+      "snit": 0.13,
+      "sd": 0.05
+    },
+    "7233": {
+      "titel": "Agricultural and Industrial Machinery Mechanics and Repairers",
+      "kategori": "Not Exposed",
+      "snit": 0.17,
+      "sd": 0.04
+    },
+    "3412": {
+      "titel": "Social Work Associate Professionals",
+      "kategori": "Minimal Exposure",
+      "snit": 0.33,
+      "sd": 0.13
+    },
+    "2635": {
+      "titel": "Social Work and Counselling Professionals",
+      "kategori": "Not Exposed",
+      "snit": 0.28,
+      "sd": 0.1
+    },
+    "3112": {
+      "titel": "Civil Engineering Technicians",
+      "kategori": "Not Exposed",
+      "snit": 0.28,
+      "sd": 0.07
+    },
+    "3113": {
+      "titel": "Electrical Engineering Technicians",
+      "kategori": "Not Exposed",
+      "snit": 0.27,
+      "sd": 0.05
+    },
+    "3115": {
+      "titel": "Mechanical Engineering Technicians",
+      "kategori": "Not Exposed",
+      "snit": 0.26,
+      "sd": 0.08
+    }
+  }
+}

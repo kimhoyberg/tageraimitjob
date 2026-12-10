@@ -1,0 +1,61 @@
+{
+  "_forklaring": "Eksempler på skift fra et job med høj eller middel risiko til et job med lav risiko. fra og til er id'er fra data/jobs.json, uddannelse er et id fra data/uddannelser.json (eller null), og kilde er et link til en officiel side (eller null). Skriv aldrig varighed, løn eller andre tal uden en officiel kilde.",
+  "skift": [
+    {
+      "fra": "kontorassistent",
+      "til": "social-og-sundhedsassistent",
+      "vej": "Tag social- og sundhedsuddannelsen som erhvervsuddannelse for voksne (euv), hvor din erfaring kan give merit.",
+      "uddannelse": "social-og-sundhedsuddannelsen",
+      "kilde": "https://www.ug.dk/uddannelser-til-unge/erhvervsuddannelser/social-og-sundhedsassistent"
+    },
+    {
+      "fra": "kundeservice",
+      "til": "elektriker",
+      "vej": "Tag elektrikeruddannelsen som erhvervsuddannelse for voksne (euv), hvis du er over 25 år.",
+      "uddannelse": "elektriker",
+      "kilde": "https://www.ug.dk/uddannelser-til-unge/erhvervsuddannelser/elektriker"
+    },
+    {
+      "fra": "laegesekretaer",
+      "til": "sygeplejersker",
+      "vej": "Tag sygeplejerskeuddannelsen, en videregående uddannelse. Dit kendskab til sundhedsvæsenet er en god start.",
+      "uddannelse": "sygeplejerske",
+      "kilde": "https://www.ug.dk/videregaaende-uddannelser/professionsbacheloruddannelser/sygeplejerske"
+    },
+    {
+      "fra": "bogholdere",
+      "til": "paedagoger",
+      "vej": "Tag pædagoguddannelsen. Har du også erfaring med børn eller unge, kan du måske tage den som meritpædagog.",
+      "uddannelse": "paedagog",
+      "kilde": "https://www.ug.dk/videregaaende-uddannelser/meritpaedagog"
+    },
+    {
+      "fra": "marketing",
+      "til": "laerere",
+      "vej": "Har du en uddannelse og erfaring fra arbejdslivet, kan du blive lærer via meritlæreruddannelsen.",
+      "uddannelse": "folkeskolelaerer",
+      "kilde": "https://www.ug.dk/videregaaende-uddannelser/meritlaerer"
+    },
+    {
+      "fra": "grafikere",
+      "til": "toemrer",
+      "vej": "Tag tømreruddannelsen som erhvervsuddannelse for voksne (euv) og brug din sans for form og detaljer i et fysisk fag.",
+      "uddannelse": "toemrer",
+      "kilde": "https://www.ug.dk/voksen-og-efteruddannelser/erhvervsuddannelser-for-voksne"
+    },
+    {
+      "fra": "oversaettere",
+      "til": "paedagogisk-assistent",
+      "vej": "Tag uddannelsen til pædagogisk assistent som erhvervsuddannelse for voksne (euv). Dine sprogkundskaber kan bruges i arbejdet med børn.",
+      "uddannelse": "paedagogisk-assistent",
+      "kilde": "https://www.ug.dk/uddannelser-til-unge/erhvervsuddannelser/paedagogisk-assistent"
+    },
+    {
+      "fra": "logistikmedarbejder",
+      "til": "chauffoerer",
+      "vej": "Tag vejgodstransportuddannelsen, hvor du også tager de nødvendige kørekort. Din viden om ruter og levering følger med.",
+      "uddannelse": null,
+      "kilde": "https://www.ug.dk/job-og-karriere/lastbilchauffoer"
+    }
+  ]
+}

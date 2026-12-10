@@ -1,0 +1,59 @@
+{
+  "_forklaring": "Styrer de to målere. Ændringer slår igennem ved næste kørsel.",
+  "grundlag": {
+    "fra": "2018M07",
+    "til": "2022M11",
+    "udeladFra": "2020M03",
+    "udeladTil": "2021M06",
+    "_forklaring": "Månederne før ChatGPT, som 'normalt' måles imod. Coronamånederne udelades."
+  },
+  "stillingerGrundlag": {
+    "fra": "2012K1",
+    "til": "2022K4",
+    "udeladFra": "2020K2",
+    "udeladTil": "2021K2"
+  },
+  "vaegte": {
+    "ledighed": 50,
+    "unge": 30,
+    "stillinger": 20
+  },
+  "niveauer": [
+    {
+      "til": -1,
+      "navn": "Køligere end normalt"
+    },
+    {
+      "til": 1,
+      "navn": "Normal"
+    },
+    {
+      "til": 2,
+      "navn": "Varmere end normalt"
+    },
+    {
+      "til": null,
+      "navn": "Meget varmere end normalt"
+    }
+  ],
+  "aiArbejde": {
+    "tidsbesparelseLav": 2.8,
+    "tidsbesparelseHoej": 7,
+    "_forklaring": "Tid, AI sparer dem, der bruger det på jobbet (pct. af arbejdstiden). 2,8 % i gennemsnit og op til ca. 7 %, hvor arbejdspladsen opfordrer til det. Kilde: Humlum & Vestergaard (2025), Large Language Models, Small Labor Market Effects (NBER w33777)."
+  },
+  "stillinger": {
+    "vaegt": 30,
+    "tabel": "LSK14",
+    "udsatte": {
+      "K": "IT og telekommunikation",
+      "L": "Finansiering og forsikring",
+      "N": "Rådgivning, forskning og udvikling"
+    },
+    "lidtUdsatte": {
+      "F": "Byggeri og anlæg",
+      "C": "Industri"
+    },
+    "itKode": "K"
+  },
+  "kurveFra": "2023M01"
+}

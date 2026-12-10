@@ -1,0 +1,124 @@
+{
+  "_forklaring": "Kun mediernes egne, offentlige RSS-feeds. Vi viser kun overskrift, kilde, dato og link. En artikel tages med, når overskriften handler om AI, og overskrift eller manchet handler om job, arbejde, fyringer eller ledighed – og ingen udelukkelsesord står i overskriften. Sæt \"abonnement\": true på medier, hvor artiklerne typisk kræver abonnement, og \"abonnement\": \"måske\", hvor kun nogle gør. Så vises et lille mærke ved artiklen, og en gratis udgave af samme artikel foretrækkes.",
+  "kilder": [
+    {
+      "navn": "DR",
+      "url": "https://www.dr.dk/nyheder/service/feeds/senestenyt"
+    },
+    {
+      "navn": "DR",
+      "url": "https://www.dr.dk/nyheder/service/feeds/penge"
+    },
+    {
+      "navn": "DR",
+      "url": "https://www.dr.dk/nyheder/service/feeds/kultur"
+    },
+    {
+      "navn": "DR",
+      "url": "https://www.dr.dk/nyheder/service/feeds/viden"
+    },
+    {
+      "navn": "TV 2",
+      "url": "https://feeds.services.tv2.dk/api/feeds/nyheder/rss"
+    },
+    {
+      "navn": "TV 2",
+      "url": "https://feeds.services.tv2.dk/api/feeds/business/rss"
+    },
+    {
+      "navn": "Version2",
+      "url": "https://www.version2.dk/rss",
+      "abonnement": true
+    },
+    {
+      "navn": "Computerworld",
+      "url": "https://www.computerworld.dk/rss/all",
+      "abonnement": "måske"
+    },
+    {
+      "navn": "Berlingske",
+      "url": "https://www.berlingske.dk/content/rss"
+    },
+    {
+      "navn": "Politiken",
+      "url": "https://politiken.dk/rss/senestenyt.rss"
+    },
+    {
+      "navn": "Altinget",
+      "url": "https://www.altinget.dk/arbejdsmarked/rss",
+      "abonnement": true
+    },
+    {
+      "navn": "Ingeniøren",
+      "url": "https://ing.dk/rss",
+      "abonnement": true
+    },
+    {
+      "navn": "Børsen",
+      "url": "https://borsen.dk/rss",
+      "abonnement": true
+    },
+    {
+      "navn": "Folkeskolen",
+      "url": "https://www.folkeskolen.dk/rss"
+    },
+    {
+      "navn": "Fagbladet 3F",
+      "url": "https://fagbladet3f.dk/rss"
+    },
+    {
+      "navn": "Avisen.dk",
+      "url": "https://www.avisen.dk/rss.aspx"
+    }
+  ],
+  "aiOrd": [
+    "kunstig intelligens",
+    "ChatGPT",
+    "generativ",
+    "sprogmodel",
+    "chatbot",
+    "Copilot",
+    "OpenAI",
+    "automatiser",
+    "robot"
+  ],
+  "aiOrdStoreBogstaver": [
+    "AI"
+  ],
+  "jobOrd": [
+    "job",
+    "arbejd",
+    "fyring",
+    "fyret",
+    "afskedig",
+    "ansat",
+    "ansætte",
+    "medarbejder",
+    "stilling",
+    "ledig",
+    "fagforening",
+    "løn",
+    "karriere",
+    "kollega",
+    "opsig",
+    "jobs",
+    "fyringer",
+    "ledighed",
+    "arbejdsløs",
+    "beskæftig",
+    "arbejdsmarked",
+    "afskedigelse"
+  ],
+  "jobOrdIndeni": [
+    "branche"
+  ],
+  "udelukOrd": [
+    "GTA",
+    "computerspil",
+    "videospil",
+    "PlayStation",
+    "Xbox",
+    "Nintendo",
+    "fodbold"
+  ]
+}

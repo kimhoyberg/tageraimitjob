@@ -1,0 +1,58 @@
+name: Opdater uddannelsestal
+
+# Henter søgetal, ledighed for nyuddannede og tilgang til erhvervsuddannelserne fra de officielle kilder
+# og gemmer dem i data/uddannelser.json. Tallene skifter typisk én gang om året (juni–juli),
+# så det er nok at tjekke én gang om ugen. Siden bygges med de nye tal ved næste timelige kørsel.
+on:
+  schedule:
+    - cron: '41 4 * * 1'      # hver mandag
+  workflow_dispatch:          # kør manuelt fra fanen Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uddannelser
+  cancel-in-progress: false
+
+jobs:
+  uddannelser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Installér pdftotext (læser ministeriets notat)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Hent uddannelsestal
+        id: hent
+        continue-on-error: true
+        run: node scripts/hent-uddannelser.mjs
+
+      - name: Tjek at siden stadig kan bygges
+        run: node scripts/build.mjs
+
+      - name: Gem nye tal i repoet
+        run: |
+          git config user.name "barometer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/uddannelser.json
+          if git diff --cached --quiet; then
+            echo "Ingen nye tal."
+          else
+            git commit -m "Uddannelser: automatisk opdatering af tal $(date -u +%Y-%m-%d)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      # Bliver rødt (og GitHub sender en mail), hvis en kilde fejlede, eller hvis listen over
+      # de mest søgte uddannelser har ændret sig. De tal, der kunne hentes, er allerede gemt.
+      - name: Meld fejl eller ændret liste
+        if: steps.hent.outcome == 'failure'
+        run: |
+          echo "::error::Se trinnet 'Hent uddannelsestal': en kilde fejlede, eller listen over de mest søgte uddannelser har ændret sig."
+          exit 1

@@ -1,0 +1,634 @@
+{
+  "beregnet": "2026-12-10T07:56:21.520Z",
+  "z": 1.3286389444210165,
+  "vaerdi": 72,
+  "niveau": "Varmere end normalt",
+  "periode": "2026M10",
+  "forrige": {
+    "periode": "2026M09",
+    "z": 1.1652066077526877,
+    "vaerdi": 69,
+    "niveau": "Varmere end normalt"
+  },
+  "komponenter": [
+    {
+      "id": "ledighed",
+      "navn": "Ledighed i alt",
+      "vaegt": 50,
+      "periode": "2026M10",
+      "enkelt": 11.25592700196365,
+      "udsatte": 4.1857036465365365,
+      "udsatteFoer": 3.9028928239915355,
+      "lidtUdsatte": 2.641432887421927,
+      "lidtUdsatteFoer": 2.7517718473254207,
+      "forskel": 11.560206367137448,
+      "z": 2.2041539283489007,
+      "grundlag": {
+        "snit": 3.9223242563869762,
+        "spredning": 3.4652217399679963,
+        "antal": 35
+      }
+    },
+    {
+      "id": "unge",
+      "navn": "Unge 25-29 år",
+      "vaegt": 30,
+      "periode": "2026M10",
+      "enkelt": 5.852770689474552,
+      "udsatte": 7.1040890929112654,
+      "udsatteFoer": 6.9373906453383025,
+      "lidtUdsatte": 3.565154371487515,
+      "lidtUdsatteFoer": 3.692542368084161,
+      "forskel": 7.080744174887921,
+      "z": 0.6307393920444812,
+      "grundlag": {
+        "snit": 2.4210269590394957,
+        "spredning": 7.3877060393269565,
+        "antal": 35
+      }
+    },
+    {
+      "id": "stillinger",
+      "navn": "Ledige stillinger",
+      "vaegt": 20,
+      "periode": "2026K3",
+      "forskel": 2.4522004760539673,
+      "udsatte": -9.390187583840959,
+      "lidtUdsatte": -6.9379871077869915,
+      "fra": "2025K4",
+      "z": 0.18670081316610826,
+      "grundlag": {
+        "snit": 0.5399718225892176,
+        "spredning": 10.242208488740937,
+        "antal": 39
+      }
+    }
+  ],
+  "grupper": {
+    "udsatte": [
+      {
+        "kode": "39",
+        "navn": "Økonomer (CA)",
+        "score": 0.548,
+        "antalFag": 5
+      },
+      {
+        "kode": "15",
+        "navn": "HK (handel og kontor)",
+        "score": 0.535,
+        "antalFag": 6
+      },
+      {
+        "kode": "41",
+        "navn": "Journalistik, Kommunikation og Sprog",
+        "score": 0.5275,
+        "antalFag": 4
+      },
+      {
+        "kode": "23",
+        "navn": "Magistre (MA)",
+        "score": 0.42500000000000004,
+        "antalFag": 4
+      }
+    ],
+    "lidtUdsatte": [
+      {
+        "kode": "05",
+        "navn": "Børne- og Ungdomspædagoger (BUPL-A)",
+        "score": 0.2,
+        "antalFag": 2
+      },
+      {
+        "kode": "44",
+        "navn": "Fag og Arbejde (FOA)",
+        "score": 0.17,
+        "antalFag": 3
+      },
+      {
+        "kode": "26",
+        "navn": "Metalarbejdere",
+        "score": 0.16,
+        "antalFag": 3
+      },
+      {
+        "kode": "43",
+        "navn": "Faglig Fælles a-kasse (3F)",
+        "score": 0.145,
+        "antalFag": 4
+      }
+    ],
+    "alle": [
+      {
+        "kode": "39",
+        "navn": "Økonomer (CA)",
+        "score": 0.548,
+        "antalFag": 5
+      },
+      {
+        "kode": "15",
+        "navn": "HK (handel og kontor)",
+        "score": 0.535,
+        "antalFag": 6
+      },
+      {
+        "kode": "41",
+        "navn": "Journalistik, Kommunikation og Sprog",
+        "score": 0.5275,
+        "antalFag": 4
+      },
+      {
+        "kode": "23",
+        "navn": "Magistre (MA)",
+        "score": 0.42500000000000004,
+        "antalFag": 4
+      },
+      {
+        "kode": "48",
+        "navn": "Akademikerne",
+        "score": 0.386,
+        "antalFag": 5
+      },
+      {
+        "kode": "21",
+        "navn": "Ledere",
+        "score": 0.36999999999999994,
+        "antalFag": 3
+      },
+      {
+        "kode": "33",
+        "navn": "Socialpædagoger (SLA)",
+        "score": 0.30500000000000005,
+        "antalFag": 2
+      },
+      {
+        "kode": "36",
+        "navn": "Teknikere",
+        "score": 0.27,
+        "antalFag": 3
+      },
+      {
+        "kode": "06",
+        "navn": "Din Sundhedsfaglige A-kasse (DSA)",
+        "score": 0.265,
+        "antalFag": 2
+      },
+      {
+        "kode": "22",
+        "navn": "Lærere (DLF-A)",
+        "score": 0.26,
+        "antalFag": 1
+      },
+      {
+        "kode": "05",
+        "navn": "Børne- og Ungdomspædagoger (BUPL-A)",
+        "score": 0.2,
+        "antalFag": 2
+      },
+      {
+        "kode": "44",
+        "navn": "Fag og Arbejde (FOA)",
+        "score": 0.17,
+        "antalFag": 3
+      },
+      {
+        "kode": "26",
+        "navn": "Metalarbejdere",
+        "score": 0.16,
+        "antalFag": 3
+      },
+      {
+        "kode": "43",
+        "navn": "Faglig Fælles a-kasse (3F)",
+        "score": 0.145,
+        "antalFag": 4
+      }
+    ]
+  },
+  "historik": [
+    {
+      "periode": "2023M01",
+      "z": -3.5165704195326946,
+      "vaerdi": 0
+    },
+    {
+      "periode": "2023M02",
+      "z": -3.6643539914478476,
+      "vaerdi": 0
+    },
+    {
+      "periode": "2023M03",
+      "z": -3.6541729009618438,
+      "vaerdi": 0
+    },
+    {
+      "periode": "2023M04",
+      "z": -3.588022345118386,
+      "vaerdi": 0
+    },
+    {
+      "periode": "2023M05",
+      "z": -3.2492150021968085,
+      "vaerdi": 0
+    },
+    {
+      "periode": "2023M06",
+      "z": -2.971139564576965,
+      "vaerdi": 0
+    },
+    {
+      "periode": "2023M07",
+      "z": -2.5387129922948444,
+      "vaerdi": 8
+    },
+    {
+      "periode": "2023M08",
+      "z": -2.1316084891208087,
+      "vaerdi": 14
+    },
+    {
+      "periode": "2023M09",
+      "z": -1.5183681025652722,
+      "vaerdi": 25
+    },
+    {
+      "periode": "2023M10",
+      "z": -1.052958800976738,
+      "vaerdi": 32
+    },
+    {
+      "periode": "2023M11",
+      "z": -0.8280052761958717,
+      "vaerdi": 36
+    },
+    {
+      "periode": "2023M12",
+      "z": -0.750889163506281,
+      "vaerdi": 37
+    },
+    {
+      "periode": "2024M01",
+      "z": -0.9815872991607162,
+      "vaerdi": 34
+    },
+    {
+      "periode": "2024M02",
+      "z": -1.0495928928204945,
+      "vaerdi": 33
+    },
+    {
+      "periode": "2024M03",
+      "z": -1.1254454328987307,
+      "vaerdi": 31
+    },
+    {
+      "periode": "2024M04",
+      "z": -0.5635373681354987,
+      "vaerdi": 41
+    },
+    {
+      "periode": "2024M05",
+      "z": -0.4783452578548985,
+      "vaerdi": 42
+    },
+    {
+      "periode": "2024M06",
+      "z": -0.3012770461543905,
+      "vaerdi": 45
+    },
+    {
+      "periode": "2024M07",
+      "z": -0.46254418721744367,
+      "vaerdi": 42
+    },
+    {
+      "periode": "2024M08",
+      "z": -0.46038170209812607,
+      "vaerdi": 42
+    },
+    {
+      "periode": "2024M09",
+      "z": -0.7161605885810057,
+      "vaerdi": 38
+    },
+    {
+      "periode": "2024M10",
+      "z": -0.6738667689579505,
+      "vaerdi": 39
+    },
+    {
+      "periode": "2024M11",
+      "z": -0.3279436774838277,
+      "vaerdi": 45
+    },
+    {
+      "periode": "2024M12",
+      "z": 0.20836604717938623,
+      "vaerdi": 53
+    },
+    {
+      "periode": "2025M01",
+      "z": 0.6061958902024965,
+      "vaerdi": 60
+    },
+    {
+      "periode": "2025M02",
+      "z": 0.6284307250365636,
+      "vaerdi": 60
+    },
+    {
+      "periode": "2025M03",
+      "z": 0.5344342066700262,
+      "vaerdi": 59
+    },
+    {
+      "periode": "2025M04",
+      "z": -0.10256481873061599,
+      "vaerdi": 48
+    },
+    {
+      "periode": "2025M05",
+      "z": -0.28289969185836833,
+      "vaerdi": 45
+    },
+    {
+      "periode": "2025M06",
+      "z": -0.45430172014169157,
+      "vaerdi": 42
+    },
+    {
+      "periode": "2025M07",
+      "z": -0.5194397545384177,
+      "vaerdi": 41
+    },
+    {
+      "periode": "2025M08",
+      "z": -0.6456394100834904,
+      "vaerdi": 39
+    },
+    {
+      "periode": "2025M09",
+      "z": -0.6952407720021693,
+      "vaerdi": 38
+    },
+    {
+      "periode": "2025M10",
+      "z": -0.5598945433693114,
+      "vaerdi": 41
+    },
+    {
+      "periode": "2025M11",
+      "z": -0.4922373741110341,
+      "vaerdi": 42
+    },
+    {
+      "periode": "2025M12",
+      "z": -0.5466670001308064,
+      "vaerdi": 41
+    },
+    {
+      "periode": "2026M01",
+      "z": -0.7834050795716341,
+      "vaerdi": 37
+    },
+    {
+      "periode": "2026M02",
+      "z": -1.5508118743079289,
+      "vaerdi": 24
+    },
+    {
+      "periode": "2026M03",
+      "z": -1.5651888572387125,
+      "vaerdi": 24
+    },
+    {
+      "periode": "2026M04",
+      "z": -0.8081158933485725,
+      "vaerdi": 37
+    },
+    {
+      "periode": "2026M05",
+      "z": 0.22321926671310433,
+      "vaerdi": 54
+    },
+    {
+      "periode": "2026M06",
+      "z": 0.5810621474969198,
+      "vaerdi": 60
+    },
+    {
+      "periode": "2026M07",
+      "z": 0.6343053613381646,
+      "vaerdi": 61
+    },
+    {
+      "periode": "2026M08",
+      "z": 0.7584530530353462,
+      "vaerdi": 63
+    },
+    {
+      "periode": "2026M09",
+      "z": 1.1652066077526877,
+      "vaerdi": 69
+    },
+    {
+      "periode": "2026M10",
+      "z": 1.3286389444210165,
+      "vaerdi": 72
+    }
+  ],
+  "aiArbejde": {
+    "brugerAiPaaArbejdet": {
+      "aar": "2025",
+      "vaerdi": 27
+    },
+    "virksomheder": {
+      "aar": "2026",
+      "vaerdi": 59
+    },
+    "tidsbesparelse": {
+      "lav": 2.8,
+      "hoej": 7
+    },
+    "spaend": {
+      "lav": 0.756,
+      "hoej": 1.8900000000000001
+    },
+    "eu": {
+      "hentet": "2026-12-10T07:55:43.919Z",
+      "virksomheder": {
+        "EU27_2020": {
+          "2021": 7.65,
+          "2023": 8.06,
+          "2024": 13.48,
+          "2025": 19.95
+        },
+        "DK": {
+          "2021": 23.89,
+          "2023": 15.17,
+          "2024": 27.58,
+          "2025": 42.03
+        }
+      },
+      "arbejde": {
+        "EU27_2020": {
+          "2025": 15.36
+        },
+        "DK": {
+          "2025": 27.17
+        }
+      }
+    }
+  },
+  "noegletal": {
+    "ledighed": {
+      "periode": "2026M10",
+      "vaerdi": 2.9,
+      "aaretFoer": 2.7
+    },
+    "udsatte": {
+      "periode": "2026M10",
+      "procent": {
+        "udsatte": 4.1857036465365365,
+        "udsatteFoer": 3.9028928239915355,
+        "lidtUdsatte": 2.641432887421927,
+        "lidtUdsatteFoer": 2.7517718473254207
+      }
+    },
+    "unge": {
+      "periode": "2026M10",
+      "procent": {
+        "udsatte": 7.1040890929112654,
+        "udsatteFoer": 6.9373906453383025,
+        "lidtUdsatte": 3.565154371487515,
+        "lidtUdsatteFoer": 3.692542368084161
+      }
+    }
+  },
+  "fag": {
+    "advokater": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 12623,
+      "aendring": 22.589103622414285,
+      "landsAendring": 6.896467692607611,
+      "procent": 3.8,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
+    "chauffoerer": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 3973,
+      "aendring": -4.224927675988432
+    },
+    "grafikere": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 1196,
+      "aendring": -8.440191387559803
+    },
+    "haandvaerkere": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4295,
+      "aendring": -0.8884786245889398
+    },
+    "journalister": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1582,
+      "aendring": 6.747638326585692,
+      "landsAendring": 6.896467692607611,
+      "procent": 6.6,
+      "procentFoer": 6,
+      "landsProcent": 3.3
+    },
+    "jurister": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 12623,
+      "aendring": 22.589103622414285,
+      "landsAendring": 6.896467692607611,
+      "procent": 3.8,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
+    "kundeservice": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 6193,
+      "aendring": 7.573388917839163,
+      "landsAendring": 6.896467692607611,
+      "procent": 3.5,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
+    "laerere": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1305,
+      "aendring": -12.416107382550335,
+      "landsAendring": 6.896467692607611,
+      "procent": 1.9,
+      "procentFoer": 2.1,
+      "landsProcent": 3.3
+    },
+    "programmoerer": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 2995,
+      "aendring": -12.313323572474378
+    },
+    "psykologer": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 4255,
+      "aendring": 7.232862903225801,
+      "landsAendring": 6.896467692607611,
+      "procent": 5,
+      "procentFoer": 4.7,
+      "landsProcent": 3.3
+    },
+    "paedagoger": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 770,
+      "aendring": -12.79728199320498,
+      "landsAendring": 6.896467692607611,
+      "procent": 1.3,
+      "procentFoer": 1.5,
+      "landsProcent": 3.3
+    },
+    "revisorer": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 2792,
+      "aendring": 10.007880220646182,
+      "landsAendring": 6.896467692607611,
+      "procent": 4.1,
+      "procentFoer": 3.7,
+      "landsProcent": 3.3
+    },
+    "sygeplejersker": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1251,
+      "aendring": 3.9036544850498345,
+      "landsAendring": 6.896467692607611,
+      "procent": 1.3,
+      "procentFoer": 1.3,
+      "landsProcent": 3.3
+    },
+    "saelgere": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 9635,
+      "aendring": -7.62888574647077
+    }
+  }
+}

@@ -1,0 +1,1250 @@
+{
+  "_forklaring": "Uddannelser på \"Dit fag\" (visningen Uddannelser). Videregående: de 25 mest søgte i 2026 målt på 1. prioritetsansøgere (kvote 1-fristen 5. juli). Erhvervsuddannelser: de 10 med flest elever, der begyndte i 2025 (der findes ingen offentlige søgetal pr. erhvervsuddannelse). Prikken beregnes automatisk ud fra de job, uddannelsen fører til. Tal, der ikke findes i en officiel kilde, er null og vises som \"Tal kommer snart\". Tallene opdateres automatisk af scripts/hent-uddannelser.mjs (hver mandag via GitHub Action) ud fra feltet \"kilder\". Teksterne og listen af uddannelser rettes i hånden. \"kontrol\" skrives af scriptet.",
+  "opdateret": "2026-11-25",
+  "uddannelser": [
+    {
+      "id": "civilingenioer",
+      "navn": "Civilingeniør",
+      "type": "videregående",
+      "fører_til": [
+        "ingenioer",
+        "programmoerer",
+        "projektleder"
+      ],
+      "ai_vil_aendre": [
+        "Beregninger, simuleringer og kode går hurtigere med AI.",
+        "Rapporter og dokumentation kan laves med hjælp fra AI."
+      ],
+      "bliver_hos_mennesker": [
+        "At finde løsninger på nye tekniske problemer.",
+        "Ansvaret for, at løsningen er sikker og virker.",
+        "Samarbejdet med kunder og kolleger."
+      ],
+      "godt_raad": "Vælg en retning, hvor du arbejder med virkelige produkter og anlæg, og lær at bruge AI som et værktøj undervejs.",
+      "dimittendledighed": {
+        "procent": 3,
+        "aar": "2022–2025",
+        "note": "Tallet er for alle civilingeniører (kandidat).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "4.367 søgte som 1. prioritet i 2026 mod 4.301 i 2025 (+2 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Civilingeniør, bach.",
+        "ledighed": {
+          "undergruppe": "Civilingeniør, kandidat",
+          "note": "Tallet er for alle civilingeniører (kandidat)."
+        }
+      }
+    },
+    {
+      "id": "paedagog",
+      "navn": "Pædagog",
+      "type": "videregående",
+      "fører_til": [
+        "paedagoger",
+        "paedagogisk-assistent"
+      ],
+      "ai_vil_aendre": [
+        "Dokumentation og beskeder til forældre kan blive lettere.",
+        "Idéer til aktiviteter og forløb kan komme fra AI."
+      ],
+      "bliver_hos_mennesker": [
+        "Omsorgen og relationen til børnene.",
+        "At se det enkelte barn og dets behov.",
+        "Samarbejdet med forældre og kolleger."
+      ],
+      "godt_raad": "Pædagogarbejdet bygger på nærvær, så her er AI et lille hjælpemiddel og ingen trussel mod jobbet.",
+      "dimittendledighed": {
+        "procent": 3,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "3.988 søgte som 1. prioritet i 2026 mod 4.011 i 2025 (−1 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Pædagog, prof. bach.",
+        "ledighed": {
+          "titel": "Pædagog",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "erhvervsoekonomi-ha",
+      "navn": "Erhvervsøkonomi (HA)",
+      "type": "videregående",
+      "fører_til": [
+        "oekonom",
+        "revisorer",
+        "bankraadgiver",
+        "projektleder"
+      ],
+      "ai_vil_aendre": [
+        "Analyser, regneark og rapporter kan laves meget hurtigere.",
+        "Rutineopgaver i regnskab og økonomi bliver automatiseret."
+      ],
+      "bliver_hos_mennesker": [
+        "At vurdere, hvad tallene betyder for en virksomhed.",
+        "Rådgivning, forhandling og ledelse.",
+        "Ansvaret for beslutningerne."
+      ],
+      "godt_raad": "Kombiner økonomien med noget, AI har svært ved, fx ledelse, salg eller dyb viden om en bestemt branche.",
+      "dimittendledighed": {
+        "procent": 3,
+        "aar": "2022–2025",
+        "note": "Tallet er for kandidatuddannelsen i erhvervsøkonomi (cand.merc.), som de fleste fortsætter på.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "3.721 søgte som 1. prioritet i 2026 mod 3.662 i 2025 (+2 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Erhvervsøkonomi, HA almen, bach.",
+        "ledighed": {
+          "titel": "Erhvervsøkonomi (cand.merc.)",
+          "type": "Kandidatuddannelse",
+          "note": "Tallet er for kandidatuddannelsen i erhvervsøkonomi (cand.merc.), som de fleste fortsætter på."
+        }
+      }
+    },
+    {
+      "id": "psykologi",
+      "navn": "Psykologi",
+      "type": "videregående",
+      "fører_til": [
+        "psykologer",
+        "hr-medarbejder"
+      ],
+      "ai_vil_aendre": [
+        "Notater, test og administration kan få hjælp fra AI.",
+        "Nogle digitale tilbud med selvhjælp kommer til at bruge AI."
+      ],
+      "bliver_hos_mennesker": [
+        "Samtalen og relationen til klienten.",
+        "Den faglige vurdering af mennesker.",
+        "Ansvaret for behandlingen."
+      ],
+      "godt_raad": "Psykologens kerne er samtalen mellem mennesker, så interessen for mennesker er vigtigere end frygten for AI.",
+      "dimittendledighed": {
+        "procent": 5,
+        "aar": "2022–2025",
+        "note": "Tallet er for kandidatuddannelsen i psykologi.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "3.630 søgte som 1. prioritet i 2026 mod 3.710 i 2025 (−2 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Psykologi, bach.",
+        "ledighed": {
+          "titel": "Psykologi",
+          "type": "Kandidatuddannelse",
+          "note": "Tallet er for kandidatuddannelsen i psykologi."
+        }
+      }
+    },
+    {
+      "id": "medicin",
+      "navn": "Medicin",
+      "type": "videregående",
+      "fører_til": [
+        "laege"
+      ],
+      "ai_vil_aendre": [
+        "Journalnotater og papirarbejde kan blive meget lettere.",
+        "AI hjælper med at læse billeder og finde viden."
+      ],
+      "bliver_hos_mennesker": [
+        "Undersøgelsen og samtalen med patienten.",
+        "Svære valg om behandling.",
+        "Det faglige og juridiske ansvar."
+      ],
+      "godt_raad": "Lægefaget er blandt de mest sikre, og AI kan give mere tid til patienterne.",
+      "dimittendledighed": {
+        "procent": 4,
+        "aar": "2022–2025",
+        "note": "Tallet er for kandidatuddannelsen i medicin.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "3.516 søgte som 1. prioritet i 2026 mod 4.001 i 2025 (−12 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Medicin, bach.",
+        "ledighed": {
+          "titel": "Medicin",
+          "type": "Kandidatuddannelse",
+          "note": "Tallet er for kandidatuddannelsen i medicin."
+        }
+      }
+    },
+    {
+      "id": "sygeplejerske",
+      "navn": "Sygeplejerske",
+      "type": "videregående",
+      "fører_til": [
+        "sygeplejersker"
+      ],
+      "ai_vil_aendre": [
+        "Dokumentation og planlægning kan få hjælp fra AI.",
+        "Overvågning af patienter bliver mere digital."
+      ],
+      "bliver_hos_mennesker": [
+        "Plejen og behandlingen af patienter.",
+        "At opdage, når en patient bliver dårligere.",
+        "Omsorgen for patienter og pårørende."
+      ],
+      "godt_raad": "Sygeplejersker er der brug for i mange år frem, og AI kan tage noget af papirarbejdet.",
+      "dimittendledighed": {
+        "procent": 1,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "3.500 søgte som 1. prioritet i 2026 mod 3.348 i 2025 (+5 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Sygeplejerske, prof. bach.",
+        "ledighed": {
+          "titel": "Sygeplejerske",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "diplomingenioer",
+      "navn": "Diplomingeniør",
+      "type": "videregående",
+      "fører_til": [
+        "ingenioer",
+        "programmoerer"
+      ],
+      "ai_vil_aendre": [
+        "Tegning, beregning og kode går hurtigere med AI.",
+        "Dokumentation og rapporter kan laves med hjælp fra AI."
+      ],
+      "bliver_hos_mennesker": [
+        "Det praktiske arbejde med produkter, anlæg og byggeri.",
+        "Ansvaret for, at løsningen holder.",
+        "Samarbejdet med produktion og kunder."
+      ],
+      "godt_raad": "Vælg en retning tæt på praksis, og lær at bruge AI-værktøjerne i dit fag.",
+      "dimittendledighed": {
+        "procent": 3,
+        "aar": "2022–2025",
+        "note": "Tallet er for alle diplomingeniører under ét.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "3.334 søgte som 1. prioritet i 2026 mod 3.719 i 2025 (−10 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Diplomingeniør, prof. bach.",
+        "ledighed": {
+          "undergruppe": "Diplomingeniører, prof.bach.",
+          "note": "Tallet er for alle diplomingeniører under ét."
+        }
+      }
+    },
+    {
+      "id": "jura",
+      "navn": "Jura",
+      "type": "videregående",
+      "fører_til": [
+        "jurister",
+        "advokater"
+      ],
+      "ai_vil_aendre": [
+        "Søgning i love og domme går meget hurtigere.",
+        "Første udkast til kontrakter og breve kan laves af AI.",
+        "Der bliver brug for færre til rutinearbejdet."
+      ],
+      "bliver_hos_mennesker": [
+        "Rådgivning af mennesker og virksomheder.",
+        "Forhandling og retssager.",
+        "Ansvaret for det juridiske svar."
+      ],
+      "godt_raad": "Lær tidligt at bruge juridiske AI-værktøjer kritisk, og byg evner i rådgivning og forhandling.",
+      "dimittendledighed": {
+        "procent": 1,
+        "aar": "2022–2025",
+        "note": "Tallet er for kandidatuddannelsen i jura.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "2.955 søgte som 1. prioritet i 2026 mod 3.244 i 2025 (−9 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Jura, bach.",
+        "ledighed": {
+          "titel": "Jura",
+          "type": "Kandidatuddannelse",
+          "note": "Tallet er for kandidatuddannelsen i jura."
+        }
+      }
+    },
+    {
+      "id": "folkeskolelaerer",
+      "navn": "Folkeskolelærer",
+      "type": "videregående",
+      "fører_til": [
+        "laerere"
+      ],
+      "ai_vil_aendre": [
+        "Forberedelse og materialer kan laves med hjælp fra AI.",
+        "Eleverne bruger AI, så opgaver og prøver ændrer sig."
+      ],
+      "bliver_hos_mennesker": [
+        "Undervisningen og relationen til eleverne.",
+        "At holde en klasse samlet og tryg.",
+        "Samarbejdet med forældre."
+      ],
+      "godt_raad": "Der er brug for lærere, og de lærere, der forstår AI, bliver særligt vigtige for eleverne.",
+      "dimittendledighed": {
+        "procent": 6,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "2.509 søgte som 1. prioritet i 2026 mod 2.527 i 2025 (−1 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Folkeskolelærer, prof. bach.",
+        "ledighed": {
+          "titel": "Lærer i folkeskolen",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "socialraadgiver",
+      "navn": "Socialrådgiver",
+      "type": "videregående",
+      "fører_til": [
+        "socialraadgiver",
+        "sagsbehandler"
+      ],
+      "ai_vil_aendre": [
+        "Notater og udkast til afgørelser kan laves med hjælp fra AI.",
+        "Det bliver lettere at finde regler og muligheder."
+      ],
+      "bliver_hos_mennesker": [
+        "Mødet med mennesker i svære situationer.",
+        "De svære vurderinger, fx om børn.",
+        "Ansvaret for afgørelserne."
+      ],
+      "godt_raad": "Socialrådgivere er der brug for, og AI kan give mere tid til borgerne.",
+      "dimittendledighed": {
+        "procent": 6,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "2.325 søgte som 1. prioritet i 2026 mod 2.152 i 2025 (+8 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Socialrådgiver, prof. bach.",
+        "ledighed": {
+          "titel": "Socialrådgiver",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "finansoekonom",
+      "navn": "Finansøkonom",
+      "type": "videregående",
+      "fører_til": [
+        "bankraadgiver",
+        "forsikringsmedarbejder",
+        "ejendomsmaegler"
+      ],
+      "ai_vil_aendre": [
+        "Enkle spørgsmål fra kunder bliver besvaret af chatbots.",
+        "Beregninger og dokumenter laves automatisk.",
+        "Der bliver brug for færre til rutinesager."
+      ],
+      "bliver_hos_mennesker": [
+        "Rådgivning om store beslutninger som bolig og pension.",
+        "Kundekontakt og tillid.",
+        "Vurdering af sager, der ikke passer i skabelonen."
+      ],
+      "godt_raad": "Gå efter rådgivning og kundekontakt frem for de rene rutineopgaver.",
+      "dimittendledighed": {
+        "procent": 5,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "2.303 søgte som 1. prioritet i 2026 mod 2.422 i 2025 (−5 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Finansøkonom, EA",
+        "ledighed": {
+          "titel": "Finansøkonom",
+          "type": "Erhvervsakademiuddannelse"
+        }
+      }
+    },
+    {
+      "id": "international-business",
+      "navn": "International Business",
+      "type": "videregående",
+      "fører_til": [
+        "oekonom",
+        "indkoeber",
+        "saelgere",
+        "projektleder"
+      ],
+      "ai_vil_aendre": [
+        "Analyser, rapporter og præsentationer laves hurtigere.",
+        "Oversættelse og korrespondance klares i stigende grad af AI."
+      ],
+      "bliver_hos_mennesker": [
+        "Forhandling og samarbejde på tværs af lande og kulturer.",
+        "Strategiske beslutninger.",
+        "Relationer til kunder og partnere."
+      ],
+      "godt_raad": "Brug studiet til at blive god til mennesker, forhandling og et bestemt marked – det er svært for AI.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "1.726 søgte som 1. prioritet i 2026 mod 1.396 i 2025 (+24 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "International Business, bach.",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "fysioterapeut",
+      "navn": "Fysioterapeut",
+      "type": "videregående",
+      "fører_til": [
+        "fysioterapeut"
+      ],
+      "ai_vil_aendre": [
+        "Journal og træningsprogrammer kan laves med hjælp fra AI.",
+        "Patienter kan få digitale øvelser og påmindelser."
+      ],
+      "bliver_hos_mennesker": [
+        "Undersøgelse og behandling med hænderne.",
+        "At motivere patienten.",
+        "Den faglige vurdering af kroppen."
+      ],
+      "godt_raad": "Fysioterapi er praktisk arbejde med mennesker, og AI ændrer kun en lille del af det.",
+      "dimittendledighed": {
+        "procent": 6,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "1.592 søgte som 1. prioritet i 2026 mod 1.614 i 2025 (−1 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Fysioterapeut, prof. bach.",
+        "ledighed": {
+          "titel": "Fysioterapeut",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "professionsbachelor-finans",
+      "navn": "Professionsbachelor i finans",
+      "type": "videregående",
+      "fører_til": [
+        "bankraadgiver",
+        "forsikringsmedarbejder",
+        "oekonom"
+      ],
+      "ai_vil_aendre": [
+        "Rutineopgaver i bank og forsikring bliver automatiseret.",
+        "Analyser og beregninger går hurtigere."
+      ],
+      "bliver_hos_mennesker": [
+        "Rådgivning af kunder i større beslutninger.",
+        "Vurdering af risiko i komplicerede sager.",
+        "Relationen til kunderne."
+      ],
+      "godt_raad": "Gå efter rådgivning og analyse, hvor du bruger AI som værktøj i stedet for at konkurrere med det.",
+      "dimittendledighed": {
+        "procent": 3,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "1.490 søgte som 1. prioritet i 2026 mod 1.286 i 2025 (+16 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Professionsbachelor i finans, prof. bach.",
+        "ledighed": {
+          "titel": "Finans",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "bygningskonstruktoer",
+      "navn": "Bygningskonstruktør",
+      "type": "videregående",
+      "fører_til": [
+        "bygningskonstruktoer",
+        "projektleder"
+      ],
+      "ai_vil_aendre": [
+        "Tegninger, modeller og mængdeberegninger går hurtigere.",
+        "Beskrivelser og udbud kan laves med hjælp fra AI."
+      ],
+      "bliver_hos_mennesker": [
+        "Styring af byggeprojekter og byggeplads.",
+        "At løse problemer, når virkeligheden ikke passer med tegningen.",
+        "Ansvaret for kvaliteten."
+      ],
+      "godt_raad": "Byg erfaring fra byggepladsen og med projektledelse, hvor der altid er brug for mennesker.",
+      "dimittendledighed": {
+        "procent": 6,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "1.460 søgte som 1. prioritet i 2026 mod 1.634 i 2025 (−11 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Bygningskonstruktør, prof. bach.",
+        "ledighed": {
+          "titel": "Bygningskonstruktør",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "statskundskab",
+      "navn": "Statskundskab",
+      "type": "videregående",
+      "fører_til": [
+        "fuldmaegtig",
+        "kommunikationsmedarbejder",
+        "projektleder"
+      ],
+      "ai_vil_aendre": [
+        "Notater, analyser og research går meget hurtigere.",
+        "Der bliver brug for færre til rene skriveopgaver."
+      ],
+      "bliver_hos_mennesker": [
+        "Politisk og faglig vurdering.",
+        "Samarbejde og forhandling med mange parter.",
+        "Ansvaret for anbefalingerne."
+      ],
+      "godt_raad": "Kombiner studiet med et fagområde, fx sundhed, klima eller økonomi, og lær at bruge AI kritisk.",
+      "dimittendledighed": {
+        "procent": 4,
+        "aar": "2022–2025",
+        "note": "Tallet er for kandidatuddannelsen i statskundskab.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "1.345 søgte som 1. prioritet i 2026 mod 1.218 i 2025 (+10 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Statskundskab, bach.",
+        "ledighed": {
+          "titel": "Statskundskab",
+          "type": "Kandidatuddannelse",
+          "note": "Tallet er for kandidatuddannelsen i statskundskab."
+        }
+      }
+    },
+    {
+      "id": "tandlaege",
+      "navn": "Tandlæge (odontologi)",
+      "type": "videregående",
+      "fører_til": [
+        "tandlaege"
+      ],
+      "ai_vil_aendre": [
+        "Røntgenbilleder kan læses med hjælp fra AI.",
+        "Journal og planlægning bliver lettere."
+      ],
+      "bliver_hos_mennesker": [
+        "Behandling med hænderne.",
+        "Kontakten med patienten.",
+        "Den faglige vurdering og ansvaret."
+      ],
+      "godt_raad": "Tandlægearbejdet er praktisk og personligt, og AI ændrer mest på papirarbejdet.",
+      "dimittendledighed": {
+        "procent": 2,
+        "aar": "2022–2025",
+        "note": "Tallet er for kandidatuddannelsen i odontologi.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "1.143 søgte som 1. prioritet i 2026 mod 1.001 i 2025 (+14 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Odontologi (tandlæge), bach.",
+        "ledighed": {
+          "titel": "Odontologi",
+          "type": "Kandidatuddannelse",
+          "note": "Tallet er for kandidatuddannelsen i odontologi."
+        }
+      }
+    },
+    {
+      "id": "maskinmester",
+      "navn": "Maskinmester",
+      "type": "videregående",
+      "fører_til": [
+        "maskinmester"
+      ],
+      "ai_vil_aendre": [
+        "Overvågning af anlæg og fejlfinding bliver mere digital.",
+        "Rapporter og planer kan laves med hjælp fra AI."
+      ],
+      "bliver_hos_mennesker": [
+        "Drift og reparation af tekniske anlæg.",
+        "At handle, når noget går galt.",
+        "Ledelse af teknikere."
+      ],
+      "godt_raad": "Maskinmestre har praktisk ansvar for anlæg, og AI bliver et værktøj frem for en konkurrent.",
+      "dimittendledighed": {
+        "procent": 1,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "1.060 søgte som 1. prioritet i 2026 mod 980 i 2025 (+8 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Maskinmester, prof. bach.",
+        "ledighed": {
+          "titel": "Maskinmester",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "arkitekt",
+      "navn": "Arkitekt",
+      "type": "videregående",
+      "fører_til": [
+        "arkitekt"
+      ],
+      "ai_vil_aendre": [
+        "Skitser og visualiseringer kan laves meget hurtigt.",
+        "Tegning og beskrivelser får hjælp fra AI."
+      ],
+      "bliver_hos_mennesker": [
+        "Idéen og helheden i et byggeri.",
+        "Forståelsen af stedet og bygherrens behov.",
+        "Ledelse af projektet."
+      ],
+      "godt_raad": "Lær at bruge AI til at afprøve flere idéer, men byg din styrke i dialog og helhedstænkning.",
+      "dimittendledighed": {
+        "procent": 14,
+        "aar": "2022–2025",
+        "note": "Tallet er for kandidatuddannelsen i arkitektur.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "943 søgte som 1. prioritet i 2026 mod 987 i 2025 (−4 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Arkitekt, bach.",
+        "ledighed": {
+          "titel": "Arkitektur",
+          "type": "Kandidatuddannelse",
+          "note": "Tallet er for kandidatuddannelsen i arkitektur."
+        }
+      }
+    },
+    {
+      "id": "markedsfoeringsoekonom",
+      "navn": "Markedsføringsøkonom",
+      "type": "videregående",
+      "fører_til": [
+        "marketing",
+        "saelgere",
+        "indkoeber"
+      ],
+      "ai_vil_aendre": [
+        "Tekster, annoncer og opslag kan laves af AI.",
+        "Analyser af kunder og kampagner går hurtigere.",
+        "Der bliver brug for færre til de enkle produktionsopgaver."
+      ],
+      "bliver_hos_mennesker": [
+        "Salg og kundekontakt.",
+        "At forstå kunderne og finde den rigtige strategi.",
+        "Forhandling med kunder og leverandører."
+      ],
+      "godt_raad": "Gå efter salg, kunderelationer eller strategi frem for ren produktion af indhold.",
+      "dimittendledighed": {
+        "procent": 7,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "903 søgte som 1. prioritet i 2026 mod 1.138 i 2025 (−21 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Markedsføringsøkonom, EA",
+        "ledighed": {
+          "titel": "Markedsføringsøkonom",
+          "type": "Erhvervsakademiuddannelse"
+        }
+      }
+    },
+    {
+      "id": "jordemoder",
+      "navn": "Jordemoder",
+      "type": "videregående",
+      "fører_til": [
+        "jordemoder"
+      ],
+      "ai_vil_aendre": [
+        "Journal og overvågning bliver mere digital.",
+        "Information til gravide kan få hjælp fra AI."
+      ],
+      "bliver_hos_mennesker": [
+        "Følgeskab gennem graviditet og fødsel.",
+        "At handle hurtigt, når noget går galt.",
+        "Tryghed og omsorg."
+      ],
+      "godt_raad": "Jordemoderfaget handler om mennesker i store øjeblikke, og det tager AI ikke over.",
+      "dimittendledighed": {
+        "procent": 1,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "820 søgte som 1. prioritet i 2026 mod 794 i 2025 (+3 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Jordemoder, prof. bach.",
+        "ledighed": {
+          "titel": "Jordemoder",
+          "type": "Professionsbacheloruddannelse"
+        }
+      }
+    },
+    {
+      "id": "designteknolog",
+      "navn": "Designteknolog",
+      "type": "videregående",
+      "fører_til": [
+        "designer",
+        "indkoeber",
+        "webdesigner"
+      ],
+      "ai_vil_aendre": [
+        "Idéer, skitser og produktbilleder kan laves med AI.",
+        "Trendanalyser og materialevalg går hurtigere."
+      ],
+      "bliver_hos_mennesker": [
+        "Valget af den rigtige idé for kunden.",
+        "Arbejdet med materialer, prototyper og produktion.",
+        "Samarbejdet med leverandører."
+      ],
+      "godt_raad": "Byg viden om materialer, produktion og indkøb, så du kan mere end at tegne.",
+      "dimittendledighed": {
+        "procent": 10,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "816 søgte som 1. prioritet i 2026 mod 1.047 i 2025 (−22 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Designteknolog, EA",
+        "ledighed": {
+          "titel": "Designteknolog",
+          "type": "Erhvervsakademiuddannelse"
+        }
+      }
+    },
+    {
+      "id": "datamatiker",
+      "navn": "Datamatiker",
+      "type": "videregående",
+      "fører_til": [
+        "programmoerer",
+        "webudvikler",
+        "it-supporter"
+      ],
+      "ai_vil_aendre": [
+        "En stor del af den enkle kode skrives med hjælp fra AI.",
+        "Test og fejlfinding går hurtigere.",
+        "Der kan blive færre job til nyuddannede."
+      ],
+      "bliver_hos_mennesker": [
+        "At forstå kundens behov og lave den rigtige løsning.",
+        "Ansvaret for sikkerhed og kvalitet.",
+        "Samarbejdet i et udviklingsteam."
+      ],
+      "godt_raad": "Lær at bruge AI-værktøjer til kode fra dag ét, og byg viden om et bestemt område, fx sikkerhed eller en branche.",
+      "dimittendledighed": {
+        "procent": 8,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "767 søgte som 1. prioritet i 2026 mod 1.111 i 2025 (−31 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Datamatiker, EA",
+        "ledighed": {
+          "titel": "Datamatiker",
+          "type": "Erhvervsakademiuddannelse"
+        }
+      }
+    },
+    {
+      "id": "dyrlaege",
+      "navn": "Dyrlæge (veterinærmedicin)",
+      "type": "videregående",
+      "fører_til": [
+        "dyrlaege"
+      ],
+      "ai_vil_aendre": [
+        "Billeder og prøvesvar kan læses med hjælp fra AI.",
+        "Journal og administration bliver lettere."
+      ],
+      "bliver_hos_mennesker": [
+        "Undersøgelse, behandling og operation af dyr.",
+        "Rådgivning af ejere og landmænd.",
+        "Det faglige ansvar."
+      ],
+      "godt_raad": "Dyrlægearbejdet er praktisk, og AI bliver mest et hjælpemiddel.",
+      "dimittendledighed": {
+        "procent": 3,
+        "aar": "2022–2025",
+        "note": "Tallet er for kandidatuddannelsen i veterinærmedicin.",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "671 søgte som 1. prioritet i 2026 mod 762 i 2025 (−12 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Veterinærmedicin, bach.",
+        "ledighed": {
+          "titel": "Veterinærmedicin",
+          "type": "Kandidatuddannelse",
+          "note": "Tallet er for kandidatuddannelsen i veterinærmedicin."
+        }
+      }
+    },
+    {
+      "id": "multimediedesigner",
+      "navn": "Multimediedesigner",
+      "type": "videregående",
+      "fører_til": [
+        "webdesigner",
+        "grafikere",
+        "marketing"
+      ],
+      "ai_vil_aendre": [
+        "Design, billeder og enkel kode kan laves af AI.",
+        "Der kan blive færre enkle opgaver til nyuddannede."
+      ],
+      "bliver_hos_mennesker": [
+        "Forståelsen af brugerne og deres behov.",
+        "Test med rigtige brugere.",
+        "Samarbejdet med kunden."
+      ],
+      "godt_raad": "Gå efter brugeroplevelse, test og rådgivning, hvor AI ikke kan overtage helheden.",
+      "dimittendledighed": {
+        "procent": 10,
+        "aar": "2022–2025",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Data fra Uddannelseszoom (19. juni 2026)",
+        "url": "https://ufsn.dk/statistik/uddannelseszoom/"
+      },
+      "soegning_udvikling": {
+        "tekst": "652 søgte som 1. prioritet i 2026 mod 887 i 2025 (−26 %).",
+        "kilde": "Uddannelses- og Forskningsstyrelsen: Søgning 2026, notat 5. juli 2026, tabel 2.1",
+        "url": "https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf"
+      },
+      "kilder": {
+        "soegning": "Multimediedesigner, EA",
+        "ledighed": {
+          "titel": "Multimediedesigner",
+          "type": "Erhvervsakademiuddannelse"
+        }
+      }
+    },
+    {
+      "id": "social-og-sundhedsuddannelsen",
+      "navn": "Social- og sundhedsuddannelsen",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "social-og-sundhedshjaelper",
+        "social-og-sundhedsassistent"
+      ],
+      "ai_vil_aendre": [
+        "Dokumentation og planlægning bliver mere digital.",
+        "Påmindelser om medicin og aftaler kan klares af teknologi."
+      ],
+      "bliver_hos_mennesker": [
+        "Pleje og omsorg for ældre og syge.",
+        "At opdage, når en borger ikke har det godt.",
+        "Kontakten med borgere og pårørende."
+      ],
+      "godt_raad": "Der bliver brug for mange flere social- og sundhedsmedarbejdere i fremtiden, og AI kan ikke give omsorg.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "8.628 begyndte på uddannelsen i 2025 mod 9.223 i 2024 (−6 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H301020",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "kontoruddannelsen",
+      "navn": "Kontoruddannelsen",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "kontorassistent",
+        "laegesekretaer",
+        "bogholdere"
+      ],
+      "ai_vil_aendre": [
+        "Breve, referater og indtastning kan klares af AI.",
+        "Mange rutineopgaver på kontoret bliver automatiseret.",
+        "Der bliver brug for færre til de enkle opgaver."
+      ],
+      "bliver_hos_mennesker": [
+        "Service til kunder og borgere med særlige behov.",
+        "Overblik og koordinering.",
+        "De sager, der ikke passer i systemet."
+      ],
+      "godt_raad": "Vælg et speciale med meget menneskekontakt eller fagviden, og bliv god til de digitale værktøjer.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "3.807 begyndte på uddannelsen i 2025 mod 4.160 i 2024 (−8 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H301515",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "toemrer",
+      "navn": "Tømrer",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "toemrer",
+        "haandvaerkere"
+      ],
+      "ai_vil_aendre": [
+        "Tilbud og materialeberegning kan laves med hjælp fra AI.",
+        "Planlægning af byggeriet bliver mere digital."
+      ],
+      "bliver_hos_mennesker": [
+        "Byggeri og reparation med hænderne.",
+        "Tilpasning til gamle og skæve huse.",
+        "Samarbejdet på byggepladsen."
+      ],
+      "godt_raad": "Tømrerfaget er et af de mest sikre, når det gælder AI.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "3.631 begyndte på uddannelsen i 2025 mod 3.526 i 2024 (+3 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H303540",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "detailhandel",
+      "navn": "Detailhandelsuddannelsen",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "butiksassistent",
+        "saelgere"
+      ],
+      "ai_vil_aendre": [
+        "Bestilling af varer og lagerstyring bliver automatiseret.",
+        "Flere handler på nettet, hvor chatbots svarer."
+      ],
+      "bliver_hos_mennesker": [
+        "Rådgivning og service til kunderne i butikken.",
+        "At skabe en god butik.",
+        "Løsning af problemer på stedet."
+      ],
+      "godt_raad": "Bliv ekspert i de varer, du sælger, så kunderne kommer for at få din rådgivning.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "3.594 begyndte på uddannelsen i 2025 mod 3.998 i 2024 (−10 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H301525",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "handelsuddannelsen",
+      "navn": "Handelsuddannelsen",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "indkoeber",
+        "logistikmedarbejder",
+        "saelgere"
+      ],
+      "ai_vil_aendre": [
+        "Ordrer, priser og planlægning bliver mere automatiske.",
+        "Analyser af salg og lager går hurtigere."
+      ],
+      "bliver_hos_mennesker": [
+        "Forhandling og kontakt med kunder og leverandører.",
+        "Problemløsning, når noget går galt.",
+        "Salg, der bygger på tillid."
+      ],
+      "godt_raad": "Gå efter salg, indkøb og kundekontakt, og lær de digitale systemer godt.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "3.033 begyndte på uddannelsen i 2025 mod 3.082 i 2024 (−2 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H301530",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "elektriker",
+      "navn": "Elektriker",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "elektriker",
+        "haandvaerkere"
+      ],
+      "ai_vil_aendre": [
+        "Tilbud, dokumentation og fejlfinding kan få hjælp fra AI.",
+        "Huse og energi styres mere intelligent, og det skal nogen installere."
+      ],
+      "bliver_hos_mennesker": [
+        "Installation i rigtige bygninger.",
+        "Fejlfinding på stedet.",
+        "Ansvaret for sikkerheden."
+      ],
+      "godt_raad": "Elektrikere får travlt med grøn energi, og AI kan ikke trække kabler.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "2.930 begyndte på uddannelsen i 2025 mod 2.740 i 2024 (+7 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H304025",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "mekaniker",
+      "navn": "Mekaniker (auto, cykel og skib)",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "mekaniker"
+      ],
+      "ai_vil_aendre": [
+        "Fejlkoder og vejledninger kan findes hurtigere med AI.",
+        "Bilerne får mere software og elektronik."
+      ],
+      "bliver_hos_mennesker": [
+        "Reparation med hænderne.",
+        "At finde de fejl, computeren ikke ser.",
+        "Kontakten med kunden."
+      ],
+      "godt_raad": "Lær om elbiler og elektronik, så er du godt rustet til fremtiden.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "2.446 begyndte på uddannelsen i 2025 mod 2.483 i 2024 (−1 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H305015",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "paedagogisk-assistent",
+      "navn": "Pædagogisk assistent",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "paedagogisk-assistent",
+        "paedagoger"
+      ],
+      "ai_vil_aendre": [
+        "Beskeder og planer kan laves med hjælp fra AI.",
+        "Dokumentation og kontakt til forældre bliver mere digital."
+      ],
+      "bliver_hos_mennesker": [
+        "Omsorg og leg med børn.",
+        "Støtte til børn og voksne med særlige behov.",
+        "En tryg hverdag."
+      ],
+      "godt_raad": "Arbejdet med mennesker er svært for AI, og uddannelsen kan bruges til at læse videre til pædagog.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "2.389 begyndte på uddannelsen i 2025 mod 1.988 i 2024 (+20 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H301015",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "gastronom",
+      "navn": "Gastronom (kok)",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "kok"
+      ],
+      "ai_vil_aendre": [
+        "Menuplaner, indkøb og allergenlister kan laves med AI.",
+        "Bestilling og madspild styres mere med data."
+      ],
+      "bliver_hos_mennesker": [
+        "Madlavningen og smagen.",
+        "Overblikket i et travlt køkken.",
+        "Kvaliteten af maden."
+      ],
+      "godt_raad": "Kokkefaget er håndværk, og AI ændrer kun på planlægningen.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "1.214 begyndte på uddannelsen i 2025 mod 1.257 i 2024 (−3 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H302035",
+        "ledighed": null
+      }
+    },
+    {
+      "id": "landbrug",
+      "navn": "Landbrugsuddannelsen",
+      "type": "erhvervsuddannelse",
+      "fører_til": [
+        "landmand"
+      ],
+      "ai_vil_aendre": [
+        "Planlægning af mark og foder bruger mere data og AI.",
+        "Robotter og sensorer overtager nogle opgaver i stalden."
+      ],
+      "bliver_hos_mennesker": [
+        "Pasning af dyr og marker.",
+        "Reparation og kørsel med maskiner.",
+        "Beslutninger om vejr, afgrøder og dyr."
+      ],
+      "godt_raad": "Lær at bruge de digitale værktøjer, for fremtidens landmand styrer både dyr og data.",
+      "dimittendledighed": null,
+      "soegning_udvikling": {
+        "tekst": "1.212 begyndte på uddannelsen i 2025 mod 1.263 i 2024 (−4 %). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.",
+        "kilde": "Danmarks Statistik, tabel UDDAKT35",
+        "url": "https://www.statistikbanken.dk/UDDAKT35"
+      },
+      "kilder": {
+        "tilgang_dst": "H302510",
+        "ledighed": null
+      }
+    }
+  ],
+  "kontrol": {
+    "soegning": {
+      "aar": 2026,
+      "nye_i_top25": [],
+      "ikke_laengere_i_top25": []
+    },
+    "tilgang": {
+      "aar": "2025",
+      "nye_i_top10": [],
+      "ikke_laengere_i_top10": []
+    }
+  }
+}

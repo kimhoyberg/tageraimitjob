@@ -1,0 +1,19 @@
+{
+  "hentet": "2026-12-10T07:55:43.919Z",
+  "virksomheder": {
+    "2023": 15,
+    "2024": 28,
+    "2025": 42,
+    "2026": 59
+  },
+  "arbejde": {
+    "2024": 21,
+    "2025": 27
+  },
+  "forklaring": {
+    "virksomheder": "Virksomhedernes brug af kunstig intelligens (10+ ansatte) ",
+    "arbejde": "Brug af kunstig intelligens",
+    "enhedVirksomheder": "virksomhedsstørrelse / branche (DB25 udvalgte brancher) / anvendelse / tid",
+    "enhedArbejde": "formål / køn / alder / tid"
+  }
+}

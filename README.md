@@ -1,0 +1,176 @@
+# Tager AI mit job?
+
+Kildekoden til [tageraimitjob.dk](https://tageraimitjob.dk) – en rolig og ærlig oversigt over AI og jobmarkedet i Danmark, med den automatiske **jobtemperatur** på forsiden ("Status lige nu").
+
+Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub Action henter data, regner barometeret ud, gemmer resultatet i `data/` og publicerer siden på GitHub Pages.
+
+## Mapper
+
+| Mappe | Indhold |
+|---|---|
+| `config/barometer.json` | Jobtemperaturen: grundlag før ChatGPT, vægte, niveauer, brancher og tal for AI's tidsbesparelse |
+| `config/udsathed.json` | Kobling mellem a-kasser og ILO's indeks for, hvor udsatte fag er for AI |
+| `config/nyheder.json` | RSS-kilder og nøgleord til nyhedslisten. Alle fundne artikler gemmes for altid i `data/news-archive.json`; siden viser kun det seneste år (alle på nyhedssiden og de 5 nyeste på forsiden). `"abonnement": true` på en kilde giver mærket "Kræver abonnement" og `"abonnement": "måske"` mærket "Kan kræve abonnement". Findes samme artikel flere steder, vises den mest frie udgave. Næsten ens overskrifter vises kun én gang. En artikel kommer med, hvis overskriften har et AI-ord og overskrift eller manchet et job-ord, eller hvis overskriften har et job-ord og manchetten et AI-ord. Ord i `jobOrdIndeni` (fx "branche") tæller også inde i sammensatte ord som "modelbranchen". |
+| `config/site.json` | Domæne og evt. GoatCounter-kode (cookiefri statistik) |
+| `data/jobs.json` | Alle job på "Dit fag" – én post pr. job, som bliver til siden `/fag/<id>/` (rettes i hånden) |
+| `data/uddannelser.json` | Uddannelserne på "Dit fag" – én post pr. uddannelse, som bliver til siden `/uddannelse/<id>/` (rettes i hånden) |
+| `IDEER.md` | Idéer, åbne beslutninger og ting at følge op på |
+| `content/sider.mjs` | Tekster til "Job AI ikke kan overtage", "Lær at bruge AI" og "Hvad betyder det?" |
+| `data/` | Hentede data og beregnet barometer (skrives automatisk – ret ikke i hånden). Undtagelse: `jobs.json` og `uddannelser.json` |
+| `scripts/` | Hentning (`fetch-data.mjs` hver halve time, `hent-uddannelser.mjs` hver mandag), byg (`build.mjs`) og tjek (`check-status.mjs`) |
+| `src/` | CSS og skrifttyperne Inter og Newsreader (`fonts/`, SIL Open Font License). Logo og favicon tegnes af `build.mjs` (måleren). `og-image.png` er kun en reserve – se nedenfor. |
+
+## Sådan kører dataopdateringen
+
+- Workflowet `.github/workflows/update.yml` forsøger at køre **hver halve time** (GitHub springer ofte planlagte kørsler over, når deres servere har travlt), ved hvert push og manuelt via *Actions → Opdater data og publicér → Run workflow*.
+- Er der ingen nye data, og er siden allerede udgivet i dag med samme indhold, stopper kørslen efter hentningen (ca. 1 minut). Ellers bygges og udgives siden. Manuelle kørsler og push bygger altid.
+- Det henter fra Danmarks Statistik (AUF01, AUP01, LSK11) og RSS fra DR, Version2, Computerworld, Berlingske, Politiken, TV 2, Altinget (arbejdsmarked), Ingeniøren og Børsen – kun mediernes egne, offentlige RSS-feeds.
+- Resultatet gemmes i `data/` og committes automatisk. Derefter bygges og publiceres siden.
+- Fejler en kilde, bruges de senest gemte data for den kilde. Siden går ikke i stykker.
+
+## Sådan ser du, om den fejler
+
+- Fanen **Actions** på GitHub: en rød kørsel betyder, at mindst én kilde fejlede. Trinnet *Tjek datakilder* viser hvilken.
+- GitHub sender som standard en mail, når et planlagt workflow fejler.
+- `data/status.json` viser for hver kilde, hvornår den sidst virkede, og den seneste fejl.
+- Undersiden "Sådan beregnes barometeret" viser også status for hver kilde.
+
+## Sådan skriver du ugens overblik
+
+Ret filen `content/ugens-overblik.md` – det kan gøres direkte på GitHub (blyantikonet):
+
+```
+---
+dato: 2026-11-23
+---
+
+Et par linjer om ugens vigtigste nyheder. **Fed tekst** og [links](https://eksempel.dk) virker.
+
+Tom linje giver nyt afsnit.
+```
+
+Teksten vises øverst på nyhedssiden og over nyhederne på forsiden. Er teksten tom, vises feltet ikke. Siden opdateres automatisk ved næste kørsel (højst en time), eller med det samme når du gemmer.
+
+## Sådan tilføjer du et job
+
+Alle job står i `data/jobs.json` under `job`. Tilføj en ny post, fx:
+
+```json
+{
+  "id": "bager",
+  "titel": "bager",
+  "gruppe": "Handel og service",
+  "vurdering": "lav",
+  "bygger_paa": ["haender"],
+  "opgaver_ai_kan_tage": ["…", "…", "…"],
+  "bliver_hos_mennesker": ["…", "…", "…"],
+  "det_kan_du_goere_nu": ["…", "…"],
+  "opdateret": "2026-11-25",
+  "andre_navne": ["konditor"]
+}
+```
+
+- `id` bruges i adressen (`/fag/bager/`): kun små bogstaver, tal og bindestreg. Skriv `ae`, `oe` og `aa` for æ, ø og å.
+- `titel` skrives med lille forbogstav, som den står i "Tager AI job som bager?".
+- `gruppe` skal være én af grupperne øverst i afsnittet "Dit fag" i `scripts/build.mjs` (`JOB_GRUPPER`), fx "Sundhed og omsorg".
+- `vurdering` er `lav`, `middel` eller `høj`: hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Lav = en lille del (arbejdet kræver hænder, nærvær eller dømmekraft på stedet). Middel = en del, men kernen kræver mennesker. Høj = mange af opgaverne.
+- `bygger_paa` er en liste med en eller flere af `haender`, `naervaer` og `ansvar` – det, der gør jobbet svært for AI. Vælg ud fra jobbets indhold, ikke ud fra vurderingen. `haender`: fysisk arbejde i den virkelige verden, hvor intet sted er ens. `naervaer`: tryghed, omsorg og relationer til mennesker. `ansvar`: nogen skal stå på mål for svære beslutninger. Vises som mærker på jobsiden og på "Sikre job".
+- Skriv 3–4 punkter i `opgaver_ai_kan_tage` og `bliver_hos_mennesker` og 2–3 i `det_kan_du_goere_nu`.
+- `andre_navne` er valgfri og gør jobbet lettere at finde i søgefeltet.
+
+De 17 oprindelige fagsider har desuden `fag`, `description`, `kortSvar`, `tekst`, `faq` og evt. `akasse` eller `stillinger`. Med `akasse.kode` (tabel AUF01 i Statistikbanken) eller `stillinger.kode` (branche i LSK14) viser siden ledighedstal for faget. Nye job behøver ikke disse felter.
+
+Tidligere lå fagsiderne på `/vil-ai-overtage/<id>/`. De adresser sender nu automatisk videre til `/fag/<id>/`.
+
+## Sådan tilføjer du en uddannelse
+
+Alle uddannelser står i `data/uddannelser.json` under `uddannelser`. Hver post har:
+
+- `id`, `navn` og `type` (`videregående` eller `erhvervsuddannelse`).
+- `fører_til`: 2–4 `id`'er fra `data/jobs.json`. Findes jobbet ikke, så tilføj det først (se ovenfor). Byggeriet stopper med en fejl, hvis et id ikke findes.
+- `ai_vil_aendre` og `bliver_hos_mennesker` (2–3 punkter hver) og `godt_raad` (én sætning).
+- `kilder`: fortæller scriptet, hvor uddannelsens tal står (se nedenfor). Tallene i `dimittendledighed` og `soegning_udvikling` skrives af scriptet – ret dem ikke i hånden.
+
+Uddannelsens prik sættes ikke i hånden. Den beregnes af `build.mjs` som gennemsnittet af vurderingerne for de job, uddannelsen fører til (lav = 1, middel = 2, høj = 3). Under 1,5 er lav, under 2,5 er middel, ellers høj.
+
+### Uddannelsestallene opdateres automatisk
+
+`scripts/hent-uddannelser.mjs` henter tallene fra de officielle kilder. GitHub Action "Opdater uddannelsestal" kører det hver mandag og gemmer nye tal i `data/uddannelser.json`. Siden bygges med dem ved næste timelige kørsel.
+
+| Tal | Kilde | Feltet i `kilder` |
+|---|---|---|
+| Søgning (videregående) | Tabel 2.1 i Uddannelses- og Forskningsstyrelsens [notat om søgningen pr. 5. juli](https://ufsn.dk/statistik/soegning-og-optag-paa-videregaaende-uddannelser/). Scriptet finder selv det nyeste notat. | `soegning`: navnet præcis som i tabellen, fx `"Pædagog, prof. bach."` |
+| Ledighed for nyuddannede | Datafilen bag [Uddannelseszoom](https://ufsn.dk/statistik/uddannelseszoom/), rækken "Uddannelsen på landsplan" | `ledighed`: `{ "titel": "Pædagog", "type": "Professionsbacheloruddannelse" }` eller `{ "undergruppe": "Civilingeniør, kandidat" }`. Valgfri `note` vises under tallet. `null` = intet tal ("Tal kommer snart"). |
+| Tilgang (erhvervsuddannelser) | Danmarks Statistik, tabel [UDDAKT35](https://www.statistikbanken.dk/UDDAKT35) | `tilgang_dst`: koden, fx `"H304025"` (elektriker) |
+
+Scriptet skriver aldrig et tal, det ikke har fundet i kilden. Fejler en kilde, beholdes de gamle tal, og kørslen bliver rød, så GitHub sender en mail. Det samme sker, hvis listen over de 25 mest søgte videregående uddannelser eller de 10 største erhvervsuddannelser har ændret sig. Så står det under `kontrol` i filen og i loggen, hvilke uddannelser der er kommet til eller faldet ud. Nye uddannelser kræver tekster, og dem skriver du selv.
+
+Kør det selv (kræver `pdftotext` fra poppler-utils):
+
+```bash
+node scripts/hent-uddannelser.mjs --tjek   # vis ændringer uden at gemme
+node scripts/hent-uddannelser.mjs          # opdater data/uddannelser.json
+```
+
+## Siden "Sikre job"
+
+`/job-ai-ikke-kan-overtage/` bygges automatisk. Listen viser alle job med `"vurdering": "lav"` i `data/jobs.json`, grupperet efter `gruppe` og med mærker fra `bygger_paa`. Teksterne (intro, de tre kendetegn og "Sikkert betyder ikke uændret") står i `content/sider.mjs` under `jobIkkeAI`.
+
+Afsnittet "Vil du over i et sikrere fag?" kommer fra `data/skift.json`. Hvert skift har:
+
+- `fra`: id på et job med høj eller middel risiko, og `til`: id på et job med lav risiko. Begge skal findes i `data/jobs.json`, ellers stopper byggeriet med en fejl.
+- `vej`: én sætning om, hvordan man kommer over, fx en erhvervsuddannelse for voksne (euv) eller en videregående uddannelse.
+- `uddannelse`: id fra `data/uddannelser.json` eller `null`. Giver et link til uddannelsessiden.
+- `kilde`: link til en officiel side, fx på ug.dk, eller `null`.
+
+Skriv aldrig varighed, løn eller andre tal i `vej`, medmindre du har en officiel kilde og linker til den.
+
+## Sådan bygger du siden efter en ændring
+
+```bash
+npm run build
+```
+
+Siderne kommer i `dist/`, og nye job og uddannelser kommer automatisk med i `sitemap.xml`. Se dem med `npm run serve`. Commit og push, så publiceres siden af GitHub Action.
+
+## Sådan publicerer du siden
+
+
+Én gang:
+
+1. Flet koden ind i `main`.
+2. På GitHub: *Settings → Pages → Build and deployment → Source:* vælg **GitHub Actions**.
+3. Under *Settings → Pages → Custom domain* skriv `tageraimitjob.dk` og slå *Enforce HTTPS* til, når det bliver muligt.
+4. Hos din DNS-udbyder: opret A-poster for `tageraimitjob.dk` til `185.199.108.153`, `185.199.109.153`, `185.199.110.153` og `185.199.111.153`, og en CNAME-post for `www` til `<dit-brugernavn>.github.io`.
+5. Kør workflowet manuelt én gang (*Actions → Run workflow*).
+
+Derefter publiceres siden automatisk ved hver opdatering.
+
+## Delingsbilledet
+
+Billedet, der vises, når siden deles på fx LinkedIn og Facebook, laves automatisk ved hver opdatering: `build.mjs` skriver `dist/og.html` i sidens design med barometerets aktuelle værdi, og `scripts/og-image.mjs` tager et skærmbillede af den med Chrome. Ændrer du designet, følger billedet med. Fejler det, bruges reservebilledet `src/og-image.png`.
+
+Hver jobside og uddannelsesside har sit eget billede ("Tager AI job som sygeplejerske?" med prik og kendetegn, eller uddannelsens navn med retning og type). `build.mjs` skriver `dist/og/<id>.html` og `dist/og/udd-<id>.html`, og `og-image.mjs` tager skærmbilledet. Billederne gemmes i `.og-cache/` efter indhold, så de kun tegnes igen, når et job ændrer sig. GitHub Action gemmer mappen mellem kørslerne.
+
+## Tjek af links
+
+- `scripts/tjek-links.mjs` tjekker efter hver bygning, at alle interne links peger på en side, der findes. Finder den døde links, bliver kørslen rød, men siden publiceres stadig.
+- Nyhedsarkivet tjekkes løbende: ved hver kørsel tjekkes de 5 artikler, der længst har ventet (højst én gang om ugen pr. artikel). Kun artikler fra det seneste år tjekkes. Svarer et link "findes ikke" (404 eller 410) to gange i træk, fjernes artiklen. Betalingsmure og midlertidige fejl tæller ikke.
+
+## Cookiefri statistik (valgfrit)
+
+Opret en gratis konto på [goatcounter.com](https://www.goatcounter.com), og skriv din kode i `config/site.json` under `goatcounter`. GoatCounter bruger ingen cookies, så der kræves ikke en cookiebanner.
+
+## Lokalt
+
+Kræver Node 20 eller nyere. Ingen afhængigheder.
+
+```bash
+npm run data    # hent data og beregn barometeret
+npm run build   # byg siden til dist/
+npm run serve   # vis siden lokalt
+```
+
+## Licens
+
+Koden er fri under MIT-licensen ([LICENSE](LICENSE)). Teksterne er forbeholdt (© Kim / OffMode). Data og skrifttyper fra andre følger deres egne licenser. Se [LICENS.md](LICENS.md) for detaljer.

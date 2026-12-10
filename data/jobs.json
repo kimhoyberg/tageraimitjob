@@ -1,0 +1,2339 @@
+{
+  "_forklaring": "Alle job på \"Dit fag\". vurdering er lav, middel eller høj: hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI.",
+  "job": [
+    {
+      "id": "advokater",
+      "titel": "advokat",
+      "gruppe": "Ledelse, jura og økonomi",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Gennemgå kontrakter og finde vigtige punkter.",
+        "Søge i love, domme og praksis.",
+        "Skrive første udkast til breve og dokumenter."
+      ],
+      "bliver_hos_mennesker": [
+        "Rådgive en klient i en svær situation.",
+        "Forhandle og møde i retten.",
+        "Tage det juridiske ansvar for et svar."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til research og udkast, men tjek altid kilderne.",
+        "Fokuser på rådgivning og relationen til klienten.",
+        "Hold dig opdateret på regler for brug af AI i advokatbranchen."
+      ],
+      "opdateret": "2026-11-22",
+      "fag": "advokater",
+      "description": "Kort svar: Nej, men AI overtager meget af læse- og skrivearbejdet. Se hvad AI betyder for advokater i Danmark.",
+      "kortSvar": "Nej, men AI overtager meget af det tunge læse- og skrivearbejde.",
+      "tekst": [
+        "AI kan hurtigt gennemgå kontrakter, finde domme og skrive første udkast. Det er opgaver, der før tog mange timer.",
+        "En advokat skal stadig rådgive, forhandle, møde i retten og stå inde for sit arbejde. Kunderne vil have et menneske, de kan stole på.",
+        "Det er især opgaverne for yngre jurister og advokatsekretærer, der ændrer sig mest."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte advokater?",
+          "a": "Nej. AI hjælper med at læse og skrive, men rådgivning, forhandling og ansvar kræver stadig en advokat."
+        },
+        {
+          "q": "Hvilke juridiske opgaver kan AI løse?",
+          "a": "Gennemgang af kontrakter, søgning i love og domme og første udkast til dokumenter."
+        },
+        {
+          "q": "Kan man stole på juridiske svar fra AI?",
+          "a": "Ikke uden kontrol. AI kan tage fejl og finde på kilder, så en jurist skal altid tjekke svaret."
+        }
+      ],
+      "akasse": {
+        "kode": "48",
+        "navn": "Akademikernes a-kasse",
+        "forbehold": "Advokater og jurister er typisk i Akademikernes a-kasse, men den dækker også mange andre faggrupper."
+      },
+      "seOgsaa": [
+        "jurister"
+      ]
+    },
+    {
+      "id": "arkitekt",
+      "titel": "arkitekt",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave hurtige skitser og visualiseringer.",
+        "Tegne og opdatere modeller.",
+        "Skrive beskrivelser og tekster til konkurrencer."
+      ],
+      "bliver_hos_mennesker": [
+        "Forstå bygherrens behov og stedet.",
+        "Finde den gode idé og helheden.",
+        "Lede projektet og samarbejde med mange fag."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til skitser og visualiseringer, så du kan prøve flere idéer.",
+        "Styrk din dialog med bygherrer og din faglige vurdering."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "bankraadgiver",
+      "titel": "bankrådgiver",
+      "gruppe": "Ledelse, jura og økonomi",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Besvare enkle spørgsmål om lån og konti.",
+        "Samle oplysninger til en kreditvurdering.",
+        "Skrive udkast til aftaler og breve."
+      ],
+      "bliver_hos_mennesker": [
+        "Rådgive kunder om store beslutninger som bolig og pension.",
+        "Vurdere kunder, der ikke passer i skabelonen.",
+        "Bygge tillid over tid."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær bankens AI-værktøjer, så du kan bruge tiden på rådgivning.",
+        "Byg viden om de områder, kunderne har brug for hjælp til."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "finansrådgiver",
+        "kunderådgiver"
+      ]
+    },
+    {
+      "id": "bogholdere",
+      "titel": "bogholder",
+      "gruppe": "Kontor og administration",
+      "vurdering": "høj",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Læse bilag og bogføre automatisk.",
+        "Afstemme bank og konti.",
+        "Sende rykkere og følge op på betalinger."
+      ],
+      "bliver_hos_mennesker": [
+        "Have overblik over en virksomheds økonomi.",
+        "Finde og forklare fejl, der ikke passer i et mønster.",
+        "Rådgive ledelsen om tal og budgetter."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de automatiske funktioner i jeres regnskabsprogram at kende.",
+        "Byg ovenpå med budget, analyse eller løn.",
+        "Bliv den, der forstår tallene – ikke kun den, der taster dem."
+      ],
+      "opdateret": "2026-11-22",
+      "fag": "bogholdere",
+      "description": "Kort svar: Delvist. Rutinebogføring automatiseres hurtigt, men overblik og kontrol kræver stadig mennesker. Se hvad AI betyder for bogholdere.",
+      "kortSvar": "Delvist. Meget af det daglige bogholderi bliver automatiseret.",
+      "tekst": [
+        "Bogholderi er et af de fag, hvor automatisering allerede er langt fremme. Mange regnskabsprogrammer kan læse bilag og bogføre selv.",
+        "Der er stadig brug for nogen, der har overblikket, finder fejlene og forstår virksomhedens økonomi.",
+        "Rollen flytter sig fra indtastning til kontrol, rådgivning og opfølgning."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte bogholdere?",
+          "a": "Delvist. Rutinebogføring automatiseres, men kontrol, overblik og rådgivning kræver stadig mennesker."
+        },
+        {
+          "q": "Hvilke bogholderiopgaver forsvinder?",
+          "a": "Især indtastning af bilag, afstemning og simple rykkere."
+        },
+        {
+          "q": "Hvad bør en bogholder lære nu?",
+          "a": "De automatiske værktøjer og mere analyse, budget og rådgivning."
+        }
+      ]
+    },
+    {
+      "id": "butiksassistent",
+      "titel": "butiksassistent",
+      "gruppe": "Handel og service",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Bestille varer og holde styr på lageret.",
+        "Besvare enkle spørgsmål på nettet.",
+        "Sætte priser og skilte."
+      ],
+      "bliver_hos_mennesker": [
+        "Hjælpe og rådgive kunder i butikken.",
+        "Holde butikken ren og indbydende.",
+        "Løse problemer med kunder på stedet."
+      ],
+      "det_kan_du_goere_nu": [
+        "Bliv god til de varer, du sælger, så du kan rådgive.",
+        "Lær butikkens digitale systemer."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "ekspedient",
+        "salgsassistent",
+        "kassemedarbejder"
+      ]
+    },
+    {
+      "id": "bygningskonstruktoer",
+      "titel": "bygningskonstruktør",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "haender",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave tegninger og 3D-modeller ud fra krav.",
+        "Beregne mængder og priser.",
+        "Skrive beskrivelser og udbudsmateriale."
+      ],
+      "bliver_hos_mennesker": [
+        "Lede byggeprojekter og koordinere håndværkere.",
+        "Løse problemer på byggepladsen.",
+        "Tage ansvar for, at byggeriet holder."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de nye AI-funktioner i tegne- og modelprogrammerne.",
+        "Byg erfaring med projektledelse og byggeplads."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "chauffoerer",
+      "titel": "chauffør",
+      "gruppe": "Transport og lager",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Planlægge ruter og leveringer.",
+        "Hjælpe med at holde afstand og bane.",
+        "Overvåge køretøjet og varsle om fejl."
+      ],
+      "bliver_hos_mennesker": [
+        "Køre sikkert i trafik, sne og byggeri.",
+        "Læsse og levere varer og hjælpe kunder.",
+        "Håndtere uheld og uventede situationer."
+      ],
+      "det_kan_du_goere_nu": [
+        "Bliv fortrolig med de nye hjælpesystemer i bilen.",
+        "Hold øje med forsøg med selvkørende kørsel i din branche.",
+        "Overvej efteruddannelse, fx i logistik eller farligt gods."
+      ],
+      "opdateret": "2026-11-22",
+      "andre_navne": [
+        "buschauffør",
+        "lastbilchauffør",
+        "taxichauffør"
+      ],
+      "fag": "chauffører",
+      "description": "Kort svar: Ikke foreløbig. Selvkørende lastbiler og busser er stadig på forsøgsstadiet. Se hvad AI betyder for chauffører i Danmark.",
+      "kortSvar": "Ikke foreløbig. Selvkørende køretøjer er stadig langt fra at overtage danske veje.",
+      "tekst": [
+        "Selvkørende biler er blevet testet i mange år, men de kører stadig kun i begrænset omfang og under særlige forhold.",
+        "En chauffør gør også mere end at køre: læsser, hjælper kunder og håndterer uventede situationer.",
+        "AI bruges allerede til ruteplanlægning og til at hjælpe chauffører med at køre sikkert og økonomisk."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte chauffører?",
+          "a": "Ikke foreløbig. Selvkørende køretøjer er stadig på forsøgsstadiet, og chauffører gør meget mere end at køre."
+        },
+        {
+          "q": "Hvornår kommer selvkørende lastbiler til Danmark?",
+          "a": "Det er usikkert. De kræver både bedre teknik og nye regler, og det tager formentlig mange år."
+        },
+        {
+          "q": "Hvordan bruges AI i transport i dag?",
+          "a": "Til ruteplanlægning, hjælpesystemer i bilen og overvågning af køretøjer."
+        }
+      ],
+      "stillinger": {
+        "kode": "H",
+        "navn": "Transport",
+        "forbehold": "Tallet dækker alle ledige stillinger i transportbranchen, ikke kun chauffører."
+      }
+    },
+    {
+      "id": "dataanalytiker",
+      "titel": "dataanalytiker",
+      "gruppe": "It og teknik",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive forespørgsler og kode til at hente data.",
+        "Lave grafer og rapporter.",
+        "Finde mønstre i store mængder tal."
+      ],
+      "bliver_hos_mennesker": [
+        "Stille de rigtige spørgsmål.",
+        "Vurdere, om tallene giver mening.",
+        "Forklare resultaterne, så andre kan bruge dem."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge AI til analyser, men tjek altid resultaterne.",
+        "Byg viden om det område, dataene handler om."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "data analyst",
+        "BI-konsulent"
+      ]
+    },
+    {
+      "id": "designer",
+      "titel": "designer",
+      "gruppe": "Kreative fag og kommunikation",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave mange idéer og skitser hurtigt.",
+        "Lave billeder af, hvordan et produkt kan se ud.",
+        "Finde trends og materialer."
+      ],
+      "bliver_hos_mennesker": [
+        "Vælge den idé, der passer til kunden og brugerne.",
+        "Arbejde med materialer og prototyper.",
+        "Samarbejde med produktion og indkøb."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til idéer og skitser, men gør resultatet til dit eget.",
+        "Byg viden om materialer, produktion og bæredygtighed."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "produktdesigner",
+        "modedesigner",
+        "designteknolog"
+      ]
+    },
+    {
+      "id": "dyrlaege",
+      "titel": "dyrlæge",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Hjælpe med at læse billeder og prøvesvar.",
+        "Skrive journal og regninger.",
+        "Booke tider og sende påmindelser."
+      ],
+      "bliver_hos_mennesker": [
+        "Undersøge og behandle dyr.",
+        "Operere og tage blodprøver.",
+        "Rådgive ejere og landmænd."
+      ],
+      "det_kan_du_goere_nu": [
+        "Følg med i nye værktøjer til diagnose.",
+        "Byg videre på det praktiske og rådgivningen."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "ejendomsmaegler",
+      "titel": "ejendomsmægler",
+      "gruppe": "Handel og service",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive salgsopstillinger og annoncer.",
+        "Beregne priser ud fra salg i området.",
+        "Samle dokumenter til en handel."
+      ],
+      "bliver_hos_mennesker": [
+        "Vise boliger og møde købere og sælgere.",
+        "Forhandle prisen.",
+        "Tage ansvar for, at handlen går rigtigt til."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til tekster og beregninger, men tjek altid tallene.",
+        "Byg videre på kontakten og forhandlingen."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "ejendomsservicetekniker",
+      "titel": "ejendomsservicetekniker",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Planlægge opgaver og registrere fejl.",
+        "Svare på enkle henvendelser fra beboere.",
+        "Styre varme og energi i bygningen."
+      ],
+      "bliver_hos_mennesker": [
+        "Reparere og vedligeholde bygninger og udearealer.",
+        "Hjælpe beboere i hverdagen.",
+        "Opdage problemer, før de bliver store."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de digitale systemer til drift og energi.",
+        "Byg videre på dine praktiske færdigheder."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "vicevært",
+        "pedel"
+      ]
+    },
+    {
+      "id": "elektriker",
+      "titel": "elektriker",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave tilbud og materialelister.",
+        "Finde regler og tekniske data.",
+        "Skrive dokumentation til kunden."
+      ],
+      "bliver_hos_mennesker": [
+        "Trække kabler og installere i rigtige bygninger.",
+        "Finde fejl på stedet.",
+        "Sørge for, at installationen er sikker."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til tilbud og papirarbejde, så du får mere tid ude.",
+        "Hold dig opdateret på solceller, ladestandere og styring."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "forsikringsmedarbejder",
+      "titel": "forsikringsmedarbejder",
+      "gruppe": "Ledelse, jura og økonomi",
+      "vurdering": "høj",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Behandle enkle skader automatisk.",
+        "Beregne priser og tilbud.",
+        "Besvare almindelige spørgsmål."
+      ],
+      "bliver_hos_mennesker": [
+        "Vurdere store eller komplicerede skader.",
+        "Hjælpe kunder i en svær situation.",
+        "Opdage snyd, som systemerne ikke fanger."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de nye systemer til skadesbehandling.",
+        "Byg viden om de svære sager og kunderådgivning."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "skadebehandler",
+        "forsikringsrådgiver"
+      ]
+    },
+    {
+      "id": "frisoer",
+      "titel": "frisør",
+      "gruppe": "Handel og service",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Booke tider og sende påmindelser.",
+        "Vise kunden, hvordan en frisure kan se ud.",
+        "Skrive opslag til sociale medier."
+      ],
+      "bliver_hos_mennesker": [
+        "Klippe og farve hår med hænderne.",
+        "Rådgive kunden om stil.",
+        "Skabe en god stemning i stolen."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til opslag på sociale medier og bookinger.",
+        "Byg videre på dit håndværk og dine kunderelationer."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "fuldmaegtig",
+      "titel": "fuldmægtig",
+      "gruppe": "Kontor og administration",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive notater, svar og udkast til politikere og ledere.",
+        "Finde og opsummere regler og rapporter.",
+        "Lave enkle analyser af tal."
+      ],
+      "bliver_hos_mennesker": [
+        "Vurdere, hvad der er politisk og fagligt vigtigt.",
+        "Samarbejde med mange parter og finde løsninger.",
+        "Stå inde for kvaliteten af det endelige svar."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til research og første udkast, men tjek altid kilderne.",
+        "Bliv skarp på at vurdere og prioritere, ikke kun på at skrive."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "akademisk medarbejder",
+        "specialkonsulent"
+      ]
+    },
+    {
+      "id": "fysioterapeut",
+      "titel": "fysioterapeut",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave træningsprogrammer ud fra en beskrivelse.",
+        "Skrive journal.",
+        "Sende øvelser og påmindelser til patienter."
+      ],
+      "bliver_hos_mennesker": [
+        "Undersøge kroppen med hænderne.",
+        "Behandle og træne patienter.",
+        "Motivere og følge op, så patienten holder ved."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til at skrive og planlægge, så du får mere tid til behandling.",
+        "Styrk din undersøgelse og din kontakt med patienterne."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "grafikere",
+      "titel": "grafiker",
+      "gruppe": "Kreative fag og kommunikation",
+      "vurdering": "høj",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave billeder og illustrationer ud fra en beskrivelse.",
+        "Lave mange varianter af et design hurtigt.",
+        "Fjerne baggrunde og rette billeder."
+      ],
+      "bliver_hos_mennesker": [
+        "Forstå en kundes brand og behov.",
+        "Skabe en sammenhængende visuel identitet.",
+        "Vurdere, hvad der virker, og forklare hvorfor."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI-værktøjerne til skitser og varianter.",
+        "Flyt dig mod koncepter, strategi og rådgivning.",
+        "Hold øje med ophavsret ved brug af AI-billeder."
+      ],
+      "opdateret": "2026-11-22",
+      "andre_navne": [
+        "grafisk designer"
+      ],
+      "fag": "grafikere",
+      "description": "Kort svar: Ikke helt, men billed-AI overtager mange enkle opgaver. Se hvad AI betyder for grafikere og designere i Danmark.",
+      "kortSvar": "Ikke helt, men AI overtager mange enkle designopgaver.",
+      "tekst": [
+        "AI kan i dag lave billeder, illustrationer og layout på få sekunder. Det presser især de enkle og billige opgaver.",
+        "Kunder har stadig brug for nogen, der forstår deres brand, kan sige nej til dårlige idéer og skabe en helhed.",
+        "Grafikere, der bruger AI som værktøj, kan levere hurtigere. Dem, der kun laver enkle opgaver, er mest under pres."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte grafikere?",
+          "a": "Ikke helt. AI overtager mange enkle opgaver, men kunder har stadig brug for designere, der forstår deres brand og kan skabe en helhed."
+        },
+        {
+          "q": "Må man bruge AI-billeder kommercielt?",
+          "a": "Det afhænger af værktøjet og dets vilkår. Tjek altid licensen, og vær varsom med genkendelige personer og varemærker."
+        },
+        {
+          "q": "Hvilke designopgaver er mest udsat?",
+          "a": "Enkle opgaver som standardillustrationer, simple bannere og billedredigering."
+        }
+      ],
+      "stillinger": {
+        "kode": "J",
+        "navn": "Udgivelse og produktion af medieindhold",
+        "forbehold": "Tallet dækker alle ledige stillinger i medie- og udgivelsesbranchen, ikke kun grafikere."
+      }
+    },
+    {
+      "id": "gymnasielaerer",
+      "titel": "gymnasielærer",
+      "gruppe": "Undervisning og børn",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave forslag til undervisningsforløb og opgaver.",
+        "Give en første feedback på skriftlige opgaver.",
+        "Finde materialer og eksempler."
+      ],
+      "bliver_hos_mennesker": [
+        "Undervise og holde en klasse samlet.",
+        "Motivere elever og se, hvem der har brug for hjælp.",
+        "Bedømme og tage ansvar for karakterer."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær, hvordan eleverne bruger AI, så du kan lave gode opgaver.",
+        "Brug AI til forberedelse, så du får mere tid til eleverne."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "hr-medarbejder",
+      "titel": "HR-medarbejder",
+      "gruppe": "Kontor og administration",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive stillingsopslag og kontrakter.",
+        "Sortere ansøgninger efter faste krav.",
+        "Besvare spørgsmål om regler for ferie og løn."
+      ],
+      "bliver_hos_mennesker": [
+        "Føre svære samtaler med ansatte og ledere.",
+        "Skabe trivsel og løse konflikter.",
+        "Vurdere mennesker ved ansættelser."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til udkast og overblik, men læs altid igennem.",
+        "Byg viden om reglerne for brug af AI i rekruttering, så det foregår fair.",
+        "Styrk dine evner i samtaler og forandringer."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "personalekonsulent",
+        "HR-konsulent"
+      ]
+    },
+    {
+      "id": "haandvaerkere",
+      "titel": "håndværker",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive tilbud og fakturaer.",
+        "Planlægge opgaver og bestille materialer.",
+        "Finde regler og vejledninger hurtigt."
+      ],
+      "bliver_hos_mennesker": [
+        "Arbejde med hænderne i virkelige bygninger.",
+        "Løse uventede problemer på stedet.",
+        "Rådgive kunden om den bedste løsning."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til tilbud og papirarbejde.",
+        "Hold dig opdateret på nye teknologier som varmepumper og smarte installationer.",
+        "Overvej at tage lærlinge – der mangler faglærte."
+      ],
+      "opdateret": "2026-11-22",
+      "fag": "håndværkere",
+      "description": "Kort svar: Nej. Håndværk er blandt de job, AI er længst fra at kunne overtage. Se hvad AI betyder for håndværkere i Danmark.",
+      "kortSvar": "Nej. Håndværk kræver hænder og dømmekraft på stedet.",
+      "tekst": [
+        "Elektrikere, tømrere, VVS'ere og murere arbejder med fysiske ting på steder, der aldrig er helt ens. Det er meget svært for robotter.",
+        "AI kan hjælpe med tilbud, planlægning og papirarbejde, så der bliver mere tid til selve håndværket.",
+        "Samtidig mangler mange brancher faglærte. Håndværk er derfor et af de mest sikre valg i en tid med AI."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte håndværkere?",
+          "a": "Nej. Håndværk kræver fysisk arbejde og vurderinger på stedet, som AI og robotter er langt fra at kunne klare."
+        },
+        {
+          "q": "Er håndværk et sikkert valg i fremtiden?",
+          "a": "Ja, det regnes for et af de mest sikre. Der er stor efterspørgsel efter faglærte."
+        },
+        {
+          "q": "Hvad kan håndværkere bruge AI til?",
+          "a": "Til tilbud, fakturaer, planlægning og til hurtigt at finde regler og vejledninger."
+        }
+      ],
+      "stillinger": {
+        "kode": "F",
+        "navn": "Byggeri og anlæg",
+        "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen. Elektrikere og VVS'ere er kun delvist med."
+      }
+    },
+    {
+      "id": "indkoeber",
+      "titel": "indkøber",
+      "gruppe": "Handel og service",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Sammenligne priser og leverandører.",
+        "Lave prognoser for, hvad der skal købes.",
+        "Skrive ordrer og mails."
+      ],
+      "bliver_hos_mennesker": [
+        "Forhandle med leverandører.",
+        "Bygge relationer og vurdere, hvem man kan stole på.",
+        "Træffe beslutninger, når noget går galt i leverancen."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge AI til analyser af priser og lager.",
+        "Styrk dine evner til forhandling og samarbejde."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "indkøbsassistent"
+      ]
+    },
+    {
+      "id": "industrioperatoer",
+      "titel": "industrioperatør",
+      "gruppe": "Produktion og landbrug",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Overvåge maskiner og give besked om fejl.",
+        "Registrere produktion og kvalitet.",
+        "Foreslå indstillinger på maskinerne."
+      ],
+      "bliver_hos_mennesker": [
+        "Passe og indstille maskiner.",
+        "Løse problemer, når produktionen stopper.",
+        "Holde øje med kvaliteten."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de digitale styringer og robotter i produktionen.",
+        "Tag efteruddannelse i automatik, hvis du kan."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "procesoperatør"
+      ]
+    },
+    {
+      "id": "ingenioer",
+      "titel": "ingeniør",
+      "gruppe": "It og teknik",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave beregninger og simuleringer.",
+        "Skrive rapporter og dokumentation.",
+        "Finde standarder og tekniske data."
+      ],
+      "bliver_hos_mennesker": [
+        "Finde løsninger på nye tekniske problemer.",
+        "Tage ansvar for, at det holder og er sikkert.",
+        "Samarbejde med kunder, håndværkere og produktion."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de AI-værktøjer, der kommer i dine fagprogrammer.",
+        "Byg erfaring i at lede projekter og samarbejde."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "civilingeniør",
+        "diplomingeniør"
+      ]
+    },
+    {
+      "id": "it-supporter",
+      "titel": "it-supporter",
+      "gruppe": "It og teknik",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "haender",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Besvare de mest almindelige spørgsmål i en chat.",
+        "Foreslå løsninger på kendte fejl.",
+        "Skrive vejledninger."
+      ],
+      "bliver_hos_mennesker": [
+        "Løse fejl, der ikke står i manualen.",
+        "Sætte udstyr op og reparere det.",
+        "Hjælpe brugere, der er frustrerede."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge AI i supporten, så du kan tage de svære sager.",
+        "Byg viden om sikkerhed og netværk."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "IT-supporter",
+        "helpdesk"
+      ]
+    },
+    {
+      "id": "jordemoder",
+      "titel": "jordemoder",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive journal og notater.",
+        "Hjælpe med at overvåge målinger under fødslen.",
+        "Sende information til gravide om forløbet."
+      ],
+      "bliver_hos_mennesker": [
+        "Følge kvinder gennem graviditet og fødsel.",
+        "Handle hurtigt, når noget går galt.",
+        "Skabe ro og tryghed."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de digitale overvågningsværktøjer godt at kende.",
+        "Byg videre på det kliniske og menneskelige arbejde."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "journalister",
+      "titel": "journalist",
+      "gruppe": "Kreative fag og kommunikation",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive korte nyheder ud fra tal og pressemeddelelser.",
+        "Lave resumeer, overskrifter og forslag til vinkler.",
+        "Transskribere interviews."
+      ],
+      "bliver_hos_mennesker": [
+        "Opsøge kilder og få folk til at fortælle.",
+        "Afsløre noget, nogen helst vil skjule.",
+        "Vurdere, hvad der er sandt, og stå på mål for det."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til de tunge rutineopgaver, så der er mere tid til research.",
+        "Styrk det, AI ikke kan: kilder, vurdering og originale historier.",
+        "Lær at afsløre AI-genererede falske billeder og tekster."
+      ],
+      "opdateret": "2026-11-22",
+      "fag": "journalister",
+      "description": "Kort svar: Nej, men AI overtager rutineopgaver og presser mediernes økonomi. Se hvad AI betyder for journalister i Danmark.",
+      "kortSvar": "Nej, men AI ændrer arbejdet, og nogle opgaver forsvinder.",
+      "tekst": [
+        "AI kan skrive korte nyheder, resumeer og overskrifter. Nogle medier bruger det allerede til fx sportsresultater og vejrudsigter.",
+        "Men god journalistik kræver, at nogen opsøger kilder, stiller kritiske spørgsmål og vurderer, hvad der er sandt. Det kan AI ikke.",
+        "Den største risiko er indirekte: Når folk får svar fra AI i stedet for at klikke på artikler, falder mediernes indtægter."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte journalister?",
+          "a": "Nej, men AI overtager rutineopgaver, og mediernes økonomi er under pres. Original og kritisk journalistik kræver stadig mennesker."
+        },
+        {
+          "q": "Bruger danske medier AI?",
+          "a": "Ja, fx til transskribering, resumeer og forslag til overskrifter. De fleste har regler for, hvordan AI må bruges."
+        },
+        {
+          "q": "Hvordan kan journalister fremtidssikre sig?",
+          "a": "Ved at fokusere på kilder, research og egne historier – og ved at kunne bruge AI-værktøjerne."
+        }
+      ],
+      "akasse": {
+        "kode": "41",
+        "navn": "a-kassen for Journalistik, Kommunikation og Sprog",
+        "forbehold": "A-kassen dækker både journalister, kommunikatører og sprogfolk, så tallet er kun et groft billede."
+      }
+    },
+    {
+      "id": "jurister",
+      "titel": "jurist",
+      "gruppe": "Ledelse, jura og økonomi",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Finde love, regler og domme hurtigt.",
+        "Opsummere lange dokumenter og høringssvar.",
+        "Skrive første udkast til notater, breve og kontrakter."
+      ],
+      "bliver_hos_mennesker": [
+        "Vurdere en konkret sag, hvor reglerne ikke giver et klart svar.",
+        "Tage ansvar for en afgørelse over for borgere og kunder.",
+        "Forhandle og rådgive i svære situationer."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til research og udkast, men tjek altid kilderne.",
+        "Bliv god til at vurdere og forklare – det er svært at automatisere.",
+        "Følg din arbejdsplads' regler for brug af AI med fortrolige oplysninger."
+      ],
+      "opdateret": "2026-11-23",
+      "fag": "jurister",
+      "description": "Kort svar: Nej, men AI overtager meget af juristers læse- og skrivearbejde. Se hvad AI betyder for jurister i Danmark, og hvordan ledigheden udvikler sig.",
+      "kortSvar": "Nej, men AI overtager meget af det tunge læse- og skrivearbejde.",
+      "tekst": [
+        "Jurister arbejder i ministerier, kommuner, virksomheder, fagforeninger og forsikringsselskaber. Meget af arbejdet handler om at læse regler, skrive notater og vurdere sager.",
+        "AI kan finde regler og domme, opsummere lange dokumenter og skrive udkast. Det sparer tid, men AI kan tage fejl og opfinde kilder.",
+        "Derfor er der stadig brug for jurister, der kan vurdere, tage ansvar og forklare jura, så andre forstår den."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte jurister?",
+          "a": "Nej. AI tager meget af læse- og skrivearbejdet, men vurdering, ansvar og rådgivning kræver stadig jurister."
+        },
+        {
+          "q": "Hvilke juridiske opgaver kan AI løse?",
+          "a": "Søgning i regler og domme, opsummering af dokumenter og første udkast til notater og kontrakter."
+        },
+        {
+          "q": "Kan man stole på juridiske svar fra AI?",
+          "a": "Ikke uden kontrol. AI kan tage fejl og finde på kilder, så en jurist skal altid tjekke svaret."
+        }
+      ],
+      "akasse": {
+        "kode": "48",
+        "navn": "Akademikernes a-kasse",
+        "forbehold": "Jurister er typisk i Akademikernes a-kasse, men den dækker også mange andre faggrupper."
+      },
+      "seOgsaa": [
+        "advokater"
+      ]
+    },
+    {
+      "id": "kok",
+      "titel": "kok",
+      "gruppe": "Handel og service",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave menuforslag og opskrifter.",
+        "Beregne indkøb og madspild.",
+        "Lave allergenlister og skilte."
+      ],
+      "bliver_hos_mennesker": [
+        "Lave maden med hænderne.",
+        "Smage til og holde kvaliteten.",
+        "Holde styr på køkkenet i travle perioder."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til menuplaner og indkøb, så du får mere tid ved komfuret.",
+        "Byg videre på dit håndværk."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "gastronom",
+        "køkkenchef"
+      ]
+    },
+    {
+      "id": "kommunikationsmedarbejder",
+      "titel": "kommunikationsmedarbejder",
+      "gruppe": "Kreative fag og kommunikation",
+      "vurdering": "høj",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive nyheder, opslag og pressemeddelelser.",
+        "Rette sprog og lave korte versioner.",
+        "Lave enkle billeder og videoer."
+      ],
+      "bliver_hos_mennesker": [
+        "Finde den gode historie og vinkel.",
+        "Rådgive ledelsen i svære sager.",
+        "Kende organisationen og dens mennesker."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til udkast, men giv teksten din egen stemme.",
+        "Byg videre på strategi, rådgivning og relationer."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "kommunikationskonsulent",
+        "tekstforfatter"
+      ]
+    },
+    {
+      "id": "kontorassistent",
+      "titel": "kontorassistent",
+      "gruppe": "Kontor og administration",
+      "vurdering": "høj",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive breve, mails og referater.",
+        "Taste og tjekke oplysninger i systemer.",
+        "Planlægge møder og holde styr på kalendere.",
+        "Besvare enkle spørgsmål fra kunder og borgere."
+      ],
+      "bliver_hos_mennesker": [
+        "Hjælpe kolleger og kunder, når sagen er speciel.",
+        "Holde overblik og prioritere, når meget sker på én gang.",
+        "Være det faste ansigt, folk kan henvende sig til."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge de AI-værktøjer, din arbejdsplads har, til breve og referater.",
+        "Byg viden om dit område, så du kan tage de sager, der kræver et menneske.",
+        "Spørg efter kurser i nye systemer, før de bliver indført."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "kontorfuldmægtig",
+        "administrativ medarbejder",
+        "sekretær"
+      ]
+    },
+    {
+      "id": "kundeservice",
+      "titel": "kundeservicemedarbejder",
+      "gruppe": "Kontor og administration",
+      "vurdering": "høj",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Svare på enkle spørgsmål døgnet rundt via chat.",
+        "Finde den rigtige information i en stor vidensbase.",
+        "Sortere henvendelser og sende dem til den rette."
+      ],
+      "bliver_hos_mennesker": [
+        "Håndtere en utilfreds eller ked af det kunde.",
+        "Løse svære sager, der ikke står i manualen.",
+        "Træffe beslutninger, der kræver skøn."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at arbejde sammen med chatbots i stedet for imod dem.",
+        "Bliv god til de svære sager og samtaler.",
+        "Spørg din arbejdsgiver om efteruddannelse i de nye værktøjer."
+      ],
+      "opdateret": "2026-11-22",
+      "andre_navne": [
+        "kundeservice",
+        "callcenter"
+      ],
+      "fag": "kundeservice",
+      "description": "Kort svar: Delvist. Chatbots tager de simple spørgsmål, mennesker de svære. Se hvad AI betyder for job i kundeservice.",
+      "kortSvar": "Delvist. Chatbots tager mange af de simple henvendelser, men de svære sager kræver stadig mennesker.",
+      "tekst": [
+        "Kundeservice er et af de fag, hvor AI allerede fylder meget. Chatbots kan svare på simple spørgsmål døgnet rundt.",
+        "Når sagen er svær, kunden er utilfreds, eller der skal tages en beslutning, vil de fleste stadig tale med et menneske.",
+        "Der bliver formentlig færre job med rene rutinesvar. De job, der er tilbage, kræver mere erfaring og overblik."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte kundeservice?",
+          "a": "Delvist. Simple henvendelser klares i stigende grad af chatbots, men svære sager og utilfredse kunder kræver stadig mennesker."
+        },
+        {
+          "q": "Forsvinder job i kundeservice?",
+          "a": "Nogle gør. Især job med mange ens henvendelser er under pres. Job med svære sager og rådgivning består."
+        },
+        {
+          "q": "Hvad kan man gøre, hvis man arbejder i kundeservice?",
+          "a": "Lære at arbejde sammen med AI-værktøjerne og blive god til de svære sager, som chatbots ikke kan løse."
+        }
+      ],
+      "akasse": {
+        "kode": "15",
+        "navn": "HK's a-kasse",
+        "forbehold": "Mange i kundeservice er medlem af HK, men HK dækker også kontor, handel og meget andet."
+      }
+    },
+    {
+      "id": "laborant",
+      "titel": "laborant",
+      "gruppe": "Produktion og landbrug",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Registrere og analysere resultater.",
+        "Skrive rapporter.",
+        "Styre automatiske analysemaskiner."
+      ],
+      "bliver_hos_mennesker": [
+        "Udføre forsøg og prøver i laboratoriet.",
+        "Opdage fejl i målinger.",
+        "Sikre kvalitet og sikkerhed."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge dataværktøjer til analyse.",
+        "Byg videre på det praktiske laboratoriearbejde."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "laboratorietekniker"
+      ]
+    },
+    {
+      "id": "lagermedarbejder",
+      "titel": "lagermedarbejder",
+      "gruppe": "Transport og lager",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Planlægge, hvor varerne skal stå.",
+        "Styre robotter og scannere.",
+        "Registrere varer ind og ud."
+      ],
+      "bliver_hos_mennesker": [
+        "Plukke og pakke varer.",
+        "Køre truck og flytte gods.",
+        "Løse problemer, når noget mangler eller går i stykker."
+      ],
+      "det_kan_du_goere_nu": [
+        "Tag truckcertifikat og kurser i lagersystemer.",
+        "Lær at arbejde sammen med robotter på lageret."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "lagerarbejder",
+        "truckfører",
+        "lagerekspedient"
+      ]
+    },
+    {
+      "id": "landmand",
+      "titel": "landmand",
+      "gruppe": "Produktion og landbrug",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Planlægge gødning, foder og markarbejde ud fra data.",
+        "Holde øje med dyr og marker med sensorer og kameraer.",
+        "Lave regnskab og indberetninger."
+      ],
+      "bliver_hos_mennesker": [
+        "Passe dyr og marker hver dag.",
+        "Reparere og køre maskiner.",
+        "Træffe beslutninger om vejr, afgrøder og dyr."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de digitale værktøjer til drift og indberetning.",
+        "Følg med i robotter til malkning og markarbejde."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "landbrugsmedhjælper",
+        "jordbrugsassistent"
+      ]
+    },
+    {
+      "id": "leder",
+      "titel": "leder",
+      "gruppe": "Ledelse, jura og økonomi",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave udkast til planer, rapporter og mails.",
+        "Samle tal og overblik.",
+        "Forberede møder og referater."
+      ],
+      "bliver_hos_mennesker": [
+        "Træffe beslutninger og tage ansvar.",
+        "Motivere og udvikle medarbejdere.",
+        "Håndtere konflikter og forandringer."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær selv at bruge AI, så du kan lede andre i at bruge det.",
+        "Lav klare regler for brug af AI sammen med medarbejderne."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "chef",
+        "mellemleder",
+        "direktør"
+      ]
+    },
+    {
+      "id": "logistikmedarbejder",
+      "titel": "logistikmedarbejder",
+      "gruppe": "Transport og lager",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Planlægge ruter og leveringer.",
+        "Udfylde fragtpapirer og toldpapirer.",
+        "Følge op på forsendelser."
+      ],
+      "bliver_hos_mennesker": [
+        "Løse problemer, når noget går galt undervejs.",
+        "Tale med kunder, chauffører og leverandører.",
+        "Vurdere, hvad der skal prioriteres."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de planlægningsværktøjer, der bruger AI.",
+        "Byg videre på kontakt og problemløsning."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "speditør",
+        "disponent"
+      ]
+    },
+    {
+      "id": "laege",
+      "titel": "læge",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive journalnotater ud fra samtalen.",
+        "Finde viden i forskning og vejledninger.",
+        "Hjælpe med at læse røntgenbilleder og prøvesvar."
+      ],
+      "bliver_hos_mennesker": [
+        "Undersøge patienter og stille diagnoser.",
+        "Tale med patienter om svære beslutninger.",
+        "Tage det faglige og juridiske ansvar for behandlingen."
+      ],
+      "det_kan_du_goere_nu": [
+        "Følg med i, hvilke AI-værktøjer der bliver godkendt i sundhedsvæsenet.",
+        "Lær at vurdere, hvornår AI tager fejl."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "praktiserende læge",
+        "overlæge"
+      ]
+    },
+    {
+      "id": "laegesekretaer",
+      "titel": "lægesekretær",
+      "gruppe": "Kontor og administration",
+      "vurdering": "høj",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive journalnotater ud fra diktat.",
+        "Booke og flytte tider.",
+        "Sende indkaldelser og breve til patienter."
+      ],
+      "bliver_hos_mennesker": [
+        "Tage imod patienter, der er nervøse eller syge.",
+        "Koordinere forløb mellem afdelinger og fagfolk.",
+        "Opdage fejl og huller i et forløb."
+      ],
+      "det_kan_du_goere_nu": [
+        "Bliv god til de nye tale-til-tekst-værktøjer, så du kan tjekke dem.",
+        "Byg videre på koordinering og patientkontakt, hvor du er svær at erstatte."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "sundhedsadministrativ koordinator",
+        "sekretær"
+      ]
+    },
+    {
+      "id": "laerere",
+      "titel": "lærer",
+      "gruppe": "Undervisning og børn",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Hjælpe med at forberede undervisning og lave opgaver.",
+        "Lave opgaver i forskellige sværhedsgrader.",
+        "Give hurtig feedback på skriftlige opgaver."
+      ],
+      "bliver_hos_mennesker": [
+        "Skabe ro og tryghed i en klasse.",
+        "Se den enkelte elev og opdage, når noget er galt.",
+        "Samarbejde med forældre og kolleger."
+      ],
+      "det_kan_du_goere_nu": [
+        "Prøv AI til forberedelse, så du får mere tid til eleverne.",
+        "Lær eleverne at bruge AI med omtanke og kritisk sans.",
+        "Tænk nye opgavetyper, hvor AI ikke kan løse det hele."
+      ],
+      "opdateret": "2026-11-22",
+      "andre_navne": [
+        "folkeskolelærer",
+        "skolelærer"
+      ],
+      "fag": "lærere",
+      "description": "Kort svar: Nej. Lærerjobbet handler om mennesker. Se hvad AI betyder for lærere, og hvordan ledigheden udvikler sig.",
+      "kortSvar": "Nej. Undervisning handler om mennesker, men AI ændrer forberedelse og opgaver.",
+      "tekst": [
+        "AI kan hjælpe med at forberede timer, lave opgaver og give feedback. Det kan spare lærere for tid.",
+        "Men en lærer skal se den enkelte elev, skabe ro i klassen og samarbejde med forældre. Det kan AI ikke.",
+        "Den største ændring er, at eleverne også bruger AI. Lærerne skal finde nye måder at stille opgaver og give karakterer på."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte lærere?",
+          "a": "Nej. AI kan hjælpe med forberedelse og feedback, men relationen til eleverne og ledelsen af klassen kræver en lærer."
+        },
+        {
+          "q": "Hvordan kan lærere bruge AI?",
+          "a": "Til at forberede undervisning, lave opgaver i forskellige sværhedsgrader og give hurtig feedback."
+        },
+        {
+          "q": "Hvad betyder det, at elever bruger AI?",
+          "a": "At skriftlige afleveringer ændrer sig, og at lærere skal lære eleverne at bruge AI med omtanke."
+        }
+      ],
+      "akasse": {
+        "kode": "22",
+        "navn": "Lærernes a-kasse (DLF-A)",
+        "forbehold": "DLF-A dækker primært folkeskolelærere og giver et rimeligt godt billede af faget."
+      }
+    },
+    {
+      "id": "maler",
+      "titel": "maler",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave tilbud og beregne mængder.",
+        "Vise kunden, hvordan farverne kan se ud.",
+        "Skrive mails og fakturaer."
+      ],
+      "bliver_hos_mennesker": [
+        "Male og forberede overflader med hænderne.",
+        "Vælge farver og materialer sammen med kunden.",
+        "Levere et pænt og holdbart resultat."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til tilbud og kundemails.",
+        "Byg videre på dit håndværk og din rådgivning."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "bygningsmaler"
+      ]
+    },
+    {
+      "id": "marketing",
+      "titel": "marketingmedarbejder",
+      "gruppe": "Kreative fag og kommunikation",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive tekster til sociale medier og annoncer.",
+        "Lave billeder og små videoer.",
+        "Analysere data om kampagner."
+      ],
+      "bliver_hos_mennesker": [
+        "Lægge en strategi og vælge, hvad der er vigtigst.",
+        "Forstå kunderne og finde den gode idé.",
+        "Tage ansvar for brandet og tonen."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til produktion, så du får tid til strategi og idéer.",
+        "Bliv god til at forstå data og kunder.",
+        "Hold øje med regler om at mærke AI-indhold."
+      ],
+      "opdateret": "2026-11-22",
+      "andre_navne": [
+        "marketing",
+        "markedsføring"
+      ],
+      "fag": "marketingfolk",
+      "description": "Kort svar: Nej, men AI overtager meget tekst- og indholdsproduktion. Se hvad AI betyder for job i marketing og kommunikation.",
+      "kortSvar": "Nej, men AI tager mange af produktionsopgaverne.",
+      "tekst": [
+        "AI kan skrive tekster til sociale medier, nyhedsbreve og annoncer på få sekunder. Det ændrer mange marketingjob.",
+        "Strategi, idéer og forståelse af kunderne kræver stadig mennesker. Det gør også ansvaret for, hvad et firma siger.",
+        "Folk i marketing, der bruger AI godt, kan nå meget mere. De rene produktionsjob er mest under pres."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte folk i marketing?",
+          "a": "Nej, men AI tager meget af produktionen af tekst og indhold. Strategi og idéer kræver stadig mennesker."
+        },
+        {
+          "q": "Hvilke marketingjob er mest udsat?",
+          "a": "Job, der mest handler om at producere standardtekster og simple grafikker."
+        },
+        {
+          "q": "Hvad skal man kunne i marketing fremover?",
+          "a": "Bruge AI-værktøjer, forstå data og kunder og tænke strategisk."
+        }
+      ]
+    },
+    {
+      "id": "maskinmester",
+      "titel": "maskinmester",
+      "gruppe": "It og teknik",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Overvåge anlæg og forudsige fejl ud fra data.",
+        "Skrive rapporter og planer for vedligehold.",
+        "Finde tekniske data og vejledninger."
+      ],
+      "bliver_hos_mennesker": [
+        "Drive og reparere tekniske anlæg.",
+        "Handle hurtigt, når noget går galt.",
+        "Lede teknikere og håndværkere."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de digitale systemer til overvågning og energi.",
+        "Byg videre på ledelse og ansvar for drift."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "mekaniker",
+      "titel": "mekaniker",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Læse fejlkoder og foreslå årsager.",
+        "Finde reparationsvejledninger.",
+        "Lave tilbud."
+      ],
+      "bliver_hos_mennesker": [
+        "Reparere biler og maskiner med hænderne.",
+        "Finde de fejl, computeren ikke kan se.",
+        "Forklare kunden, hvad der skal gøres."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær om elbiler og deres elektronik.",
+        "Brug AI til at finde vejledninger hurtigere."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "automekaniker",
+        "personvognsmekaniker",
+        "cykelmekaniker"
+      ]
+    },
+    {
+      "id": "murer",
+      "titel": "murer",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave tilbud og materialeberegninger.",
+        "Finde byggeregler og vejledninger.",
+        "Skrive mails til kunder."
+      ],
+      "bliver_hos_mennesker": [
+        "Mure, pudse og flise med hænderne.",
+        "Vurdere gamle bygninger og deres materialer.",
+        "Arbejde i vind og vejr på pladsen."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til tilbud og papirarbejde.",
+        "Bliv god til renovering, hvor der altid er brug for erfarne folk."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "oversaettere",
+      "titel": "oversætter",
+      "gruppe": "Kreative fag og kommunikation",
+      "vurdering": "høj",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Oversætte almindelige tekster hurtigt.",
+        "Lave første udkast til længere oversættelser.",
+        "Oversætte tale i realtid i enkle situationer."
+      ],
+      "bliver_hos_mennesker": [
+        "Oversætte juridiske og medicinske tekster, hvor fejl er alvorlige.",
+        "Ramme tone, humor og kultur i kreative tekster.",
+        "Tage ansvar for, at oversættelsen er korrekt."
+      ],
+      "det_kan_du_goere_nu": [
+        "Bliv ekspert inden for et fagområde, fx jura eller medicin.",
+        "Lær at rette og kvalitetssikre maskinoversættelser effektivt.",
+        "Fokuser på kreative og kulturelle opgaver."
+      ],
+      "opdateret": "2026-11-22",
+      "andre_navne": [
+        "tolk"
+      ],
+      "fag": "oversættere",
+      "description": "Kort svar: Delvist. AI oversætter enkle tekster godt, men juridiske, medicinske og kreative tekster kræver mennesker. Se hvad AI betyder for oversættere.",
+      "kortSvar": "Delvist. Maskinoversættelse tager mange enkle opgaver, men vigtige tekster kræver stadig mennesker.",
+      "tekst": [
+        "Oversættelse er et af de fag, AI har påvirket mest. Enkle tekster kan i dag oversættes hurtigt og godt nok til mange formål.",
+        "Når fejl kan få alvorlige følger, fx i kontrakter, medicin eller retssager, er der stadig brug for en menneskelig oversætter.",
+        "Mange oversættere arbejder nu med at rette og kvalitetssikre maskinoversættelser."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte oversættere?",
+          "a": "Delvist. Enkle oversættelser klares af AI, men vigtige, faglige og kreative tekster kræver stadig mennesker."
+        },
+        {
+          "q": "Hvor god er maskinoversættelse?",
+          "a": "God til almindelige tekster, men den kan lave alvorlige fejl i fagsprog og miste tonen i kreative tekster."
+        },
+        {
+          "q": "Hvad laver oversættere i fremtiden?",
+          "a": "Mere kvalitetssikring, fagoversættelse og kreativ tilpasning af tekster."
+        }
+      ]
+    },
+    {
+      "id": "produktionsmedarbejder",
+      "titel": "produktionsmedarbejder",
+      "gruppe": "Produktion og landbrug",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Kontrollere kvalitet med kameraer.",
+        "Planlægge vagter og opgaver.",
+        "Styre robotter, der løfter og pakker."
+      ],
+      "bliver_hos_mennesker": [
+        "Pakke, montere og håndtere varer.",
+        "Reagere, når noget går galt ved linjen.",
+        "Samarbejde med kollegerne på holdet."
+      ],
+      "det_kan_du_goere_nu": [
+        "Sig ja til oplæring på nye maskiner og robotter.",
+        "Overvej en uddannelse som industrioperatør."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "fabriksarbejder",
+        "pakkeriarbejder"
+      ]
+    },
+    {
+      "id": "programmoerer",
+      "titel": "programmør",
+      "gruppe": "It og teknik",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive almindelig kode ud fra en beskrivelse.",
+        "Finde og forklare fejl.",
+        "Skrive test og dokumentation."
+      ],
+      "bliver_hos_mennesker": [
+        "Forstå, hvad kunden og brugerne egentlig har brug for.",
+        "Tage ansvar for, at et system er sikkert og virker i praksis.",
+        "Træffe valg om opbygning af store systemer."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at arbejde med AI-værktøjer til kode – det forventer mange arbejdsgivere nu.",
+        "Bliv god til at læse og vurdere kode kritisk.",
+        "Kom tæt på brugerne og forretningen. Den forståelse er svær at automatisere."
+      ],
+      "opdateret": "2026-11-22",
+      "andre_navne": [
+        "softwareudvikler",
+        "udvikler"
+      ],
+      "fag": "programmører",
+      "description": "Kort svar: Nej, men arbejdet ændrer sig hurtigt. Se hvad AI betyder for programmører, og hvordan ledige it-stillinger udvikler sig i Danmark.",
+      "kortSvar": "Nej, men arbejdet ændrer sig hurtigt, og der er mere pres på de nyuddannede.",
+      "tekst": [
+        "AI kan skrive kode, finde fejl og forklare gammel kode. Mange programmører bruger det allerede hver dag.",
+        "Men nogen skal stadig forstå, hvad der skal bygges, tjekke at koden virker og tage ansvar for den. Det kræver erfaring.",
+        "Det er især de simple begynderopgaver, AI overtager. Derfor kan det blive sværere at få det første job."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte programmører?",
+          "a": "Nej, ikke helt. AI skriver meget kode, men mennesker skal stadig forstå behovet, kontrollere resultatet og tage ansvar."
+        },
+        {
+          "q": "Bliver det sværere at få job som ny programmør?",
+          "a": "Det kan det. Simple opgaver, som nyuddannede før fik, kan nu ofte løses med AI."
+        },
+        {
+          "q": "Hvad skal programmører lære nu?",
+          "a": "At bruge AI-værktøjer godt, at læse og vurdere kode kritisk og at forstå de problemer, koden skal løse."
+        }
+      ],
+      "stillinger": {
+        "kode": "K",
+        "navn": "IT og telekommunikation",
+        "forbehold": "Tallet dækker alle ledige stillinger i it-branchen, ikke kun programmører. Der findes ingen a-kasse, der dækker programmører alene."
+      }
+    },
+    {
+      "id": "projektleder",
+      "titel": "projektleder",
+      "gruppe": "Ledelse, jura og økonomi",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave planer, tidslinjer og statusrapporter.",
+        "Skrive referater og mails.",
+        "Holde styr på opgaver og risici."
+      ],
+      "bliver_hos_mennesker": [
+        "Få mennesker til at arbejde sammen.",
+        "Træffe beslutninger, når planen ikke holder.",
+        "Forhandle med kunder og ledelse."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til referater og planer, så du får mere tid til mennesker.",
+        "Styrk dine evner til ledelse og kommunikation."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "psykologer",
+      "titel": "psykolog",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive notater og journaler ud fra samtaler (med samtykke).",
+        "Hjælpe med at forberede forløb og materialer.",
+        "Give generel viden om fx søvn, stress og angst."
+      ],
+      "bliver_hos_mennesker": [
+        "Opbygge tillid og en relation over tid.",
+        "Vurdere risiko og handle, når nogen har det rigtig skidt.",
+        "Tage fagligt ansvar for en behandling."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug kun AI i godkendte systemer, når du arbejder med følsomme oplysninger.",
+        "Tal med klienter om, hvordan de selv bruger chatbots.",
+        "Brug den tid, AI sparer, på samtalerne."
+      ],
+      "opdateret": "2026-11-23",
+      "fag": "psykologer",
+      "description": "Kort svar: Nej. Terapi bygger på tillid og relationen mellem mennesker. Se hvad AI betyder for psykologer i Danmark.",
+      "kortSvar": "Nej. Terapi bygger på tillid og relationen mellem mennesker, men AI ændrer noget af arbejdet omkring samtalerne.",
+      "tekst": [
+        "Mange bruger i dag chatbots til at tale om, hvordan de har det. Det kan føles som hjælp, men en chatbot er ikke en psykolog.",
+        "En psykolog kan opdage, når noget er alvorligt, tage ansvar og bygge en relation over tid. Det er kernen i behandling, og det kan AI ikke overtage.",
+        "AI kan dog hjælpe med det praktiske: notater, journaler og at forberede forløb, så der bliver mere tid til klienterne."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte psykologer?",
+          "a": "Nej. Behandling bygger på tillid, relation og fagligt ansvar, som AI ikke kan overtage. AI kan hjælpe med notater og forberedelse."
+        },
+        {
+          "q": "Kan en chatbot bruges som terapi?",
+          "a": "En chatbot kan give generel viden og støtte, men den er ikke en psykolog. Har du det svært, så tal med din læge eller en psykolog."
+        },
+        {
+          "q": "Er det sikkert at bruge AI med følsomme oplysninger?",
+          "a": "Kun i systemer, der er godkendt til det. Del ikke helbredsoplysninger i almindelige chatbots."
+        }
+      ],
+      "akasse": {
+        "kode": "23",
+        "navn": "Magistrenes a-kasse (MA)",
+        "forbehold": "Mange psykologer er i Magistrenes a-kasse, men den dækker også mange andre akademikere, fx inden for kultur og humaniora."
+      }
+    },
+    {
+      "id": "paedagoger",
+      "titel": "pædagog",
+      "gruppe": "Undervisning og børn",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive beskeder og nyhedsbreve til forældre.",
+        "Hjælpe med planlægning af aktiviteter.",
+        "Komme med idéer til lege og forløb."
+      ],
+      "bliver_hos_mennesker": [
+        "Skabe tryghed og relationer til børnene.",
+        "Se, når et barn har brug for hjælp.",
+        "Håndtere konflikter og følelser i en børnegruppe."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til administration, så der bliver mere tid til børnene.",
+        "Tal med børn og unge om, hvordan de bruger AI.",
+        "Del erfaringer med kolleger om, hvad der virker."
+      ],
+      "opdateret": "2026-11-22",
+      "fag": "pædagoger",
+      "description": "Kort svar: Nej. Pædagogers arbejde handler om relationer og nærvær. Se hvad AI betyder for pædagoger i Danmark.",
+      "kortSvar": "Nej. Arbejdet med børn kræver nærvær, som AI ikke kan give.",
+      "tekst": [
+        "Pædagoger arbejder med børn og unge, og det er et af de job, AI er længst fra at kunne overtage.",
+        "AI kan dog hjælpe med det administrative: planlægning, beskeder til forældre og dokumentation.",
+        "Børn bruger også selv AI i stigende grad. Det giver pædagoger en ny opgave i at lære dem at bruge det fornuftigt."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte pædagoger?",
+          "a": "Nej. Arbejdet med børn kræver nærvær, omsorg og relationer, som AI ikke kan give."
+        },
+        {
+          "q": "Hvad kan pædagoger bruge AI til?",
+          "a": "Til administration, fx beskeder til forældre, planlægning og idéer til aktiviteter."
+        },
+        {
+          "q": "Skal pædagoger lære børn om AI?",
+          "a": "Det bliver en stadig vigtigere opgave, især for de lidt større børn, der selv bruger AI."
+        }
+      ],
+      "akasse": {
+        "kode": "05",
+        "navn": "BUPL's a-kasse",
+        "forbehold": "BUPL-A dækker primært pædagoger og giver et godt billede af faget."
+      }
+    },
+    {
+      "id": "paedagogisk-assistent",
+      "titel": "pædagogisk assistent",
+      "gruppe": "Undervisning og børn",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive korte beskeder til forældre.",
+        "Finde idéer til aktiviteter.",
+        "Lave planer for ugen."
+      ],
+      "bliver_hos_mennesker": [
+        "Passe, trøste og lege med børn.",
+        "Støtte børn og voksne med særlige behov.",
+        "Skabe en tryg hverdag."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til idéer og planlægning, hvis din arbejdsplads tillader det.",
+        "Overvej at læse videre til pædagog."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "PAU",
+        "pædagogmedhjælper"
+      ]
+    },
+    {
+      "id": "receptionist",
+      "titel": "receptionist",
+      "gruppe": "Kontor og administration",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Besvare de mest almindelige spørgsmål.",
+        "Booke rum, tider og møder.",
+        "Sende beskeder og påmindelser."
+      ],
+      "bliver_hos_mennesker": [
+        "Tage imod gæster med et smil og overblik.",
+        "Løse uventede problemer på stedet.",
+        "Være værtsfunktionen for hele huset."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de bookingsystemer og chatbots, der kommer, så du styrer dem.",
+        "Byg videre på service og problemløsning, som kræver et menneske."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "hotelreceptionist"
+      ]
+    },
+    {
+      "id": "rengoeringsassistent",
+      "titel": "rengøringsassistent",
+      "gruppe": "Handel og service",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Planlægge ruter og opgaver.",
+        "Støvsuge og vaske gulve med robotter på store, åbne arealer.",
+        "Bestille rengøringsmidler."
+      ],
+      "bliver_hos_mennesker": [
+        "Gøre rent i mange forskellige rum og bygninger.",
+        "Se, hvor der er brug for ekstra indsats.",
+        "Arbejde sikkert med maskiner og midler."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge de rengøringsrobotter, der kommer, så du styrer dem.",
+        "Spørg efter kurser i hygiejne og nye metoder."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "servicemedarbejder",
+        "rengøringsmedarbejder"
+      ]
+    },
+    {
+      "id": "revisorer",
+      "titel": "revisor",
+      "gruppe": "Ledelse, jura og økonomi",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Læse og sortere bilag og fakturaer.",
+        "Bogføre og afstemme konti automatisk.",
+        "Gennemgå store mængder tal og finde afvigelser."
+      ],
+      "bliver_hos_mennesker": [
+        "Vurdere, om et regnskab giver et retvisende billede.",
+        "Stå inde for regnskabet med sin underskrift og sit ansvar.",
+        "Rådgive kunder om skat, økonomi og svære valg."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI-værktøjerne i dit daglige arbejde, så du sparer tid på rutinerne.",
+        "Brug den sparede tid på rådgivning og kontakt med kunderne.",
+        "Hold dig opdateret på nye regler for brug af AI i revision."
+      ],
+      "opdateret": "2026-11-22",
+      "fag": "revisorer",
+      "description": "Kort svar: Nej, men mange rutineopgaver forsvinder. Se hvad AI betyder for revisorer, og hvordan ledigheden udvikler sig i Danmark.",
+      "kortSvar": "Nej, men mange rutineopgaver i faget bliver automatiseret.",
+      "tekst": [
+        "AI er god til at læse bilag, bogføre og finde fejl i store mængder tal. Det er opgaver, som før tog meget af en revisors tid.",
+        "Til gengæld skal nogen stadig vurdere, rådgive og stå inde for regnskabet. Det ansvar kan en maskine ikke tage.",
+        "Revisorer, der lærer at bruge værktøjerne, kan nå mere. Det er især de rene rutinejob, der er under pres."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte revisorer?",
+          "a": "Nej, ikke helt. AI overtager rutineopgaver som bogføring og afstemning, men rådgivning, vurdering og ansvar for regnskabet kræver stadig mennesker."
+        },
+        {
+          "q": "Hvilke opgaver overtager AI fra revisorer?",
+          "a": "Især indtastning, bogføring, afstemning og gennemgang af mange bilag for fejl."
+        },
+        {
+          "q": "Hvad kan revisorer gøre for at være klar?",
+          "a": "Lære at bruge AI-værktøjer i det daglige og bruge den sparede tid på rådgivning og kontakt med kunderne."
+        }
+      ],
+      "akasse": {
+        "kode": "39",
+        "navn": "Økonomernes a-kasse (CA)",
+        "forbehold": "Revisorer er medlem af mange forskellige a-kasser. CA dækker mange økonomer og er derfor kun et groft billede."
+      }
+    },
+    {
+      "id": "sagsbehandler",
+      "titel": "sagsbehandler",
+      "gruppe": "Kontor og administration",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Samle oplysninger og regler i en sag.",
+        "Skrive udkast til afgørelser og breve.",
+        "Svare på enkle spørgsmål om regler."
+      ],
+      "bliver_hos_mennesker": [
+        "Tale med borgere og forstå deres situation.",
+        "Træffe afgørelser og stå inde for dem.",
+        "Vurdere sager, der ikke passer ind i reglerne."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær, hvordan AI kan hjælpe med at finde regler og skrive udkast, men tjek altid svaret.",
+        "Bliv stærk i samtalen med borgerne og i de svære sager."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "sagsbehandler i kommunen",
+        "kommunal sagsbehandler"
+      ]
+    },
+    {
+      "id": "smed",
+      "titel": "smed",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave tegninger om til programmer for maskiner.",
+        "Beregne materialer.",
+        "Skrive dokumentation og tilbud."
+      ],
+      "bliver_hos_mennesker": [
+        "Svejse og bearbejde metal.",
+        "Montere og reparere på stedet.",
+        "Løse tekniske problemer i praksis."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de digitale maskiner og programmer at kende.",
+        "Hold dine svejsecertifikater opdaterede."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "klejnsmed",
+        "industrismed"
+      ]
+    },
+    {
+      "id": "social-og-sundhedsassistent",
+      "titel": "social- og sundhedsassistent",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive dokumentation og notater.",
+        "Holde styr på medicinlister og planer.",
+        "Minde om opgaver og aftaler."
+      ],
+      "bliver_hos_mennesker": [
+        "Pleje og behandle borgere og patienter.",
+        "Give medicin og observere tegn på sygdom.",
+        "Samarbejde med pårørende, læger og sygeplejersker."
+      ],
+      "det_kan_du_goere_nu": [
+        "Bliv god til de digitale systemer i dit arbejde.",
+        "Byg videre på din faglige viden om sygdom og pleje."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "SOSU-assistent"
+      ]
+    },
+    {
+      "id": "social-og-sundhedshjaelper",
+      "titel": "social- og sundhedshjælper",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Planlægge ruter og besøg.",
+        "Skrive korte notater ud fra tale.",
+        "Minde borgere om medicin og aftaler."
+      ],
+      "bliver_hos_mennesker": [
+        "Hjælpe med personlig pleje og praktiske opgaver.",
+        "Skabe tryghed og kontakt for ældre og syge.",
+        "Opdage, når en borger ikke har det godt."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge de digitale værktøjer til dokumentation, så du får mere tid hos borgerne.",
+        "Overvej at læse videre til social- og sundhedsassistent."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "SOSU-hjælper",
+        "hjemmehjælper"
+      ]
+    },
+    {
+      "id": "socialraadgiver",
+      "titel": "socialrådgiver",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive notater og udkast til afgørelser.",
+        "Samle oplysninger og regler i en sag.",
+        "Finde muligheder for hjælp i lovgivningen."
+      ],
+      "bliver_hos_mennesker": [
+        "Møde mennesker i svære situationer.",
+        "Vurdere, hvad der er bedst for et barn eller en familie.",
+        "Træffe beslutninger og stå inde for dem."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge AI til dokumentation, så du får mere tid til borgerne.",
+        "Bliv stærk i samtalen og i de svære vurderinger."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "sygeplejersker",
+      "titel": "sygeplejerske",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive notater og journaler ud fra tale.",
+        "Hjælpe med at planlægge vagter.",
+        "Holde øje med målinger og give besked ved afvigelser."
+      ],
+      "bliver_hos_mennesker": [
+        "Pleje og omsorg for patienter.",
+        "Vurdere en patient, der pludselig får det dårligt.",
+        "Tale med pårørende i svære situationer."
+      ],
+      "det_kan_du_goere_nu": [
+        "Vær nysgerrig på de nye værktøjer til dokumentation.",
+        "Vær med, når din arbejdsplads tester AI – din erfaring er vigtig.",
+        "Hold fast i, at AI skal give mere tid til patienterne."
+      ],
+      "opdateret": "2026-11-22",
+      "fag": "sygeplejersker",
+      "description": "Kort svar: Nej. AI kan lette dokumentationen, men omsorg og behandling kræver sygeplejersker. Se hvad AI betyder for faget i Danmark.",
+      "kortSvar": "Nej. AI kan hjælpe med papirarbejdet, men pleje og behandling kræver mennesker.",
+      "tekst": [
+        "Sygeplejersker bruger meget tid på at dokumentere. Her kan AI hjælpe, fx ved at skrive notater ud fra tale.",
+        "Selve arbejdet med patienterne er noget andet. Det kræver hænder, nærvær og hurtige vurderinger, som AI ikke kan klare.",
+        "Der mangler sygeplejersker i Danmark. AI bliver derfor mest et værktøj, der kan frigøre tid – ikke en erstatning."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte sygeplejersker?",
+          "a": "Nej. AI kan hjælpe med dokumentation og planlægning, men pleje, behandling og vurdering af patienter kræver sygeplejersker."
+        },
+        {
+          "q": "Hvordan bruges AI i sundhedsvæsenet?",
+          "a": "Fx til at skrive notater ud fra tale, til planlægning og til at hjælpe læger med at læse billeder og prøver."
+        },
+        {
+          "q": "Er det sikkert at bruge AI med patientdata?",
+          "a": "Kun i godkendte systemer. Følg altid arbejdspladsens regler for persondata."
+        }
+      ],
+      "akasse": {
+        "kode": "06",
+        "navn": "Din Sundhedsfaglige A-kasse (DSA)",
+        "forbehold": "DSA dækker sygeplejersker og andre sundhedsfaglige grupper og giver et rimeligt billede af faget."
+      }
+    },
+    {
+      "id": "saelgere",
+      "titel": "sælger",
+      "gruppe": "Handel og service",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Anbefale varer ud fra kundens tidligere køb.",
+        "Skrive produkttekster og tilbud.",
+        "Forberede salgsmøder og følge op."
+      ],
+      "bliver_hos_mennesker": [
+        "Opbygge tillid og relationer til kunder.",
+        "Rådgive om større og svære køb.",
+        "Mærke, hvad kunden egentlig har brug for."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til forberedelse og opfølgning.",
+        "Bliv endnu bedre til rådgivning og relationer.",
+        "Lær de digitale salgskanaler at kende."
+      ],
+      "opdateret": "2026-11-22",
+      "andre_navne": [
+        "salgskonsulent"
+      ],
+      "fag": "sælgere",
+      "description": "Kort svar: Nej, men AI ændrer salget, især online og i butikker. Se hvad AI betyder for sælgere og butiksansatte i Danmark.",
+      "kortSvar": "Nej, men AI ændrer måden at sælge på – især online.",
+      "tekst": [
+        "AI bruges allerede til at anbefale varer online, skrive produkttekster og svare kunder i chat.",
+        "I butikker og ved større salg har kunderne stadig brug for et menneske, der kan rådgive og skabe tillid.",
+        "Sælgere, der bruger AI til forberedelse og opfølgning, kan bruge mere tid på kunderne."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte sælgere?",
+          "a": "Nej, men AI tager mange opgaver i onlinesalg. Rådgivning og relationer kræver stadig mennesker."
+        },
+        {
+          "q": "Forsvinder butiksjob på grund af AI?",
+          "a": "Nogle opgaver automatiseres, fx selvbetjening. Rådgivning og service i butikken består."
+        },
+        {
+          "q": "Hvordan kan sælgere bruge AI?",
+          "a": "Til at forberede møder, skrive tilbud og følge op på kunder."
+        }
+      ],
+      "stillinger": {
+        "kode": "G",
+        "navn": "Engroshandel og detailhandel",
+        "forbehold": "Tallet dækker alle ledige stillinger i handelsbranchen, ikke kun sælgere."
+      }
+    },
+    {
+      "id": "tandklinikassistent",
+      "titel": "tandklinikassistent",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Booke tider og sende påmindelser.",
+        "Skrive enkle notater.",
+        "Svare på almindelige spørgsmål fra patienter."
+      ],
+      "bliver_hos_mennesker": [
+        "Assistere tandlægen ved behandlingen.",
+        "Gøre instrumenter klar og holde hygiejnen.",
+        "Tage sig af patienter i stolen."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær klinikkens nye digitale systemer.",
+        "Byg videre på det kliniske arbejde og patientkontakten."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "tandlaege",
+      "titel": "tandlæge",
+      "gruppe": "Sundhed og omsorg",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Hjælpe med at læse røntgenbilleder.",
+        "Skrive journal og breve.",
+        "Planlægge behandlinger og indkaldelser."
+      ],
+      "bliver_hos_mennesker": [
+        "Undersøge og behandle tænder med hænderne.",
+        "Berolige nervøse patienter.",
+        "Vælge den rigtige behandling sammen med patienten."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de nye værktøjer til billeder og planlægning.",
+        "Fokuser på patientkontakten og det praktiske håndværk."
+      ],
+      "opdateret": "2026-11-25"
+    },
+    {
+      "id": "toemrer",
+      "titel": "tømrer",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave tilbud og beregne materialer.",
+        "Finde byggeregler.",
+        "Planlægge rækkefølgen af opgaver."
+      ],
+      "bliver_hos_mennesker": [
+        "Bygge og reparere med hænderne.",
+        "Tilpasse løsninger til gamle og skæve huse.",
+        "Samarbejde på byggepladsen."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til tilbud og planlægning.",
+        "Byg videre på dine faglige kompetencer, fx renovering og energi."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "snedker",
+        "bygningssnedker"
+      ]
+    },
+    {
+      "id": "vvs-installatoer",
+      "titel": "VVS-installatør",
+      "gruppe": "Håndværk og byggeri",
+      "vurdering": "lav",
+      "bygger_paa": [
+        "haender"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave tilbud og materialelister.",
+        "Finde regler og tekniske data.",
+        "Planlægge service og eftersyn."
+      ],
+      "bliver_hos_mennesker": [
+        "Installere og reparere rør, vand og varme.",
+        "Finde fejl hos kunden.",
+        "Rådgive om løsninger på stedet."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til papirarbejdet.",
+        "Hold dig opdateret på varmepumper og energi."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "VVS'er",
+        "blikkenslager"
+      ]
+    },
+    {
+      "id": "webdesigner",
+      "titel": "webdesigner",
+      "gruppe": "Kreative fag og kommunikation",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Lave forslag til design og layout.",
+        "Skrive enkel kode til hjemmesider.",
+        "Lave billeder og tekster."
+      ],
+      "bliver_hos_mennesker": [
+        "Forstå brugerne og kundens behov.",
+        "Vælge den løsning, der virker bedst.",
+        "Teste med rigtige brugere."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær AI-værktøjerne til design og kode.",
+        "Byg viden om brugeroplevelse og test."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "multimediedesigner",
+        "UX-designer"
+      ]
+    },
+    {
+      "id": "webudvikler",
+      "titel": "webudvikler",
+      "gruppe": "It og teknik",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive kode til almindelige funktioner.",
+        "Finde og rette enkle fejl.",
+        "Skrive tests og dokumentation."
+      ],
+      "bliver_hos_mennesker": [
+        "Forstå kundens behov og oversætte dem til løsninger.",
+        "Tage ansvar for sikkerhed og kvalitet.",
+        "Tænke helheden i et system."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI-værktøjer til kode hver dag, og lær deres svagheder.",
+        "Bliv stærk i kravsforståelse, arkitektur og sikkerhed."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "frontendudvikler"
+      ]
+    },
+    {
+      "id": "oekonom",
+      "titel": "økonom",
+      "gruppe": "Ledelse, jura og økonomi",
+      "vurdering": "middel",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Hente og bearbejde tal.",
+        "Lave modeller og prognoser.",
+        "Skrive analyser og notater."
+      ],
+      "bliver_hos_mennesker": [
+        "Vurdere, hvad tallene betyder.",
+        "Rådgive ledere og politikere.",
+        "Tage ansvar for anbefalingerne."
+      ],
+      "det_kan_du_goere_nu": [
+        "Brug AI til at arbejde hurtigere med data, men tjek resultaterne.",
+        "Bliv stærk i at forklare og rådgive."
+      ],
+      "opdateret": "2026-11-25",
+      "andre_navne": [
+        "controller",
+        "analytiker",
+        "cand.merc."
+      ]
+    }
+  ]
+}
