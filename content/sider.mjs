@@ -118,7 +118,7 @@ export const om = {
   afsender: {
     navn: 'Kim',
     tekst: 'Jeg hedder Kim, og ved siden af mit fuldtidsjob laver jeg projekter inden for AI, automatisering og webudvikling. <em>Tager AI mit job</em> er et af dem. Første udgave blev bygget på en weekend med hjælp fra AI. Uden AI vil jeg tro, at design, beregninger, automatisk datahentning og tekster til over 100 sider ville have taget to til tre måneder.',
-    kontakt: 'kim@offmode.dk',
+    kontakt: 'hey@kimhoyberg.com',
   },
   body: `
 
