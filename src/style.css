@@ -16,6 +16,7 @@ a{color:var(--accent);text-underline-offset:3px}
 /* Tekstsider bruger samme bredde som resten af siden (ca. 70–80 tegn pr. linje). */
 .prose{max-width:none}
 @media (max-width:639px){br.kun-desktop{display:none}}
+@media (min-width:640px){br.kun-mobil{display:none}}
 
 
 header.top{padding-top:16px}
