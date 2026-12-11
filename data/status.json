@@ -47,7 +47,7 @@
       "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
-      "info": "12 af 16 feeds svarede"
+      "info": "alle feeds svarede"
     },
     "Beregning af barometeret": {
       "ok": true,
@@ -59,28 +59,28 @@
   },
   "feeds": {
     "DR (https://www.dr.dk/nyheder/service/feeds/senestenyt)": {
-      "ok": false,
-      "senesteSucces": "2026-12-10",
-      "foersteFejl": "2026-12-11T01:32:07.816Z",
-      "fejl": "HTTP 403"
+      "ok": true,
+      "senesteSucces": "2026-12-11",
+      "foersteFejl": null,
+      "fejl": null
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/penge)": {
-      "ok": false,
-      "senesteSucces": "2026-12-10",
-      "foersteFejl": "2026-12-11T01:32:07.816Z",
-      "fejl": "HTTP 403"
+      "ok": true,
+      "senesteSucces": "2026-12-11",
+      "foersteFejl": null,
+      "fejl": null
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/kultur)": {
-      "ok": false,
-      "senesteSucces": "2026-12-10",
-      "foersteFejl": "2026-12-11T01:32:07.816Z",
-      "fejl": "HTTP 403"
+      "ok": true,
+      "senesteSucces": "2026-12-11",
+      "foersteFejl": null,
+      "fejl": null
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/viden)": {
-      "ok": false,
-      "senesteSucces": "2026-12-10",
-      "foersteFejl": "2026-12-11T01:32:07.816Z",
-      "fejl": "HTTP 403"
+      "ok": true,
+      "senesteSucces": "2026-12-11",
+      "foersteFejl": null,
+      "fejl": null
     },
     "TV 2 (https://feeds.services.tv2.dk/api/feeds/nyheder/rss)": {
       "ok": true,
