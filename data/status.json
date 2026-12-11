@@ -2,56 +2,56 @@
   "kilder": {
     "Danmarks Statistik – ledige pr. a-kasse (AUF01)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
       "info": "2026M10"
     },
     "Danmarks Statistik – ledighed i procent (AUP01)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
       "info": "2026M10"
     },
     "Danmarks Statistik – ledighed i procent pr. a-kasse (AUP03)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
       "info": "2026M10"
     },
     "Danmarks Statistik – brug af AI (ITAV28, KV2AI2)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
       "info": "virksomheder 2026, arbejde 2025"
     },
     "Eurostat – brug af AI (isoc_eb_ai, isoc_ai_iaiu)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
       "info": "ok"
     },
     "Danmarks Statistik – ledige stillinger (LSK14)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
       "info": "2026K3"
     },
     "Nyheder (RSS)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
-      "info": "alle feeds svarede"
+      "info": "12 af 16 feeds svarede"
     },
     "Beregning af barometeret": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null,
       "info": "72 (Varmere end normalt)"
@@ -59,98 +59,98 @@
   },
   "feeds": {
     "DR (https://www.dr.dk/nyheder/service/feeds/senestenyt)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-10",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-11T01:32:07.816Z",
+      "fejl": "HTTP 403"
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/penge)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-10",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-11T01:32:07.816Z",
+      "fejl": "HTTP 403"
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/kultur)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-10",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-11T01:32:07.816Z",
+      "fejl": "HTTP 403"
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/viden)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-10",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-11T01:32:07.816Z",
+      "fejl": "HTTP 403"
     },
     "TV 2 (https://feeds.services.tv2.dk/api/feeds/nyheder/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "TV 2 (https://feeds.services.tv2.dk/api/feeds/business/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Version2 (https://www.version2.dk/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Computerworld (https://www.computerworld.dk/rss/all)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Berlingske (https://www.berlingske.dk/content/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Politiken (https://politiken.dk/rss/senestenyt.rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Altinget (https://www.altinget.dk/arbejdsmarked/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Ingeniøren (https://ing.dk/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Børsen (https://borsen.dk/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Folkeskolen (https://www.folkeskolen.dk/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Fagbladet 3F (https://fagbladet3f.dk/rss)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     },
     "Avisen.dk (https://www.avisen.dk/rss.aspx)": {
       "ok": true,
-      "senesteSucces": "2026-12-10",
+      "senesteSucces": "2026-12-11",
       "foersteFejl": null,
       "fejl": null
     }
