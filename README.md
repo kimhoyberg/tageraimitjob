@@ -172,6 +172,10 @@ npm run build   # byg siden til dist/
 npm run serve   # vis siden lokalt
 ```
 
+## Skrivestil
+
+Almindeligt, roligt dansk uden fagudtryk. Brug aldrig tankestreg (– eller —) i teksterne; brug komma eller punktum i stedet. Bindestreg i tal som 25–29 er fint. Citater gengives ordret, også deres tegnsætning.
+
 ## Licens
 
 Koden er fri under MIT-licensen ([LICENSE](LICENSE)). Teksterne er forbeholdt (© Kim Høyberg). Data og skrifttyper fra andre følger deres egne licenser. Se [LICENS.md](LICENS.md) for detaljer.

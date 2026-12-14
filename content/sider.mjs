@@ -62,12 +62,12 @@ export const laerAI = {
 export const ansoegning = {
   slug: 'laer-at-bruge-ai/ansoegning',
   title: 'Kan AI skrive en ansøgning? Sådan gør du',
-  description: 'Kort svar: Ja, AI kan skrive et udkast til din ansøgning – men du skal selv gøre den personlig og tjekke den. Se fem enkle trin og en prompt, du kan bruge.',
+  description: 'Kort svar: Ja, AI kan skrive et udkast til din ansøgning, men du skal selv gøre den personlig og tjekke den. Se fem enkle trin og en prompt, du kan bruge.',
   h1: 'Kan AI skrive en ansøgning? Sådan gør du',
   opdateret: '2026-11-23',
   kortSvar: 'Ja, AI kan skrive et godt første udkast til en ansøgning. Men du skal selv gøre den personlig og tjekke, at alt passer.',
   body: `
-<h2>Sådan gør du – fem trin</h2>
+<h2>Sådan gør du i fem trin</h2>
 <ol class="steps">
 <li><strong>Læs stillingsopslaget grundigt.</strong> Find de tre ting, arbejdsgiveren lægger mest vægt på.</li>
 <li><strong>Fjern personlige oplysninger fra dit CV.</strong> Del ikke CPR-nummer, adresse eller helbredsoplysninger med en chatbot.</li>

@@ -3,7 +3,7 @@
 
 export const guidesOversigt = {
   slug: 'guides',
-  title: 'Guides om AI og arbejde – kom i gang, søg job og forstå fremtiden',
+  title: 'Guides om AI og arbejde: kom i gang, søg job og forstå fremtiden',
   description: 'Praktiske guides til at bruge AI på jobbet og i jobsøgningen, og en opsamling af, hvad eksperterne siger om AI og job.',
   h1: 'Guides',
   lede: 'Praktiske guides til at bruge AI på jobbet og når du søger job, og artikler om, hvad vi ved om AI og arbejde.',
@@ -12,13 +12,13 @@ export const guidesOversigt = {
 
 export const jobsamtale = {
   slug: 'guides/jobsamtale-med-ai',
-  title: 'Brug AI til at forberede en jobsamtale – sådan gør du',
+  title: 'Brug AI til at forberede en jobsamtale: sådan gør du',
   description: 'Kort svar: AI kan stille dig typiske spørgsmål og give feedback på dine svar, så du står roligere til samtalen. Se fem trin og en prompt, du kan bruge.',
   h1: 'Brug AI til at forberede en jobsamtale',
   opdateret: '2026-12-14',
   kortSvar: 'AI er god til at stille dig spørgsmål, du kan øve dig på, og til at give feedback på dine svar. Men samtalen tager du selv, og eksemplerne skal være dine egne.',
   body: `
-<h2>Sådan gør du – fem trin</h2>
+<h2>Sådan gør du i fem trin</h2>
 <ol class="steps">
 <li><strong>Saml stillingsopslaget og dit CV.</strong> Fjern CPR-nummer, adresse og andre personlige oplysninger, før du deler noget med en chatbot.</li>
 <li><strong>Bed om de spørgsmål, du sandsynligvis får.</strong> Både om faget og om dig som person, fx samarbejde, fejl du har lært af, og hvorfor du søger jobbet.</li>
@@ -50,7 +50,7 @@ Mit CV:
 `,
   faq: [
     { q: 'Kan AI hjælpe mig med at forberede en jobsamtale?', a: 'Ja. AI kan stille dig typiske spørgsmål og give feedback på dine svar, så du er bedre forberedt og føler dig mere rolig.' },
-    { q: 'Må jeg bruge AI under en jobsamtale?', a: 'Nej. Samtalen handler om at lære dig at kende, så svarene skal være dine egne – også når samtalen foregår på video.' },
+    { q: 'Må jeg bruge AI under en jobsamtale?', a: 'Nej. Samtalen handler om at lære dig at kende, så svarene skal være dine egne. Det gælder også, når samtalen foregår på video.' },
     { q: 'Kan AI hjælpe med lønforhandling?', a: 'AI kan hjælpe dig med at øve, hvad du vil sige. Spørg din fagforening om lønniveauet i dit fag, så du har tal, du kan stole på.' },
   ],
 };
@@ -59,10 +59,10 @@ Mit CV:
 export const eksperter2026 = {
   slug: 'guides/eksperter-om-ai-og-job-2026',
   title: 'Hvad sagde eksperterne om AI og job i 2026? Citater og tal',
-  description: 'Tech-direktører, forskere og danske stemmer om AI og job i 2026 – med kilder, forbehold og de faktiske tal fra Danmark.',
+  description: 'Tech-direktører, forskere og danske stemmer om AI og job i 2026. Med kilder, forbehold og de faktiske tal fra Danmark.',
   h1: 'Hvad sagde eksperterne om AI og job i 2026?',
   opdateret: '2026-12-14',
-  lede: 'Der bliver sagt meget om, hvad AI gør ved vores job. Her har vi samlet nogle af de vigtigste udtalelser fra 2026 – og sat dem op mod, hvad tallene faktisk viser i Danmark.',
+  lede: 'Der bliver sagt meget om, hvad AI gør ved vores job. Her har vi samlet nogle af de vigtigste udtalelser fra 2026 og sat dem op mod, hvad tallene faktisk viser i Danmark.',
   forbehold: 'Flere af dem, der citeres her, leder virksomheder, der sælger AI eller tjener på, at andre køber den. De har en interesse i at fremhæve, hvor meget AI kan. Det betyder ikke, at de tager fejl, men det er værd at have i baghovedet. Organisationer som DI og FH taler også på vegne af deres medlemmer.',
   // gruppe: tech | forskning | danmark. original: kun for citater på andre sprog end dansk.
   citater: [
@@ -114,7 +114,7 @@ export const eksperter2026 = {
       navn: 'Anders Humlum',
       rolle: 'dansk økonom ved University of Chicago, der har undersøgt AI-brugen blandt 25.000 danske lønmodtagere',
       dato: '2026',
-      citat: 'Den hurtigste udbredelse af en teknologi i nyere tid har hurtigt ændret, hvordan folk udfører deres arbejde – men to år efter er ændringerne endnu ikke slået igennem i lønsedlerne. Ser man kun på de overordnede tal for beskæftigelse og løn, overser man den omstilling, der allerede er i gang.',
+      citat: 'Den hurtigste udbredelse af en teknologi i nyere tid har hurtigt ændret, hvordan folk udfører deres arbejde, men to år efter er ændringerne endnu ikke slået igennem i lønsedlerne. Ser man kun på de overordnede tal for beskæftigelse og løn, overser man den omstilling, der allerede er i gang.',
       original: 'The fastest technology adoption in recent history has rapidly reshaped how people do their jobs — but two years in, those changes have not yet surfaced in workers’ paychecks. Looking only at headline employment and wage numbers will miss the transformation already underway.',
       kilde: 'Rockwool Foundation Berlin, 2026',
       url: 'https://www.rfberlin.com/research-insights/still-waters-rapid-currents/',
@@ -153,7 +153,7 @@ export const eksperter2026 = {
 <p>Udtalelserne peger i forskellige retninger. Tallene fra Danmark tegner et mere roligt billede:</p>
 <ul>
 <li><strong>Beskæftigelsen er steget.</strong> Ifølge Nationalbanken er beskæftigelsen steget med knap 90.000 personer, siden ChatGPT kom i 2022. Virksomheder, der er begyndt at bruge AI, vokser dog langsommere end andre.</li>
-<li><strong>Ingen effekt på løn og arbejdstid endnu.</strong> Humlums undersøgelse af danske lønmodtagere finder ingen målbar effekt på løn og arbejdstimer – men en stor omlægning af opgaverne.</li>
+<li><strong>Ingen effekt på løn og arbejdstid endnu.</strong> Humlums undersøgelse af danske lønmodtagere finder ingen målbar effekt på løn og arbejdstimer, men en stor omlægning af opgaverne.</li>
 <li><strong>Jobtemperaturen</strong> på forsiden følger løbende, om ledigheden udvikler sig anderledes i de fag, hvor AI kan mest.</li>
 </ul>
 `,

@@ -88,7 +88,7 @@ ${ld}${gc}
 </head>
 <body>
 <header class="top"><div class="wrap"><div class="bar">
-<a class="logo" href="/" aria-label="${esc(site.navn)} – til forsiden">${logoMaaler(44)}</a>
+<a class="logo" href="/" aria-label="${esc(site.navn)}: til forsiden">${logoMaaler(44)}</a>
 <button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Menu"><span></span></button>
 <nav class="main" id="hovedmenu" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
 </div></div></header>
@@ -726,7 +726,7 @@ ${jobGrupper}
 <p>Vurderingen er et skøn, ikke en beregning. Den bygger på, hvad AI kan i dag, og på forskning i, hvilke opgaver der er udsat for AI, bl.a. <a href="https://doi.org/10.54394/HETP0387">FN's arbejdsorganisation ILO</a>.</p>
 <h2>Husk</h2>
 <p>Svarene bygger på, hvad AI kan i dag, og hvad forskningen ved nu. AI udvikler sig hurtigt, og ingen kan sige præcist, hvor teknologien er om fem eller ti år.</p>
-<p>Derfor kan det ikke udelukkes, at AI og robotter en dag kan overtage arbejdet helt – også i job med lav risiko i dag. Vi følger udviklingen og opdaterer svarene, når der kommer nye tal og ny viden.</p>
+<p>Derfor kan det ikke udelukkes, at AI og robotter en dag kan overtage arbejdet helt, også i job med lav risiko i dag. Vi følger udviklingen og opdaterer svarene, når der kommer nye tal og ny viden.</p>
 <p class="muted small" style="margin-top:28px">Mangler dit job? Vi tilføjer løbende flere. Se også <a href="${URL.jobIkkeAI}">job AI ikke kan overtage</a>.</p>
 </section>
 <section class="visning" data-visning="uddannelser" aria-label="Uddannelser">
@@ -903,13 +903,13 @@ for (const s of [laerAI]) {
   side({
     url: URL.nyheder,
     title: 'Nyheder om AI og job i Danmark',
-    description: 'De seneste danske nyheder om kunstig intelligens, arbejde og fyringer – samlet ét sted og opdateret hver time.',
+    description: 'De seneste danske nyheder om kunstig intelligens, arbejde og fyringer, samlet ét sted og opdateret hver time.',
     opdateret: (nyhedStatus?.senesteSucces || dataDato).slice(0, 10),
     body: `<h1>Nyheder om AI og job</h1>
 <p class="lede">Artikler fra danske medier om AI, arbejde og fyringer. <br class="kun-desktop">Listen opdateres hver time.</p>
 ${overblikKort()}
 ${grupper || '<p class="muted">Der er ingen nyheder endnu.</p>'}
-<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi bruger kun mediernes egne, offentlige RSS-feeds og viser kun overskrift, kilde, dato og link – læs hele artiklen hos mediet.</p>`,
+<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi bruger kun mediernes egne, offentlige RSS-feeds og viser kun overskrift, kilde, dato og link. Læs hele artiklen hos mediet.</p>`,
   });
 }
 
@@ -920,7 +920,7 @@ const zTekst = (z) => (z == null ? '–' : `${z > 0 ? '+' : z < 0 ? '−' : ''}$
 function metodeTabel() {
   if (!baro) return '';
   const rows = baro.komponenter.map((k) => {
-    const per = k.fra ? `${periodeTekst(k.fra)} – ${periodeTekst(k.periode)}` : `3 måneder til ${periodeTekst(k.periode)}`;
+    const per = k.fra ? `${periodeTekst(k.fra)} til ${periodeTekst(k.periode)}` : `3 måneder til ${periodeTekst(k.periode)}`;
     return `<tr><td>${k.navn}</td><td class="n">${k.vaegt} %</td><td>${pct(k.forskel, 1).replace('%', 'point')} (${per})</td><td>${pct(k.grundlag.snit, 1).replace('%', 'point')} ± ${fmt(k.grundlag.spredning)}</td><td class="n"><strong>${zTekst(k.z)}</strong></td></tr>`;
   }).join('');
   return `<table><thead><tr><th>Indikator</th><th class="n">Vægt</th><th>Forskel nu</th><th>Normalt før ChatGPT</th><th class="n">Udsving</th></tr></thead><tbody>${rows}
@@ -957,7 +957,7 @@ ${dkV && euV ? `<p class="small muted">Til sammenligning (Eurostat): ${fmt(dkV[1
 
 function kildeStatus() {
   const rows = Object.entries(status.kilder).filter(([n]) => !n.startsWith('Beregning')).map(([navn, s]) =>
-    `<tr><td>${esc(navn)}</td><td>${s.ok ? 'OK' : 'Fejl ved seneste forsøg'}</td><td>${s.senesteSucces ? datoTekst(s.senesteSucces) : 'aldrig'}</td></tr>`).join('');
+    `<tr><td>${esc(navn.replace(' – ', ': '))}</td><td>${s.ok ? 'OK' : 'Fejl ved seneste forsøg'}</td><td>${s.senesteSucces ? datoTekst(s.senesteSucces) : 'aldrig'}</td></tr>`).join('');
   return rows ? `<table><thead><tr><th>Kilde</th><th>Status</th><th>Senest hentet</th></tr></thead><tbody>${rows}</tbody></table>` : '';
 }
 
@@ -966,7 +966,7 @@ side({
   url: URL.metode,
   title: 'Sådan beregner vi jobtemperaturen – kilder, metode og forbehold',
   jsonld: [datasetLd()].filter(Boolean),
-  description: 'Sådan beregner vi, hvor meget arbejde AI laver, og om AI koster job i Danmark: kilder, beregninger, valg og forbehold – i almindeligt sprog.',
+  description: 'Sådan beregner vi, hvor meget arbejde AI laver, og om AI koster job i Danmark: kilder, beregninger, valg og forbehold, i almindeligt sprog.',
   opdateret: dataDato.slice(0, 10),
   body: `<div class="prose">
 <h1>Sådan beregner vi jobtemperaturen</h1>
@@ -1083,7 +1083,7 @@ body{display:block;background:#fff}
 <div class="og-venstre">
 <div class="og-logo">${logoMaaler(64)}</div>
 <h1>Tager AI mit job?</h1>
-<p class="og-sub">Hvor meget arbejde laver AI – og koster det job? Tal fra Danmarks Statistik.</p>
+<p class="og-sub">Hvor meget arbejde laver AI, og koster det job? Tal fra Danmarks Statistik.</p>
 <p class="og-url">tageraimitjob.dk</p>
 </div>
 <div class="og-hoejre">

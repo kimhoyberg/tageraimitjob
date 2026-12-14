@@ -131,7 +131,7 @@
       "det_kan_du_goere_nu": [
         "Lær de automatiske funktioner i jeres regnskabsprogram at kende.",
         "Byg ovenpå med budget, analyse eller løn.",
-        "Bliv den, der forstår tallene – ikke kun den, der taster dem."
+        "Bliv den, der forstår tallene, ikke kun den, der taster dem."
       ],
       "opdateret": "2026-11-22",
       "fag": "bogholdere",
@@ -667,7 +667,7 @@
       "det_kan_du_goere_nu": [
         "Brug AI til tilbud og papirarbejde.",
         "Hold dig opdateret på nye teknologier som varmepumper og smarte installationer.",
-        "Overvej at tage lærlinge – der mangler faglærte."
+        "Overvej at tage lærlinge. Der mangler faglærte."
       ],
       "opdateret": "2026-11-22",
       "fag": "håndværkere",
@@ -880,7 +880,7 @@
         },
         {
           "q": "Hvordan kan journalister fremtidssikre sig?",
-          "a": "Ved at fokusere på kilder, research og egne historier – og ved at kunne bruge AI-værktøjerne."
+          "a": "Ved at fokusere på kilder, research og egne historier og ved at kunne bruge AI-værktøjerne."
         }
       ],
       "akasse": {
@@ -909,7 +909,7 @@
       ],
       "det_kan_du_goere_nu": [
         "Brug AI til research og udkast, men tjek altid kilderne.",
-        "Bliv god til at vurdere og forklare – det er svært at automatisere.",
+        "Bliv god til at vurdere og forklare. Det er svært at automatisere.",
         "Følg din arbejdsplads' regler for brug af AI med fortrolige oplysninger."
       ],
       "opdateret": "2026-11-23",
@@ -1596,7 +1596,7 @@
         "Træffe valg om opbygning af store systemer."
       ],
       "det_kan_du_goere_nu": [
-        "Lær at arbejde med AI-værktøjer til kode – det forventer mange arbejdsgivere nu.",
+        "Lær at arbejde med AI-værktøjer til kode. Det forventer mange arbejdsgivere nu.",
         "Bliv god til at læse og vurdere kode kritisk.",
         "Kom tæt på brugerne og forretningen. Den forståelse er svær at automatisere."
       ],
@@ -2058,7 +2058,7 @@
       ],
       "det_kan_du_goere_nu": [
         "Vær nysgerrig på de nye værktøjer til dokumentation.",
-        "Vær med, når din arbejdsplads tester AI – din erfaring er vigtig.",
+        "Vær med, når din arbejdsplads tester AI. Din erfaring er vigtig.",
         "Hold fast i, at AI skal give mere tid til patienterne."
       ],
       "opdateret": "2026-11-22",
@@ -2068,7 +2068,7 @@
       "tekst": [
         "Sygeplejersker bruger meget tid på at dokumentere. Her kan AI hjælpe, fx ved at skrive notater ud fra tale.",
         "Selve arbejdet med patienterne er noget andet. Det kræver hænder, nærvær og hurtige vurderinger, som AI ikke kan klare.",
-        "Der mangler sygeplejersker i Danmark. AI bliver derfor mest et værktøj, der kan frigøre tid – ikke en erstatning."
+        "Der mangler sygeplejersker i Danmark. AI bliver derfor mest et værktøj, der kan frigøre tid, ikke en erstatning."
       ],
       "faq": [
         {
@@ -2119,7 +2119,7 @@
       ],
       "fag": "sælgere",
       "description": "Kort svar: Nej, men AI ændrer salget, især online og i butikker. Se hvad AI betyder for sælgere og butiksansatte i Danmark.",
-      "kortSvar": "Nej, men AI ændrer måden at sælge på – især online.",
+      "kortSvar": "Nej, men AI ændrer måden at sælge på, især online.",
       "tekst": [
         "AI bruges allerede til at anbefale varer online, skrive produkttekster og svare kunder i chat.",
         "I butikker og ved større salg har kunderne stadig brug for et menneske, der kan rådgive og skabe tillid.",
