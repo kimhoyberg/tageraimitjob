@@ -808,7 +808,7 @@ ${faqHtml(jobsamtale.faq)}
   });
 
   const e = eksperter2026;
-  const GRUPPER = [['tech', 'Tech-direktørerne'], ['forskning', 'Forskerne'], ['danmark', 'Danske stemmer']];
+  const GRUPPER = [['tech', 'Tech-direktørerne'], ['forskning', 'Forskere og internationale organisationer'], ['danmark', 'Danske stemmer']];
   const datoKort = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? datoTekst(d) : d);
   const citatHtml = (c) => `<figure class="citat">
 <blockquote><p>”${esc(c.citat)}”</p></blockquote>
