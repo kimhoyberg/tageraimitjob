@@ -119,7 +119,7 @@ export const eksperter2026 = {
       original: '[…] but also the risk of massive unemployment. I mean, I don’t think the AI leaders intend to cause massive unemployment. I think it’s a side effect of them trying to make lots of money.',
       kilde: 'TED, interview fra TEDAI Wien, offentliggjort 18. november 2026',
       url: 'https://www.ted.com/talks/geoffrey_hinton_the_godfather_of_ai_on_the_risks_that_worry_him_most/transcript',
-      interesse: 'Hinton forlod Google i 2023 for frit at kunne advare om risiciene ved AI. Han har tidligere taget fejl, da han i 2016 sagde, at man burde stoppe med at uddanne radiologer.',
+      interesse: 'Hinton forlod Google i 2023 for frit at kunne advare om risiciene ved AI.',
     },
     {
       gruppe: 'forskning',
