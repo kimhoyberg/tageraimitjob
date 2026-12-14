@@ -328,10 +328,10 @@ function linkListe() {
   const kort = (href, ik, titel, under) => `<li><a class="med-ikon" href="${href}">${ikon(ik)}<span>${titel}<small>${under}</small></span></a></li>`;
   return `<h2>Læs mere</h2>
 <ul class="links">
-${kort(URL.fagOversigt, 'fag', 'Hvilke job kan AI erstatte?', `Kort svar for ${fag.length} fag`)}
-${kort(URL.jobIkkeAI, 'haandvaerk', 'Job AI ikke kan overtage', 'De sikreste fag')}
-${kort(URL.laerAI, 'laer', 'Lær at bruge AI', 'Fem enkle trin')}
-${kort(URL.ansoegning, 'pen', 'Skriv ansøgning med AI', 'Guide med prompt')}
+${kort(URL.fagOversigt, 'fag', 'Hvilke job kan AI erstatte?', `${fag.length} job og ${uddannelser.length} uddannelser`)}
+${kort(URL.jobIkkeAI, 'haandvaerk', 'Job AI ikke kan overtage', 'De sikreste fag, og veje derhen')}
+${kort(URL.guides, 'laer', 'Guides', 'Lær AI, ansøgning og jobsamtale')}
+${kort(URL.eksperter, 'pen', 'Hvad sagde eksperterne i 2026?', 'Citater, forbehold og tal')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 ${kort(URL.nyheder, 'avis', 'Nyheder om AI og job', 'Fra danske medier')}
 </ul>`;
