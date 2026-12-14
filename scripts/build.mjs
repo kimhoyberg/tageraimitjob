@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, tal, pct } from './lib/util.mjs';
 import { jobIkkeAI, laerAI, ansoegning, om, betydning } from '../content/sider.mjs';
+import { guidesOversigt, jobsamtale, eksperter2026 } from '../content/guides.mjs';
 
 const site = readJson('config/site.json');
 const cfg = readJson('config/barometer.json');
@@ -31,6 +32,9 @@ const URL = {
   laerAI: `/${laerAI.slug}/`,
   nyheder: '/nyheder/',
   ansoegning: `/${ansoegning.slug}/`,
+  guides: `/${guidesOversigt.slug}/`,
+  jobsamtale: `/${jobsamtale.slug}/`,
+  eksperter: `/${eksperter2026.slug}/`,
   om: `/${om.slug}/`,
 };
 
@@ -39,7 +43,7 @@ const NAV = [
   ['Nyheder', URL.nyheder],
   ['Dit fag', URL.fagOversigt],
   ['Sikre job', URL.jobIkkeAI],
-  ['Lær AI', URL.laerAI],
+  ['Guides', URL.guides],
   ['Om', URL.om],
 ];
 
@@ -764,14 +768,68 @@ if(q){var felt=document.querySelector('[data-visning=job] [data-soeg-felt]');fel
 // Faste sider
 // Guide: AI til jobansøgning
 side({
-  url: URL.ansoegning, title: ansoegning.title, description: ansoegning.description, opdateret: ansoegning.opdateret,
-  jsonld: [kruemmer(['Lær AI', URL.laerAI], ['Ansøgning med AI', URL.ansoegning]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ansoegning.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+  url: URL.ansoegning, title: ansoegning.title, description: ansoegning.description, opdateret: ansoegning.opdateret, aktiv: URL.guides,
+  jsonld: [kruemmer(['Guides', URL.guides], ['Ansøgning med AI', URL.ansoegning]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ansoegning.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
   body: `<div class="prose"><h1>${esc(ansoegning.h1)}</h1>
 <p class="answer"><strong>Kort svar:</strong> ${esc(ansoegning.kortSvar)}</p>
 ${ansoegning.body}
 ${faqHtml(ansoegning.faq.slice(1))}
-<p style="margin-top:32px"><a href="${URL.laerAI}">Lær at bruge AI på arbejdet</a></p></div>`,
+<p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
 });
+
+// Guides: oversigt, jobsamtale og årets ekspertopsamling
+{
+  const kort = (href, ikonNavn, titel, tekst) => `<li><a class="med-ikon" href="${href}">${ikon(ikonNavn)}<span>${titel}<small>${tekst}</small></span></a></li>`;
+  side({
+    url: URL.guides, title: guidesOversigt.title, description: guidesOversigt.description, opdateret: guidesOversigt.opdateret,
+    body: `<h1>${esc(guidesOversigt.h1)}</h1>
+<p class="lede">${esc(guidesOversigt.lede)}</p>
+<h2>Kom i gang med AI</h2>
+<ul class="links">
+${kort(URL.laerAI, 'laer', 'Lær at bruge AI på arbejdet', 'Fem enkle trin og gode første opgaver')}
+${kort(URL.ansoegning, 'pen', 'Kan AI skrive en ansøgning?', 'Fem trin og en prompt')}
+${kort(URL.jobsamtale, 'fag', 'Forbered en jobsamtale med AI', 'Øv spørgsmål og få feedback')}
+</ul>
+<h2>Hvad ved vi?</h2>
+<ul class="links">
+${kort(URL.eksperter, 'avis', 'Hvad sagde eksperterne i 2026?', 'Citater, forbehold og tal')}
+${kort(URL.metode, 'maaler', 'Sådan beregner vi jobtemperaturen', 'Metoden bag tallene')}
+</ul>`,
+  });
+
+  side({
+    url: URL.jobsamtale, aktiv: URL.guides, title: jobsamtale.title, description: jobsamtale.description, opdateret: jobsamtale.opdateret,
+    jsonld: [kruemmer(['Guides', URL.guides], ['Jobsamtale med AI', URL.jobsamtale]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: jobsamtale.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+    body: `<div class="prose"><h1>${esc(jobsamtale.h1)}</h1>
+<p class="answer"><strong>Kort svar:</strong> ${esc(jobsamtale.kortSvar)}</p>
+${jobsamtale.body}
+${faqHtml(jobsamtale.faq)}
+<p style="margin-top:32px"><a href="${URL.ansoegning}">Skriv ansøgningen med AI</a> · <a href="${URL.guides}">Se alle guides</a></p></div>`,
+  });
+
+  const e = eksperter2026;
+  const GRUPPER = [['tech', 'Tech-direktørerne'], ['forskning', 'Forskerne'], ['danmark', 'Danske stemmer']];
+  const datoKort = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? datoTekst(d) : d);
+  const citatHtml = (c) => `<figure class="citat">
+<blockquote><p>”${esc(c.citat)}”</p></blockquote>
+${c.original ? `<details class="citat-original"><summary>Originalt citat</summary><p lang="en">”${esc(c.original)}”</p></details>` : ''}
+<figcaption><strong>${esc(c.navn)}</strong>, ${esc(c.rolle)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.kilde)}</a>${c.interesse ? `<span class="citat-interesse">${esc(c.interesse)}</span>` : ''}</figcaption>
+</figure>`;
+  const temp = baro ? `<p>Lige nu står jobtemperaturen på <strong>${esc(baro.niveau.toLowerCase())}</strong>. <a href="/">Se den på forsiden</a>.</p>` : '';
+  side({
+    url: URL.eksperter, aktiv: URL.guides, title: e.title, description: e.description, opdateret: e.opdateret,
+    jsonld: [kruemmer(['Guides', URL.guides], ['Eksperterne om AI og job 2026', URL.eksperter])],
+    body: `<div class="prose"><h1>${esc(e.h1)}</h1>
+<p class="lede">${esc(e.lede)}</p>
+<div class="notice"><strong>Husk:</strong> ${esc(e.forbehold)}</div>
+${GRUPPER.map(([g, titel]) => { const l = e.citater.filter((c) => c.gruppe === g); return l.length ? `<h2>${titel}</h2>${l.map(citatHtml).join('\n')}` : ''; }).join('\n')}
+<h2>Hvad viser tallene så?</h2>
+${e.tal}
+${temp}
+<p class="muted small" style="margin-top:28px">Citaterne er gengivet ordret med link til kilden. Engelske citater er oversat af os; originalen kan foldes ud under hvert citat. Mangler der en vigtig stemme? <a href="mailto:${esc(om.afsender.kontakt)}">Skriv til os</a>.</p>
+<p><a href="${URL.guides}">Se alle guides</a></p></div>`,
+  });
+}
 
 // Om siden
 {
@@ -825,7 +883,7 @@ ${kort}
 }
 
 for (const s of [laerAI]) {
-  side({ url: `/${s.slug}/`, title: s.title, description: s.description, opdateret: s.opdateret, body: `<div class="prose"><h1>${esc(s.h1)}</h1>${s.body}<p style="margin-top:32px"><a href="/">Se jobtemperaturen</a></p></div>` });
+  side({ url: `/${s.slug}/`, aktiv: URL.guides, jsonld: [kruemmer(['Guides', URL.guides], [s.h1, `/${s.slug}/`])], title: s.title, description: s.description, opdateret: s.opdateret, body: `<div class="prose"><h1>${esc(s.h1)}</h1>${s.body}<p style="margin-top:32px"><a href="/">Se jobtemperaturen</a></p></div>` });
 }
 
 // Nyhedsside

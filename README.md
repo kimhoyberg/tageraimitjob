@@ -15,6 +15,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 | `data/jobs.json` | Alle job på "Dit fag" – én post pr. job, som bliver til siden `/fag/<id>/` (rettes i hånden) |
 | `data/uddannelser.json` | Uddannelserne på "Dit fag" – én post pr. uddannelse, som bliver til siden `/uddannelse/<id>/` (rettes i hånden) |
 | `IDEER.md` | Idéer, åbne beslutninger og ting at følge op på |
+| `content/guides.mjs` | Guides og artikler under "Guides" (oversigt, jobsamtale og årets ekspertopsamling med citater) |
 | `content/sider.mjs` | Tekster til "Job AI ikke kan overtage", "Lær at bruge AI" og "Hvad betyder det?" |
 | `data/` | Hentede data og beregnet barometer (skrives automatisk – ret ikke i hånden). Undtagelse: `jobs.json` og `uddannelser.json` |
 | `scripts/` | Hentning (`fetch-data.mjs` hver halve time, `hent-uddannelser.mjs` hver mandag), byg (`build.mjs`) og tjek (`check-status.mjs`) |
