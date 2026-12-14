@@ -101,6 +101,17 @@ export const eksperter2026 = {
     },
     {
       gruppe: 'forskning',
+      navn: 'Geoffrey Hinton',
+      rolle: 'AI-forsker, nobelprisvinder i fysik 2024 og professor emeritus ved University of Toronto',
+      dato: '2026-11-18',
+      citat: '[Der er også] risikoen for massiv arbejdsløshed. Jeg mener, jeg tror ikke, at AI-lederne har til hensigt at skabe massiv arbejdsløshed. Jeg tror, det er en bivirkning af, at de prøver at tjene mange penge.',
+      original: '[…] but also the risk of massive unemployment. I mean, I don’t think the AI leaders intend to cause massive unemployment. I think it’s a side effect of them trying to make lots of money.',
+      kilde: 'TED, interview fra TEDAI Wien, offentliggjort 18. november 2026',
+      url: 'https://www.ted.com/talks/geoffrey_hinton_the_godfather_of_ai_on_the_risks_that_worry_him_most/transcript',
+      interesse: 'Hinton forlod Google i 2023 for frit at kunne advare om risiciene ved AI. Han har tidligere taget fejl, da han i 2016 sagde, at man burde stoppe med at uddanne radiologer.',
+    },
+    {
+      gruppe: 'forskning',
       navn: 'Kristalina Georgieva',
       rolle: 'administrerende direktør, Den Internationale Valutafond (IMF)',
       dato: '2026-01-24',
