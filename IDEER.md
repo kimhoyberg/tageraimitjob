@@ -28,7 +28,7 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 
 ## Lavet
 
-- **Guides** i stedet for "Lær AI" i menuen, med jobsamtale-guide og "Hvad sagde eksperterne om AI og job i 2026?". Opsamlingen bør laves for hvert nyt år. Dario Amodei (Anthropic) mangler, fordi hans ordlyd fra 2026 ikke kunne bekræftes.
+- **Guides** i stedet for "Lær AI" i menuen, med jobsamtale-guide og "Hvad sagde eksperterne om AI og job i 2026?". Dario Amodei (Anthropic) mangler, fordi hans ordlyd fra 2026 ikke kunne bekræftes.
 
 - **Delingsbillede pr. job- og uddannelsesside.**
 - **Del-knap** øverst på job- og uddannelsessider. Åbner telefonens delingsmenu eller kopierer linket.
