@@ -331,7 +331,7 @@ function linkListe() {
 ${kort(URL.fagOversigt, 'fag', 'Hvilke job kan AI erstatte?', `${fag.length} job og ${uddannelser.length} uddannelser`)}
 ${kort(URL.jobIkkeAI, 'haandvaerk', 'Job AI ikke kan overtage', 'De sikreste fag, og veje derhen')}
 ${kort(URL.guides, 'laer', 'Guides', 'Lær AI, ansøgning og jobsamtale')}
-${kort(URL.eksperter, 'pen', 'Hvad sagde eksperterne i 2026?', 'Citater, forbehold og tal')}
+${kort(URL.eksperter, 'pen', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 ${kort(URL.nyheder, 'avis', 'Nyheder om AI og job', 'Fra danske medier')}
 </ul>`;

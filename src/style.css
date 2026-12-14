@@ -262,3 +262,4 @@ h1{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .citat-original{margin-top:10px;font-size:.88rem;color:var(--muted)}
 .citat-original summary{cursor:pointer;color:var(--accent)}
 .citat-original p{margin:6px 0 0}
+@media (max-width:480px){.links a.med-ikon{gap:14px;padding:16px 16px}.links a{font-size:.95rem}.links small{font-size:.84rem}}
