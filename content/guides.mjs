@@ -97,7 +97,7 @@ export const eksperter2026 = {
       original: 'AI is moving faster than all these previous technologies. And so when you strain a system more than, you know, than it’s usually strained, it’s possible you get these weird behaviors and this big disruption. […] Companies have a choice. They can do the same thing with less resources — and that leads to things like layoffs — or they can do more with the same amount of resources. But that requires creativity.',
       kilde: 'Fortune, 5. maj 2026',
       url: 'https://fortune.com/2026/05/05/dario-amodei-jevons-paradox-will-ai-wipe-out-white-collar-jobs/',
-      interesse: 'Anthropic laver AI-modellen Claude og sælger den til virksomheder. I 2025 advarede Amodei om, at AI kunne fjerne halvdelen af indgangsjobbene for funktionærer; i 2026 har han nuanceret det budskab. Denne side er bygget med hjælp fra Claude.',
+      interesse: 'Anthropic laver AI-modellen Claude og sælger den til virksomheder. I 2025 advarede Amodei om, at AI kunne fjerne halvdelen af indgangsjobbene for funktionærer; i 2026 har han nuanceret det budskab.',
     },
     {
       gruppe: 'tech',
