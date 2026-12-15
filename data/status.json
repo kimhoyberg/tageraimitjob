@@ -82,6 +82,12 @@
       "foersteFejl": null,
       "fejl": null
     },
+    "DR (https://www.dr.dk/nyheder/service/feeds/udland)": {
+      "ok": true,
+      "senesteSucces": "2026-12-15",
+      "foersteFejl": null,
+      "fejl": null
+    },
     "TV 2 (https://feeds.services.tv2.dk/api/feeds/nyheder/rss)": {
       "ok": true,
       "senesteSucces": "2026-12-15",
