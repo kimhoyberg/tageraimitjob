@@ -28,7 +28,8 @@
     {
       "navn": "Version2",
       "url": "https://www.version2.dk/rss",
-      "abonnement": true
+      "abonnement": true,
+      "betalingsmurTegn": "paywall-form"
     },
     {
       "navn": "Computerworld",
