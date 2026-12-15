@@ -146,10 +146,28 @@ export const om = {
 `,
 };
 
-// Forklaringer under barometeret ("Hvad betyder det?") pr. niveau.
+// Forklaringer under jobtemperaturen pr. niveau. build.mjs vælger "stiger" eller "falder" ud fra,
+// om ledigheden i de udsatte fag faktisk er steget eller faldet det seneste år, så teksten altid er sand.
+// "generel" bruges i oversigten på metodesiden.
 export const betydning = {
-  'Køligere end normalt': 'Ledigheden stiger mindre end normalt i de fag, hvor AI kan mest.',
-  Normal: 'Ledigheden udvikler sig som normalt i de fag, hvor AI kan mest.',
-  'Varmere end normalt': 'Ledigheden stiger mere end normalt i de fag, hvor AI kan mest.',
-  'Meget varmere end normalt': 'Ledigheden stiger tydeligt mere end normalt i de fag, hvor AI kan mest.',
+  'Køligere end normalt': {
+    stiger: 'Ledigheden stiger mindre end normalt i de fag, hvor AI kan mest.',
+    falder: 'Ledigheden falder mere end normalt i de fag, hvor AI kan mest.',
+    generel: 'Ledigheden stiger mindre eller falder mere end normalt i de fag, hvor AI kan mest.',
+  },
+  Normal: {
+    stiger: 'Ledigheden udvikler sig som normalt i de fag, hvor AI kan mest.',
+    falder: 'Ledigheden udvikler sig som normalt i de fag, hvor AI kan mest.',
+    generel: 'Ledigheden udvikler sig som normalt i de fag, hvor AI kan mest.',
+  },
+  'Varmere end normalt': {
+    stiger: 'Ledigheden stiger mere end normalt i de fag, hvor AI kan mest.',
+    falder: 'Ledigheden falder mindre end normalt i de fag, hvor AI kan mest.',
+    generel: 'Ledigheden stiger mere eller falder mindre end normalt i de fag, hvor AI kan mest.',
+  },
+  'Meget varmere end normalt': {
+    stiger: 'Ledigheden stiger tydeligt mere end normalt i de fag, hvor AI kan mest.',
+    falder: 'Ledigheden falder tydeligt mindre end normalt i de fag, hvor AI kan mest.',
+    generel: 'Ledigheden stiger tydeligt mere eller falder tydeligt mindre end normalt i de fag, hvor AI kan mest.',
+  },
 };

@@ -113,6 +113,12 @@ ${egenDato ? '' : opdateret ? `<p class="muted small" style="margin-top:40px">Op
 }
 
 // ---------- Byggeklodser ----------
+// Forklaringen under jobtemperaturen: "stiger" eller "falder" efter, hvad ledigheden i de udsatte fag faktisk har gjort på et år.
+function betydningNu(niveau) {
+  const p = baro?.noegletal?.udsatte?.procent;
+  const retning = p && p.udsatte < p.udsatteFoer ? 'falder' : 'stiger';
+  return betydning[niveau]?.[retning] ?? '';
+}
 
 // ---------- Måleren (bruges i barometeret, logoet og favicon) ----------
 // Logoets faste farver (genkendelighed) og jobtemperaturens dæmpede farver (ingen alarmfarver).
@@ -191,7 +197,7 @@ function jobMaaler() {
 <div class="maal-visuel maal-maaler">${maalerSvg({ vaerdi: baro.vaerdi, bredde: 220, streg: 22, animer: true, zoner: TEMP_ZONER, farver: TEMP_FARVER, titel: `Jobtemperaturen: ${baro.niveau}.` })}</div>
 <p class="maal-navn">Jobtemperaturen</p>
 <p class="maal-vaerdi">${esc(baro.niveau)}</p>
-<p>${betydning[baro.niveau]}</p>
+<p>${betydningNu(baro.niveau)}</p>
 <p class="muted small maal-note">${USIKKER}</p>
 </section>`;
 }
@@ -364,7 +370,7 @@ function datasetLd() {
 
 // Kort FAQ på forsiden (med FAQPage JSON-LD). Svarene henviser til barometerets aktuelle værdi.
 function forsideFaq() {
-  const status = baro ? `Jobtemperaturen er lige nu “${baro.niveau.toLowerCase()}”: ${betydning[baro.niveau].replace(/^./, (c) => c.toLowerCase())}` : 'Jobtemperaturen følger udviklingen måned for måned.';
+  const status = baro ? `Jobtemperaturen er lige nu “${baro.niveau.toLowerCase()}”: ${betydningNu(baro.niveau).replace(/^./, (c) => c.toLowerCase())}` : 'Jobtemperaturen følger udviklingen måned for måned.';
   return [
     { q: 'Kan AI erstatte mennesker?', a: 'Kunstig intelligens kan overtage mange opgaver, især skærmarbejde med tekst og tal, men sjældent hele job. Mennesker er stadig nødvendige, når der skal tages ansvar, vurderes og arbejdes med hænder og relationer. Jobtemperaturen på forsiden følger, om det begynder at koste job i Danmark.' },
     { q: 'Tager AI vores jobs?', a: `Det er for tidligt at sige, at AI tager vores jobs i stor stil. ${status} Tallene er usikre, og forskellen kan også skyldes andet end AI.` },
@@ -1010,7 +1016,7 @@ ${gruppeTabel()}
 ${cfg.niveauer.map((n, i, arr) => {
   const fra = i === 0 ? null : arr[i - 1].til;
   const spaend = fra == null ? `under ${zTekst(n.til)}` : n.til == null ? `over ${zTekst(fra)}` : `${zTekst(fra)} til ${zTekst(n.til)}`;
-  return `<tr><td><strong>${n.navn}</strong></td><td class="n">${spaend}</td><td>${esc(betydning[n.navn])}</td></tr>`;
+  return `<tr><td><strong>${n.navn}</strong></td><td class="n">${spaend}</td><td>${esc(betydning[n.navn]?.generel ?? '')}</td></tr>`;
 }).join('')}
 </tbody></table>
 <p class="small muted">Tallene i midten er normale udsving. Omkring 2 ud af 3 måneder før ChatGPT lå inden for “normal”.</p>
