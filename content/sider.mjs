@@ -148,8 +148,8 @@ export const om = {
 
 // Forklaringer under barometeret ("Hvad betyder det?") pr. niveau.
 export const betydning = {
-  'Køligere end normalt': 'Ledigheden i de fag, hvor AI kan mest, udvikler sig bedre end den plejede før ChatGPT.',
-  Normal: 'Ledigheden i de fag, hvor AI kan mest, udvikler sig, som den plejede før ChatGPT.',
-  'Varmere end normalt': 'Ledigheden i de fag, hvor AI kan mest, udvikler sig dårligere, end den plejede før ChatGPT.',
-  'Meget varmere end normalt': 'Ledigheden i de fag, hvor AI kan mest, udvikler sig tydeligt dårligere, end den plejede før ChatGPT.',
+  'Køligere end normalt': 'Ledigheden stiger mindre end normalt i de fag, hvor AI kan mest.',
+  Normal: 'Ledigheden udvikler sig som normalt i de fag, hvor AI kan mest.',
+  'Varmere end normalt': 'Ledigheden stiger mere end normalt i de fag, hvor AI kan mest.',
+  'Meget varmere end normalt': 'Ledigheden stiger tydeligt mere end normalt i de fag, hvor AI kan mest.',
 };
