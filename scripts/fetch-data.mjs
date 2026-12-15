@@ -160,6 +160,17 @@ await kilde('Nyheder (RSS)', async () => {
       status.feeds[feedNavn] = tilstand(forrigeStatus.feeds?.[feedNavn], e.message);
     }
   }
+  // Betalingsmur pr. artikel: for medier med "betalingsmurTegn" kigger vi én gang på artiklens side
+  // (højst 10 pr. kørsel) og gemmer, om den er bag betalingsmur. Fejler det, bruges mediets standard.
+  const tegn = new Map(nyhedCfg.kilder.filter((k) => k.betalingsmurTegn).map((k) => [k.navn, k.betalingsmurTegn]));
+  for (const i of arkiv.items.filter((x) => tegn.has(x.source) && x.abonnement === undefined).slice(0, 10)) {
+    try {
+      const res = await fetch(i.link, { signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'tageraimitjob.dk nyhedsoversigt (+https://tageraimitjob.dk)' } });
+      if (res.ok) i.abonnement = (await res.text()).includes(tegn.get(i.source));
+      else res.body?.cancel();
+    } catch { /* prøv igen næste gang */ }
+  }
+
   // Døde links: ved hver kørsel tjekkes de 5 artikler, der længst har ventet (højst én gang om ugen pr. artikel).
   // Kun "findes ikke" (404/410) tæller – betalingsmure (403), serverfejl og timeouts ignoreres.
   // En artikel fjernes, når linket har været dødt ved to tjek i træk.

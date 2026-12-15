@@ -1,5 +1,5 @@
 {
-  "_forklaring": "Kun mediernes egne, offentlige RSS-feeds. Vi viser kun overskrift, kilde, dato og link. En artikel tages med, når overskriften handler om AI, og overskrift eller manchet handler om job, arbejde, fyringer eller ledighed – og ingen udelukkelsesord står i overskriften. Sæt \"abonnement\": true på medier, hvor artiklerne typisk kræver abonnement, og \"abonnement\": \"måske\", hvor kun nogle gør. Så vises et lille mærke ved artiklen, og en gratis udgave af samme artikel foretrækkes.",
+  "_forklaring": "Kun mediernes egne, offentlige RSS-feeds. Vi viser kun overskrift, kilde, dato og link. En artikel tages med, når overskriften handler om AI, og overskrift eller manchet handler om job, arbejde, fyringer eller ledighed – og ingen udelukkelsesord står i overskriften. Sæt \"abonnement\": true på medier, hvor artiklerne typisk kræver abonnement, og \"abonnement\": \"måske\", hvor kun nogle gør. Så vises et lille mærke ved artiklen, og en gratis udgave af samme artikel foretrækkes. \"betalingsmurTegn\" er en tekst, der kun står på artiklens side, når den er bag betalingsmur. Så tjekkes hver ny artikel fra det medie, og mærket sættes pr. artikel.",
   "kilder": [
     {
       "navn": "DR",
@@ -51,7 +51,8 @@
     {
       "navn": "Ingeniøren",
       "url": "https://ing.dk/rss",
-      "abonnement": true
+      "abonnement": true,
+      "betalingsmurTegn": "paywall-form"
     },
     {
       "navn": "Børsen",

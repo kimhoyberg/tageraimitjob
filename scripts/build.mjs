@@ -297,7 +297,9 @@ function overblikKort() {
 
 // "abonnement": true giver mærket "Kræver abonnement", "måske" giver "Kan kræve abonnement".
 const ABONNEMENT = new Map(nyhedCfg.kilder.filter((k) => k.abonnement).map((k) => [k.navn, k.abonnement === 'måske' ? 'Kan kræve abonnement' : 'Kræver abonnement']));
-const nyhedLi = (it) => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="src">${esc(it.source)}${ABONNEMENT.has(it.source) ? `<span class="abo">${ABONNEMENT.get(it.source)}</span>` : ''} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`;
+// Er artiklen selv tjekket (it.abonnement true/false), bruges det; ellers mediets standard.
+const aboMaerke = (it) => { const t = it.abonnement === true ? 'Kræver abonnement' : it.abonnement === false ? '' : ABONNEMENT.get(it.source); return t ? `<span class="abo">${t}</span>` : ''; };
+const nyhedLi = (it) => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="src">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`;
 
 function nyheder() {
   // Kun nyheder fra det seneste år vises (arkivet gemmer alt).
@@ -786,14 +788,14 @@ ${faqHtml(ansoegning.faq.slice(1))}
 <p class="lede">${esc(guidesOversigt.lede)}</p>
 <h2>Kom i gang med AI</h2>
 <ul class="links">
-${kort(URL.laerAI, 'laer', 'Lær at bruge AI på arbejdet', 'Fem enkle trin og gode første opgaver')}
-${kort(URL.ansoegning, 'pen', 'Kan AI skrive en ansøgning?', 'Fem trin og en prompt')}
-${kort(URL.jobsamtale, 'fag', 'Forbered en jobsamtale med AI', 'Øv spørgsmål og få feedback')}
+${kort(URL.laerAI, 'laer', 'Lær at bruge AI', 'Fem trin og gode første opgaver')}
+${kort(URL.ansoegning, 'pen', 'Ansøgning med AI', 'Fem trin og en prompt')}
+${kort(URL.jobsamtale, 'fag', 'Jobsamtale med AI', 'Øv spørgsmål og få feedback')}
 </ul>
 <h2>Hvad ved vi?</h2>
 <ul class="links">
-${kort(URL.eksperter, 'avis', 'Hvad sagde eksperterne i 2026?', 'Citater, forbehold og tal')}
-${kort(URL.metode, 'maaler', 'Sådan beregner vi jobtemperaturen', 'Metoden bag tallene')}
+${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
+${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 </ul>`,
   });
 
