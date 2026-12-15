@@ -18,6 +18,10 @@
       "url": "https://www.dr.dk/nyheder/service/feeds/viden"
     },
     {
+      "navn": "DR",
+      "url": "https://www.dr.dk/nyheder/service/feeds/udland"
+    },
+    {
       "navn": "TV 2",
       "url": "https://feeds.services.tv2.dk/api/feeds/nyheder/rss"
     },

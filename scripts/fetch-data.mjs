@@ -136,7 +136,7 @@ await kilde('Nyheder (RSS)', async () => {
   const tilfoej = (it) => {
     const dublet = unikke.find((x) => sammeArtikel(x, it));
     if (!dublet) { unikke.push(it); return true; }
-    if ((rang.get(it.source) ?? 0) < (rang.get(dublet.source) ?? 0)) Object.assign(dublet, { link: it.link, source: it.source, title: it.title });
+    if ((rang.get(it.source) ?? 0) < (rang.get(dublet.source) ?? 0)) { Object.assign(dublet, { link: it.link, source: it.source, title: it.title }); delete dublet.abonnement; delete dublet.tjekket; delete dublet.doed; }
     return false;
   };
   // Ældste først, så den første udgave af en artikel beholdes.
@@ -152,7 +152,16 @@ await kilde('Nyheder (RSS)', async () => {
       okFeeds++;
       status.feeds[feedNavn] = tilstand(forrigeStatus.feeds?.[feedNavn]);
       for (const it of items) {
-        if (!match(it)) continue;
+        if (!match(it)) {
+          // Har vi allerede samme artikel fra et medie med betalingsmur, bruges denne mere frie udgave i stedet,
+          // også selvom dens egen overskrift og manchet ikke ville have klaret filteret.
+          const dublet = unikke.find((x) => sammeArtikel(x, it));
+          if (dublet && (rang.get(k.navn) ?? 0) < (rang.get(dublet.source) ?? 0)) {
+            Object.assign(dublet, { link: it.link, source: k.navn, title: it.title });
+            delete dublet.abonnement; delete dublet.tjekket; delete dublet.doed;
+          }
+          continue;
+        }
         if (tilfoej({ title: it.title, link: it.link, source: k.navn, date: it.date, firstSeen: nu })) nye++;
       }
     } catch (e) {
