@@ -7,7 +7,8 @@
       "source": "Berlingske",
       "date": "2026-12-16T06:47:48.000Z",
       "firstSeen": "2026-12-16T07:42:35.652Z",
-      "tjekket": "2026-12-16T07:42:35.652Z"
+      "tjekket": "2026-12-16T07:42:35.652Z",
+      "abonnement": true
     },
     {
       "title": "Studie: AI på arbejdspladsen kan betale sig – så længe ingen ved det",
@@ -128,7 +129,8 @@
       "source": "Berlingske",
       "date": "2026-12-06T00:38:49.000Z",
       "firstSeen": "2026-12-06T00:57:40.724Z",
-      "tjekket": "2026-12-13T13:53:43.054Z"
+      "tjekket": "2026-12-13T13:53:43.054Z",
+      "abonnement": false
     },
     {
       "title": "OpenAI satser hårdt på mere omsætning frem mod børsnotering",
