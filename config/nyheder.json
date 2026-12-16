@@ -43,7 +43,8 @@
     {
       "navn": "Berlingske",
       "url": "https://www.berlingske.dk/content/rss",
-      "abonnement": "måske"
+      "abonnement": "måske",
+      "betalingsmurTegn": "paywall-container"
     },
     {
       "navn": "Politiken",
