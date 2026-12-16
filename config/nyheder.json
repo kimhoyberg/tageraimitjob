@@ -42,11 +42,13 @@
     },
     {
       "navn": "Berlingske",
-      "url": "https://www.berlingske.dk/content/rss"
+      "url": "https://www.berlingske.dk/content/rss",
+      "abonnement": "måske"
     },
     {
       "navn": "Politiken",
-      "url": "https://politiken.dk/rss/senestenyt.rss"
+      "url": "https://politiken.dk/rss/senestenyt.rss",
+      "abonnement": "måske"
     },
     {
       "navn": "Altinget",

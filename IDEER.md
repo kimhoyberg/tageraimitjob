@@ -13,7 +13,6 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 ## Åbne beslutninger
 
 - **Sidefoden:** fx "Lavet af Kim" med link til "Om", nu hvor OffMode er fjernet.
-- **"Kan kræve abonnement" på Politiken og Berlingske**, hvis betalingsmuren viser sig dér. Én linje i `config/nyheder.json`.
 
 ## Mangler i data
 
@@ -35,6 +34,7 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 - **"Er vurderingen forkert? Skriv til os"** nederst på job- og uddannelsessider med en udfyldt mail.
 - **Bedre 404-side** med "Find dit job" og links til de vigtigste sider.
 - **Fulde navn i licensen** (Kim Høyberg) og kontaktmailen kim@kpeconsult.dk.
+- **"Kan kræve abonnement" på Berlingske og Politiken**, hvor kun nogle artikler er bag betalingsmur.
 - **Privat mail på GitHub** er slået til, så nye commits ikke viser den. Én gammel commit viser den stadig.
 
 ## Valgt fra
