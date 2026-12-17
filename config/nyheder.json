@@ -38,7 +38,8 @@
     {
       "navn": "Computerworld",
       "url": "https://www.computerworld.dk/rss/all",
-      "abonnement": "måske"
+      "abonnement": "måske",
+      "betalingsmurTegn": "\"isAccessibleForFree\":false"
     },
     {
       "navn": "Berlingske",

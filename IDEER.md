@@ -34,7 +34,7 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 - **"Er vurderingen forkert? Skriv til os"** nederst på job- og uddannelsessider med en udfyldt mail.
 - **Bedre 404-side** med "Find dit job" og links til de vigtigste sider.
 - **Fulde navn i licensen** (Kim Høyberg) og kontaktmailen kim@kpeconsult.dk.
-- **Betalingsmur tjekkes pr. artikel hos Berlingske og Politiken.**
+- **Betalingsmur tjekkes pr. artikel hos Berlingske, Politiken og Computerworld.**
 - **Privat mail på GitHub** er slået til, så nye commits ikke viser den. Én gammel commit viser den stadig.
 
 ## Valgt fra
