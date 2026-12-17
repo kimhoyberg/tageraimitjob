@@ -9,7 +9,7 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 - **RSS-feed med vores egne udvalgte nyheder**, så listen kan følges i en nyhedslæser.
 - **Automatisk tjek af skrivestilen.** Et lille script i opdateringen, der fejler, hvis der kommer en tankestreg i sidens tekster. Så holder reglen af sig selv, også når andre retter teksterne.
 - **Nyhedsarkiv pr. år.** Arkivet gemmes nu for altid, men siden viser kun det seneste år. En side som "Nyheder om AI og job i 2026" gør det ældre tilgængeligt og giver et godt grundlag for en årlig opsamling.
-- **Månedens udvikling i ord.** Når Danmark Statistik udgiver nye tal, skrives en kort, automatisk tekst: "Ledigheden i de udsatte fag steg fra 3,9 til 4,2 %". Kun tal, ingen tolkning. Kan også blive til et RSS-feed, så man kan følge jobtemperaturen.
+- **Månedens udvikling i ord.** Når Danmarks Statistik udgiver nye tal, skrives en kort, automatisk tekst: "Ledigheden i de udsatte fag steg fra 3,9 til 4,2 %". Kun tal, ingen tolkning. Kan også blive til et RSS-feed, så man kan følge jobtemperaturen.
 - **Sammenlign to job.** Vælg to job og se vurdering, opgaver og det, der bliver hos mennesker, side om side. Nyttigt ved jobskifte og studievalg.
 - **Udskriftsvenlige job- og uddannelsessider.** Et enkelt printlayout uden menu og knapper, så studievejledere og jobcentre kan dele siderne på papir.
 - **Side til undervisere og vejledere.** Kort vejledning i at bruge siden i undervisning eller vejledning, med forslag til spørgsmål og links til de vigtigste sider.
