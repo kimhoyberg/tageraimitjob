@@ -1,7 +1,7 @@
 // Ren beregning: tager de gemte kildedata og regner de to målere ud. Henter intet selv.
 //
-// 1) "Hvor meget arbejde laver AI?" – andel, der bruger AI på jobbet × den tid, AI sparer brugerne.
-// 2) "Koster AI job?" (jobtemperaturen) – afviger ledigheden i fag, der er meget udsat for AI (ILO's
+// 1) "Hvor meget arbejde laver AI?": andel, der bruger AI på jobbet × den tid, AI sparer brugerne.
+// 2) "Koster AI job?" (jobtemperaturen): afviger ledigheden i fag, der er meget udsat for AI (ILO's
 //    indeks), fra mønsteret før ChatGPT? Afvigelsen måles i "normale udsving" (standardafvigelser).
 import { clamp, aaretFoer, kvartalFor, sortPerioder, fireKvartaler } from './util.mjs';
 
@@ -110,7 +110,7 @@ function aiArbejde(aiBrug, eurostat, cfg) {
 }
 
 export function beregn({ udsathed, aiBrug, eurostat, auf01, aup01, aup03, lsk11, cfg, fag, nu = Date.now() }) {
-  if (!auf01 || !aup03) throw new Error('Mangler ledighedsdata – kan ikke beregne jobtemperaturen.');
+  if (!auf01 || !aup03) throw new Error('Mangler ledighedsdata, kan ikke beregne jobtemperaturen.');
   const grupper = grupperAkasser(udsathed);
 
   const led = ledighedsForskel(auf01, aup03, grupper, 'series');

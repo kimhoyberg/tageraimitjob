@@ -1,5 +1,5 @@
 // Henter RSS fra danske medier og finder artikler om AI og arbejde.
-// Vi gemmer kun titel, link, kilde og dato – aldrig artikeltekst.
+// Vi gemmer kun titel, link, kilde og dato, aldrig artikeltekst.
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
@@ -50,7 +50,7 @@ export function lavFilter(cfg) {
     const erAI = (t) => ai.test(t) || aiStore.test(t);
     const erJob = (t) => job.test(t) || !!jobIndeni?.test(t);
     const hele = `${item.title} ${item.description}`;
-    // Enten handler overskriften om AI, og overskrift eller manchet om job –
+    // Enten handler overskriften om AI, og overskrift eller manchet om job,
     // eller overskriften handler om job, og manchetten om AI (fx "Tendens i jobannoncer …" med "kunstig intelligens" i manchetten).
     return (erAI(item.title) && erJob(hele)) || (erJob(item.title) && erAI(item.description || ''));
   };
@@ -80,7 +80,7 @@ const ordI = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9æøåéäöü]+/g,
 export function sammeArtikel(a, b) {
   if (a.link && a.link === b.link) return true;
   const x = ordI(a.title), y = ordI(b.title);
-  // Korte overskrifter skal være helt ens – ét ords forskel kan være en helt anden historie.
+  // Korte overskrifter skal være helt ens. Ét ords forskel kan være en helt anden historie.
   if (x.size < 6 || y.size < 6) return [...x].sort().join(' ') === [...y].sort().join(' ');
   let faelles = 0;
   for (const o of x) if (y.has(o)) faelles++;

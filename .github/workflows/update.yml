@@ -40,7 +40,7 @@ jobs:
           git config user.name "barometer-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          # Gem kun, når der er nye data – ikke hvis blot beregningstidspunktet er ændret.
+          # Gem kun, når der er nye data, ikke hvis blot beregningstidspunktet er ændret.
           if git diff --cached --quiet -- . ':!data/barometer.json'; then
             echo "Ingen nye data."
           else
@@ -49,7 +49,7 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
-      # Siden bygges kun, hvis indholdet i repoet er ændret siden sidste udgivelse – og mindst én gang i døgnet,
+      # Siden bygges kun, hvis indholdet i repoet er ændret siden sidste udgivelse, og mindst én gang i døgnet,
       # så datoer på siden følger med. Nøglen er repoets indhold (git-træet) plus dagens dato.
       - name: Find ud af, om siden skal bygges
         id: noegle

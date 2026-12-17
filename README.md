@@ -1,6 +1,6 @@
 # Tager AI mit job?
 
-Kildekoden til [tageraimitjob.dk](https://tageraimitjob.dk) – en rolig og ærlig oversigt over AI og jobmarkedet i Danmark, med den automatiske **jobtemperatur** på forsiden ("Status lige nu").
+Kildekoden til [tageraimitjob.dk](https://tageraimitjob.dk): en rolig og ærlig oversigt over AI og jobmarkedet i Danmark, med den automatiske **jobtemperatur** på forsiden ("Status lige nu").
 
 Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub Action henter data, regner barometeret ud, gemmer resultatet i `data/` og publicerer siden på GitHub Pages.
 
@@ -12,14 +12,14 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 | `config/udsathed.json` | Kobling mellem a-kasser og ILO's indeks for, hvor udsatte fag er for AI |
 | `config/nyheder.json` | RSS-kilder og nøgleord til nyhedslisten. Alle fundne artikler gemmes for altid i `data/news-archive.json`; siden viser kun det seneste år (alle på nyhedssiden og de 5 nyeste på forsiden). `"abonnement": true` på en kilde giver mærket "Kræver abonnement" og `"abonnement": "måske"` mærket "Kan kræve abonnement". Med `"betalingsmurTegn"` (fx `"paywall-form"` for Ingeniøren og Version2 `"paywall-container"` for Berlingske, `"\"isPremium\":true"` for Politiken, `"\"isAccessibleForFree\":false"` for Computerworld, `"id=\"paywall\""` for Børsen og `"PaywallLogin"` for Altinget) tjekkes hver ny artikel én gang, så mærket kun sættes på artikler, der faktisk er bag betalingsmur. Findes samme artikel flere steder, vises den mest frie udgave, også selvom den gratis udgaves egen overskrift og manchet ikke ville have klaret filteret. Næsten ens overskrifter vises kun én gang. En artikel kommer med, hvis overskriften har et AI-ord og overskrift eller manchet et job-ord, eller hvis overskriften har et job-ord og manchetten et AI-ord. Ord i `jobOrdIndeni` (fx "branche") tæller også inde i sammensatte ord som "modelbranchen". |
 | `config/site.json` | Domæne og evt. GoatCounter-kode (cookiefri statistik) |
-| `data/jobs.json` | Alle job på "Dit fag" – én post pr. job, som bliver til siden `/fag/<id>/` (rettes i hånden) |
-| `data/uddannelser.json` | Uddannelserne på "Dit fag" – én post pr. uddannelse, som bliver til siden `/uddannelse/<id>/` (rettes i hånden) |
+| `data/jobs.json` | Alle job på "Dit fag", én post pr. job, som bliver til siden `/fag/<id>/` (rettes i hånden) |
+| `data/uddannelser.json` | Uddannelserne på "Dit fag", én post pr. uddannelse, som bliver til siden `/uddannelse/<id>/` (rettes i hånden) |
 | `IDEER.md` | Idéer, åbne beslutninger og ting at følge op på |
 | `content/guides.mjs` | Guides og artikler under "Guides" (oversigt, jobsamtale og årets ekspertopsamling med citater) |
 | `content/sider.mjs` | Tekster til "Job AI ikke kan overtage", "Lær at bruge AI" og "Hvad betyder det?" |
-| `data/` | Hentede data og beregnet barometer (skrives automatisk – ret ikke i hånden). Undtagelse: `jobs.json` og `uddannelser.json` |
+| `data/` | Hentede data og beregnet barometer (skrives automatisk, ret ikke i hånden). Undtagelse: `jobs.json` og `uddannelser.json` |
 | `scripts/` | Hentning (`fetch-data.mjs` hver halve time, `hent-uddannelser.mjs` hver mandag), byg (`build.mjs`) og tjek (`check-status.mjs`) |
-| `src/` | CSS og skrifttyperne Inter og Newsreader (`fonts/`, SIL Open Font License). Logo og favicon tegnes af `build.mjs` (måleren). `og-image.png` er kun en reserve – se nedenfor. |
+| `src/` | CSS og skrifttyperne Inter og Newsreader (`fonts/`, SIL Open Font License). Logo og favicon tegnes af `build.mjs` (måleren). `og-image.png` er kun en reserve, se nedenfor. |
 
 ## Sådan kører dataopdateringen
 
@@ -38,7 +38,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 
 ## Sådan skriver du ugens overblik
 
-Ret filen `content/ugens-overblik.md` – det kan gøres direkte på GitHub (blyantikonet):
+Ret filen `content/ugens-overblik.md`. Det kan gøres direkte på GitHub (blyantikonet):
 
 ```
 ---
@@ -75,7 +75,7 @@ Alle job står i `data/jobs.json` under `job`. Tilføj en ny post, fx:
 - `titel` skrives med lille forbogstav, som den står i "Tager AI job som bager?".
 - `gruppe` skal være én af grupperne øverst i afsnittet "Dit fag" i `scripts/build.mjs` (`JOB_GRUPPER`), fx "Sundhed og omsorg".
 - `vurdering` er `lav`, `middel` eller `høj`: hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Lav = en lille del (arbejdet kræver hænder, nærvær eller dømmekraft på stedet). Middel = en del, men kernen kræver mennesker. Høj = mange af opgaverne.
-- `bygger_paa` er en liste med en eller flere af `haender`, `naervaer` og `ansvar` – det, der gør jobbet svært for AI. Vælg ud fra jobbets indhold, ikke ud fra vurderingen. `haender`: fysisk arbejde i den virkelige verden, hvor intet sted er ens. `naervaer`: tryghed, omsorg og relationer til mennesker. `ansvar`: nogen skal stå på mål for svære beslutninger. Vises som mærker på jobsiden og på "Sikre job".
+- `bygger_paa` er en liste med en eller flere af `haender`, `naervaer` og `ansvar`: det, der gør jobbet svært for AI. Vælg ud fra jobbets indhold, ikke ud fra vurderingen. `haender`: fysisk arbejde i den virkelige verden, hvor intet sted er ens. `naervaer`: tryghed, omsorg og relationer til mennesker. `ansvar`: nogen skal stå på mål for svære beslutninger. Vises som mærker på jobsiden og på "Sikre job".
 - Skriv 3–4 punkter i `opgaver_ai_kan_tage` og `bliver_hos_mennesker` og 2–3 i `det_kan_du_goere_nu`.
 - `andre_navne` er valgfri og gør jobbet lettere at finde i søgefeltet.
 
@@ -90,7 +90,7 @@ Alle uddannelser står i `data/uddannelser.json` under `uddannelser`. Hver post 
 - `id`, `navn` og `type` (`videregående` eller `erhvervsuddannelse`).
 - `fører_til`: 2–4 `id`'er fra `data/jobs.json`. Findes jobbet ikke, så tilføj det først (se ovenfor). Byggeriet stopper med en fejl, hvis et id ikke findes.
 - `ai_vil_aendre` og `bliver_hos_mennesker` (2–3 punkter hver) og `godt_raad` (én sætning).
-- `kilder`: fortæller scriptet, hvor uddannelsens tal står (se nedenfor). Tallene i `dimittendledighed` og `soegning_udvikling` skrives af scriptet – ret dem ikke i hånden.
+- `kilder`: fortæller scriptet, hvor uddannelsens tal står (se nedenfor). Tallene i `dimittendledighed` og `soegning_udvikling` skrives af scriptet, ret dem ikke i hånden.
 
 Uddannelsens prik sættes ikke i hånden. Den beregnes af `build.mjs` som gennemsnittet af vurderingerne for de job, uddannelsen fører til (lav = 1, middel = 2, høj = 3). Under 1,5 er lav, under 2,5 er middel, ellers høj.
 

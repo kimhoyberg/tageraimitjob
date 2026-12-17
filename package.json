@@ -2,7 +2,7 @@
   "name": "tageraimitjob",
   "private": true,
   "type": "module",
-  "description": "Tager AI mit job? – AI-barometeret for Danmark",
+  "description": "Tager AI mit job? AI-barometeret for Danmark",
   "engines": { "node": ">=20" },
   "scripts": {
     "data": "node scripts/fetch-data.mjs",

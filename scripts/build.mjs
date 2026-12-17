@@ -162,7 +162,7 @@ const logoMaaler = (bredde = 32) => maalerSvg({ vaerdi: 62, bredde, streg: 30, m
 // ---------- De to målere på forsiden ----------
 const USIKKER = 'Tallene er usikre. Forskellen kan også skyldes andet end AI.';
 
-// "Hvor meget arbejde laver AI?" – en enkel skala fra "mennesker gør alt" til "AI gør alt".
+// "Hvor meget arbejde laver AI?": en enkel skala fra "mennesker gør alt" til "AI gør alt".
 function aiTekst(a) {
   const lav = Math.round(a.spaend.lav), hoej = Math.max(Math.round(a.spaend.hoej), lav + 1);
   return a.spaend.hoej < 1 ? 'under 1 %' : `ca. ${Math.max(lav, 1)}–${hoej} %`;
@@ -186,7 +186,7 @@ function aiMaaler() {
 </section>`;
 }
 
-// "Koster AI job?" – jobtemperaturen som måler med et niveau i ord (ikke et tal).
+// "Koster AI job?": jobtemperaturen som måler med et niveau i ord (ikke et tal).
 function jobMaaler() {
   if (!baro) {
     return `<section class="card maal" aria-labelledby="job-titel"><p class="baro-label" id="job-titel">Koster AI job?</p><p>Jobtemperaturen er ved at blive beregnet. Kom tilbage lidt senere.</p></section>`;
@@ -649,7 +649,7 @@ ${DEL_SCRIPT}`,
 
 // De gamle fagsider (/vil-ai-overtage/<slug>/) sender videre til de nye jobsider. GitHub Pages kan ikke lave rigtige
 // 301-omdirigeringer; en øjeblikkelig meta refresh med canonical læses af Google som en permanent flytning.
-// Brug ikke noindex her – så taber den nye side de gamle siders placering i søgeresultaterne.
+// Brug ikke noindex her, så taber den nye side de gamle siders placering i søgeresultaterne.
 for (const f of fag.filter((x) => x.fag)) {
   const til = site.url + URL.fag(f);
   const ud = `${DIST}/vil-ai-overtage/${f.id}/index.html`;
@@ -965,7 +965,7 @@ ${dkV && euV ? `<p class="small muted">Til sammenligning (Eurostat): ${fmt(dkV[1
 
 function kildeStatus() {
   const rows = Object.entries(status.kilder).filter(([n]) => !n.startsWith('Beregning')).map(([navn, s]) =>
-    `<tr><td>${esc(navn.replace(' – ', ': '))}</td><td>${s.ok ? 'OK' : 'Fejl ved seneste forsøg'}</td><td>${s.senesteSucces ? datoTekst(s.senesteSucces) : 'aldrig'}</td></tr>`).join('');
+    `<tr><td>${esc(navn)}</td><td>${s.ok ? 'OK' : 'Fejl ved seneste forsøg'}</td><td>${s.senesteSucces ? datoTekst(s.senesteSucces) : 'aldrig'}</td></tr>`).join('');
   return rows ? `<table><thead><tr><th>Kilde</th><th>Status</th><th>Senest hentet</th></tr></thead><tbody>${rows}</tbody></table>` : '';
 }
 

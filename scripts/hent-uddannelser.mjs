@@ -59,7 +59,7 @@ async function soegning() {
     writeFileSync(join(mappe, 'notat.pdf'), await hent(url, true));
     tekst = execFileSync('pdftotext', ['-layout', join(mappe, 'notat.pdf'), '-'], { encoding: 'utf8' });
   } finally { rmSync(mappe, { recursive: true, force: true }); }
-  // Tabel 2.1 i bilaget (anden forekomst af overskriften – den første står i tabeloversigten).
+  // Tabel 2.1 i bilaget (anden forekomst af overskriften, den første står i tabeloversigten).
   const start = tekst.lastIndexOf('Tabel 2.1');
   const slut = tekst.indexOf('Kilde:', start);
   if (start < 0 || slut < 0) throw new Error('Fandt ikke tabel 2.1 i notatet');
@@ -108,7 +108,7 @@ async function ledighed() {
     const procent = r ? Number(String(r[iLed]).replace(',', '.')) : NaN;
     const per = r?.[iPer].match(/^(\d{4})\d{2}-(\d{4})\d{2}$/);
     if (!r || r[iLed] === '' || !Number.isFinite(procent) || procent < 0 || procent > 100 || !per) {
-      fejl.push(`Ledighed: intet gyldigt tal for ${u.navn} i Uddannelseszoom – det gamle tal beholdes`);
+      fejl.push(`Ledighed: intet gyldigt tal for ${u.navn} i Uddannelseszoom, det gamle tal beholdes`);
       continue;
     }
     saet(u, 'dimittendledighed', { procent, aar: `${per[1]}–${per[2]}`, ...(k.note ? { note: k.note } : {}), kilde, url: ZOOM_SIDE });
@@ -127,7 +127,7 @@ async function tilgang() {
   const v = (kode, t) => rows.find((r) => r.UDDANNELSE === kode && r.tid === t)?.vaerdi;
   for (const u of eud) {
     const [a, b] = [v(u.kilder.tilgang_dst, nu), v(u.kilder.tilgang_dst, foer)];
-    if (!(a > 0) || !(b > 0)) { fejl.push(`Tilgang: intet tal for ${u.navn} i UDDAKT35 – det gamle tal beholdes`); continue; }
+    if (!(a > 0) || !(b > 0)) { fejl.push(`Tilgang: intet tal for ${u.navn} i UDDAKT35, det gamle tal beholdes`); continue; }
     const pct = Math.round(((a - b) / b) * 100);
     saet(u, 'soegning_udvikling', { tekst: `${tal(a)} begyndte på uddannelsen i ${nu} mod ${tal(b)} i ${foer} (${fortegn(pct)}). Der findes ingen offentlige søgetal pr. erhvervsuddannelse.`, kilde: 'Danmarks Statistik, tabel UDDAKT35', url: DST_URL });
   }
@@ -162,7 +162,7 @@ if (!tjek) writeJson(FIL, data);
 // Har listerne over de mest søgte ændret sig, skal der skrives tekster til nye uddannelser i hånden.
 const listeAendret = ['soegning', 'tilgang'].some((k) => Object.entries(kontrol[k] || {}).some(([n, v]) => Array.isArray(v) && v.length));
 if (listeAendret) {
-  fejl.push('Listen over de mest søgte uddannelser har ændret sig (se ovenfor). Tilføj eller fjern uddannelser i data/uddannelser.json – se README.');
+  fejl.push('Listen over de mest søgte uddannelser har ændret sig (se ovenfor). Tilføj eller fjern uddannelser i data/uddannelser.json, se README.');
 }
 if (fejl.length) {
   console.error(`Fejl:\n  ${fejl.join('\n  ')}`);

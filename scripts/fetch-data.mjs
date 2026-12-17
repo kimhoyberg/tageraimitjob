@@ -11,7 +11,7 @@ const nyhedCfg = readJson('config/nyheder.json');
 // Kun job med a-kasse eller branche (de oprindelige fagsider) får tal. id bruges som slug.
 const fag = readJson('data/jobs.json').job.filter((j) => j.akasse || j.stillinger).map((j) => ({ ...j, slug: j.id }));
 const forrigeStatus = readJson('data/status.json', { kilder: {}, feeds: {} });
-// Kun kilder fra denne kørsel – gamle, fjernede kilder forsvinder.
+// Kun kilder fra denne kørsel. Gamle, fjernede kilder forsvinder.
 // Filen ændres kun, når en kilde skifter tilstand, så robotten ikke gemmer et commit hver time.
 const status = { kilder: {}, feeds: {} };
 const nu = new Date().toISOString();
@@ -59,10 +59,10 @@ async function hentAkasser(tabel, fil) {
 }
 
 // 1) Fuldtidsledige pr. a-kasse (måned), alle og 25-29 år.
-await kilde('Danmarks Statistik – ledige pr. a-kasse (AUF01)', () => hentAkasser('AUF01', 'data/sources/auf01.json'));
+await kilde('Danmarks Statistik: ledige pr. a-kasse (AUF01)', () => hentAkasser('AUF01', 'data/sources/auf01.json'));
 
 // 2) Ledighed i procent, hele landet (måned).
-await kilde('Danmarks Statistik – ledighed i procent (AUP01)', async () => {
+await kilde('Danmarks Statistik: ledighed i procent (AUP01)', async () => {
   const { info, rows } = await hentTabel('AUP01');
   const series = Object.fromEntries(rows.map((r) => [r.tid, r.vaerdi]));
   const perioder = sortPerioder(Object.keys(series));
@@ -71,10 +71,10 @@ await kilde('Danmarks Statistik – ledighed i procent (AUP01)', async () => {
 });
 
 // 3) Ledighed i procent pr. a-kasse (måned), alle og 25-29 år.
-await kilde('Danmarks Statistik – ledighed i procent pr. a-kasse (AUP03)', () => hentAkasser('AUP03', 'data/sources/aup03.json'));
+await kilde('Danmarks Statistik: ledighed i procent pr. a-kasse (AUP03)', () => hentAkasser('AUP03', 'data/sources/aup03.json'));
 
 // AI-brug: virksomheder (ITAV28) og befolkningen (KV2AI2), begge årlige.
-await kilde('Danmarks Statistik – brug af AI (ITAV28, KV2AI2)', async () => {
+await kilde('Danmarks Statistik: brug af AI (ITAV28, KV2AI2)', async () => {
   const v = await hentTabel('ITAV28', { ANVEND: ['1680'] });
   const p = await hentTabel('KV2AI2', { FORMAAAL: ['42920'] });
   const virksomheder = Object.fromEntries(v.rows.map((r) => [r.tid, r.vaerdi]));
@@ -87,7 +87,7 @@ await kilde('Danmarks Statistik – brug af AI (ITAV28, KV2AI2)', async () => {
 });
 
 // Eurostat: samme tal for Danmark og EU (kun til sammenligning på metodesiden).
-await kilde('Eurostat – brug af AI (isoc_eb_ai, isoc_ai_iaiu)', async () => {
+await kilde('Eurostat: brug af AI (isoc_eb_ai, isoc_ai_iaiu)', async () => {
   const hent = async (ds, q) => {
     const r = await fetch(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${ds}?${q}&lang=EN`, { signal: AbortSignal.timeout(30_000) });
     if (!r.ok) throw new Error(`${ds}: HTTP ${r.status}`);
@@ -102,7 +102,7 @@ await kilde('Eurostat – brug af AI (isoc_eb_ai, isoc_ai_iaiu)', async () => {
 });
 
 // 4) Ledige stillinger pr. branche (kvartal).
-await kilde('Danmarks Statistik – ledige stillinger (LSK14)', async () => {
+await kilde('Danmarks Statistik: ledige stillinger (LSK14)', async () => {
   const st = cfg.stillinger;
   const alle = { ...st.udsatte, ...st.lidtUdsatte };
   // Brancher, som fagsiderne bruger (fx IT for programmører).
@@ -181,10 +181,10 @@ await kilde('Nyheder (RSS)', async () => {
   }
 
   // Døde links: ved hver kørsel tjekkes de 5 artikler, der længst har ventet (højst én gang om ugen pr. artikel).
-  // Kun "findes ikke" (404/410) tæller – betalingsmure (403), serverfejl og timeouts ignoreres.
+  // Kun "findes ikke" (404/410) tæller. Betalingsmure (403), serverfejl og timeouts ignoreres.
   // En artikel fjernes, når linket har været dødt ved to tjek i træk.
   const uge = Date.now() - 7 * 86_400_000;
-  // Kun artikler fra det seneste år tjekkes – ældre vises ikke på siden.
+  // Kun artikler fra det seneste år tjekkes, ældre vises ikke på siden.
   const etAarSiden = Date.now() - 365 * 86_400_000;
   const tjek = arkiv.items.filter((i) => Date.parse(i.date || i.firstSeen) >= etAarSiden && (!i.tjekket || Date.parse(i.tjekket) < uge))
     .sort((a, b) => Date.parse(a.tjekket || 0) - Date.parse(b.tjekket || 0)).slice(0, 5);
@@ -202,12 +202,12 @@ await kilde('Nyheder (RSS)', async () => {
   arkiv.items = arkiv.items.filter((i) => !(i.doed >= 2));
 
   // Arkivet gemmes i sin helhed (ingen grænse på alder eller antal), så det kan bruges senere.
-  // Siden viser kun det seneste år – det styres i build.mjs.
+  // Siden viser kun det seneste år, det styres i build.mjs.
   arkiv.items = arkiv.items
     .sort((a, b) => Date.parse(b.date || b.firstSeen) - Date.parse(a.date || a.firstSeen));
   writeJson('data/news-archive.json', arkiv);
   if (!okFeeds) throw new Error('Ingen feeds kunne hentes: ' + fejl.join('; '));
-  // Enkelte feeds, der fejler, gør ikke hele kilden rød – de følges hver for sig i status.feeds.
+  // Enkelte feeds, der fejler, gør ikke hele kilden rød. De følges hver for sig i status.feeds.
   return fejl.length ? `${okFeeds} af ${nyhedCfg.kilder.length} feeds svarede` : 'alle feeds svarede';
 });
 

@@ -1,5 +1,5 @@
 // Tager skærmbilleder (1200×630) af delingsbillederne, som build.mjs har skrevet som HTML:
-//  - dist/og.html        -> dist/og-image.png    (forsiden m.fl. – følger jobtemperaturen)
+//  - dist/og.html        -> dist/og-image.png    (forsiden m.fl., følger jobtemperaturen)
 //  - dist/og/<id>.html   -> dist/og/<id>.png      (én pr. jobside)
 // Bruger den Chrome, der allerede findes på maskinen (fx på GitHubs servere). Findes Chrome ikke,
 // eller fejler det, beholdes reservebilledet fra src/og-image.png, og siden bygges som normalt.
@@ -32,11 +32,11 @@ function skaermbillede(html, ud) {
 const forside = p('dist/og.html');
 try {
   if (!chrome) throw new Error('Fandt ingen Chrome');
-  if (!existsSync(forside)) throw new Error('dist/og.html mangler – kør build først');
+  if (!existsSync(forside)) throw new Error('dist/og.html mangler, kør build først');
   skaermbillede(forside, p('dist/og-image.png'));
   console.log(`Delingsbillede lavet med ${chrome}`);
 } catch (e) {
-  console.log(`! Delingsbillede ikke opdateret (${e.message}) – bruger reservebilledet.`);
+  console.log(`! Delingsbillede ikke opdateret (${e.message}), bruger reservebilledet.`);
 }
 if (existsSync(forside)) unlinkSync(forside);
 
@@ -54,5 +54,5 @@ if (existsSync(mappe)) {
     } catch { fejl++; }
     unlinkSync(html);
   }
-  console.log(`Jobbilleder: ${nye} nye, ${genbrugt} genbrugt${fejl ? `, ${fejl} fejlede (reservebillede bruges)` : ''}${chrome ? '' : ' – fandt ingen Chrome, reservebilledet bruges'}.`);
+  console.log(`Jobbilleder: ${nye} nye, ${genbrugt} genbrugt${fejl ? `, ${fejl} fejlede (reservebillede bruges)` : ''}${chrome ? '' : ', fandt ingen Chrome, reservebilledet bruges'}.`);
 }

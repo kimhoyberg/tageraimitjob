@@ -15,7 +15,7 @@ for (const [navn, s] of alle) {
   const timer = (Date.now() - Date.parse(s.foersteFejl)) / 3.6e6;
   const alvorlig = !(timer < GRAENSE_TIMER);
   if (alvorlig) roed++;
-  console.log(`${alvorlig ? '✗' : '!'} ${navn} – fejler i ${Math.round(timer)} timer: ${s.fejl} (sidst ok: ${s.senesteSucces ?? 'aldrig'})`);
+  console.log(`${alvorlig ? '✗' : '!'} ${navn}: fejler i ${Math.round(timer)} timer: ${s.fejl} (sidst ok: ${s.senesteSucces ?? 'aldrig'})`);
 }
 if (roed) {
   console.error(`\n${roed} kilde(r) har fejlet i over ${GRAENSE_TIMER} timer. Siden viser de senest gyldige data.`);

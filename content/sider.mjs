@@ -1,4 +1,4 @@
-// Tekster til de faste undersider. Ret frit i teksten – HTML er tilladt.
+// Tekster til de faste undersider. Ret frit i teksten. HTML er tilladt.
 
 export const jobIkkeAI = {
   slug: 'job-ai-ikke-kan-overtage',
