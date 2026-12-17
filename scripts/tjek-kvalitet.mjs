@@ -6,7 +6,8 @@
 // Sæt CHROME til en Chrome/Chromium-fil for at bruge den i stedet for Playwrights egen browser.
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { readJson, p } from './lib/util.mjs';
@@ -25,7 +26,7 @@ const job = readJson('data/jobs.json').job[0];
 const udd = readJson('data/uddannelser.json').uddannelser[0];
 const SIDER = [
   '/', '/vil-ai-overtage/', `/fag/${job.id}/`, `/uddannelse/${udd.id}/`, '/job-ai-ikke-kan-overtage/', '/nyheder/',
-  '/guides/', '/guides/eksperter-om-ai-og-job-2026/', '/sadan-beregnes-barometeret/', '/om/', '/findes-ikke/',
+  '/guides/', '/guides/undervisning-og-vejledning/', '/guides/eksperter-om-ai-og-job-2026/', '/sadan-beregnes-barometeret/', '/om/', '/findes-ikke/',
 ];
 
 // En lille webserver, der viser dist/ som på GitHub Pages.
@@ -68,9 +69,11 @@ const chromeSti = process.env.CHROME || chromium.executablePath();
 for (const url of ['/', `/fag/${job.id}/`]) {
   let rapport;
   try {
-    rapport = JSON.parse(execFileSync(process.execPath, [LIGHTHOUSE, BASE + url, '--output=json', '--quiet',
+    // Asynkront, så webserveren i denne proces kan svare Lighthouse imens.
+    const { stdout } = await promisify(execFile)(process.execPath, [LIGHTHOUSE, BASE + url, '--output=json', '--quiet',
       '--only-categories=performance,accessibility,best-practices,seo', '--chrome-flags=--headless=new --no-sandbox'],
-      { env: { ...process.env, CHROME_PATH: chromeSti }, maxBuffer: 64 * 1024 * 1024, timeout: 180_000 }).toString());
+      { env: { ...process.env, CHROME_PATH: chromeSti }, maxBuffer: 64 * 1024 * 1024, timeout: 180_000 });
+    rapport = JSON.parse(stdout);
   } catch (e) {
     console.log(`✗ Lighthouse kunne ikke køre på ${url}: ${e.message.split('\n')[0]}`);
     fejl++;
