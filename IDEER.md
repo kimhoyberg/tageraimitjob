@@ -7,6 +7,14 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 - **Nyheder på jobsiderne.** "Seneste nyheder om lærere" osv. bygget ud fra nyhedsarkivet. Venter på, at der kommer nok fagspecifikke nyheder.
 - **Cookiefri statistik (GoatCounter).** Er bygget ind. Kræver kun en gratis konto på goatcounter.com og koden i `config/site.json`.
 - **RSS-feed med vores egne udvalgte nyheder**, så listen kan følges i en nyhedslæser.
+- **Automatisk tjek af skrivestilen.** Et lille script i opdateringen, der fejler, hvis der kommer en tankestreg i sidens tekster. Så holder reglen af sig selv, også når andre retter teksterne.
+- **Nyhedsarkiv pr. år.** Arkivet gemmes nu for altid, men siden viser kun det seneste år. En side som "Nyheder om AI og job i 2026" gør det ældre tilgængeligt og giver et godt grundlag for en årlig opsamling.
+- **Månedens udvikling i ord.** Når Danmark Statistik udgiver nye tal, skrives en kort, automatisk tekst: "Ledigheden i de udsatte fag steg fra 3,9 til 4,2 %". Kun tal, ingen tolkning. Kan også blive til et RSS-feed, så man kan følge jobtemperaturen.
+- **Sammenlign to job.** Vælg to job og se vurdering, opgaver og det, der bliver hos mennesker, side om side. Nyttigt ved jobskifte og studievalg.
+- **Udskriftsvenlige job- og uddannelsessider.** Et enkelt printlayout uden menu og knapper, så studievejledere og jobcentre kan dele siderne på papir.
+- **Side til undervisere og vejledere.** Kort vejledning i at bruge siden i undervisning eller vejledning, med forslag til spørgsmål og links til de vigtigste sider.
+- **Danmark og EU.** Eurostat-tallene for virksomheders brug af AI hentes allerede. En lille sammenligning med EU-gennemsnittet kan stå på metodesiden eller forsiden.
+- **Tilgængeligheds- og hastighedstjek** i opdateringen (fx axe og Lighthouse), så fejl i kontrast, overskrifter eller indlæsningstid opdages automatisk.
 
 ## Mangler i data
 
@@ -33,7 +41,7 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 - **Arbejdsgrene og midlertidige kørsler** er slettet. Kun `main` er tilbage.
 - **Åbne data:** jobtemperaturen måned for måned som CSV-fil (`/data/jobtemperatur.csv`) på metodesiden. Åbner direkte i dansk Excel.
 - **Ændringslog for vurderinger** på metodesiden og på de enkelte job- og uddannelsessider. Udfyldes i `aendringer` i `data/jobs.json` og `data/uddannelser.json` (se README).
-- **"Lavet af Kim"** i sidefoden med link til Om-siden.
+- **"Lavet af Kim"** sidst i sidefoden som link til Om-siden.
 - **Kommunen.dk** er tilføjet som nyhedskilde med tjek af betalingsmur pr. artikel.
 
 ## Valgt fra
