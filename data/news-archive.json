@@ -105,7 +105,8 @@
       "source": "Computerworld",
       "date": "2026-12-09T09:56:00.000Z",
       "firstSeen": "2026-12-09T10:11:14.978Z",
-      "tjekket": "2026-12-16T18:24:03.755Z"
+      "tjekket": "2026-12-16T18:24:03.755Z",
+      "abonnement": false
     },
     {
       "title": "AI har bragt modelbranchen i knæ",
@@ -121,7 +122,8 @@
       "source": "Computerworld",
       "date": "2026-12-08T12:01:00.000Z",
       "firstSeen": "2026-12-09T11:28:19.625Z",
-      "tjekket": "2026-12-16T18:24:03.755Z"
+      "tjekket": "2026-12-16T18:24:03.755Z",
+      "abonnement": false
     },
     {
       "title": "Når AI-agenter rykker ind i forretningen, er CIO'en nødt til at flytte sig",
@@ -129,7 +131,8 @@
       "source": "Computerworld",
       "date": "2026-12-07T11:34:00.000Z",
       "firstSeen": "2026-12-07T21:50:25.486Z",
-      "tjekket": "2026-12-14T22:31:34.104Z"
+      "tjekket": "2026-12-14T22:31:34.104Z",
+      "abonnement": false
     },
     {
       "title": "Tendens i jobannoncer afslører ny virkelighed, stort set alle skal forholde sig til",
@@ -162,7 +165,8 @@
       "source": "Computerworld",
       "date": "2026-12-04T10:47:00.000Z",
       "firstSeen": "2026-12-04T11:12:53.343Z",
-      "tjekket": "2026-12-13T13:53:43.054Z"
+      "tjekket": "2026-12-13T13:53:43.054Z",
+      "abonnement": false
     },
     {
       "title": "Han er en af verdens bedste udviklere: En særlig metode har haft afgørende betydning for hans arbejde med AI-agenter",
@@ -170,7 +174,8 @@
       "source": "Computerworld",
       "date": "2026-12-04T09:00:00.000Z",
       "firstSeen": "2026-12-04T09:32:51.554Z",
-      "tjekket": "2026-12-13T13:53:43.054Z"
+      "tjekket": "2026-12-13T13:53:43.054Z",
+      "abonnement": true
     },
     {
       "title": "Regeringen vil spare flere hundrede millioner kroner med AI: Nu slår Tine Segel alarm",
@@ -178,7 +183,8 @@
       "source": "Computerworld",
       "date": "2026-12-02T11:19:00.000Z",
       "firstSeen": "2026-12-02T17:30:36.332Z",
-      "tjekket": "2026-12-13T00:35:16.856Z"
+      "tjekket": "2026-12-13T00:35:16.856Z",
+      "abonnement": true
     },
     {
       "title": "Mange offentligt ansatte i Danmark anvender AI i strid med reglerne",
@@ -186,7 +192,8 @@
       "source": "Computerworld",
       "date": "2026-12-02T10:40:00.000Z",
       "firstSeen": "2026-12-02T17:30:36.332Z",
-      "tjekket": "2026-12-13T00:35:16.856Z"
+      "tjekket": "2026-12-13T00:35:16.856Z",
+      "abonnement": false
     },
     {
       "title": "AI-analytiker afviser dystert jobscenarie for bankansatte",
@@ -210,7 +217,8 @@
       "source": "Computerworld",
       "date": "2026-11-27T12:23:00.000Z",
       "firstSeen": "2026-11-27T12:34:36.358Z",
-      "tjekket": "2026-12-12T08:45:30.398Z"
+      "tjekket": "2026-12-12T08:45:30.398Z",
+      "abonnement": false
     },
     {
       "title": "Leder: Europa halter bagefter i kapløbet om fremtidens AI-robotter – nu skal vi selv på banen",
@@ -244,7 +252,8 @@
       "source": "Computerworld",
       "date": "2026-11-24T09:04:00.000Z",
       "firstSeen": "2026-11-24T11:16:45.741Z",
-      "tjekket": "2026-12-12T08:45:30.398Z"
+      "tjekket": "2026-12-12T08:45:30.398Z",
+      "abonnement": false
     },
     {
       "title": "AI udregner den umulige: Hvad skal vi med matematikken, når maskinen bliver den klogeste?",
@@ -270,7 +279,8 @@
       "source": "Computerworld",
       "date": "2026-11-20T08:47:00.000Z",
       "firstSeen": "2026-11-21T09:57:25.578Z",
-      "tjekket": "2026-12-11T17:09:11.547Z"
+      "tjekket": "2026-12-11T17:09:11.547Z",
+      "abonnement": true
     },
     {
       "title": "Skygge-AI er mere uoverskueligt, end du tror",
