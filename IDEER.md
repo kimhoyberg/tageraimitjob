@@ -7,17 +7,10 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 - **Nyheder på jobsiderne.** "Seneste nyheder om lærere" osv. bygget ud fra nyhedsarkivet. Venter på, at der kommer nok fagspecifikke nyheder.
 - **Cookiefri statistik (GoatCounter).** Er bygget ind. Kræver kun en gratis konto på goatcounter.com og koden i `config/site.json`.
 - **RSS-feed med vores egne udvalgte nyheder**, så listen kan følges i en nyhedslæser.
-- **Åbne data til download.** Jobtemperaturens historik som CSV-fil på metodesiden, så alle kan tjekke og genbruge tallene.
-- **Ændringslog for vurderinger.** En kort liste over, hvornår et jobs prik eller tekst er ændret og hvorfor. Giver tillid, når vurderingerne justeres.
-
-## Åbne beslutninger
-
-- **Sidefoden:** fx "Lavet af Kim" med link til "Om", nu hvor OffMode er fjernet.
 
 ## Mangler i data
 
 - **Ledighed for nyuddannede** fra de 10 erhvervsuddannelser og fra International Business. Der findes ingen kilde, vi kan læse maskinelt (Undervisningsministeriets tal ligger i interaktive rapporter eller bag en API-nøgle).
-- **Nye nyhedsfeeds, der ikke er testet:** Akademikerbladet, Djøfbladet, HK og Kommunen.dk.
 
 ## Følg op senere
 
@@ -38,9 +31,14 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 - **Privat mail på GitHub** er slået til. Historikken er samlet, og de gamle grene er slettet, så den private mail står ikke længere i nogen commit.
 - **Oprydning i koden:** ubrugt CSS fra det første design er fjernet, og der er ingen tankestreger i sidetitler, kommentarer, logbeskeder eller README.
 - **Arbejdsgrene og midlertidige kørsler** er slettet. Kun `main` er tilbage.
+- **Åbne data:** jobtemperaturen måned for måned som CSV-fil (`/data/jobtemperatur.csv`) på metodesiden. Åbner direkte i dansk Excel.
+- **Ændringslog for vurderinger** på metodesiden og på de enkelte job- og uddannelsessider. Udfyldes i `aendringer` i `data/jobs.json` og `data/uddannelser.json` (se README).
+- **"Lavet af Kim"** i sidefoden med link til Om-siden.
+- **Kommunen.dk** er tilføjet som nyhedskilde med tjek af betalingsmur pr. artikel.
 
 ## Valgt fra
 
+- **Akademikerbladet, Djøfbladet og HK som nyhedskilder.** De har ikke et offentligt RSS-feed. Akademikerbladet er lagt ind under DM's nyheder.
 - **Opdatering hver halve time via en ekstern tjeneste** (fx cron-job.org). GitHub kører i praksis opdateringen 1–3 gange i døgnet, og det er fint. Statistikken er retvisende, og nyhederne kommer lidt senere.
 - **Smallere tekstspalte på tekstsider.** Alle sider har samme bredde som navigationen; afsnittene er korte, så det læses fint.
 - **Mørke nøgletalskort.** Jobtemperaturen er sidens hovedsvar og har i stedet fået en svag farvetone.

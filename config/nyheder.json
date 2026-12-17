@@ -82,6 +82,12 @@
     {
       "navn": "Avisen.dk",
       "url": "https://www.avisen.dk/rss.aspx"
+    },
+    {
+      "navn": "Kommunen.dk",
+      "url": "https://www.kommunen.dk/feed.xml",
+      "abonnement": "måske",
+      "betalingsmurTegn": "\"isAccessibleForFree\":false"
     }
   ],
   "aiOrd": [

@@ -99,7 +99,7 @@ ${egenDato ? '' : opdateret ? `<p class="muted small" style="margin-top:40px">Op
 </div></main>
 <footer><div class="wrap">
 <p>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0).<br class="kun-mobil"> Nyheder linker til de oprindelige medier.</p>
-<p class="fod-linje"><span><a href="${URL.metode}">Sådan beregner vi jobtemperaturen</a></span><span>Ingen cookies og ingen sporing</span></p>
+<p class="fod-linje"><span><a href="${URL.metode}">Sådan beregner vi jobtemperaturen</a></span><span>Ingen cookies og ingen sporing</span><span>Lavet af <a href="${URL.om}">Kim</a></span></p>
 </div></footer>
 </body>
 </html>
@@ -364,7 +364,10 @@ function datasetLd() {
     spatialCoverage: { '@type': 'Place', name: 'Danmark' },
     temporalCoverage: `${baro.historik[0].periode.replace('M', '-')}/${baro.periode.replace('M', '-')}`,
     dateModified: baro.beregnet,
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site.url}/data/barometer.json` }],
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site.url}/data/barometer.json` },
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${site.url}/data/jobtemperatur.csv` },
+    ],
   };
 }
 
@@ -557,6 +560,20 @@ k.addEventListener('click',function(){var d={title:document.title.split(' | ')[0
 if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){t.textContent='Link kopieret';setTimeout(function(){t.textContent='Del'},2000)})}})})()</script>`;
 // "Er vurderingen forkert?" åbner en mail med jobbets navn udfyldt.
 const forkertLink = (navn) => om.afsender?.kontakt ? `<p class="muted small">Er vurderingen forkert, eller mangler der noget? <a href="mailto:${esc(om.afsender.kontakt)}?subject=${encodeURIComponent(`Vurdering af ${navn}`)}&amp;body=${encodeURIComponent(`Hej Kim\n\nJeg har en kommentar til siden om ${navn}:\n\n`)}">Skriv til os</a></p>` : '';
+// Ændringslog: "aendringer": [{ "dato": "ÅÅÅÅ-MM-DD", "tekst": "Hvad og hvorfor" }] på et job eller en uddannelse.
+const aendringer = (x) => [...(x.aendringer || [])].filter((a) => a.dato && a.tekst).sort((a, b) => b.dato.localeCompare(a.dato));
+const aendringsLog = (x) => {
+  const a = aendringer(x);
+  return a.length ? `<h2>Ændringer i vurderingen</h2><ul>${a.map((e) => `<li><time datetime="${e.dato}">${datoTekst(e.dato)}</time>: ${esc(e.tekst)}</li>`).join('')}</ul>` : '';
+};
+function samletLog() {
+  const alle = [...fag.map((f) => ({ navn: stort(f.titel), url: URL.fag(f), x: f })), ...uddannelser.map((u) => ({ navn: u.navn, url: URL.udd(u), x: u }))]
+    .flatMap(({ navn, url, x }) => aendringer(x).map((e) => ({ ...e, navn, url })))
+    .sort((a, b) => b.dato.localeCompare(a.dato));
+  return `<h2 id="aendringslog">Ændringslog for vurderingerne</h2>
+<p>Når vi ændrer vurderingen af et job eller en uddannelse, skriver vi det her med dato og begrundelse. Ændringen står også på jobbets eller uddannelsens egen side.</p>
+${alle.length ? `<ul>${alle.map((e) => `<li><time datetime="${e.dato}">${datoTekst(e.dato)}</time>, <a href="${e.url}">${esc(e.navn)}</a>: ${esc(e.tekst)}</li>`).join('')}</ul>` : '<p class="muted">Loggen blev startet den 17. december 2026. Der er ingen ændringer endnu.</p>'}`;
+}
 const sidstOpdateret = (dato) => `<p class="muted small" style="margin-top:40px">Sidst opdateret <time datetime="${dato}">${datoTekst(dato)}</time> · <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a></p>`;
 
 // Delingsbillede pr. jobside: build skriver dist/og/<id>.html, og scripts/og-image.mjs tager et skærmbillede af den.
@@ -639,6 +656,7 @@ ${udd.length ? `<h2>Uddannelser, der fører hertil</h2><ul class="jobliste">${ud
 ${faq.length ? faqHtml(faq) : ''}
 ${seOgsaa.length || andre.length ? `<h2>Andre job</h2><ul class="jobliste">${[...seOgsaa, ...andre].map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
 ${f.vurdering !== 'lav' ? `<p><a href="${URL.jobIkkeAI}">Se sikrere fag med noget af det samme</a></p>` : ''}
+${aendringsLog(f)}
 ${sidstOpdateret(opd)}
 ${forkertLink(f.titel)}
 <p class="tilbage"><a href="${URL.fagOversigt}">Tilbage til Dit fag</a></p>
@@ -691,6 +709,7 @@ ${liste('Det der bliver hos mennesker', u.bliver_hos_mennesker)}
 <dt>${u.type === 'erhvervsuddannelse' ? 'Elever, der begyndte' : 'Søgning'}</dt>
 <dd>${soeg ? `${esc(soeg.tekst)}<br><span class="muted small">Kilde: ${kildeLink(soeg)}</span>` : TAL_SNART}</dd>
 </dl>
+${aendringsLog(u)}
 ${sidstOpdateret(uddData.opdateret)}
 ${forkertLink(iSaetning(u.navn))}
 <p class="tilbage"><a href="${URL.fagOversigt}?vis=uddannelser">Tilbage til uddannelserne</a></p>
@@ -731,7 +750,7 @@ ${jobGrupper}
 <li><strong>Middel risiko:</strong> AI kan klare en del af opgaverne, men kernen i jobbet kræver mennesker.</li>
 <li><strong>Høj risiko:</strong> AI kan allerede klare mange af opgaverne. Der kan blive brug for færre, og arbejdet ændrer sig meget.</li>
 </ul>
-<p>Vurderingen er et skøn, ikke en beregning. Den bygger på, hvad AI kan i dag, og på forskning i, hvilke opgaver der er udsat for AI, bl.a. <a href="https://doi.org/10.54394/HETP0387">FN's arbejdsorganisation ILO</a>.</p>
+<p>Vurderingen er et skøn, ikke en beregning. Den bygger på, hvad AI kan i dag, og på forskning i, hvilke opgaver der er udsat for AI, bl.a. <a href="https://doi.org/10.54394/HETP0387">FN's arbejdsorganisation ILO</a>. Ændrer vi en vurdering, står det i <a href="${URL.metode}#aendringslog">ændringsloggen</a> med dato og begrundelse.</p>
 <h2>Husk</h2>
 <p>Svarene bygger på, hvad AI kan i dag, og hvad forskningen ved nu. AI udvikler sig hurtigt, og ingen kan sige præcist, hvor teknologien er om fem eller ti år.</p>
 <p>Derfor kan det ikke udelukkes, at AI og robotter en dag kan overtage arbejdet helt, også i job med lav risiko i dag. Vi følger udviklingen og opdaterer svarene, når der kommer nye tal og ny viden.</p>
@@ -1040,10 +1059,12 @@ ${metodeTabel()}
 <li>Skønnet over, hvor meget arbejde AI laver, bygger på én dansk undersøgelse og på årlige tal for brug af AI.</li>
 </ul>
 
+${samletLog()}
+
 <h2>Opdatering og datakilder</h2>
-<p>Data hentes automatisk hver time. Hvis en kilde ikke svarer, bruger vi de seneste gyldige tal og viser deres dato.</p>
+<p>Data hentes automatisk flere gange i døgnet. Hvis en kilde ikke svarer, bruger vi de seneste gyldige tal og viser deres dato.</p>
 ${kildeStatus()}
-<p>Tal fra Danmarks Statistik og Eurostat er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. ILO's indeks er gengivet uændret under CC BY 4.0. Du kan hente vores beregnede tal som <a href="/data/barometer.json">JSON</a>.</p>
+<p>Tal fra Danmarks Statistik og Eurostat er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. ILO's indeks er gengivet uændret under CC BY 4.0. Du kan hente vores beregnede tal som <a href="/data/barometer.json">JSON</a> og jobtemperaturen måned for måned som <a href="/data/jobtemperatur.csv" download>CSV-fil</a>, der kan åbnes i Excel.</p>
 </div>`,
 });
 
@@ -1106,5 +1127,12 @@ copyFileSync(p('src/fonts/inter.woff2'), `${DIST}/fonts/inter.woff2`);
 copyFileSync(p('src/fonts/newsreader.woff2'), `${DIST}/fonts/newsreader.woff2`);
 mkdirSync(`${DIST}/data`, { recursive: true });
 if (existsSync(p('data/barometer.json'))) copyFileSync(p('data/barometer.json'), `${DIST}/data/barometer.json`);
+// Jobtemperaturen pr. måned som CSV (semikolon og komma som decimaltegn, så filen åbner rigtigt i dansk Excel).
+if (baro?.historik?.length) {
+  const niv = (z) => cfg.niveauer.find((n) => n.til == null || z < n.til).navn;
+  const linjer = ['maaned;niveau;afvigelse_i_normale_udsving;vaerdi_0_100',
+    ...baro.historik.map((h) => [h.periode.replace('M', '-'), niv(h.z), h.z.toFixed(2).replace('.', ','), h.vaerdi].join(';'))];
+  writeFileSync(`${DIST}/data/jobtemperatur.csv`, '\uFEFF' + linjer.join('\r\n') + '\r\n');
+}
 
 console.log(`Bygget ${sitemap.length + 1} sider i dist/`);

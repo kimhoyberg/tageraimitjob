@@ -10,7 +10,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 |---|---|
 | `config/barometer.json` | Jobtemperaturen: grundlag før ChatGPT, vægte, niveauer, brancher og tal for AI's tidsbesparelse |
 | `config/udsathed.json` | Kobling mellem a-kasser og ILO's indeks for, hvor udsatte fag er for AI |
-| `config/nyheder.json` | RSS-kilder og nøgleord til nyhedslisten. Alle fundne artikler gemmes for altid i `data/news-archive.json`; siden viser kun det seneste år (alle på nyhedssiden og de 5 nyeste på forsiden). `"abonnement": true` på en kilde giver mærket "Kræver abonnement" og `"abonnement": "måske"` mærket "Kan kræve abonnement". Med `"betalingsmurTegn"` (fx `"paywall-form"` for Ingeniøren og Version2 `"paywall-container"` for Berlingske, `"\"isPremium\":true"` for Politiken, `"\"isAccessibleForFree\":false"` for Computerworld, `"id=\"paywall\""` for Børsen og `"PaywallLogin"` for Altinget) tjekkes hver ny artikel én gang, så mærket kun sættes på artikler, der faktisk er bag betalingsmur. Findes samme artikel flere steder, vises den mest frie udgave, også selvom den gratis udgaves egen overskrift og manchet ikke ville have klaret filteret. Næsten ens overskrifter vises kun én gang. En artikel kommer med, hvis overskriften har et AI-ord og overskrift eller manchet et job-ord, eller hvis overskriften har et job-ord og manchetten et AI-ord. Ord i `jobOrdIndeni` (fx "branche") tæller også inde i sammensatte ord som "modelbranchen". |
+| `config/nyheder.json` | RSS-kilder og nøgleord til nyhedslisten. Alle fundne artikler gemmes for altid i `data/news-archive.json`; siden viser kun det seneste år (alle på nyhedssiden og de 5 nyeste på forsiden). `"abonnement": true` på en kilde giver mærket "Kræver abonnement" og `"abonnement": "måske"` mærket "Kan kræve abonnement". Med `"betalingsmurTegn"` (fx `"paywall-form"` for Ingeniøren og Version2 `"paywall-container"` for Berlingske, `"\"isPremium\":true"` for Politiken, `"\"isAccessibleForFree\":false"` for Computerworld og Kommunen.dk, `"id=\"paywall\""` for Børsen og `"PaywallLogin"` for Altinget) tjekkes hver ny artikel én gang, så mærket kun sættes på artikler, der faktisk er bag betalingsmur. Findes samme artikel flere steder, vises den mest frie udgave, også selvom den gratis udgaves egen overskrift og manchet ikke ville have klaret filteret. Næsten ens overskrifter vises kun én gang. En artikel kommer med, hvis overskriften har et AI-ord og overskrift eller manchet et job-ord, eller hvis overskriften har et job-ord og manchetten et AI-ord. Ord i `jobOrdIndeni` (fx "branche") tæller også inde i sammensatte ord som "modelbranchen". |
 | `config/site.json` | Domæne og evt. GoatCounter-kode (cookiefri statistik) |
 | `data/jobs.json` | Alle job på "Dit fag", én post pr. job, som bliver til siden `/fag/<id>/` (rettes i hånden) |
 | `data/uddannelser.json` | Uddannelserne på "Dit fag", én post pr. uddannelse, som bliver til siden `/uddannelse/<id>/` (rettes i hånden) |
@@ -25,7 +25,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 
 - Workflowet `.github/workflows/update.yml` forsøger at køre **hver halve time** (GitHub springer ofte planlagte kørsler over, når deres servere har travlt), ved hvert push og manuelt via *Actions → Opdater data og publicér → Run workflow*.
 - Er der ingen nye data, og er siden allerede udgivet i dag med samme indhold, stopper kørslen efter hentningen (ca. 1 minut). Ellers bygges og udgives siden. Manuelle kørsler og push bygger altid.
-- Det henter fra Danmarks Statistik (AUF01, AUP01, AUP03, LSK14, ITAV28, KV2AI2) og Eurostat, og RSS fra DR, TV 2, Version2, Computerworld, Berlingske, Politiken, Altinget (arbejdsmarked), Ingeniøren, Børsen, Folkeskolen, Fagbladet 3F og Avisen.dk. Kun mediernes egne, offentlige RSS-feeds.
+- Det henter fra Danmarks Statistik (AUF01, AUP01, AUP03, LSK14, ITAV28, KV2AI2) og Eurostat, og RSS fra DR, TV 2, Version2, Computerworld, Berlingske, Politiken, Altinget (arbejdsmarked), Ingeniøren, Børsen, Folkeskolen, Fagbladet 3F, Avisen.dk og Kommunen.dk. Kun mediernes egne, offentlige RSS-feeds.
 - Resultatet gemmes i `data/` og committes automatisk. Derefter bygges og publiceres siden.
 - Fejler en kilde, bruges de senest gemte data for den kilde. Siden går ikke i stykker.
 
@@ -78,6 +78,16 @@ Alle job står i `data/jobs.json` under `job`. Tilføj en ny post, fx:
 - `bygger_paa` er en liste med en eller flere af `haender`, `naervaer` og `ansvar`: det, der gør jobbet svært for AI. Vælg ud fra jobbets indhold, ikke ud fra vurderingen. `haender`: fysisk arbejde i den virkelige verden, hvor intet sted er ens. `naervaer`: tryghed, omsorg og relationer til mennesker. `ansvar`: nogen skal stå på mål for svære beslutninger. Vises som mærker på jobsiden og på "Sikre job".
 - Skriv 3–4 punkter i `opgaver_ai_kan_tage` og `bliver_hos_mennesker` og 2–3 i `det_kan_du_goere_nu`.
 - `andre_navne` er valgfri og gør jobbet lettere at finde i søgefeltet.
+
+### Når du ændrer en vurdering
+
+Skriv ændringen i `aendringer` på jobbet (eller uddannelsen i `data/uddannelser.json`), så den kommer i ændringsloggen:
+
+```json
+"aendringer": [{ "dato": "2027-03-01", "tekst": "Ændret fra middel til høj risiko, fordi AI nu kan klare de fleste rutinesager." }]
+```
+
+Ændringen vises nederst på jobbets side og samlet under "Ændringslog for vurderingerne" på metodesiden. Den nyeste står øverst.
 
 De 17 oprindelige fagsider har desuden `fag`, `description`, `kortSvar`, `tekst`, `faq` og evt. `akasse` eller `stillinger`. Med `akasse.kode` (tabel AUF01 i Statistikbanken) eller `stillinger.kode` (branche i LSK14) viser siden ledighedstal for faget. Nye job behøver ikke disse felter.
 
