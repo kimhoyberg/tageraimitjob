@@ -1,41 +1,41 @@
 {
   "kilder": {
-    "Danmarks Statistik – ledige pr. a-kasse (AUF01)": {
+    "Danmarks Statistik: ledige pr. a-kasse (AUF01)": {
       "ok": true,
       "senesteSucces": "2026-12-17",
       "foersteFejl": null,
       "fejl": null,
       "info": "2026M10"
     },
-    "Danmarks Statistik – ledighed i procent (AUP01)": {
+    "Danmarks Statistik: ledighed i procent (AUP01)": {
       "ok": true,
       "senesteSucces": "2026-12-17",
       "foersteFejl": null,
       "fejl": null,
       "info": "2026M10"
     },
-    "Danmarks Statistik – ledighed i procent pr. a-kasse (AUP03)": {
+    "Danmarks Statistik: ledighed i procent pr. a-kasse (AUP03)": {
       "ok": true,
       "senesteSucces": "2026-12-17",
       "foersteFejl": null,
       "fejl": null,
       "info": "2026M10"
     },
-    "Danmarks Statistik – brug af AI (ITAV28, KV2AI2)": {
+    "Danmarks Statistik: brug af AI (ITAV28, KV2AI2)": {
       "ok": true,
       "senesteSucces": "2026-12-17",
       "foersteFejl": null,
       "fejl": null,
       "info": "virksomheder 2026, arbejde 2025"
     },
-    "Eurostat – brug af AI (isoc_eb_ai, isoc_ai_iaiu)": {
+    "Eurostat: brug af AI (isoc_eb_ai, isoc_ai_iaiu)": {
       "ok": true,
       "senesteSucces": "2026-12-17",
       "foersteFejl": null,
       "fejl": null,
       "info": "ok"
     },
-    "Danmarks Statistik – ledige stillinger (LSK14)": {
+    "Danmarks Statistik: ledige stillinger (LSK14)": {
       "ok": true,
       "senesteSucces": "2026-12-17",
       "foersteFejl": null,
@@ -47,7 +47,7 @@
       "senesteSucces": "2026-12-17",
       "foersteFejl": null,
       "fejl": null,
-      "info": "16 af 17 feeds svarede"
+      "info": "alle feeds svarede"
     },
     "Beregning af barometeret": {
       "ok": true,
@@ -119,10 +119,10 @@
       "fejl": null
     },
     "Politiken (https://politiken.dk/rss/senestenyt.rss)": {
-      "ok": false,
+      "ok": true,
       "senesteSucces": "2026-12-17",
-      "foersteFejl": "2026-12-17T11:58:12.493Z",
-      "fejl": "HTTP 429"
+      "foersteFejl": null,
+      "fejl": null
     },
     "Altinget (https://www.altinget.dk/arbejdsmarked/rss)": {
       "ok": true,
