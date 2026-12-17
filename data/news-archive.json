@@ -7,7 +7,8 @@
       "source": "Computerworld",
       "date": "2026-12-17T09:28:00.000Z",
       "firstSeen": "2026-12-17T11:36:57.512Z",
-      "tjekket": "2026-12-17T11:36:57.512Z"
+      "tjekket": "2026-12-17T11:36:57.512Z",
+      "abonnement": false
     },
     {
       "title": "44 aftaler på tre timer: Bech-Bruun accelererer arbejdsprocesser med brug af AI",
@@ -15,7 +16,8 @@
       "source": "Børsen",
       "date": "2026-12-16T18:00:00.000Z",
       "firstSeen": "2026-12-16T18:24:03.755Z",
-      "tjekket": "2026-12-16T18:24:03.755Z"
+      "tjekket": "2026-12-16T18:24:03.755Z",
+      "abonnement": true
     },
     {
       "title": "Forsker mærker selv »AI brain fry«. Han deler sin metode til at bruge kunstig intelligens uden at blive mentalt udmattet",
@@ -32,7 +34,8 @@
       "source": "Computerworld",
       "date": "2026-12-15T08:36:00.000Z",
       "firstSeen": "2026-12-15T12:31:34.400Z",
-      "tjekket": "2026-12-15T12:31:34.400Z"
+      "tjekket": "2026-12-15T12:31:34.400Z",
+      "abonnement": false
     },
     {
       "title": "Burnham advarer: Vi kan være uger væk fra farlig AI-hændelse",
@@ -56,7 +59,8 @@
       "source": "Børsen",
       "date": "2026-12-14T18:04:09.000Z",
       "firstSeen": "2026-12-14T22:31:34.104Z",
-      "tjekket": "2026-12-14T22:31:34.104Z"
+      "tjekket": "2026-12-14T22:31:34.104Z",
+      "abonnement": true
     },
     {
       "title": "Synspunkt: Hele verdens førsteprioritet: Det kræver handling, hvis vi vil forhindre en AI-katastrofe",
@@ -73,7 +77,8 @@
       "source": "Computerworld",
       "date": "2026-12-11T06:41:00.000Z",
       "firstSeen": "2026-12-11T17:09:11.547Z",
-      "tjekket": "2026-12-11T17:09:11.547Z"
+      "tjekket": "2026-12-11T17:09:11.547Z",
+      "abonnement": true
     },
     {
       "title": "Dramatisk opbrud i CIO-jobbet: Top-CIO Lars Ole Dybdal gør op med tre gamle sandheder om it - sådan har CIO'ens rolle ændret sig på rekordtid",
@@ -81,7 +86,8 @@
       "source": "Computerworld",
       "date": "2026-12-09T13:15:00.000Z",
       "firstSeen": "2026-12-09T18:30:23.349Z",
-      "tjekket": "2026-12-17T00:37:16.852Z"
+      "tjekket": "2026-12-17T00:37:16.852Z",
+      "abonnement": true
     },
     {
       "title": "AI har gjort hans arbejde \"kedeligt\"",
@@ -157,7 +163,8 @@
       "source": "Børsen",
       "date": "2026-12-05T07:02:42.000Z",
       "firstSeen": "2026-12-05T10:39:11.948Z",
-      "tjekket": "2026-12-13T13:53:43.054Z"
+      "tjekket": "2026-12-13T13:53:43.054Z",
+      "abonnement": true
     },
     {
       "title": "Finansministeren efter AI-kritik: Statens administration skal fylde mindre",
@@ -201,7 +208,8 @@
       "source": "Børsen",
       "date": "2026-12-01T11:16:32.000Z",
       "firstSeen": "2026-12-01T21:18:39.061Z",
-      "tjekket": "2026-12-13T00:35:16.856Z"
+      "tjekket": "2026-12-13T00:35:16.856Z",
+      "abonnement": true
     },
     {
       "title": "“AI-licensen er blevet erhvervslivets nye statussymbol”",
@@ -209,7 +217,8 @@
       "source": "Børsen",
       "date": "2026-11-28T19:00:00.000Z",
       "firstSeen": "2026-11-28T20:58:51.877Z",
-      "tjekket": "2026-12-12T08:45:30.398Z"
+      "tjekket": "2026-12-12T08:45:30.398Z",
+      "abonnement": true
     },
     {
       "title": "AI-modeller blegner, når de skal arbejde med virksomheders egen kildekode",
