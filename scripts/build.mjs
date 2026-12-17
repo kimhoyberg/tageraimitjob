@@ -352,7 +352,7 @@ function datasetLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: 'Jobtemperaturen – Tager AI mit job?',
+    name: 'Jobtemperaturen | Tager AI mit job?',
     description: 'Månedlig måling af, om ledigheden i fag, der er meget udsat for generativ AI (ILO 2025), afviger fra mønsteret før ChatGPT. Målt i normale udsving og beregnet automatisk ud fra tal fra Danmarks Statistik.',
     url: site.url + URL.metode,
     inLanguage: 'da',
@@ -972,7 +972,7 @@ function kildeStatus() {
 const g = cfg.grundlag;
 side({
   url: URL.metode,
-  title: 'Sådan beregner vi jobtemperaturen – kilder, metode og forbehold',
+  title: 'Sådan beregner vi jobtemperaturen: kilder, metode og forbehold',
   jsonld: [datasetLd()].filter(Boolean),
   description: 'Sådan beregner vi, hvor meget arbejde AI laver, og om AI koster job i Danmark: kilder, beregninger, valg og forbehold, i almindeligt sprog.',
   opdateret: dataDato.slice(0, 10),
@@ -1049,7 +1049,7 @@ ${kildeStatus()}
 
 // 404
 side({
-  url: '/404.html', title: 'Siden findes ikke – Tager AI mit job?', description: 'Siden findes ikke.',
+  url: '/404.html', title: 'Siden findes ikke | Tager AI mit job?', description: 'Siden findes ikke.',
   body: `<h1>Siden findes ikke</h1>
 <p class="lede">Siden er måske flyttet, eller adressen er skrevet forkert. Prøv at finde dit job her:</p>
 ${findJob()}

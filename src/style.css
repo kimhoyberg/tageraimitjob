@@ -62,16 +62,8 @@ li{margin-bottom:6px}
 .muted{color:var(--muted)}
 .small{font-size:.88rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-.baro{padding:32px 28px}
 .baro-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px;font-weight:600}
-.baro-value{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
-.baro-value .tal{display:flex;align-items:baseline;gap:10px}
-.baro-num{font-family:"Newsreader",Georgia,serif;font-size:6.2rem;font-weight:600;line-height:.8;letter-spacing:-.03em;color:var(--niv);font-variant-numeric:tabular-nums}
-.baro-max{color:var(--muted);font-size:1.1rem}
-.baro-level{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--niv-bg);color:var(--niv);font-size:1rem;font-weight:600;line-height:1.2}
-.baro-top{display:flex;align-items:flex-end;gap:20px 32px;flex-wrap:wrap;margin-top:8px}
-.baro-top .baro-value{padding-bottom:2px}
-@media (max-width:639px){.baro-top{gap:18px}.baro-top .maaler{width:100%}.baro-top .baro-value{width:100%;justify-content:center}.zoner{justify-content:center}}
+@media (max-width:639px){.zoner{justify-content:center}}
 .maaler{display:block;height:auto;overflow:visible}
 .viser{transform-box:view-box;transform-origin:100px 100px}
 .viser.animer{animation:viser 1.6s cubic-bezier(.22,.9,.3,1) .15s both}
@@ -79,9 +71,6 @@ li{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){.viser.animer{animation:none}}
 .zoner{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0;padding:0;font-size:.82rem}
 .zoner li{margin:0;display:flex;align-items:center;gap:6px}
-.prik{width:10px;height:10px;border-radius:50%;display:inline-block}
-.baro h2{margin:36px 0 10px;font-family:inherit;font-size:1.1rem;letter-spacing:0}
-.baro p{margin-bottom:12px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.88rem;color:var(--muted);margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .chart{margin:32px 0 0}
 .chart-plot{display:grid;grid-template-columns:32px 1fr;padding:8px 0}
@@ -183,7 +172,7 @@ footer p:last-child,.fod-linje span:last-child{margin-bottom:0}
 .fod-linje span{display:block;margin-bottom:6px}
 @media (min-width:640px){.fod-linje span{display:inline;margin:0}.fod-linje span+span::before{content:"·";margin:0 10px;color:#a9aeb3}}
 ol.steps li{margin-bottom:14px}
-@media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:2.45rem}h2{margin-top:64px;font-size:1.75rem}.card{padding:22px}.baro{padding:26px 20px}.baro-num{font-size:4.6rem}}
+@media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:2.45rem}h2{margin-top:64px;font-size:1.75rem}.card{padding:22px}}
 /* Dit fag: job og uddannelser */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skift{display:inline-flex;gap:4px;padding:4px;margin:0 0 24px;background:var(--card);border:1px solid var(--line);border-radius:999px}

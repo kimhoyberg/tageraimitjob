@@ -25,7 +25,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 
 - Workflowet `.github/workflows/update.yml` forsøger at køre **hver halve time** (GitHub springer ofte planlagte kørsler over, når deres servere har travlt), ved hvert push og manuelt via *Actions → Opdater data og publicér → Run workflow*.
 - Er der ingen nye data, og er siden allerede udgivet i dag med samme indhold, stopper kørslen efter hentningen (ca. 1 minut). Ellers bygges og udgives siden. Manuelle kørsler og push bygger altid.
-- Det henter fra Danmarks Statistik (AUF01, AUP01, LSK11) og RSS fra DR, Version2, Computerworld, Berlingske, Politiken, TV 2, Altinget (arbejdsmarked), Ingeniøren og Børsen – kun mediernes egne, offentlige RSS-feeds.
+- Det henter fra Danmarks Statistik (AUF01, AUP01, AUP03, LSK14, ITAV28, KV2AI2) og Eurostat, og RSS fra DR, TV 2, Version2, Computerworld, Berlingske, Politiken, Altinget (arbejdsmarked), Ingeniøren, Børsen, Folkeskolen, Fagbladet 3F og Avisen.dk. Kun mediernes egne, offentlige RSS-feeds.
 - Resultatet gemmes i `data/` og committes automatisk. Derefter bygges og publiceres siden.
 - Fejler en kilde, bruges de senest gemte data for den kilde. Siden går ikke i stykker.
 

@@ -2,7 +2,7 @@
 
 export const jobIkkeAI = {
   slug: 'job-ai-ikke-kan-overtage',
-  title: 'Job AI ikke kan overtage – de sikreste fag i Danmark',
+  title: 'Job AI ikke kan overtage: de sikreste fag i Danmark',
   description: 'Hvilke job kan AI ikke overtage? Se de fag, hvor hænder, omsorg og nærvær gør mennesker svære at erstatte.',
   h1: 'Job AI ikke kan overtage',
   opdateret: '2026-11-25',
@@ -110,7 +110,7 @@ Mit CV:
 // "Om". Afsnittene "Hvem står bag?" og "Kontakt" bygges ud fra afsender. HTML er tilladt i tekst.
 export const om = {
   slug: 'om',
-  title: 'Om Tager AI mit job – hvem står bag, og hvordan arbejder vi?',
+  title: 'Om Tager AI mit job: hvem står bag, og hvordan arbejder vi?',
   description: 'Hvorfor Tager AI mit job findes, hvem der står bag, hvor tallene kommer fra, og hvad siden ikke er.',
   h1: 'Om Tager AI mit job',
   opdateret: '2026-12-04',
