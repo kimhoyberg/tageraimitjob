@@ -159,6 +159,12 @@
       "senesteSucces": "2026-12-17",
       "foersteFejl": null,
       "fejl": null
+    },
+    "Kommunen.dk (https://www.kommunen.dk/feed.xml)": {
+      "ok": true,
+      "senesteSucces": "2026-12-17",
+      "foersteFejl": null,
+      "fejl": null
     }
   }
 }
