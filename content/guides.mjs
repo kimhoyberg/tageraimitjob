@@ -61,7 +61,7 @@ export const vejledning = {
   description: 'Kort svar: Siden kan bruges som udgangspunkt for samtaler om AI og fremtidens job i udskolingen, på ungdomsuddannelser og i vejledning. Se forslag til forløb og spørgsmål.',
   h1: 'Brug siden i undervisning og vejledning',
   opdateret: '2026-12-17',
-  kortSvar: 'Siden er gratis, kræver intet login og bruger ingen cookies. Den egner sig som udgangspunkt for samtaler om AI og job, men vurderingerne er skøn og skal ikke bruges som facit.',
+  kortSvar: 'Siden egner sig som udgangspunkt for samtaler om AI og job, men vurderingerne er skøn og skal ikke bruges som facit.',
   body: `
 <h2>Hvem er siden til?</h2>
 <p>Siden er skrevet til alle, der er nysgerrige på AI og job. Den kan også bruges af lærere i udskolingen og på ungdomsuddannelser, af studie- og erhvervsvejledere og af jobkonsulenter. Teksterne er korte og skrevet i almindeligt sprog.</p>
@@ -93,14 +93,12 @@ export const vejledning = {
 
 <h2>Godt at vide</h2>
 <ul>
-<li>Siden er gratis, kræver intet login og bruger ingen cookies eller sporing.</li>
-<li>Du må gerne linke til siden og vise den i undervisningen.</li>
+<li>Siden er gratis og kræver intet login. Du må gerne linke til den og vise den i undervisningen.</li>
 <li>Til matematik og samfundsfag kan jobtemperaturen hentes måned for måned som en CSV-fil, der kan åbnes i Excel. Linket står på <a href="/sadan-beregnes-barometeret/">metodesiden</a>, som også forklarer beregningen.</li>
 </ul>
 `,
   faq: [
     { q: 'Hvilke klassetrin passer siden til?', a: 'Teksterne er skrevet i almindeligt sprog og kan bruges fra udskolingen og op. Metodesiden og tallene passer bedst til ungdomsuddannelser og voksne.' },
-    { q: 'Kræver siden login?', a: 'Nej. Siden er gratis, kræver intet login og bruger ingen cookies eller sporing.' },
     { q: 'Kan eleverne stole på vurderingerne?', a: 'Vurderingerne er skøn, der bygger på forskning og på, hvad AI kan i dag. Brug dem som udgangspunkt for en samtale, ikke som et endeligt svar.' },
   ],
 };
