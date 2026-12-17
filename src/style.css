@@ -110,6 +110,7 @@ li{margin-bottom:6px}
 .ikon-maaler{background:#f8e5df;color:#b0503a}
 .ikon-pen{background:#ece8f4;color:#6a5a8e}
 .ikon-avis{background:#eaedf0;color:#55616c}
+.ikon-samtale{background:#e1efec;color:#2f6f63}
 .answer{font-size:1.15rem;padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);border-radius:0 var(--radius) var(--radius) 0;margin:24px 0 32px}
 table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0 24px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}

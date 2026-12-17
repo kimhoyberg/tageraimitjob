@@ -4,7 +4,7 @@ import { dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, tal, pct } from './lib/util.mjs';
 import { jobIkkeAI, laerAI, ansoegning, om, betydning } from '../content/sider.mjs';
-import { guidesOversigt, jobsamtale, eksperter2026 } from '../content/guides.mjs';
+import { guidesOversigt, jobsamtale, vejledning, eksperter2026 } from '../content/guides.mjs';
 
 const site = readJson('config/site.json');
 const cfg = readJson('config/barometer.json');
@@ -34,6 +34,7 @@ const URL = {
   ansoegning: `/${ansoegning.slug}/`,
   guides: `/${guidesOversigt.slug}/`,
   jobsamtale: `/${jobsamtale.slug}/`,
+  vejledning: `/${vejledning.slug}/`,
   eksperter: `/${eksperter2026.slug}/`,
   om: `/${om.slug}/`,
 };
@@ -328,6 +329,7 @@ const IKON = {
   fag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 13h18"/>',
   haandvaerk: '<path d="M14.5 5.5a4 4 0 0 0-4.9 5.3L4 16.4a1.9 1.9 0 0 0 2.7 2.7l5.6-5.6a4 4 0 0 0 5.3-4.9l-2.4 2.4-2.1-.6-.6-2.1z"/>',
   laer: '<path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v10.5a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v10.5a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
+  samtale: '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19.5 9H20a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2.5L17 18h-4"/>',
   maaler: '<path d="M3 16.5a9 9 0 1 1 18 0"/><path d="M12 16.5l4-5.5"/><circle cx="12" cy="16.5" r="1.3"/><path d="M5.6 10.1l1.2.9M12 7.5V9M18.4 10.1l-1.2.9"/>',
 };
 const ikon = (navn) => `<span class="ikon ikon-${navn}" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IKON[navn]}</svg></span>`;
@@ -821,7 +823,21 @@ ${kort(URL.jobsamtale, 'fag', 'Jobsamtale med AI', 'Øv spørgsmål og få feedb
 <ul class="links">
 ${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
+</ul>
+<h2>Til undervisere og vejledere</h2>
+<ul class="links">
+${kort(URL.vejledning, 'samtale', 'Undervisning og vejledning', 'Forløb og spørgsmål til samtalen')}
 </ul>`,
+  });
+
+  side({
+    url: URL.vejledning, aktiv: URL.guides, title: vejledning.title, description: vejledning.description, opdateret: vejledning.opdateret,
+    jsonld: [kruemmer(['Guides', URL.guides], ['Undervisning og vejledning', URL.vejledning]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: vejledning.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+    body: `<div class="prose"><h1>${esc(vejledning.h1)}</h1>
+<p class="answer"><strong>Kort svar:</strong> ${esc(vejledning.kortSvar)}</p>
+${vejledning.body}
+${faqHtml(vejledning.faq)}
+<p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
   });
 
   side({
@@ -913,31 +929,60 @@ for (const s of [laerAI]) {
   side({ url: `/${s.slug}/`, aktiv: URL.guides, jsonld: [kruemmer(['Guides', URL.guides], [s.h1, `/${s.slug}/`])], title: s.title, description: s.description, opdateret: s.opdateret, body: `<div class="prose"><h1>${esc(s.h1)}</h1>${s.body}<p style="margin-top:32px"><a href="/">Se jobtemperaturen</a></p></div>` });
 }
 
-// Nyhedsside
+// Nyhedsside og årsarkiv
 {
-  // Alle artikler fra det seneste år (arkivet gemmer også ældre).
+  const dato = (it) => it.date || it.firstSeen;
+  const aarAf = (it) => new Date(dato(it)).toLocaleDateString('da-DK', { year: 'numeric', timeZone: 'Europe/Copenhagen' });
+  const iMaaneder = (items) => {
+    const maaneder = new Map();
+    for (const it of items) {
+      const k = new Date(dato(it)).toLocaleDateString('da-DK', { month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
+      if (!maaneder.has(k)) maaneder.set(k, []);
+      maaneder.get(k).push(it);
+    }
+    return [...maaneder].map(([k, arr]) => `<h2>${k[0].toUpperCase() + k.slice(1)}</h2><ul class="news">${arr.map(nyhedLi).join('')}</ul>`).join('\n');
+  };
+  const alle = [...arkiv.items].sort((a, b) => Date.parse(dato(b)) - Date.parse(dato(a)));
+  const aar = [...new Set(alle.map(aarAf))];
+  const arkivLinks = (aktuelt) => aar.length
+    ? `<p class="small" style="margin-top:32px"><strong>Arkiv:</strong> ${aar.map((a) => a === aktuelt ? `<span aria-current="page">${a}</span>` : `<a href="${URL.nyheder}${a}/">${a}</a>`).join(' · ')}</p>` : '';
+  const kildeNote = `<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi bruger kun mediernes egne, offentlige RSS-feeds og viser kun overskrift, kilde, dato og link. Læs hele artiklen hos mediet.</p>`;
+
+  // Forsiden af nyhederne: alle artikler fra det seneste år.
   const etAar = Date.now() - 365 * 86_400_000;
-  const items = arkiv.items.filter((i) => Date.parse(i.date || i.firstSeen) >= etAar);
-  const maaneder = new Map();
-  for (const it of items) {
-    const d = new Date(it.date || it.firstSeen);
-    const k = d.toLocaleDateString('da-DK', { month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
-    if (!maaneder.has(k)) maaneder.set(k, []);
-    maaneder.get(k).push(it);
-  }
-  const grupper = [...maaneder].map(([k, arr]) => `<h2>${k[0].toUpperCase() + k.slice(1)}</h2><ul class="news">${arr.map(nyhedLi).join('')}</ul>`).join('\n');
+  const items = alle.filter((i) => Date.parse(dato(i)) >= etAar);
   const nyhedStatus = status.kilder['Nyheder (RSS)'];
   side({
     url: URL.nyheder,
     title: 'Nyheder om AI og job i Danmark',
-    description: 'De seneste danske nyheder om kunstig intelligens, arbejde og fyringer, samlet ét sted og opdateret hver time.',
+    description: 'De seneste danske nyheder om kunstig intelligens, arbejde og fyringer, samlet ét sted og opdateret flere gange i døgnet.',
     opdateret: (nyhedStatus?.senesteSucces || dataDato).slice(0, 10),
     body: `<h1>Nyheder om AI og job</h1>
-<p class="lede">Artikler fra danske medier om AI, arbejde og fyringer. <br class="kun-desktop">Listen opdateres hver time.</p>
+<p class="lede">Artikler fra danske medier om AI, arbejde og fyringer. <br class="kun-desktop">Listen opdateres flere gange i døgnet.</p>
 ${overblikKort()}
-${grupper || '<p class="muted">Der er ingen nyheder endnu.</p>'}
-<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi bruger kun mediernes egne, offentlige RSS-feeds og viser kun overskrift, kilde, dato og link. Læs hele artiklen hos mediet.</p>`,
+${iMaaneder(items) || '<p class="muted">Der er ingen nyheder endnu.</p>'}
+${arkivLinks(null)}
+${kildeNote}`,
   });
+
+  // Ét arkiv pr. år med alle artikler fra året.
+  for (const a of aar) {
+    const iAar = alle.filter((it) => aarAf(it) === a);
+    side({
+      url: `${URL.nyheder}${a}/`,
+      aktiv: URL.nyheder,
+      jsonld: [kruemmer(['Nyheder', URL.nyheder], [`${a}`, `${URL.nyheder}${a}/`])],
+      title: `Nyheder om AI og job i ${a}`,
+      description: `Alle ${iAar.length} danske nyheder om kunstig intelligens, arbejde og fyringer fra ${a}, samlet måned for måned.`,
+      opdateret: dato(iAar[0]).slice(0, 10),
+      body: `<h1>Nyheder om AI og job i ${a}</h1>
+<p class="lede">${iAar.length} artikler fra danske medier om AI, arbejde og fyringer i ${a}. Den nyeste står øverst.</p>
+${iMaaneder(iAar)}
+${arkivLinks(a)}
+<p><a href="${URL.nyheder}">Se de seneste nyheder</a></p>
+${kildeNote}`,
+    });
+  }
 }
 
 // Metode

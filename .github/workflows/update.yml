@@ -93,6 +93,11 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: node scripts/tjek-links.mjs
 
+      # Bliver rødt, hvis der er kommet en tankestreg i sidens tekster (se Skrivestil i README). Siden er allerede bygget.
+      - name: Tjek skrivestil
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/tjek-tekst.mjs
+
       # Sidste trin: bliver rødt, hvis en kilde har fejlet i over et døgn. Siden er allerede bygget.
       - name: Tjek datakilder
         if: ${{ !cancelled() }}

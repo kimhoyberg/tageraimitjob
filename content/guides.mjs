@@ -7,7 +7,7 @@ export const guidesOversigt = {
   description: 'Praktiske guides til at bruge AI på jobbet og i jobsøgningen, og en opsamling af, hvad eksperterne siger om AI og job.',
   h1: 'Guides',
   lede: 'Praktiske guides til at bruge AI på jobbet og når du søger job, og artikler om, hvad vi ved om AI og arbejde.',
-  opdateret: '2026-12-14',
+  opdateret: '2026-12-17',
 };
 
 export const jobsamtale = {
@@ -52,6 +52,56 @@ Mit CV:
     { q: 'Kan AI hjælpe mig med at forberede en jobsamtale?', a: 'Ja. AI kan stille dig typiske spørgsmål og give feedback på dine svar, så du er bedre forberedt og føler dig mere rolig.' },
     { q: 'Må jeg bruge AI under en jobsamtale?', a: 'Nej. Samtalen handler om at lære dig at kende, så svarene skal være dine egne. Det gælder også, når samtalen foregår på video.' },
     { q: 'Kan AI hjælpe med lønforhandling?', a: 'AI kan hjælpe dig med at øve, hvad du vil sige. Spørg din fagforening om lønniveauet i dit fag, så du har tal, du kan stole på.' },
+  ],
+};
+
+export const vejledning = {
+  slug: 'guides/undervisning-og-vejledning',
+  title: 'Brug Tager AI mit job? i undervisning og vejledning',
+  description: 'Kort svar: Siden kan bruges som udgangspunkt for samtaler om AI og fremtidens job i udskolingen, på ungdomsuddannelser og i vejledning. Se forslag til forløb og spørgsmål.',
+  h1: 'Brug siden i undervisning og vejledning',
+  opdateret: '2026-12-17',
+  kortSvar: 'Siden er gratis, kræver intet login og bruger ingen cookies. Den egner sig som udgangspunkt for samtaler om AI og job, men vurderingerne er skøn og skal ikke bruges som facit.',
+  body: `
+<h2>Hvem er siden til?</h2>
+<p>Siden er skrevet til alle, der er nysgerrige på AI og job. Den kan også bruges af lærere i udskolingen og på ungdomsuddannelser, af studie- og erhvervsvejledere og af jobkonsulenter. Teksterne er korte og skrevet i almindeligt sprog.</p>
+
+<h2>Et forslag til et forløb</h2>
+<ol class="steps">
+<li><strong>Start med jobtemperaturen på <a href="/">forsiden</a>.</strong> Den viser, om ledigheden udvikler sig anderledes i de fag, hvor AI kan mest, end den plejede. Snak om, hvad tallene kan, og hvad de ikke kan: De viser en udvikling, ikke en årsag.</li>
+<li><strong>Find et job på <a href="/vil-ai-overtage/">Dit fag</a>.</strong> Lad eleverne vælge et job, de kender eller drømmer om. Hvilke opgaver kan AI tage, og hvad bliver hos mennesker?</li>
+<li><strong>Se på uddannelserne.</strong> Uddannelsessiderne viser ledigheden blandt nyuddannede og søgningen til uddannelsen, med links til kilderne.</li>
+<li><strong>Kig på de sikreste fag.</strong> <a href="/job-ai-ikke-kan-overtage/">Job AI ikke kan overtage</a> viser, hvad der gør et job svært for AI: hænder, nærvær og ansvar.</li>
+<li><strong>Øv kildekritik med <a href="/nyheder/">nyhederne</a>.</strong> Sammenlign overskrifter om samme emne fra forskellige medier. Hvem udtaler sig, og hvad bygger påstandene på?</li>
+</ol>
+
+<h2>Spørgsmål til samtalen</h2>
+<ul>
+<li>Hvilke opgaver i dit drømmejob kunne AI hjælpe med? Hvilke ville du helst selv lave?</li>
+<li>Hvorfor er et job, der er udsat for AI, ikke det samme som et job, der forsvinder?</li>
+<li>Hvorfor kan vi ikke se ud fra ledighedstallene alene, om det er AI, der er årsagen?</li>
+<li>Hvad har job, som AI har svært ved, til fælles?</li>
+<li>Eksperterne er uenige om, hvad AI vil betyde for job. Hvordan kan man forholde sig til det? Se <a href="/guides/eksperter-om-ai-og-job-2026/">Hvad siger eksperterne?</a></li>
+</ul>
+
+<h2>Til vejledning</h2>
+<ul>
+<li><strong>Brug siden som samtalestarter, ikke som facit.</strong> Vurderingerne af job og uddannelser er skøn, der bygger på, hvad AI kan i dag.</li>
+<li><strong>Kombinér med andre kilder.</strong> <a href="https://www.ug.dk">UddannelsesGuiden</a> har adgangskrav og jobmuligheder, og a-kasser og fagforeninger kender arbejdsmarkedet i deres fag.</li>
+<li><strong>Fokusér på det, man selv kan gøre.</strong> Hver jobside har et afsnit med konkrete råd, og <a href="/laer-at-bruge-ai/">Lær at bruge AI</a> giver gode første skridt.</li>
+</ul>
+
+<h2>Godt at vide</h2>
+<ul>
+<li>Siden er gratis, kræver intet login og bruger ingen cookies eller sporing.</li>
+<li>Du må gerne linke til siden og vise den i undervisningen.</li>
+<li>Til matematik og samfundsfag kan jobtemperaturen hentes måned for måned som en CSV-fil, der kan åbnes i Excel. Linket står på <a href="/sadan-beregnes-barometeret/">metodesiden</a>, som også forklarer beregningen.</li>
+</ul>
+`,
+  faq: [
+    { q: 'Hvilke klassetrin passer siden til?', a: 'Teksterne er skrevet i almindeligt sprog og kan bruges fra udskolingen og op. Metodesiden og tallene passer bedst til ungdomsuddannelser og voksne.' },
+    { q: 'Kræver siden login?', a: 'Nej. Siden er gratis, kræver intet login og bruger ingen cookies eller sporing.' },
+    { q: 'Kan eleverne stole på vurderingerne?', a: 'Vurderingerne er skøn, der bygger på forskning og på, hvad AI kan i dag. Brug dem som udgangspunkt for en samtale, ikke som et endeligt svar.' },
   ],
 };
 

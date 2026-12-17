@@ -1,0 +1,32 @@
+# Tjekker tilgængelighed (axe) og hastighed (Lighthouse) på et udvalg af sider én gang om ugen.
+# Bliver rødt, hvis der er alvorlige tilgængelighedsfejl eller lave Lighthouse-scorer. Siden påvirkes ikke.
+name: Tjek tilgængelighed og hastighed
+
+on:
+  schedule:
+    - cron: '23 5 * * 3'   # onsdag morgen
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kvalitet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Installer værktøjerne
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.65.2 axe-core@4.14.1 lighthouse@13.7.0
+          npx playwright install --with-deps chromium
+
+      - name: Byg siden
+        run: node scripts/build.mjs
+
+      - name: Tjek tilgængelighed og hastighed
+        run: node scripts/tjek-kvalitet.mjs
