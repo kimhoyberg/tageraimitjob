@@ -17,7 +17,6 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 Sorteret efter værdi i forhold til indsats. Tal mærket *tjek først* er kun set i søgeresuméer og må ikke stå på siden, før de er tjekket i originalen.
 
 **Små opgaver**
-- **Sig åbent på metodesiden**, hvis sprogmodeller hjælper med vurderingerne. Venter på svar fra Kim om, hvordan vurderingerne er lavet.
 - **De Økonomiske Råd i boksen "Hvorfor er eksperterne uenige?"** i Nationalbank-artiklen. Bruges først, når tallene er tjekket i DØR, kapitel II.
 
 **Mellemstore opgaver**
@@ -50,7 +49,7 @@ Sorteret efter værdi i forhold til indsats. Tal mærket *tjek først* er kun se
 
 ## Lavet
 
-- **Fra researchrapporten (december 2026):** nyuddannedes status 21 måneder efter afgang fra OVGARB10 på alle uddannelsessider, Del-knap og delingsbillede med måned på forsiden, artikel om Nationalbankens analyse, boks om AI-washing på nyhedssiden, kortere titler ud fra FAQ-spørgsmålene, liste over de mest berørte job på Dit fag, RSS-feed med nye målinger og ændrede vurderinger (`opdateringer.xml`), kolonnen "Nye tal hos kilden" på metodesiden, tastatur- og skærmlæserrettelser, `Article` på guides, synlige spørgsmål og svar på uddannelsessiderne, præcis henvisning til Humlum og Vestergaard.
+- **Fra researchrapporten (december 2026):** nyuddannedes status 21 måneder efter afgang fra OVGARB10 på alle uddannelsessider, Del-knap og delingsbillede med måned på forsiden, artikel om Nationalbankens analyse, boks om AI-washing på nyhedssiden, kortere titler ud fra FAQ-spørgsmålene, liste over de mest berørte job på Dit fag, RSS-feed med nye målinger og ændrede vurderinger (`opdateringer.xml`), kolonnen "Nye tal hos kilden" på metodesiden, tastatur- og skærmlæserrettelser, `Article` på guides, synlige spørgsmål og svar på uddannelsessiderne, præcis henvisning til Humlum og Vestergaard, afsnittet "AI bag siden" på metodesiden om brugen af Claude Code.
 
 - **Fire rettelser fra researchrapporten** (december 2026): jobtemperaturen sammenlignes med månederne før ChatGPT ("så høj eller højere i 1 ud af 35 måneder"), jobmærket er forklaret med dato og link, ledighedstallet på jobsiderne siger nu, at det gælder a-kassernes medlemmer, og skabelonerne til delingsbilleder har `noindex`.
 - **Søgefeltet på forsiden:** centreret tekst og eksempler, der skifter mellem forskellige job hvert 3,5 sekund.

@@ -811,6 +811,7 @@ ${jobGrupper}
 <li><strong>Høj risiko:</strong> AI kan allerede klare mange af opgaverne. Der kan blive brug for færre, og arbejdet ændrer sig meget.</li>
 </ul>
 <p>Vurderingen er et skøn, ikke en beregning. Den bygger på, hvad AI kan i dag, og på forskning i, hvilke opgaver der er udsat for AI, bl.a. <a href="https://doi.org/10.54394/HETP0387">FN's arbejdsorganisation ILO</a>. Ændrer vi en vurdering, står det i <a href="${URL.metode}#aendringslog">ændringsloggen</a> med dato og begrundelse.</p>
+<p>Vurderingerne er lavet med hjælp fra AI-værktøjet Claude Code og gennemgået af Kim. Tallene på siden finder AI ikke på. <a href="${URL.metode}#ai-bag-siden">Læs mere om AI bag siden</a>.</p>
 <h2>Husk</h2>
 <p>Svarene bygger på, hvad AI kan i dag, og hvad forskningen ved nu. AI udvikler sig hurtigt, og ingen kan sige præcist, hvor teknologien er om fem eller ti år.</p>
 <p>Derfor kan det ikke udelukkes, at AI og robotter en dag kan overtage arbejdet helt, også i job med lav risiko i dag. Vi følger udviklingen og opdaterer svarene, når der kommer nye tal og ny viden.</p>
@@ -826,7 +827,7 @@ ${uddGrupper}
 <p class="ingen muted" hidden>Vi har ikke den uddannelse endnu. Prøv et andet ord.</p>
 <h2>Sådan gør vi</h2>
 <p>Prikken ved hver uddannelse er gennemsnittet af vurderingerne for de job, uddannelsen typisk fører til. Den sættes ikke i hånden.</p>
-<p>Videregående uddannelser er de 25 mest søgte i 2026 målt på førsteprioritetsansøgere (<a href="https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf">Uddannelses- og Forskningsstyrelsen</a>). Erhvervsuddannelser er de 10, flest begyndte på i 2025 (<a href="https://www.statistikbanken.dk/UDDAKT35">Danmarks Statistik</a>), fordi der ikke findes offentlige søgetal for hver erhvervsuddannelse. Ledighed for nyuddannede kommer fra <a href="https://ufsn.dk/statistik/uddannelseszoom/">Uddannelseszoom</a>.</p>
+<p>Videregående uddannelser er de 25 mest søgte i 2026 målt på førsteprioritetsansøgere (<a href="https://ufsn.dk/media/0eajv3ky/notat-5-juli-2026.pdf">Uddannelses- og Forskningsstyrelsen</a>). Erhvervsuddannelser er de 10, flest begyndte på i 2025 (<a href="https://www.statistikbanken.dk/UDDAKT35">Danmarks Statistik</a>), fordi der ikke findes offentlige søgetal for hver erhvervsuddannelse. Ledighed for nyuddannede kommer fra <a href="https://ufsn.dk/statistik/uddannelseszoom/">Uddannelseszoom</a>. For erhvervsuddannelserne og International Business viser vi i stedet, hvor de nyuddannede er 21 måneder efter afgang, for hele fagområdet (<a href="https://www.statistikbanken.dk/OVGARB10">Danmarks Statistik, OVGARB10</a>).</p>
 </section>
 <script>(function(){
 function norm(s){return s.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\s+/g,' ').trim()}
@@ -1186,6 +1187,10 @@ ${metodeTabel()}
 <li>Tallene fra Danmarks Statistik er foreløbige og kan blive justeret. Ledige stillinger bygger på en stikprøve.</li>
 <li>Skønnet over, hvor meget arbejde AI laver, bygger på én dansk undersøgelse og på årlige tal for brug af AI.</li>
 </ul>
+
+<h2 id="ai-bag-siden">AI bag siden</h2>
+<p>Siden er lavet med AI-værktøjet Claude Code fra Anthropic. Det gælder koden, den automatiske hentning af data, vurderingerne af job og uddannelser og teksterne. Kim har gennemgået indholdet og står inde for det.</p>
+<p>Tallene finder AI ikke på. Jobtemperaturen og de andre tal hentes automatisk fra Danmarks Statistik og andre åbne kilder og beregnes efter de faste regler på denne side. Vurderingerne af de enkelte job er derimod et skøn, som AI har lavet ud fra samme målestok for alle job og ud fra den forskning, vi henviser til. Derfor står det på hver jobside, hvornår jobbet er vurderet, og ændringer står i ændringsloggen.</p>
 
 ${samletLog()}
 

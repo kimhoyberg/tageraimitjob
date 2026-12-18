@@ -113,7 +113,7 @@ export const om = {
   title: 'Om Tager AI mit job: hvem står bag, og hvordan arbejder vi?',
   description: 'Hvorfor Tager AI mit job findes, hvem der står bag, hvor tallene kommer fra, og hvad siden ikke er.',
   h1: 'Om Tager AI mit job',
-  opdateret: '2026-12-04',
+  opdateret: '2026-12-18',
   lede: 'Mange kan mærke, at AI ændrer arbejdslivet, men det er svært at få overblikket. Tager AI mit job giver et roligt og ærligt billede af, hvordan det står til i Danmark.',
   afsender: {
     navn: 'Kim',
@@ -135,7 +135,7 @@ export const om = {
 <li>Vi bruger kun åbne tal, som alle kan tjekke.</li>
 <li>Vi viser kun overskrift og link til nyhederne. Hele artiklen læser du hos mediet.</li>
 <li>Vi forsøger at undgå både skræmmekampagner og hype.</li>
-<li>Teksterne er skrevet med hjælp fra AI og gennemgået og redigeret af Kim, der står inde for indholdet.</li>
+<li>Siden er lavet med AI-værktøjet Claude Code. Det gælder koden, datahentningen, vurderingerne og teksterne. Kim har gennemgået og redigeret indholdet og står inde for det. Tallene finder AI ikke på. <a href="/sadan-beregnes-barometeret/#ai-bag-siden">Læs mere</a>.</li>
 </ul>
 
 <h2>Hvad siden ikke er</h2>
