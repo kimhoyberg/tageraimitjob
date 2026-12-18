@@ -55,6 +55,10 @@ const fejlKilder = Object.entries(status.kilder).filter(([, s]) => !s.ok);
 function side({ url, title, description, body, jsonld = [], opdateret, aktiv, egenDato = false, og = null }) {
   const canonical = site.url + url;
   const nav = NAV.map(([t, h]) => `<li><a href="${h}"${h === url ? ' aria-current="page"' : (h !== '/' && url.startsWith(h)) || h === aktiv ? ' aria-current="true"' : ''}>${t}</a></li>`).join('');
+  // Guides og artikler får Article-markup med dato og forfatter, hvis de ikke har det i forvejen.
+  if (aktiv === URL.guides && url !== URL.guides && opdateret && !jsonld.some((o) => o['@type'] === 'Article')) {
+    jsonld = [...jsonld, { '@context': 'https://schema.org', '@type': 'Article', headline: title.split(' | ')[0], inLanguage: 'da', dateModified: opdateret, author: { '@type': 'Person', name: 'Kim Høyberg' }, publisher: { '@type': 'Organization', name: site.navn, url: site.url } }];
+  }
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('');
   const gc = site.goatcounter
     ? `<script data-goatcounter="https://${esc(site.goatcounter)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
@@ -235,7 +239,7 @@ function kurve(historik) {
 </div>
 </div>
 <div class="chart-x" aria-hidden="true"><span>${kortPeriode(historik[0].periode)}</span><span>${kortPeriode(last.periode)}</span></div>
-<figcaption class="muted small">Jobtemperaturen måned for måned. Det grå bånd viser, hvor tallene normalt lå før ChatGPT.</figcaption>
+<figcaption class="muted small">Jobtemperaturen måned for måned. Det grå bånd viser, hvor tallene normalt lå før ChatGPT. Tallene bag kurven kan hentes som <a href="/data/jobtemperatur.csv" download>CSV-fil</a>.</figcaption>
 </figure>`;
 }
 
@@ -316,7 +320,7 @@ function overblikKort() {
 const ABONNEMENT = new Map(nyhedCfg.kilder.filter((k) => k.abonnement).map((k) => [k.navn, k.abonnement === 'måske' ? 'Kan kræve abonnement' : 'Kræver abonnement']));
 // Er artiklen selv tjekket (it.abonnement true/false), bruges det; ellers mediets standard.
 const aboMaerke = (it) => { const t = it.abonnement === true ? 'Kræver abonnement' : it.abonnement === false ? '' : ABONNEMENT.get(it.source); return t ? `<span class="abo">${t}</span>` : ''; };
-const nyhedLi = (it) => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="src">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`;
+const nyhedLi = (it) => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}<span class="sr-only"> (åbner i nyt vindue)</span></a><span class="src">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`;
 
 function nyheder() {
   // Kun nyheder fra det seneste år vises (arkivet gemmer alt).
@@ -708,6 +712,17 @@ function jobTitel(f) {
 }
 
 // Uddannelsessider: /uddannelse/<id>/
+// Spørgsmål og svar på uddannelsessiderne, bygget ud fra de samme data som resten af siden.
+function uddFaq(u) {
+  const n = iSaetning(u.navn);
+  const ud = [{ q: `Er ${n} fremtidssikret med AI?`, a: `${UDD_TEKST[u.vurdering]} Vurderingen er et gennemsnit af jobbene og bygger på, hvad AI kan i dag.` }];
+  if (u.job?.length) ud.push({ q: 'Hvilke job fører uddannelsen til?', a: `Typisk ${u.job.map((j) => j.titel).join(', ').replace(/, ([^,]*)$/, ' og $1')}.` });
+  if (u.dimittendledighed) ud.push({ q: `Hvor mange nyuddannede er ledige?`, a: `${tal(u.dimittendledighed.procent, 0)} % i gennemsnit 4–7 kvartaler efter endt uddannelse, målt ${u.dimittendledighed.aar}. Kilde: ${u.dimittendledighed.kilde}.` });
+  else if (u.efter_afgang) { const e = u.efter_afgang; ud.push({ q: `Hvad laver de nyuddannede bagefter?`, a: `21 måneder efter var ${e.i_job} % i job, ${e.i_uddannelse} % i gang med en ny uddannelse og ${e.ledige} % ledige. Det gælder dem, der blev færdige i ${e.aar}, i hele gruppen “${e.gruppe}”. Kilde: ${e.kilde}.` }); }
+  if (u.ai_vil_aendre?.length) ud.push({ q: 'Hvad vil AI ændre i jobbene?', a: u.ai_vil_aendre.join(' ') });
+  return ud;
+}
+
 // Nyuddannede 21 måneder efter afgang (OVGARB10). Gælder hele fagområdet, så det står på siden.
 function efterAfgangTal(u) {
   const e = u.efter_afgang;
@@ -723,7 +738,7 @@ for (const u of uddannelser) {
   const soeg = u.soegning_udvikling;
   side({
     url: URL.udd(u),
-    jsonld: [kruemmer(['Dit fag', URL.fagOversigt], [u.navn, URL.udd(u)])],
+    jsonld: [kruemmer(['Dit fag', URL.fagOversigt], [u.navn, URL.udd(u)]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: uddFaq(u).map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
     og: ogUdd(u),
     aktiv: URL.fagOversigt,
     title: `Er ${iSaetning(u.navn)} fremtidssikret med AI? | Tager AI mit job?`,
@@ -749,6 +764,7 @@ ${led || !u.efter_afgang ? `<dt>Ledighed blandt nyuddannede</dt>
 ` : ''}${efterAfgangTal(u)}<dt>${u.type === 'erhvervsuddannelse' ? 'Elever, der begyndte' : 'Søgning'}</dt>
 <dd>${soeg ? `${esc(soeg.tekst)}<br><span class="muted small">Kilde: ${kildeLink(soeg)}</span>` : TAL_SNART}</dd>
 </dl>
+${faqHtml(uddFaq(u))}
 ${aendringsLog(u)}
 ${sidstOpdateret(uddData.opdateret)}
 ${forkertLink(iSaetning(u.navn))}
@@ -912,7 +928,7 @@ ${faqHtml(jobsamtale.faq)}
   const citatHtml = (c) => `<figure class="citat">
 <blockquote><p>”${esc(c.citat)}”</p></blockquote>
 ${c.original ? `<details class="citat-original"><summary>Originalt citat</summary><p lang="en">”${esc(c.original)}”</p></details>` : ''}
-<figcaption><strong>${esc(c.navn)}</strong>, ${esc(c.rolle)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.kilde)}</a>${c.interesse ? `<span class="citat-interesse">${esc(c.interesse)}</span>` : ''}</figcaption>
+<figcaption><strong>${esc(c.navn)}</strong>, ${esc(c.rolle)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.kilde)}<span class="sr-only"> (åbner i nyt vindue)</span></a>${c.interesse ? `<span class="citat-interesse">${esc(c.interesse)}</span>` : ''}</figcaption>
 </figure>`;
   const temp = baro ? `<p>Lige nu står jobtemperaturen på <strong>${esc(baro.niveau.toLowerCase())}</strong>. <a href="/">Se den på forsiden</a>.</p>` : '';
   side({
@@ -953,7 +969,7 @@ ${temp}
   const kort = skift.map((x) => `<div class="card skift-kort">
 <p class="skift-fra-til">Fra <a href="${URL.fag(x.fraJob)}">${esc(x.fraJob.titel)}</a> → til <a href="${URL.fag(x.tilJob)}">${esc(x.tilJob.titel)}</a></p>
 <p>${esc(x.vej)}</p>
-${x.udd || x.kilde ? `<p class="small skift-links">${[x.udd ? `<a href="${URL.udd(x.udd)}">Om uddannelsen: ${esc(x.udd.navn)}</a>` : '', x.kilde ? `<a href="${esc(x.kilde)}" target="_blank" rel="noopener">Læs mere på UddannelsesGuiden</a>` : ''].filter(Boolean).join(' · ')}</p>` : ''}
+${x.udd || x.kilde ? `<p class="small skift-links">${[x.udd ? `<a href="${URL.udd(x.udd)}">Om uddannelsen: ${esc(x.udd.navn)}</a>` : '', x.kilde ? `<a href="${esc(x.kilde)}" target="_blank" rel="noopener">Læs mere på UddannelsesGuiden<span class="sr-only"> (åbner i nyt vindue)</span></a>` : ''].filter(Boolean).join(' · ')}</p>` : ''}
 </div>`).join('\n');
   side({
     url: URL.jobIkkeAI, title: s.title, description: s.description, opdateret: s.opdateret,
@@ -1087,10 +1103,17 @@ ${a.virksomheder ? `<tr><td>Virksomheder med mindst 10 ansatte, der bruger AI ($
 ${dkV && euV ? `<p class="small muted">Til sammenligning (Eurostat): ${fmt(dkV[1], 0)} % af danske virksomheder bruger AI mod ${fmt(euV[1], 0)} % i EU (${dkV[0]}).${dkA && euA ? ` ${fmt(dkA[1], 0)} % af danskerne har brugt generativ AI til arbejde mod ${fmt(euA[1], 0)} % i EU (${dkA[0]}).` : ''}</p>` : ''}`;
 }
 
+// Hvornår kom der sidst nye tal hos kilden? Danmarks Statistik oplyser det for hver tabel.
+const KILDE_FIL = { AUF01: 'auf01', AUP01: 'aup01', AUP03: 'aup03', LSK14: 'stillinger' };
+function nyeTalHosKilden(navn) {
+  const kode = navn.match(/\(([A-Z0-9]+)\)$/)?.[1];
+  const d = KILDE_FIL[kode] && readJson(`data/sources/${KILDE_FIL[kode]}.json`)?.opdateretHosKilden;
+  return d ? datoTekst(d.slice(0, 10)) : '–';
+}
 function kildeStatus() {
   const rows = Object.entries(status.kilder).filter(([n]) => !n.startsWith('Beregning')).map(([navn, s]) =>
-    `<tr><td>${esc(navn)}</td><td>${s.ok ? 'OK' : 'Fejl ved seneste forsøg'}</td><td>${s.senesteSucces ? datoTekst(s.senesteSucces) : 'aldrig'}</td></tr>`).join('');
-  return rows ? `<table><thead><tr><th>Kilde</th><th>Status</th><th>Senest hentet</th></tr></thead><tbody>${rows}</tbody></table>` : '';
+    `<tr><td>${esc(navn)}</td><td>${s.ok ? 'OK' : 'Fejl ved seneste forsøg'}</td><td>${nyeTalHosKilden(navn)}</td><td>${s.senesteSucces ? datoTekst(s.senesteSucces) : 'aldrig'}</td></tr>`).join('');
+  return rows ? `<table><thead><tr><th>Kilde</th><th>Status</th><th>Nye tal hos kilden</th><th>Senest hentet</th></tr></thead><tbody>${rows}</tbody></table>` : '';
 }
 
 const g = cfg.grundlag;
@@ -1112,7 +1135,7 @@ side({
 
 <h2>Hvor meget arbejde laver AI?</h2>
 ${aiAfsnit()}
-<p>Andelen af danskere, der bruger AI i forbindelse med arbejde, kommer fra Danmarks Statistik (tabel <a href="https://www.statistikbanken.dk/KV2AI2">KV2AI2</a>). Tidsbesparelsen kommer fra en dansk undersøgelse af 25.000 ansatte i 11 udsatte fag: Brugerne sparede i gennemsnit 2,8 % af arbejdstiden og op til ca. 7 %, hvor arbejdspladsen opfordrede til at bruge AI (<a href="https://www.nber.org/papers/w33777">Humlum &amp; Vestergaard, 2025</a>). Virksomhedernes brug kommer fra Danmarks Statistik (<a href="https://www.statistikbanken.dk/ITAV28">ITAV28</a>) og Eurostat. Tallene opdateres én gang om året.</p>
+<p>Andelen af danskere, der bruger AI i forbindelse med arbejde, kommer fra Danmarks Statistik (tabel <a href="https://www.statistikbanken.dk/KV2AI2">KV2AI2</a>). Tidsbesparelsen kommer fra en dansk undersøgelse af 25.000 ansatte i 11 udsatte fag: Brugerne sparede i gennemsnit 2,8 % af arbejdstiden og op til ca. 7 %, hvor arbejdspladsen opfordrede til at bruge AI (<a href="https://www.nber.org/papers/w33777">Humlum &amp; Vestergaard, NBER-arbejdspapir, første version 2025</a>). Den opdaterede version fra 2026 finder fortsat ingen forskel i løn og arbejdstimer for dem, der bruger AI (<a href="https://www.rfberlin.com/research-insights/still-waters-rapid-currents/">RFBerlin, juli 2026</a>). Virksomhedernes brug kommer fra Danmarks Statistik (<a href="https://www.statistikbanken.dk/ITAV28">ITAV28</a>) og Eurostat. Tallene opdateres én gang om året.</p>
 <p>Skønnet er groft. Andelen af brugere gælder hele befolkningen, ikke kun dem i job, og tidsbesparelsen er målt i udvalgte fag. Men selv hvis vi tager fejl med en faktor to, laver AI stadig kun en lille del af arbejdet.</p>
 
 <h2>Koster AI job? (jobtemperaturen)</h2>
@@ -1211,7 +1234,8 @@ body{display:block;background:#fff}
 .og-hoejre{display:flex;flex-direction:column;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:36px;padding:40px 36px 36px}
 .og-hoejre .baro-value{justify-content:center}
 .og-label{align-self:flex-start;font-size:18px;margin:0 0 -4px}
-.og-niveau{font-size:30px;margin:0;color:var(--text)}`;
+.og-niveau{font-size:22px;line-height:1.4;margin:0;color:var(--muted);align-self:flex-start}
+.og-niveau strong{font-size:32px;color:var(--text)}`;
   writeFileSync(`${DIST}/og.html`, `<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="robots" content="noindex"><style>${ogCss}</style></head>
 <body><div class="og">
 <div class="og-venstre">
@@ -1223,7 +1247,7 @@ body{display:block;background:#fff}
 <div class="og-hoejre">
 <p class="baro-label og-label">Koster AI job?</p>
 ${maalerSvg({ vaerdi: v, bredde: 380, streg: 26, zoner: TEMP_ZONER, farver: TEMP_FARVER })}
-${baro ? `<p class="og-niveau">Jobtemperaturen i ${esc(periodeTekst(baro.periode))}: <strong>${esc(baro.niveau.toLowerCase())}</strong></p>` : ''}
+${baro ? `<p class="og-niveau">Jobtemperaturen i ${esc(periodeTekst(baro.periode))}<br><strong>${esc(baro.niveau.toLowerCase())}</strong></p>` : ''}
 </div>
 </div></body></html>`);
 }
