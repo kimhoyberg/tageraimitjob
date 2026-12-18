@@ -2,38 +2,40 @@
 
 En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret frit i den.
 
-## Idéer, der ikke er lavet endnu
+## Retning
 
-- **Nyheder på jobsiderne.** "Seneste nyheder om lærere" osv. bygget ud fra nyhedsarkivet. Venter på, at der kommer nok fagspecifikke nyheder.
-- **Cookiefri statistik (GoatCounter).** Er bygget ind. Kræver kun en gratis konto på goatcounter.com og koden i `config/site.json`. Slås det til, skal "Ingen cookies og ingen sporing" i sidefoden ændres (fx "Ingen cookies. Vi tæller besøg anonymt"), og Om-siden skal forklare, hvad der tælles.
-- **RSS-feed med vores egne udvalgte nyheder**, så listen kan følges i en nyhedslæser.
-- **Månedens udvikling i ord.** Når Danmarks Statistik udgiver nye tal, skrives en kort, automatisk tekst: "Ledigheden i de udsatte fag steg fra 3,9 til 4,2 %". Kun tal, ingen tolkning. Kan også blive til et RSS-feed, så man kan følge jobtemperaturen.
-- **Sammenlign to job.** Vælg to job og se vurdering, opgaver og det, der bliver hos mennesker, side om side. Nyttigt ved jobskifte og studievalg. Gerne med sit eget delingsbillede.
-- **Udskriftsvenlige job- og uddannelsessider.** Et enkelt printlayout uden menu og knapper, så studievejledere og jobcentre kan dele siderne på papir.
-- **Danmark og EU.** Eurostat-tallene for virksomheders brug af AI hentes allerede. En lille sammenligning med EU-gennemsnittet kan stå på metodesiden eller forsiden.
+Siden skal give et roligt og enkelt svar. Derfor:
 
-### Fra researchrapporten (december 2026)
+- **Forsiden får ikke flere dele.** Kommer der noget nyt på, skal noget andet ud.
+- **Ingen nye hovedtal.** Jobtemperaturen og "Hvor meget arbejde laver AI?" er nok. Hvert nyt tal skal forklares, have forbehold og være sandt, uanset hvilken vej det går.
+- **Gør det eksisterende dybere.** Nye ting skal helst gøre job- og uddannelsessiderne bedre, for det er dem, folk søger efter.
+- **Mål før vi bygger mere.** Se i Search Console (og evt. GoatCounter), hvilke sider der bruges, før større ting sættes i gang.
+- **Tænk på vedligehold.** Én person holder siden ved lige. Alt nyt skal kunne køre af sig selv eller kræve meget lidt.
 
-Sorteret efter værdi i forhold til indsats. Tal mærket *tjek først* er kun set i søgeresuméer og må ikke stå på siden, før de er tjekket i originalen.
+## Næste skridt
 
-**Små opgaver**
+- **Mål brugen.** Se Search Console om 4–8 uger (se *Følg op senere*). Overvej GoatCounter: det er bygget ind og kræver kun en gratis konto på goatcounter.com og koden i `config/site.json`. Slås det til, skal "Ingen cookies og ingen sporing" i sidefoden ændres (fx "Ingen cookies. Vi tæller besøg anonymt"), og Om-siden skal forklare, hvad der tælles.
+- **Opgaveliste pr. job:** 5–8 typiske opgaver mærket "AI hjælper", "AI kan overtage" og "bliver hos mennesker". Svarer direkte på det, folk spørger om, og er sådan de seriøse værktøjer (IAB Job-Futuromat, ILO) arbejder. Den største opgave, og den med mest værdi.
+- **Side om "Hvad vi ved, og hvad vi ikke ved"** med Yale Budget Lab som forbillede. Passer til sidens ærlige tone og gør ikke andre sider tungere.
 - **De Økonomiske Råd i boksen "Hvorfor er eksperterne uenige?"** i Nationalbank-artiklen. Bruges først, når tallene er tjekket i DØR, kapitel II.
 
-**Mellemstore opgaver**
-- **Modul om AI-udbredelse** med tidsserier fra ITAV28 (virksomheder: 15 % i 2023, 59 % i 2026) og BEBRIT09 (befolkningen: 36 % i 2024, 68 % i 2026). Opdateres én gang om året i september. Skriv altid definitionen, fordi DI og Dansk Erhverv måler 70–80 % på en anden måde.
-- **Medianløn pr. job fra LONS20** (løn pr. DISCO-08-kode). Kræver, at hvert job kobles til en DISCO-kode. Den kobling gør det også muligt at vise ILO's eksponeringsgrad direkte.
-- **Side om "Hvad vi ved, og hvad vi ikke ved"** med Yale Budget Lab som forbillede.
-- **Indlejrbart badge** (SVG) med jobtemperaturen til skoler, UU og medier.
-- **"Sådan citerer du tallene"** ved CSV-filen og eventuelt en JSON-fil.
+**Små ting, der ikke kræver vedligehold**
+- **Udskriftsvenlige job- og uddannelsessider.** Et enkelt printlayout uden menu og knapper, så studievejledere og jobcentre kan dele siderne på papir.
+- **"Sådan citerer du tallene"** ved CSV-filen på metodesiden.
 
-**Store opgaver**
-- **Ungeindikator:** et ekstra termometer for unge eller nyuddannede i de udsatte fag. Forskningen fra 2026 peger på, at AI først viser sig i færre nyansættelser af unge, så ledigheden reagerer sent. Der er ingen åben dansk tabel med beskæftigelse fordelt på både alder og fag, så OVGARB10 er første skridt.
-- **Opgaveliste pr. job:** 5–8 typiske opgaver mærket "AI hjælper", "AI kan overtage" og "bliver hos mennesker". Det er sådan de seriøse værktøjer (IAB Job-Futuromat, ILO) arbejder.
-- **To mål pr. job:** hvad AI kan, og hvad AI faktisk bruges til (Anthropics "observed exposure"). Bygger på amerikanske opgaver og én platform, så det skal stå tydeligt.
+## Måske senere
+
+Kun hvis målingerne viser, at der er brug for det.
+
+- **Nyheder på jobsiderne.** "Seneste nyheder om lærere" osv. bygget ud fra nyhedsarkivet. Venter på, at der kommer nok fagspecifikke nyheder.
+- **Sammenlign to job.** Vælg to job og se dem side om side. Kun hvis tallene viser, at folk ser på flere job efter hinanden.
+- **Månedens udvikling i ord.** En kort, automatisk tekst, når Danmarks Statistik udgiver nye tal: "Ledigheden i de udsatte fag steg fra 3,9 til 4,2 %". Kun tal, ingen tolkning. Skal erstatte en eksisterende linje, ikke lægges oveni.
+- **AI-udbredelse og Danmark og EU** på metodesiden, ikke forsiden: tidsserier fra ITAV28 (virksomheder: 15 % i 2023, 59 % i 2026) og BEBRIT09 (befolkningen: 36 % i 2024, 68 % i 2026), og Eurostat-tallene, der allerede hentes. Opdateres én gang om året i september. Skriv altid definitionen, fordi DI og Dansk Erhverv måler 70–80 % på en anden måde.
+- **Medianløn pr. job fra LONS20** (løn pr. DISCO-08-kode). Kræver, at hvert job kobles til en DISCO-kode. Den kobling gør det også muligt at vise ILO's eksponeringsgrad direkte.
+- **RSS-feed med vores egne udvalgte nyheder.**
 
 **Skal afklares først**
 - **Jobindsats (API v3 med token)** og **Arbejdsmarkedsbalancen** (ca. 900 stillinger i fem kategorier, fx som mærke for jobmuligheder). Licens og downloadformat skal bekræftes på jobindsats.dk og star.dk. Findes der kun en interaktiv side, er det scraping, og så bruges det ikke.
-- **Politisk afsnit** om regeringens sporskiftefond og trepartsdrøftelser om AI, med Norges KI-aftale (2. oktober 2026) som nordisk sammenligning.
 
 ## Mangler i data
 
@@ -75,6 +77,10 @@ Sorteret efter værdi i forhold til indsats. Tal mærket *tjek først* er kun se
 
 ## Valgt fra
 
+- **Ungeindikator som et ekstra termometer** (december 2026). Et tredje hovedtal gør forsiden sværere at læse, og der er ingen åben dansk tabel med beskæftigelse fordelt på både alder og fag. Nyuddannedes tal fra OVGARB10 står i stedet på uddannelsessiderne.
+- **To mål pr. job** (hvad AI kan, og hvad AI faktisk bruges til, efter Anthropics "observed exposure"). Bygger på amerikanske opgaver og én platform og er svært at forklare kort.
+- **Indlejrbart badge med jobtemperaturen.** Mere at holde ved lige, og tallet står uden de forbehold, der hører til.
+- **Politisk afsnit** om sporskiftefonden, trepartsdrøftelser og Norges KI-aftale. Kan få siden til at virke mindre neutral.
 - **Akademikerbladet, Djøfbladet og HK som nyhedskilder.** De har ikke et offentligt RSS-feed. Akademikerbladet er lagt ind under DM's nyheder.
 - **Opdatering hver halve time via en ekstern tjeneste** (fx cron-job.org). GitHub kører i praksis opdateringen 1–3 gange i døgnet, og det er fint. Statistikken er retvisende, og nyhederne kommer lidt senere.
 - **Smallere tekstspalte på tekstsider.** Alle sider har samme bredde som navigationen; afsnittene er korte, så det læses fint.
