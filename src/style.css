@@ -235,7 +235,7 @@ h1{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .hero h1{font-size:4.6rem;font-weight:520;line-height:1.02;letter-spacing:-.03em;margin-bottom:26px}
 .hero .lede{max-width:600px;margin:0 auto 44px}
 .hero .find-job{max-width:400px;margin:0 auto 110px;text-align:left}
-.hero .soeg{background:none;border:0;border-bottom:1.5px dashed #b9b6ad;border-radius:0;padding:10px 2px}
+.hero .soeg{background:none;border:0;border-bottom:1.5px dashed #b9b6ad;border-radius:0;padding:10px 2px;text-align:center}
 .hero .soeg:focus{outline:none;border-bottom:2px solid var(--accent)}
 .hero .find-knap{margin-top:26px}
 .maalere .baro-label{text-align:center;letter-spacing:.14em}
