@@ -83,6 +83,7 @@ ${site.indeksering ? '' : '<meta name="robots" content="noindex">'}
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Nye målinger og ændringer" href="/opdateringer.xml">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
@@ -595,7 +596,7 @@ function samletLog() {
     .flatMap(({ navn, url, x }) => aendringer(x).map((e) => ({ ...e, navn, url })))
     .sort((a, b) => b.dato.localeCompare(a.dato));
   return `<h2 id="aendringslog">Ændringslog for vurderingerne</h2>
-<p>Når vi ændrer vurderingen af et job eller en uddannelse, skriver vi det her med dato og begrundelse. Ændringen står også på jobbets eller uddannelsens egen side.</p>
+<p>Når vi ændrer vurderingen af et job eller en uddannelse, skriver vi det her med dato og begrundelse. Ændringen står også på jobbets eller uddannelsens egen side. Du kan følge nye målinger og ændringer i en nyhedslæser via vores <a href="/opdateringer.xml">RSS-feed</a>.</p>
 ${alle.length ? `<ul>${alle.map((e) => `<li><time datetime="${e.dato}">${datoTekst(e.dato)}</time>, <a href="${e.url}">${esc(e.navn)}</a>: ${esc(e.tekst)}</li>`).join('')}</ul>` : '<p class="muted">Loggen blev startet den 17. december 2026. Der er ingen ændringer endnu.</p>'}`;
 }
 const sidstOpdateret = (dato) => `<p class="muted small" style="margin-top:40px">Sidst opdateret <time datetime="${dato}">${datoTekst(dato)}</time> · <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a></p>`;
@@ -655,7 +656,7 @@ for (const f of fag) {
   side({
     url: URL.fag(f),
     aktiv: URL.fagOversigt,
-    title: `Tager AI job som ${f.titel}? | Tager AI mit job?`,
+    title: jobTitel(f),
     og: ogJob(f),
     description: f.description || `${VURDERING[f.vurdering].navn}: ${VURDERING[f.vurdering].tekst.split('. ')[0]}. Se hvad AI kan overtage, og hvad der bliver hos mennesker som ${f.titel}.`,
     opdateret: opd,
@@ -697,6 +698,13 @@ for (const f of fag.filter((x) => x.fag)) {
   const ud = `${DIST}/vil-ai-overtage/${f.id}/index.html`;
   mkdirSync(dirname(ud), { recursive: true });
   writeFileSync(ud, `<!doctype html><html lang="da"><head><meta charset="utf-8"><title>Tager AI job som ${esc(f.titel)}?</title><link rel="canonical" href="${til}"><meta http-equiv="refresh" content="0; url=${(site.basePath || '') + URL.fag(f)}"></head><body><p><a href="${(site.basePath || '') + URL.fag(f)}">Gå til Tager AI job som ${esc(f.titel)}?</a></p></body></html>\n`);
+}
+
+// Sidetitel på jobsiderne: et spørgsmål, som folk søger på. Sidens navn kommer kun med, hvis der er plads (ca. 60 tegn).
+function jobTitel(f) {
+  const spm = (f.faq || []).map((x) => x.q).find((q) => /^Vil AI erstatte /.test(q)) || `Kan AI overtage jobbet som ${f.titel}?`;
+  const hel = `${spm} | Tager AI mit job?`;
+  return hel.length <= 60 ? hel : spm;
 }
 
 // Uddannelsessider: /uddannelse/<id>/
@@ -775,6 +783,10 @@ ${jobGrupper}
 </div>
 <p class="ingen muted" hidden>Vi har ikke det job endnu. Prøv et andet ord, eller se gruppen, der ligner mest.</p>
 <p class="muted small under-liste">Hvorfor er nogle job sikre? <a href="${URL.jobIkkeAI}">Se de tre kendetegn</a></p>
+<h2 id="mest-beroert">Job, hvor AI kan klare flest opgaver</h2>
+<p>Af de ${fag.length} job på siden er det disse ${fag.filter((f) => f.vurdering === 'høj').length}, hvor AI allerede kan klare mange af de daglige opgaver. Det betyder ikke, at jobbene forsvinder, og listen er ikke en spådom. Den viser, hvor arbejdet ændrer sig mest.</p>
+<ul class="jobliste">${fag.filter((f) => f.vurdering === 'høj').map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>
+<p class="muted small">Det modsatte: <a href="${URL.jobIkkeAI}">Job AI ikke kan overtage</a>.</p>
 <h2 id="saadan-vurderer-vi">Sådan vurderer vi</h2>
 <p>Vi ser på, hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Vi bruger samme målestok for alle job:</p>
 <ul>
@@ -1226,6 +1238,35 @@ if (baro?.historik?.length) {
   const linjer = ['maaned;niveau;afvigelse_i_normale_udsving;vaerdi_0_100',
     ...baro.historik.map((h) => [h.periode.replace('M', '-'), niv(h.z), h.z.toFixed(2).replace('.', ','), h.vaerdi].join(';'))];
   writeFileSync(`${DIST}/data/jobtemperatur.csv`, '\uFEFF' + linjer.join('\r\n') + '\r\n');
+}
+
+// RSS-feed med nye målinger af jobtemperaturen og ændringer i vurderingerne.
+// En måling får datoen for den dag, vi første gang så den (data/history.json), så datoen altid er sand.
+{
+  const xmlEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rfc = (d) => new Date(`${d}T12:00:00Z`).toUTCString();
+  const set = {};
+  for (const x of readJson('data/history.json', [])) if (x.dataPeriode && !set[x.dataPeriode]) set[x.dataPeriode] = x.dato;
+  const niv = (z) => cfg.niveauer.find((n) => n.til == null || z < n.til).navn;
+  const maalinger = (baro?.historik || []).filter((h) => set[h.periode]).map((h) => ({
+    titel: `Jobtemperaturen i ${periodeTekst(h.periode)}: ${niv(h.z).toLowerCase()}`,
+    tekst: 'Ny måling af jobtemperaturen ud fra Danmarks Statistiks tal for ledighed og ledige stillinger.',
+    link: `${site.url}/`, guid: `${site.url}/#maaling-${h.periode}`, dato: set[h.periode],
+  }));
+  const log = [...fag.map((f) => ({ navn: stort(f.titel), url: URL.fag(f), x: f })), ...uddannelser.map((u) => ({ navn: u.navn, url: URL.udd(u), x: u }))]
+    .flatMap(({ navn, url, x }) => aendringer(x).map((e) => ({ titel: `${navn}: vurderingen er ændret`, tekst: e.tekst, link: site.url + url, guid: `${site.url}${url}#${e.dato}`, dato: e.dato })));
+  const items = [...maalinger, ...log].sort((a, b) => b.dato.localeCompare(a.dato)).slice(0, 50);
+  const rss = `<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Tager AI mit job? Nye målinger og ændringer</title>
+<link>${site.url}/</link>
+<atom:link href="${site.url}/opdateringer.xml" rel="self" type="application/rss+xml"/>
+<description>Nye målinger af jobtemperaturen og ændringer i vurderingerne af job og uddannelser.</description>
+<language>da</language>
+${items.map((i) => `<item><title>${xmlEsc(i.titel)}</title><link>${xmlEsc(i.link)}</link><guid isPermaLink="false">${xmlEsc(i.guid)}</guid><pubDate>${rfc(i.dato)}</pubDate><description>${xmlEsc(i.tekst)}</description></item>`).join('\n')}
+</channel></rss>
+`;
+  writeFileSync(`${DIST}/opdateringer.xml`, rss);
 }
 
 console.log(`Bygget ${sitemap.length + 1} sider i dist/`);
