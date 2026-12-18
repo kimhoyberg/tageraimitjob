@@ -161,6 +161,15 @@ const logoMaaler = (bredde = 32) => maalerSvg({ vaerdi: baro?.vaerdi ?? 62, bred
 
 // ---------- De to målere på forsiden ----------
 const USIKKER = 'Tallene er usikre. Forskellen kan også skyldes andet end AI.';
+// Hvor ofte sås en lige så høj (eller lav) jobtemperatur i månederne før ChatGPT? Talt i sidens egne data.
+function sammenligningTekst(x) {
+  if (!x?.antal) return USIKKER;
+  const [saa, mere] = x.retning === 'varm' ? ['så høj', 'højere'] : ['så lav', 'lavere'];
+  const del = x.lige === 0
+    ? `Før ChatGPT var jobtemperaturen ikke ${saa} i nogen af de ${x.antal} måneder, vi sammenligner med.`
+    : `Før ChatGPT var jobtemperaturen ${saa} eller ${mere} i ${x.lige} ud af ${x.antal} måneder.`;
+  return `${del} Forskellen kan også skyldes andet end AI.`;
+}
 
 // "Hvor meget arbejde laver AI?": en enkel skala fra "mennesker gør alt" til "AI gør alt".
 function aiTekst(a) {
@@ -198,7 +207,7 @@ function jobMaaler() {
 <p class="maal-navn">Jobtemperaturen</p>
 <p class="maal-vaerdi">${esc(baro.niveau)}</p>
 <p>${betydningNu(baro.niveau)}</p>
-<p class="muted small maal-note">${USIKKER}</p>
+<p class="muted small maal-note">${sammenligningTekst(baro.sammenligning)}</p>
 </section>`;
 }
 
@@ -546,7 +555,7 @@ function fagTal(f) {
   }
   const sammenlign = t.landsAendring == null ? '' : ` I hele Danmark: ${pct(t.landsAendring)}.`;
   return `<h2>Tal for faget</h2><div class="card">
-<p style="margin:0 0 4px">Ledighed i ${esc(f.akasse.navn)}: <strong>${t.procent != null ? tal(t.procent, 1) + ' %' : '–'}</strong> i ${periodeTekst(t.periode)}${t.procentFoer != null ? ` (${tal(t.procentFoer, 1)} % for et år siden)` : ''}.${t.landsProcent != null ? ` For hele Danmark er den ${tal(t.landsProcent, 1)} %.` : ''}</p>
+<p style="margin:0 0 4px">Ledighed i ${esc(f.akasse.navn)}: <strong>${t.procent != null ? tal(t.procent, 1) + ' %' : '–'}</strong> i ${periodeTekst(t.periode)}${t.procentFoer != null ? ` (${tal(t.procentFoer, 1)} % for et år siden)` : ''}.${t.landsProcent != null ? ` For alle a-kassers medlemmer under ét er den ${tal(t.landsProcent, 1)} %.` : ''}</p>
 <p style="margin:0">Antal fuldtidsledige: ${tal(t.ledige)}, ${pct(t.aendring)} på et år.${sammenlign}</p>
 <p class="muted small" style="margin:10px 0 0">${esc(f.akasse.forbehold)}${deltKilde(f)} Kilde: Danmarks Statistik (AUF01 og AUP03).</p>
 </div>`;
@@ -558,7 +567,9 @@ const UDD_TEKST = {
   middel: 'I de job, uddannelsen typisk fører til, kan AI klare en del af opgaverne, men kernen kræver stadig mennesker.',
   høj: 'I de job, uddannelsen typisk fører til, kan AI allerede klare mange af opgaverne, og arbejdet ændrer sig meget.',
 };
-const vurderingBoks = (v, overskrift = '', tekst = VURDERING[v].tekst) => `<div class="vurdering vurdering-${VURDERING[v].kort}">${prik(v)}<div><p class="vurdering-navn">${overskrift}${VURDERING[v].navn}</p><p>${tekst}</p></div></div>`;
+const vurderingBoks = (v, overskrift = '', tekst = VURDERING[v].tekst, note = '') => `<div class="vurdering vurdering-${VURDERING[v].kort}">${prik(v)}<div><p class="vurdering-navn">${overskrift}${VURDERING[v].navn}</p><p>${tekst}</p>${note ? `<p class="vurdering-note">${note}</p>` : ''}</div></div>`;
+// Forklaring under mærket på jobsiderne: hvad mærket måler, og hvornår det er vurderet.
+const MAERKE_NOTE = (dato) => `Mærket viser, hvor mange af opgaverne AI kan klare. Det siger ikke, om jobbet forsvinder.${dato ? ` Vurderet ${datoTekst(dato)}.` : ''} <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a>`;
 // Del-knap: bruger telefonens egen delingsmenu; ellers kopieres linket. Vises kun, når JavaScript kører.
 const DEL_IKON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
 const topLinje = (href, tekst) => `<div class="top-linje"><p class="tilbage small"><a href="${href}">${tekst}</a></p><button type="button" class="del-knap" hidden>${DEL_IKON}<span>Del</span></button></div>`;
@@ -603,7 +614,7 @@ body{display:block;background:#fff}
 .og .maerke-neutral{background:#efeee9;color:var(--muted)}
 .og .maerker{gap:10px}
 .og-url{font-size:26px;font-weight:600;margin:auto 0 0}
-</style></head><body><div class="og">
+</style><meta name="robots" content="noindex"></head><body><div class="og">
 <div class="og-logo">${logoMaaler(56)}Tager AI mit job?</div>
 <p class="og-spg">${esc(spg)}</p>
 <h1>${esc(titel)}</h1>
@@ -650,7 +661,7 @@ for (const f of fag) {
     body: `<div class="prose">
 ${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
 <h1>Tager AI job som ${esc(f.titel)}?</h1>
-${vurderingBoks(f.vurdering)}
+${vurderingBoks(f.vurdering, '', VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
 <p class="kendetegn-linje"><span class="muted">Det menneskelige i jobbet bygger på:</span> ${maerker(f)}</p>
 ${f.kortSvar ? `<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>` : ''}
 ${(f.tekst || []).map((t) => `<p>${esc(t)}</p>`).join('\n')}
@@ -1157,7 +1168,7 @@ body{display:block;background:#fff}
 .og-hoejre .baro-value{justify-content:center}
 .og-label{align-self:flex-start;font-size:18px;margin:0 0 -4px}
 .og-niveau{font-size:30px;margin:0;color:var(--text)}`;
-  writeFileSync(`${DIST}/og.html`, `<!doctype html><html lang="da"><head><meta charset="utf-8"><style>${ogCss}</style></head>
+  writeFileSync(`${DIST}/og.html`, `<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="robots" content="noindex"><style>${ogCss}</style></head>
 <body><div class="og">
 <div class="og-venstre">
 <div class="og-logo">${logoMaaler(64)}</div>

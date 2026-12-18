@@ -139,6 +139,13 @@ export function beregn({ udsathed, aiBrug, eurostat, auf01, aup01, aup03, lsk11,
   const sidste = historik.at(-1);
   const forrige = historik.at(-2) ?? null;
   const q = senesteKvartal(sidste.periode);
+  // Hvor ofte var jobtemperaturen mindst lige så langt fra normalt i samme retning i månederne før ChatGPT?
+  const foerChatGPT = maaneder.filter((m) => iPeriode(m, cfg.grundlag)).map(samlet).filter((z) => z != null && Number.isFinite(z));
+  const sammenligning = foerChatGPT.length ? {
+    antal: foerChatGPT.length,
+    retning: sidste.z >= 0 ? 'varm' : 'kold',
+    lige: foerChatGPT.filter((z) => (sidste.z >= 0 ? z >= sidste.z : z <= sidste.z)).length,
+  } : null;
 
   const komponenter = [
     { id: 'ledighed', navn: 'Ledighed i alt', vaegt: cfg.vaegte.ledighed, periode: sidste.periode, ...led[sidste.periode], z: mLed.z[sidste.periode], grundlag: { snit: mLed.snit, spredning: mLed.spredning, antal: mLed.antal } },
@@ -190,6 +197,7 @@ export function beregn({ udsathed, aiBrug, eurostat, auf01, aup01, aup03, lsk11,
     niveau: niveau(sidste.z, cfg),
     periode: sidste.periode,
     forrige: forrige && { ...forrige, niveau: niveau(forrige.z, cfg) },
+    sammenligning,
     komponenter,
     grupper: { udsatte: grupper.udsatte, lidtUdsatte: grupper.lidtUdsatte, alle: grupper.alle },
     historik,

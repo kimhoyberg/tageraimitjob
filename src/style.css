@@ -197,6 +197,7 @@ ol.steps li{margin-bottom:14px}
 .vurdering .rprik{width:14px;height:14px;margin-top:7px}
 .vurdering p{margin:0}
 .vurdering-navn{font-weight:700;margin-bottom:4px!important}
+.vurdering-note{margin-top:10px!important;font-size:.85rem;color:var(--muted)}
 .foerer-til{margin:32px 0 0}
 .foerer-til .baro-label{margin-bottom:6px}
 .foerer-til .jobliste{margin:0}
