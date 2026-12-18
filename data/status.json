@@ -29,10 +29,11 @@
       "info": "virksomheder 2026, arbejde 2025"
     },
     "Eurostat: brug af AI (isoc_eb_ai, isoc_ai_iaiu)": {
-      "ok": false,
+      "ok": true,
       "senesteSucces": "2026-12-18",
-      "foersteFejl": "2026-12-18T18:51:59.893Z",
-      "fejl": "isoc_eb_ai: HTTP 404"
+      "foersteFejl": null,
+      "fejl": null,
+      "info": "ok"
     },
     "Danmarks Statistik: ledige stillinger (LSK14)": {
       "ok": true,
