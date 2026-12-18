@@ -4,7 +4,7 @@ import { dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, tal, pct } from './lib/util.mjs';
 import { jobIkkeAI, laerAI, ansoegning, om, betydning } from '../content/sider.mjs';
-import { guidesOversigt, jobsamtale, vejledning, eksperter2026 } from '../content/guides.mjs';
+import { guidesOversigt, jobsamtale, vejledning, eksperter2026, nationalbanken } from '../content/guides.mjs';
 
 const site = readJson('config/site.json');
 const cfg = readJson('config/barometer.json');
@@ -36,6 +36,7 @@ const URL = {
   jobsamtale: `/${jobsamtale.slug}/`,
   vejledning: `/${vejledning.slug}/`,
   eksperter: `/${eksperter2026.slug}/`,
+  nationalbanken: `/${nationalbanken.slug}/`,
   om: `/${om.slug}/`,
 };
 
@@ -455,6 +456,13 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 
+// Del-knap: telefonens delingsmenu, ellers kopieres linket.
+const DEL_IKON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
+const topLinje = (href, tekst) => `<div class="top-linje"><p class="tilbage small"><a href="${href}">${tekst}</a></p><button type="button" class="del-knap" hidden>${DEL_IKON}<span>Del</span></button></div>`;
+const DEL_SCRIPT = `<script>(function(){var k=document.querySelector('.del-knap');if(!k)return;k.hidden=false;var t=k.querySelector('span'),o=t.textContent;
+k.addEventListener('click',function(){var d={title:document.title.split(' | ')[0],url:location.href.split('?')[0].split('#')[0]};if(k.dataset.tekst)d.text=k.dataset.tekst;
+if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){t.textContent='Link kopieret';setTimeout(function(){t.textContent=o},2000)})}})})()</script>`;
+
 // Forside
 side({
   url: URL.forside,
@@ -471,6 +479,8 @@ ${findJob()}
 ${jobMaaler()}
 ${aiMaaler()}
 </div>
+${baro ? `<div class="del-linje"><button type="button" class="del-knap" data-tekst="Jobtemperaturen i ${esc(periodeTekst(baro.periode))}: ${esc(baro.niveau.toLowerCase())}." hidden>${DEL_IKON}<span>Del jobtemperaturen</span></button></div>
+${DEL_SCRIPT}` : ''}
 ${udviklingKort()}
 <p class="hvordan"><a href="${URL.metode}">Hvordan ved vi det?</a></p>
 ${noegletal()}
@@ -571,11 +581,7 @@ const vurderingBoks = (v, overskrift = '', tekst = VURDERING[v].tekst, note = ''
 // Forklaring under mærket på jobsiderne: hvad mærket måler, og hvornår det er vurderet.
 const MAERKE_NOTE = (dato) => `Mærket viser, hvor mange af opgaverne AI kan klare. Det siger ikke, om jobbet forsvinder.${dato ? ` Vurderet ${datoTekst(dato)}.` : ''} <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a>`;
 // Del-knap: bruger telefonens egen delingsmenu; ellers kopieres linket. Vises kun, når JavaScript kører.
-const DEL_IKON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
-const topLinje = (href, tekst) => `<div class="top-linje"><p class="tilbage small"><a href="${href}">${tekst}</a></p><button type="button" class="del-knap" hidden>${DEL_IKON}<span>Del</span></button></div>`;
-const DEL_SCRIPT = `<script>(function(){var k=document.querySelector('.del-knap');if(!k)return;k.hidden=false;var t=k.querySelector('span');
-k.addEventListener('click',function(){var d={title:document.title.split(' | ')[0],url:location.href.split('?')[0].split('#')[0]};
-if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){t.textContent='Link kopieret';setTimeout(function(){t.textContent='Del'},2000)})}})})()</script>`;
+
 // "Er vurderingen forkert?" åbner en mail med jobbets navn udfyldt.
 const forkertLink = (navn) => om.afsender?.kontakt ? `<p class="muted small">Er vurderingen forkert, eller mangler der noget? <a href="mailto:${esc(om.afsender.kontakt)}?subject=${encodeURIComponent(`Vurdering af ${navn}`)}&amp;body=${encodeURIComponent(`Hej Kim\n\nJeg har en kommentar til siden om ${navn}:\n\n`)}">Skriv til os</a></p>` : '';
 // Ændringslog: "aendringer": [{ "dato": "ÅÅÅÅ-MM-DD", "tekst": "Hvad og hvorfor" }] på et job eller en uddannelse.
@@ -846,12 +852,26 @@ ${kort(URL.jobsamtale, 'fag', 'Jobsamtale med AI', 'Øv spørgsmål og få feedb
 <h2>Hvad ved vi?</h2>
 <ul class="links">
 ${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
+${kort(URL.nationalbanken, 'maaler', 'Virksomheder med AI ansætter færre', 'Nationalbankens analyse kort fortalt')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 </ul>
 <h2>Til undervisere og vejledere</h2>
 <ul class="links">
 ${kort(URL.vejledning, 'samtale', 'Undervisning og vejledning', 'Forløb og spørgsmål til samtalen')}
 </ul>`,
+  });
+
+  side({
+    url: URL.nationalbanken, aktiv: URL.guides, title: nationalbanken.title, description: nationalbanken.description, opdateret: nationalbanken.opdateret,
+    jsonld: [kruemmer(['Guides', URL.guides], ['Virksomheder med AI ansætter færre', URL.nationalbanken]),
+      { '@context': 'https://schema.org', '@type': 'Article', headline: nationalbanken.h1, inLanguage: 'da', dateModified: nationalbanken.opdateret, author: { '@type': 'Person', name: 'Kim Høyberg' }, isBasedOn: nationalbanken.kilde.url },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: nationalbanken.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+    body: `<div class="prose"><h1>${esc(nationalbanken.h1)}</h1>
+<p class="answer"><strong>Kort svar:</strong> ${esc(nationalbanken.kortSvar)}</p>
+${nationalbanken.body}
+${faqHtml(nationalbanken.faq)}
+<p class="muted small">Kilde: <a href="${esc(nationalbanken.kilde.url)}">${esc(nationalbanken.kilde.navn)}</a></p>
+<p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
   });
 
   side({
@@ -984,6 +1004,10 @@ for (const s of [laerAI]) {
     body: `<h1>Nyheder om AI<br class="kun-mobil"> og job</h1>
 <p class="lede">Artikler fra danske medier om AI, arbejde og fyringer. <br class="kun-desktop">Listen opdateres flere gange i døgnet.</p>
 ${overblikKort()}
+<details class="forbehold"><summary>Når en virksomhed siger, at AI er grunden til fyringer</summary>
+<p>Nogle virksomheder nævner AI, når de skærer ned. Det betyder ikke nødvendigvis, at AI er årsagen. Fyringer kan også skyldes økonomien, for mange ansættelser tidligere eller et ønske om at virke moderne over for investorer. Det kaldes nogle gange “AI-washing”.</p>
+<p>Derfor tæller vi ikke fyringsannonceringer i jobtemperaturen. Vi ser i stedet på ledighed og ledige stillinger fra Danmarks Statistik, som dækker hele landet. Se også <a href="${URL.nationalbanken}">Virksomheder med AI ansætter færre</a>.</p>
+</details>
 ${iMaaneder(items) || '<p class="muted">Der er ingen nyheder endnu.</p>'}
 ${arkivLinks(null)}
 ${kildeNote}`,
@@ -1187,7 +1211,7 @@ body{display:block;background:#fff}
 <div class="og-hoejre">
 <p class="baro-label og-label">Koster AI job?</p>
 ${maalerSvg({ vaerdi: v, bredde: 380, streg: 26, zoner: TEMP_ZONER, farver: TEMP_FARVER })}
-${baro ? `<p class="og-niveau">Jobtemperaturen: <strong>${esc(baro.niveau.toLowerCase())}</strong></p>` : ''}
+${baro ? `<p class="og-niveau">Jobtemperaturen i ${esc(periodeTekst(baro.periode))}: <strong>${esc(baro.niveau.toLowerCase())}</strong></p>` : ''}
 </div>
 </div></body></html>`);
 }

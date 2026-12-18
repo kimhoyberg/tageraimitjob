@@ -133,6 +133,7 @@ td.n{text-align:right;white-space:nowrap}
 .maal{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start}
 .maal-visuel{min-height:130px}
 .maal .maal-note{align-self:end}
+.del-linje{display:flex;justify-content:center;margin:18px 0 0}
 }
 .linje{width:100%;margin:0 0 10px}
 .linje-spor{position:relative;height:12px;border-radius:6px;background:#eeece6}
@@ -266,3 +267,6 @@ h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .citat-original summary{cursor:pointer;color:var(--accent)}
 .citat-original p{margin:6px 0 0}
 @media (max-width:480px){.links a.med-ikon{gap:14px;padding:16px 16px}.links a{font-size:.95rem}.links small{font-size:.84rem}}
+.forbehold{margin:0 0 32px;padding:14px 20px;background:var(--card);border-radius:20px;box-shadow:0 1px 2px rgba(20,20,20,.04),0 8px 30px rgba(20,20,20,.05)}
+.forbehold summary{cursor:pointer;font-weight:600}
+.forbehold p{margin:12px 0 0}

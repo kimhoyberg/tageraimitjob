@@ -222,9 +222,58 @@ export const eksperter2026 = {
   tal: `
 <p>Udtalelserne peger i forskellige retninger. Tallene fra Danmark tegner et mere roligt billede:</p>
 <ul>
-<li><strong>Beskæftigelsen er steget.</strong> Ifølge Nationalbanken er beskæftigelsen steget med knap 90.000 personer, siden ChatGPT kom i 2022. Virksomheder, der er begyndt at bruge AI, vokser dog langsommere end andre.</li>
+<li><strong>Beskæftigelsen er steget.</strong> Ifølge Nationalbanken er beskæftigelsen steget med knap 90.000 personer, siden ChatGPT kom i 2022. Virksomheder, der er begyndt at bruge AI, vokser dog langsommere end andre. Læs mere i <a href="/guides/virksomheder-med-ai-ansaetter-faerre/">Virksomheder med AI ansætter færre</a>.</li>
 <li><strong>Ingen effekt på løn og arbejdstid endnu.</strong> Humlums undersøgelse af danske lønmodtagere finder ingen målbar effekt på løn og arbejdstimer, men en stor omlægning af opgaverne.</li>
+<li><strong>Hvorfor er eksperterne uenige?</strong> Ofte fordi de måler forskellige ting. <a href="/guides/virksomheder-med-ai-ansaetter-faerre/#hvorfor-uenige">Se forklaringen</a>.</li>
 <li><strong>Jobtemperaturen</strong> på forsiden følger løbende, om ledigheden udvikler sig anderledes i de fag, hvor AI kan mest.</li>
 </ul>
 `,
+};
+
+// Nationalbankens analyse (16. september 2026). Alle tal er tjekket i analysens PDF.
+export const nationalbanken = {
+  slug: 'guides/virksomheder-med-ai-ansaetter-faerre',
+  title: 'Virksomheder med AI ansætter færre: Nationalbankens analyse kort fortalt',
+  description: 'Kort svar: Danske virksomheder, der begyndte at bruge AI, er vokset mindre i antal ansatte. Det skyldes især færre nyansættelser, ikke flere fyringer. Den samlede beskæftigelse er endnu ikke påvirket.',
+  h1: 'Virksomheder med AI ansætter færre, men fyrer ikke flere',
+  opdateret: '2026-12-18',
+  kortSvar: 'Danske virksomheder, der begyndte at bruge AI, er vokset mindre i antal ansatte end før. Det skyldes især færre nyansættelser, ikke flere fyringer. Den samlede beskæftigelse i Danmark er endnu ikke påvirket.',
+  kilde: { navn: 'Danmarks Nationalbank: Kunstig intelligens og arbejdsmarkedet: Omstillingen er begyndt (Analyse nr. 16, 16. september 2026)', url: 'https://www.nationalbanken.dk/media/thjera0n/kunstig-intelligens-og-arbejdsmarkedet-omstillingen-er-begyndt.pdf' },
+  body: `
+<h2>Hvad har Nationalbanken undersøgt?</h2>
+<p>Nationalbanken har sammenlignet danske virksomheder, der begyndte at bruge AI i 2023 og 2024, med virksomheder, der ikke brugte AI. Spørgsmålet er, om antallet af ansatte udvikler sig anderledes, efter at en virksomhed tager AI i brug. Ifølge analysen bruger 59 % af virksomhederne nu AI-værktøjer.</p>
+
+<h2>Hvad fandt de?</h2>
+<ul>
+<li><strong>Lavere vækst i antal ansatte.</strong> En virksomhed, der begyndte at bruge AI, havde efterfølgende en beskæftigelsesvækst, der i gennemsnit var omkring 8 % lavere end virksomhedens egen tidligere trend. Sidst i perioden var forskellen omkring 11 %.</li>
+<li><strong>Færre nyansættelser, ikke flere fyringer.</strong> Nationalbanken skriver: “Tilpasningen i beskæftigelsen sker primært gennem færre nyansættelser”. Antallet af medarbejdere, der stopper, følger den hidtidige udvikling.</li>
+<li><strong>Især yngre og højtuddannede.</strong> Den lavere vækst er især koncentreret blandt yngre og medarbejdere med længere uddannelse.</li>
+<li><strong>Især mindre virksomheder.</strong> Det var primært virksomheder med op til 100 ansatte, der tilpassede beskæftigelsen. Den typiske større virksomhed holdt fast i sin vækst.</li>
+</ul>
+
+<h2>Hvad betyder det for hele Danmark?</h2>
+<p>Endnu ikke meget. Ifølge Nationalbanken er der ikke tydelige tegn på, at AI samlet set har givet større ledighed eller ændret lønningerne. Det gælder også for de yngre. De, der ellers ville være blevet ansat i virksomheder med AI, har i stedet fået job i andre virksomheder.</p>
+<p>Nationalbanken har lavet en grov beregning: Den lavere vækst i virksomhederne, der tog AI i brug i 2023, svarer til omkring 5.700 personer. Det er 0,33 % af alle nyansættelser i Danmark over to år. Nationalbanken understreger, at den faktiske effekt kan være en anden, og at usikkerheden om fremtiden er meget stor.</p>
+
+<h2>Hvad betyder det for dig?</h2>
+<ul>
+<li><strong>Er du ung eller nyuddannet,</strong> kan det blive sværere at komme ind i virksomheder, der bruger meget AI. Men indtil nu har andre virksomheder ansat i stedet.</li>
+<li><strong>Har du et job,</strong> peger analysen ikke på flere fyringer. Det, der ændrer sig, er opgaverne, og hvor mange nye der ansættes.</li>
+<li><strong>Uanset hvad</strong> er det en god idé at lære at bruge AI i dit fag. Se <a href="/laer-at-bruge-ai/">Lær at bruge AI</a>.</li>
+</ul>
+
+<h2 id="hvorfor-uenige">Hvorfor siger eksperterne forskellige ting?</h2>
+<p>Overskrifterne om AI og job kan virke modstridende. Det skyldes ofte, at undersøgelserne måler forskellige ting:</p>
+<ul>
+<li><strong>Virksomheder eller hele landet.</strong> Nationalbanken finder lavere vækst i de virksomheder, der bruger AI, men ingen effekt på den samlede beskæftigelse. Begge dele kan være sandt på samme tid, fordi folk finder job andre steder.</li>
+<li><strong>Ansættelser eller løn og arbejdstid.</strong> En dansk undersøgelse af Anders Humlum og Emilie Vestergaard finder ingen forskel i løn og arbejdstimer for dem, der bruger AI. Det modsiger ikke, at virksomhederne ansætter færre nye.</li>
+<li><strong>Hvad tæller som “AI-brug”?</strong> Nogle undersøgelser tæller alle, der har prøvet en chatbot. Andre tæller kun virksomheder, der bruger AI fast. Derfor kan tallene for, hvor mange der bruger AI, være meget forskellige.</li>
+<li><strong>Kort tid.</strong> ChatGPT kom i slutningen af 2022. Effekter på arbejdsmarkedet tager tid, og de første tal bliver ofte rettet senere.</li>
+</ul>
+<p>Se også <a href="/guides/eksperter-om-ai-og-job-2026/">Hvad siger eksperterne?</a> og <a href="/sadan-beregnes-barometeret/">metoden bag jobtemperaturen</a>.</p>
+`,
+  faq: [
+    { q: 'Fyrer virksomheder folk på grund af AI?', a: 'Ifølge Nationalbankens analyse fra september 2026 sker tilpasningen i danske virksomheder primært gennem færre nyansættelser. Antallet af medarbejdere, der stopper, følger den hidtidige udvikling.' },
+    { q: 'Er ledigheden steget i Danmark på grund af AI?', a: 'Nationalbanken finder ikke tydelige tegn på, at AI samlet set har givet større ledighed eller ændret lønningerne. De, der ellers ville være blevet ansat i virksomheder med AI, har fået job andre steder.' },
+  ],
 };
