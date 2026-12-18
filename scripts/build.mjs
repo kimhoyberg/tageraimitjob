@@ -156,8 +156,8 @@ ${zoner}
 </svg>`;
 }
 
-// Lille, fast måler til logoet (viser altid samme sted, så logoet er genkendeligt).
-const logoMaaler = (bredde = 32) => maalerSvg({ vaerdi: 62, bredde, streg: 30, mellemrum: 4, zoner: TEMP_ZONER, farver: TEMP_FARVER });
+// Logoets nål følger den aktuelle jobtemperatur (62 hvis tallet mangler).
+const logoMaaler = (bredde = 32) => maalerSvg({ vaerdi: baro?.vaerdi ?? 62, bredde, streg: 30, mellemrum: 4, zoner: TEMP_ZONER, farver: TEMP_FARVER });
 
 // ---------- De to målere på forsiden ----------
 const USIKKER = 'Tallene er usikre. Forskellen kan også skyldes andet end AI.';
