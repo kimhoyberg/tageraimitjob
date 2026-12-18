@@ -89,9 +89,8 @@ ${ld}${gc}
 </head>
 <body>
 <header class="top"><div class="wrap"><div class="bar">
-<a class="logo" href="/" aria-label="${esc(site.navn)}: til forsiden">${logoMaaler(44)}</a>
-<button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Menu"><span></span></button>
-<nav class="main" id="hovedmenu" aria-label="Hovedmenu"><ul>${nav}</ul></nav>
+<button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Menu">${logoMaaler(34)}<svg class="pil" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<nav class="main" id="hovedmenu" aria-label="Hovedmenu"><a class="logo" href="/" aria-label="${esc(site.navn)}: til forsiden">${logoMaaler(30)}</a><ul>${nav}</ul></nav>
 </div></div></header>
 <script>(function(){var k=document.querySelector('.menu-knap'),b=k.parentNode;function s(a){b.classList.toggle('open',a);document.documentElement.classList.toggle('menu-aaben',a);k.setAttribute('aria-expanded',a)}k.addEventListener('click',function(){s(!b.classList.contains('open'))});document.addEventListener('click',function(e){if(!b.contains(e.target))s(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('open')){s(false);k.focus()}})})()</script>
 <main><div class="wrap">
@@ -410,8 +409,9 @@ function findJob() {
   const data = fag.map((f) => [stort(f.titel), URL.fag(f), VURDERING[f.vurdering].kort, VURDERING[f.vurdering].navn.toLowerCase(), soegNorm([f.titel, ...(f.andre_navne || [])].join(' | '))]);
   return `<form class="find-job" role="search" action="${URL.fagOversigt}" method="get">
 <label for="find-job" class="sr-only">Find dit job</label>
-<input class="soeg" id="find-job" name="q" type="search" placeholder="Skriv dit job, fx sygeplejerske" autocomplete="off" aria-controls="find-job-forslag">
-<ul id="find-job-forslag" class="find-forslag" hidden></ul>
+<div class="find-felt"><input class="soeg" id="find-job" name="q" type="search" placeholder="Skriv dit job, fx sygeplejerske" autocomplete="off" aria-controls="find-job-forslag">
+<ul id="find-job-forslag" class="find-forslag" hidden></ul></div>
+<button class="find-knap" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></svg>Find dit job</button>
 <p class="sr-only" aria-live="polite" id="find-job-status"></p>
 </form>
 <script>(function(){
@@ -450,9 +450,11 @@ side({
   description: 'Se om AI tager dit job. Kort svar for hvert fag, tal fra Danmarks Statistik og de seneste nyheder.',
   opdateret: null,
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.navn, url: site.url + '/', inLanguage: 'da' }, datasetLd(), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: forsideFaq().map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }].filter(Boolean),
-  body: `<h1>Tager AI mit job?</h1>
-<p class="lede">Her kan du se, om kunstig intelligens (AI) koster job i Danmark, og hvor meget af arbejdet AI laver. Tallene opdateres automatisk.</p>
+  body: `<div class="hero">
+<h1>Tager AI mit job?</h1>
+<p class="lede">Her kan du se, om kunstig intelligens (AI) koster job i Danmark, <br class="kun-desktop">og hvor meget af arbejdet AI laver. Tallene opdateres automatisk.</p>
 ${findJob()}
+</div>
 <div class="maalere">
 ${jobMaaler()}
 ${aiMaaler()}

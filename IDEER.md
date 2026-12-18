@@ -25,6 +25,7 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 
 ## Lavet
 
+- **Nyt udseende** (december 2026): varm baggrund, menu som centreret bjælke med måleren som logo, på mobil måleren som menuknap. Forsiden har centreret overskrift og søgefelt med en sort "Find dit job"-knap, og kortene har ingen kant.
 - **Guides** i stedet for "Lær AI" i menuen, med jobsamtale-guide og "Hvad sagde eksperterne om AI og job i 2026?".
 - **Delingsbillede pr. job- og uddannelsesside.**
 - **Del-knap** øverst på job- og uddannelsessider. Åbner telefonens delingsmenu eller kopierer linket.
