@@ -1,6 +1,6 @@
 {
   "_forklaring": "Uddannelser på \"Dit fag\" (visningen Uddannelser). Videregående: de 25 mest søgte i 2026 målt på 1. prioritetsansøgere (kvote 1-fristen 5. juli). Erhvervsuddannelser: de 10 med flest elever, der begyndte i 2025 (der findes ingen offentlige søgetal pr. erhvervsuddannelse). Prikken beregnes automatisk ud fra de job, uddannelsen fører til. Tal, der ikke findes i en officiel kilde, er null og vises som \"Tal kommer snart\". Tallene opdateres automatisk af scripts/hent-uddannelser.mjs (hver mandag via GitHub Action) ud fra feltet \"kilder\". Teksterne og listen af uddannelser rettes i hånden. \"kontrol\" skrives af scriptet.",
-  "opdateret": "2026-11-25",
+  "opdateret": "2026-12-18",
   "uddannelser": [
     {
       "id": "civilingenioer",
@@ -450,7 +450,18 @@
       },
       "kilder": {
         "soegning": "International Business, bach.",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H505038"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Samfundsfaglig, Økonomisk-Merkantil, MVU",
+        "antal": 4497,
+        "i_job": 69,
+        "i_uddannelse": 14,
+        "ledige": 7,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -970,7 +981,18 @@
       },
       "kilder": {
         "tilgang_dst": "H301020",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313010"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Omsorg, sundhed og pædagogik (OSP)",
+        "antal": 6637,
+        "i_job": 82,
+        "i_uddannelse": 10,
+        "ledige": 3,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1001,7 +1023,18 @@
       },
       "kilder": {
         "tilgang_dst": "H301515",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313015"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Kontor, handel og forretningsservice (KHF)",
+        "antal": 9535,
+        "i_job": 67,
+        "i_uddannelse": 24,
+        "ledige": 3,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1030,7 +1063,18 @@
       },
       "kilder": {
         "tilgang_dst": "H303540",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313035"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Byggeriområdet (TBT)",
+        "antal": 3702,
+        "i_job": 81,
+        "i_uddannelse": 6,
+        "ledige": 5,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1059,7 +1103,18 @@
       },
       "kilder": {
         "tilgang_dst": "H301525",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313015"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Kontor, handel og forretningsservice (KHF)",
+        "antal": 9535,
+        "i_job": 67,
+        "i_uddannelse": 24,
+        "ledige": 3,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1089,7 +1144,18 @@
       },
       "kilder": {
         "tilgang_dst": "H301530",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313015"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Kontor, handel og forretningsservice (KHF)",
+        "antal": 9535,
+        "i_job": 67,
+        "i_uddannelse": 24,
+        "ledige": 3,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1118,7 +1184,18 @@
       },
       "kilder": {
         "tilgang_dst": "H304025",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313040"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Teknologiområdet, strøm og elektronik mv. (TBT)",
+        "antal": 2607,
+        "i_job": 83,
+        "i_uddannelse": 9,
+        "ledige": 3,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1146,7 +1223,18 @@
       },
       "kilder": {
         "tilgang_dst": "H305015",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313050"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Teknologiområdet, cykel-, auto- og skibsmekanik mv. (TBT)",
+        "antal": 1238,
+        "i_job": 87,
+        "i_uddannelse": 6,
+        "ledige": 2,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1175,7 +1263,18 @@
       },
       "kilder": {
         "tilgang_dst": "H301015",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313010"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Omsorg, sundhed og pædagogik (OSP)",
+        "antal": 6637,
+        "i_job": 82,
+        "i_uddannelse": 10,
+        "ledige": 3,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1203,7 +1302,18 @@
       },
       "kilder": {
         "tilgang_dst": "H302035",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313020"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Fødevarer mv. (FJO)",
+        "antal": 1383,
+        "i_job": 81,
+        "i_uddannelse": 5,
+        "ledige": 4,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     },
     {
@@ -1231,7 +1341,18 @@
       },
       "kilder": {
         "tilgang_dst": "H302510",
-        "ledighed": null
+        "ledighed": null,
+        "efter_afgang_dst": "H313025"
+      },
+      "efter_afgang": {
+        "aar": "2022",
+        "gruppe": "Jordbrug og natur (FJO)",
+        "antal": 1144,
+        "i_job": 82,
+        "i_uddannelse": 7,
+        "ledige": 3,
+        "kilde": "Danmarks Statistik, tabel OVGARB10",
+        "url": "https://www.statistikbanken.dk/OVGARB10"
       }
     }
   ],

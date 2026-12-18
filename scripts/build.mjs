@@ -694,6 +694,14 @@ for (const f of fag.filter((x) => x.fag)) {
 }
 
 // Uddannelsessider: /uddannelse/<id>/
+// Nyuddannede 21 måneder efter afgang (OVGARB10). Gælder hele fagområdet, så det står på siden.
+function efterAfgangTal(u) {
+  const e = u.efter_afgang;
+  if (!e) return '';
+  return `<dt>Nyuddannede 21 måneder efter</dt>
+<dd><strong>${e.i_job} %</strong> var i job, ${e.i_uddannelse} % var i gang med en ny uddannelse, og <strong>${e.ledige} %</strong> var ledige. Det gælder dem, der blev færdige i ${esc(e.aar)}.<br><span class="muted small">Tallet dækker hele gruppen “${esc(e.gruppe)}” med ${tal(e.antal, 0)} nyuddannede, ikke kun denne uddannelse. Kilde: ${kildeLink(e)}</span></dd>
+`;
+}
 const kildeLink = (k) => `<a href="${esc(k.url)}">${esc(k.kilde)}</a>`;
 const TAL_SNART = '<span class="muted">Tal kommer snart</span>';
 for (const u of uddannelser) {
@@ -722,9 +730,9 @@ ${liste('Det der bliver hos mennesker', u.bliver_hos_mennesker)}
 </div>
 <h2>Tal for uddannelsen</h2>
 <dl class="udd-tal">
-<dt>Ledighed blandt nyuddannede</dt>
+${led || !u.efter_afgang ? `<dt>Ledighed blandt nyuddannede</dt>
 <dd>${led ? `<strong>${tal(led.procent, 0)} %</strong> i gennemsnit 4–7 kvartaler efter endt uddannelse, målt ${esc(led.aar)}.${led.note ? ` ${esc(led.note)}` : ''}<br><span class="muted small">Kilde: ${kildeLink(led)}</span>` : TAL_SNART}</dd>
-<dt>${u.type === 'erhvervsuddannelse' ? 'Elever, der begyndte' : 'Søgning'}</dt>
+` : ''}${efterAfgangTal(u)}<dt>${u.type === 'erhvervsuddannelse' ? 'Elever, der begyndte' : 'Søgning'}</dt>
 <dd>${soeg ? `${esc(soeg.tekst)}<br><span class="muted small">Kilde: ${kildeLink(soeg)}</span>` : TAL_SNART}</dd>
 </dl>
 ${aendringsLog(u)}

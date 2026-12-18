@@ -4,6 +4,8 @@
 //     (PDF; læses med pdftotext fra poppler-utils).
 //  2. Ledighed for nyuddannede: datafilen bag Uddannelseszoom (Excel; landstal, kolonnen ledighed_nyudd).
 //  3. Tilgang (erhvervsuddannelser): Danmarks Statistik, tabel UDDAKT35.
+//  4. Status efter afgang (erhvervsuddannelser og uddannelser uden tal i Uddannelseszoom): Danmarks Statistik,
+//     tabel OVGARB10. Gælder hele fagområdet eller uddannelsesgruppen, ikke den enkelte uddannelse.
 //
 // Hver uddannelse fortæller under "kilder", hvor dens tal står. Tekster og "fører_til" røres ikke.
 // Fejler en kilde, beholdes de gamle tal for den, og scriptet slutter med fejlkode 1, så GitHub giver besked.
@@ -22,6 +24,7 @@ const UFS = 'https://ufsn.dk';
 const SOEG_SIDE = `${UFS}/statistik/soegning-og-optag-paa-videregaaende-uddannelser/`;
 const ZOOM_SIDE = `${UFS}/statistik/uddannelseszoom/`;
 const DST_URL = 'https://www.statistikbanken.dk/UDDAKT35';
+const OVG_URL = 'https://www.statistikbanken.dk/OVGARB10';
 const tjek = process.argv.includes('--tjek');
 
 const data = readJson(FIL);
@@ -44,7 +47,7 @@ function saet(u, felt, ny) {
   const gammel = u[felt];
   if (JSON.stringify(gammel) === JSON.stringify(ny)) return;
   u[felt] = ny;
-  aendringer.push(`${u.navn}: ${felt} ${gammel ? JSON.stringify(gammel.procent ?? gammel.tekst) : 'null'} -> ${ny ? JSON.stringify(ny.procent ?? ny.tekst) : 'null'}`);
+  aendringer.push(`${u.navn}: ${felt} ${gammel ? JSON.stringify(gammel.procent ?? gammel.tekst ?? gammel.ledige) : 'null'} -> ${ny ? JSON.stringify(ny.procent ?? ny.tekst ?? ny.ledige) : 'null'}`);
 }
 
 // 1. Søgningen til de 25 mest søgte videregående uddannelser
@@ -140,8 +143,25 @@ async function tilgang() {
   };
 }
 
+// 4. Hvad laver de nyuddannede 21 måneder efter? (Danmarks Statistik, OVGARB10, kun dem, der har fuldført)
+async function efterAfgang() {
+  const udd = data.uddannelser.filter((u) => u.kilder?.efter_afgang_dst);
+  const koder = [...new Set(udd.map((u) => u.kilder.efter_afgang_dst))];
+  const { info, rows } = await hentTabel('OVGARB10', { UDDANGROUP: koder, UDDSTAT: ['0'], STATUSAFG: ['TOT', '000', '001', '002'], STATUSTID: ['21M'] });
+  const navne = Object.fromEntries(info.variables.find((v) => v.id === 'UDDANGROUP').values.map((v) => [v.id, v.text.replace(/^H\d+\s+/, '')]));
+  const aar = [...new Set(rows.map((r) => r.tid))].sort().at(-1);
+  const v = (kode, status) => rows.find((r) => r.UDDANGROUP === kode && r.STATUSAFG === status && r.tid === aar)?.vaerdi;
+  for (const u of udd) {
+    const kode = u.kilder.efter_afgang_dst;
+    const [alle, udd_, job, ledig] = ['TOT', '000', '001', '002'].map((s) => v(kode, s));
+    if (!(alle > 0) || [udd_, job, ledig].some((x) => x == null)) { fejl.push(`Efter afgang: intet tal for ${u.navn} i OVGARB10, det gamle tal beholdes`); continue; }
+    const pct = (x) => Math.round((x / alle) * 100);
+    saet(u, 'efter_afgang', { aar, gruppe: navne[kode], antal: alle, i_job: pct(job), i_uddannelse: pct(udd_), ledige: pct(ledig), kilde: 'Danmarks Statistik, tabel OVGARB10', url: OVG_URL });
+  }
+}
+
 const kontrol = { ...(data.kontrol || {}) };
-for (const [navn, fn] of [['søgning', soegning], ['ledighed', ledighed], ['tilgang', tilgang]]) {
+for (const [navn, fn] of [['søgning', soegning], ['ledighed', ledighed], ['tilgang', tilgang], ['efter afgang', efterAfgang]]) {
   try {
     const res = await fn();
     if (navn === 'søgning') kontrol.soegning = res;
