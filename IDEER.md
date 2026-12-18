@@ -17,21 +17,10 @@ En samlet liste over forbedringer, beslutninger og ting at følge op på. Ret fr
 Sorteret efter værdi i forhold til indsats. Tal mærket *tjek først* er kun set i søgeresuméer og må ikke stå på siden, før de er tjekket i originalen.
 
 **Små opgaver**
-- **Del-knap og månedligt delingsbillede på forsiden.** Forsiden har sidens mest nyhedsværdige tal, men ingen Del-knap og et fælles billede. Et billede med "Jobtemperaturen i november 2026: …" passer med *Månedens udvikling i ord*.
-- **Artikel om Nationalbankens analyse** (16.09.2026): virksomheder, der tog AI i brug, ansatte færre, men fyrede ikke flere. *Tjek først* tallene (ca. 8–11 % lavere beskæftigelsesvækst) i Nationalbankens PDF.
-- **Boks: "Hvorfor siger eksperterne forskellige ting?"** Nationalbanken finder lavere vækst i AI-virksomheder, De Økonomiske Råd finder ingen forskel i jobopslag og højere vækst ved systematisk brug. Forklar, at de måler forskellige ting. *Tjek først* DØR, kapitel II.
-- **Boks: "Hvorfor vi ikke tæller fyringsannonceringer"** (AI-washing). At en virksomhed nævner AI ved fyringer, betyder ikke, at AI er årsagen.
-- **Bedre titler på jobsiderne.** "Tager AI job som advokat?" matcher ikke, hvordan folk søger. Brug fx sidens egne FAQ-spørgsmål ("Kan AI erstatte advokater?"). 25 titler er over ca. 60 tegn. Mål før og efter i Search Console.
-- **Toplister over sidens 69 job** (mest og mindst berørte) med en fast forbeholdsboks. Microsofts lister blev læst som lister over job i fare, så formuler det forsigtigt.
-- **RSS-feed for ændringslog og nye målinger.**
-- **Boks med "nye tal"** ud fra feltet `updated` i Statistikbankens tabelliste (Danmarks Statistik har ikke selv et RSS-feed).
-- **Tastaturtjek:** tydeligere fokus i forslagslisten under søgefeltet (i dag kun en meget lys baggrund), `scroll-padding-top` så den faste menu ikke skjuler fokus, og en varsel når nyhedslinks åbner i nyt vindue. Kurven over jobtemperaturen kan få en lille tabel eller et link til CSV-filen for skærmlæsere.
-- **Struktureret data:** `Article` med `dateModified` på guides. FAQ som synlig tekst på uddannelsessiderne (de har i dag ca. 240 ord og ingen spørgsmål).
-- **Humlum og Vestergaard på metodesiden** står som "2025", men NBER w33777 blev revideret i marts 2026 ("Still Waters, Rapid Currents"). Tjek om 2,8 % tidsbesparelse stadig står i den nye version, og ret årstallet.
-- **Sig åbent på metodesiden**, hvis sprogmodeller hjælper med vurderingerne.
+- **Sig åbent på metodesiden**, hvis sprogmodeller hjælper med vurderingerne. Venter på svar fra Kim om, hvordan vurderingerne er lavet.
+- **De Økonomiske Råd i boksen "Hvorfor er eksperterne uenige?"** i Nationalbank-artiklen. Bruges først, når tallene er tjekket i DØR, kapitel II.
 
 **Mellemstore opgaver**
-- **Nyuddannedes udfald fra OVGARB10 på uddannelsessiderne:** andel i job, i uddannelse og ledige 21 måneder efter afgang, fordelt på fagområder under erhvervsuddannelserne. Seneste årgang er 2022. Målet er status, ikke a-kasseledighed, og det skal stå på siden.
 - **Modul om AI-udbredelse** med tidsserier fra ITAV28 (virksomheder: 15 % i 2023, 59 % i 2026) og BEBRIT09 (befolkningen: 36 % i 2024, 68 % i 2026). Opdateres én gang om året i september. Skriv altid definitionen, fordi DI og Dansk Erhverv måler 70–80 % på en anden måde.
 - **Medianløn pr. job fra LONS20** (løn pr. DISCO-08-kode). Kræver, at hvert job kobles til en DISCO-kode. Den kobling gør det også muligt at vise ILO's eksponeringsgrad direkte.
 - **Side om "Hvad vi ved, og hvad vi ikke ved"** med Yale Budget Lab som forbillede.
@@ -49,17 +38,19 @@ Sorteret efter værdi i forhold til indsats. Tal mærket *tjek først* er kun se
 
 ## Mangler i data
 
-- **Ledighed for nyuddannede** fra de 10 erhvervsuddannelser og fra International Business. Undervisningsministeriets tal ligger i interaktive rapporter eller bag en API-nøgle. Danmarks Statistiks tabel OVGARB10 kan læses maskinelt og dækker erhvervsuddannelserne fordelt på fagområder (ikke enkelte uddannelser). Den dækker ikke International Business, kun internationale gymnasieuddannelser som International Baccalaureate. Se idéen under *Fra researchrapporten*.
+- **Ledighed for nyuddannede pr. uddannelse** for de 10 erhvervsuddannelser og International Business. Siderne viser nu status 21 måneder efter afgang fra OVGARB10, men for hele fagområdet (fx "Teknologi, byggeri og transport") og for International Business for hele gruppen "Samfundsfaglig, Økonomisk-Merkantil, MVU". Tal for den enkelte uddannelse ligger hos Undervisningsministeriet i interaktive rapporter eller bag en API-nøgle.
 
 ## Følg op senere
 
-- **Tjek tallene fra researchrapporten** i originalerne, før de bruges: Nationalbanken (8–11 %), Humlum og Vestergaard (2,8 % og 41 % → 93 %), Stanford (19 % for 22–25-årige), DØR om jobopslag, Challenger (AI-begrundede fyringer). DI's tal om 12 % højere vækst bruges ikke uden den originale analyse.
+- **Tjek tallene fra researchrapporten** i originalerne, før de bruges (Nationalbanken er tjekket og brugt): Humlum og Vestergaard (2,8 % og 41 % → 93 %), Stanford (19 % for 22–25-årige), DØR om jobopslag, Challenger (AI-begrundede fyringer). DI's tal om 12 % højere vækst bruges ikke uden den originale analyse.
 - **Search Console om 4–8 uger:** Er de ikke-indekserede sider kommet med? Hvilke sider har mange visninger, men lav CTR på placering 1–5? Dér hjælper en bedre titel eller beskrivelse.
 - **Juli hvert år:** Nye søgetal for uddannelser. "Opdater uddannelsestal" giver besked (rød kørsel), hvis listen over de mest søgte ændrer sig. Så skal der skrives tekster til nye uddannelser i `data/uddannelser.json`.
 - **Altinget og Politiken:** Tjek mærkerne, når de første artikler fra dem kommer i nyhedslisten. Politikens tegn er sikkert, men ikke prøvet på en rigtig artikel. Altingets tegn bygger på ét gratis debatindlæg ud af 12, så et betalt indlæg kan ved en fejl stå uden mærke.
 - **GitHub Actions:** Repoet er offentligt, så planlagte kørsler slås fra efter 60 dage uden aktivitet. Kørslerne gemmer selv nye data jævnligt, så det bør ikke ske. Sker det, slås de til igen under fanen *Actions*.
 
 ## Lavet
+
+- **Fra researchrapporten (december 2026):** nyuddannedes status 21 måneder efter afgang fra OVGARB10 på alle uddannelsessider, Del-knap og delingsbillede med måned på forsiden, artikel om Nationalbankens analyse, boks om AI-washing på nyhedssiden, kortere titler ud fra FAQ-spørgsmålene, liste over de mest berørte job på Dit fag, RSS-feed med nye målinger og ændrede vurderinger (`opdateringer.xml`), kolonnen "Nye tal hos kilden" på metodesiden, tastatur- og skærmlæserrettelser, `Article` på guides, synlige spørgsmål og svar på uddannelsessiderne, præcis henvisning til Humlum og Vestergaard.
 
 - **Fire rettelser fra researchrapporten** (december 2026): jobtemperaturen sammenlignes med månederne før ChatGPT ("så høj eller højere i 1 ud af 35 måneder"), jobmærket er forklaret med dato og link, ledighedstallet på jobsiderne siger nu, at det gælder a-kassernes medlemmer, og skabelonerne til delingsbilleder har `noindex`.
 - **Søgefeltet på forsiden:** centreret tekst og eksempler, der skifter mellem forskellige job hvert 3,5 sekund.
