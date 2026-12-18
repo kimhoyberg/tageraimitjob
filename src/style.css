@@ -133,7 +133,7 @@ td.n{text-align:right;white-space:nowrap}
 .maalere{grid-template-rows:repeat(6,auto);row-gap:0}
 .maal{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start}
 .maal-visuel{min-height:130px}
-.maal .maal-note{align-self:end}
+.maal .maal-note{align-self:start}
 }
 .linje{width:100%;margin:0 0 10px}
 .linje-spor{position:relative;height:12px;border-radius:6px;background:#eeece6}
