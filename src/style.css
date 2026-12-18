@@ -122,6 +122,7 @@ td.n{text-align:right;white-space:nowrap}
 /* Jobtemperaturen er sidens hovedsvar: kortet får en svag tone i niveauets farve. */
 .maal-job{background:color-mix(in srgb,var(--niv-bg) 35%,#fff);border-color:var(--niv-bg)}
 .maal-job .maal-vaerdi{color:var(--niv)}
+.maal-job .del-knap{margin-top:4px}
 .maal .baro-label{margin-bottom:16px}
 .maal-visuel{display:flex;align-items:flex-end;justify-content:center;margin-bottom:14px}
 .maal-maaler .maaler{width:100%;max-width:220px}
@@ -133,7 +134,6 @@ td.n{text-align:right;white-space:nowrap}
 .maal{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start}
 .maal-visuel{min-height:130px}
 .maal .maal-note{align-self:end}
-.del-linje{display:flex;justify-content:center;margin:18px 0 0}
 }
 .linje{width:100%;margin:0 0 10px}
 .linje-spor{position:relative;height:12px;border-radius:6px;background:#eeece6}

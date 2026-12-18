@@ -213,7 +213,8 @@ function jobMaaler() {
 <p class="maal-navn">Jobtemperaturen</p>
 <p class="maal-vaerdi">${esc(baro.niveau)}</p>
 <p>${betydningNu(baro.niveau)}</p>
-<p class="muted small maal-note">${sammenligningTekst(baro.sammenligning)}</p>
+<div class="maal-note"><p class="muted small">${sammenligningTekst(baro.sammenligning)}</p>
+<button type="button" class="del-knap" data-tekst="Jobtemperaturen i ${esc(periodeTekst(baro.periode))}: ${esc(baro.niveau.toLowerCase())}." hidden>${DEL_IKON}<span>Del</span><span class="sr-only"> jobtemperaturen</span></button></div>
 </section>`;
 }
 
@@ -484,8 +485,7 @@ ${findJob()}
 ${jobMaaler()}
 ${aiMaaler()}
 </div>
-${baro ? `<div class="del-linje"><button type="button" class="del-knap" data-tekst="Jobtemperaturen i ${esc(periodeTekst(baro.periode))}: ${esc(baro.niveau.toLowerCase())}." hidden>${DEL_IKON}<span>Del jobtemperaturen</span></button></div>
-${DEL_SCRIPT}` : ''}
+${baro ? DEL_SCRIPT : ''}
 ${udviklingKort()}
 <p class="hvordan"><a href="${URL.metode}">Hvordan ved vi det?</a></p>
 ${noegletal()}
