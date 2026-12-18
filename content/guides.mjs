@@ -58,17 +58,17 @@ Mit CV:
 export const vejledning = {
   slug: 'guides/undervisning-og-vejledning',
   title: 'Brug Tager AI mit job? i undervisning og vejledning',
-  description: 'Kort svar: Siden kan bruges som udgangspunkt for samtaler om AI og fremtidens job i udskolingen, på ungdomsuddannelser og i vejledning. Se forslag til forløb og spørgsmål.',
+  description: 'Kort svar: Siden er et godt sted at starte, når man vil tale om AI og fremtidens job i udskolingen, på ungdomsuddannelser og i vejledning. Se forslag til forløb og spørgsmål.',
   h1: 'Brug siden i undervisning og vejledning',
   opdateret: '2026-12-17',
-  kortSvar: 'Siden egner sig som udgangspunkt for samtaler om AI og job, men vurderingerne er skøn og skal ikke bruges som facit.',
+  kortSvar: 'Siden er et godt sted at starte, når man vil tale om AI og job. Men vurderingerne er skøn, ikke facit.',
   body: `
 <h2>Hvem er siden til?</h2>
 <p>Siden er skrevet til alle, der er nysgerrige på AI og job. Den kan også bruges af lærere i udskolingen og på ungdomsuddannelser, af studie- og erhvervsvejledere og af jobkonsulenter. Teksterne er korte og skrevet i almindeligt sprog.</p>
 
 <h2>Et forslag til et forløb</h2>
 <ol class="steps">
-<li><strong>Start med jobtemperaturen på <a href="/">forsiden</a>.</strong> Den viser, om ledigheden udvikler sig anderledes i de fag, hvor AI kan mest, end den plejede. Snak om, hvad tallene kan, og hvad de ikke kan: De viser en udvikling, ikke en årsag.</li>
+<li><strong>Start med jobtemperaturen på <a href="/">forsiden</a>.</strong> Den viser, om ledigheden i de fag, hvor AI kan mest, udvikler sig anderledes end før ChatGPT. Snak om, hvad tallene kan, og hvad de ikke kan: De viser en udvikling, ikke en årsag.</li>
 <li><strong>Find et job på <a href="/vil-ai-overtage/">Dit fag</a>.</strong> Lad eleverne vælge et job, de kender eller drømmer om. Hvilke opgaver kan AI tage, og hvad bliver hos mennesker?</li>
 <li><strong>Se på uddannelserne.</strong> Uddannelsessiderne viser ledigheden blandt nyuddannede og søgningen til uddannelsen, med links til kilderne.</li>
 <li><strong>Kig på de sikreste fag.</strong> <a href="/job-ai-ikke-kan-overtage/">Job AI ikke kan overtage</a> viser, hvad der gør et job svært for AI: hænder, nærvær og ansvar.</li>
@@ -99,7 +99,7 @@ export const vejledning = {
 `,
   faq: [
     { q: 'Hvilke klassetrin passer siden til?', a: 'Teksterne er skrevet i almindeligt sprog og kan bruges fra udskolingen og op. Metodesiden og tallene passer bedst til ungdomsuddannelser og voksne.' },
-    { q: 'Kan eleverne stole på vurderingerne?', a: 'Vurderingerne er skøn, der bygger på forskning og på, hvad AI kan i dag. Brug dem som udgangspunkt for en samtale, ikke som et endeligt svar.' },
+    { q: 'Kan eleverne stole på vurderingerne?', a: 'Vurderingerne er skøn, der bygger på forskning og på, hvad AI kan i dag. Brug dem til at sætte en samtale i gang, ikke som et endeligt svar.' },
   ],
 };
 
