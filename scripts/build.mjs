@@ -739,7 +739,7 @@ ${DEL_SCRIPT}`,
     title: 'Hvilke job kan AI erstatte?',
     description: `Hvilke job kan AI erstatte, og hvilke er sikre? Kort og ærligt svar for ${fag.length} job og ${uddannelser.length} uddannelser.`,
     opdateret: dataDato.slice(0, 10),
-    body: `<h1>Hvilke job kan AI erstatte?</h1>
+    body: `<h1>Hvilke job kan<br class="kun-mobil"> AI erstatte?</h1>
 <p class="lede">Kunstig intelligens kan overtage nogle opgaver i næsten alle job, men meget få job forsvinder helt. Find dit job eller en uddannelse herunder.</p>
 <nav class="skift" aria-label="Vis job eller uddannelser"><a href="${URL.fagOversigt}?vis=job" data-vis="job" aria-current="true">Job</a><a href="${URL.fagOversigt}?vis=uddannelser" data-vis="uddannelser">Uddannelser</a></nav>
 <section class="visning" data-visning="job" aria-label="Job">
@@ -962,7 +962,7 @@ for (const s of [laerAI]) {
     title: 'Nyheder om AI og job i Danmark',
     description: 'De seneste danske nyheder om kunstig intelligens, arbejde og fyringer, samlet ét sted og opdateret flere gange i døgnet.',
     opdateret: (nyhedStatus?.senesteSucces || dataDato).slice(0, 10),
-    body: `<h1>Nyheder om AI og job</h1>
+    body: `<h1>Nyheder om AI<br class="kun-mobil"> og job</h1>
 <p class="lede">Artikler fra danske medier om AI, arbejde og fyringer. <br class="kun-desktop">Listen opdateres flere gange i døgnet.</p>
 ${overblikKort()}
 ${iMaaneder(items) || '<p class="muted">Der er ingen nyheder endnu.</p>'}
@@ -980,7 +980,7 @@ ${kildeNote}`,
       title: `Nyheder om AI og job i ${a}`,
       description: `Alle ${iAar.length} danske nyheder om kunstig intelligens, arbejde og fyringer fra ${a}, samlet måned for måned.`,
       opdateret: dato(iAar[0]).slice(0, 10),
-      body: `<h1>Nyheder om AI og job i ${a}</h1>
+      body: `<h1>Nyheder om AI<br class="kun-mobil"> og job i ${a}</h1>
 <p class="lede">${iAar.length} artikler fra danske medier om AI, arbejde og fyringer i ${a}. Den nyeste står øverst.</p>
 ${iMaaneder(iAar)}
 ${arkivLinks(a)}

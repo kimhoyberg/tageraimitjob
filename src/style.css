@@ -222,7 +222,7 @@ ol.steps li{margin-bottom:14px}
 .skift-links{color:var(--muted)}
 .under-liste{margin:18px 0 0}
 @media (max-width:639px){.sikker-liste li{display:block;padding:7px 0}.sikker-liste li a{padding:0 2px 6px}.sikker-liste .maerker{padding:0 2px}}
-h1{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .abo{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;line-height:1.5;color:var(--muted);vertical-align:1px}
 /* Find dit job (forsiden) */
 .find-job{margin:-20px 0 44px}
