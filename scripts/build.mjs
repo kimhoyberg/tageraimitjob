@@ -437,7 +437,7 @@ document.addEventListener('click',function(e){if(!f.contains(e.target))l.hidden=
 i.addEventListener('focus',function(){if(i.value)vis()});
 // Eksemplet i søgefeltet skifter mellem forskellige job (ikke ved ønske om mindre bevægelse).
 var EKS=['sygeplejerske','programmør','tømrer','revisor','lærer','frisør','journalist','elektriker','bogholder','pædagog','kok','grafiker'],e=0;
-if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(i.value)return;e=(e+1)%EKS.length;i.placeholder='Skriv dit job, fx '+EKS[e]},2600);
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(i.value)return;e=(e+1)%EKS.length;i.placeholder='Skriv dit job, fx '+EKS[e]},3500);
 })()</script>`;
 }
 
