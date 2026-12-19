@@ -350,7 +350,7 @@ function linkListe() {
   const kort = (href, ik, titel, under) => `<li><a class="med-ikon" href="${href}">${ikon(ik)}<span>${titel}<small>${under}</small></span></a></li>`;
   return `<h2>Læs mere</h2>
 <ul class="links">
-${kort(URL.eksperter, 'pen', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
+${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 </ul>`;
 }
@@ -672,9 +672,9 @@ ${liste('Det bliver hos mennesker', f.bliver_hos_mennesker)}
 ${liste('Det kan du gøre nu', f.det_kan_du_goere_nu)}
 <p><a href="${URL.laerAI}">Lær at bruge AI på arbejdet</a></p>
 ${fagTal(f)}
-${udd.length ? `<h2>Uddannelser, der fører hertil</h2><ul class="jobliste">${udd.map((u) => `<li><a href="${URL.udd(u)}">${prik(u.vurdering)}<span>${esc(u.navn)}</span>${skjult(`: ${VURDERING[u.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
+${udd.length ? `<h2>Uddannelser, der fører hertil</h2><ul class="jobliste spalter">${udd.map((u) => `<li><a href="${URL.udd(u)}">${prik(u.vurdering)}<span>${esc(u.navn)}</span>${skjult(`: ${VURDERING[u.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
 ${faq.length ? faqHtml(faq) : ''}
-${seOgsaa.length || andre.length ? `<h2>Andre job</h2><ul class="jobliste">${[...seOgsaa, ...andre].map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
+${seOgsaa.length || andre.length ? `<h2>Andre job</h2><ul class="jobliste spalter">${[...seOgsaa, ...andre].map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
 ${f.vurdering !== 'lav' ? `<p><a href="${URL.jobIkkeAI}">Se sikrere fag med noget af det samme</a></p>` : ''}
 ${aendringsLog(f)}
 ${sidstOpdateret(opd, false)}
@@ -743,7 +743,7 @@ ${liste('Det AI vil ændre', u.ai_vil_aendre)}
 ${liste('Det der bliver hos mennesker', u.bliver_hos_mennesker)}
 ${u.godt_raad ? `<p class="answer"><strong>Godt råd:</strong> ${esc(u.godt_raad)}</p>` : ''}
 <h2>Fører typisk til</h2>
-<ul class="jobliste">${u.job.map((j) => `<li><a href="${URL.fag(j)}">${prik(j.vurdering)}<span>${esc(stort(j.titel))}</span>${skjult(`: ${VURDERING[j.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>
+<ul class="jobliste spalter">${u.job.map((j) => `<li><a href="${URL.fag(j)}">${prik(j.vurdering)}<span>${esc(stort(j.titel))}</span>${skjult(`: ${VURDERING[j.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>
 <h2>Tal for uddannelsen</h2>
 <dl class="udd-tal">
 ${led || !u.efter_afgang ? `<dt>Ledighed blandt nyuddannede</dt>
@@ -763,7 +763,7 @@ ${DEL_SCRIPT}`,
 // "Dit fag": oversigt med søgning og to visninger (job og uddannelser).
 {
   const linje = (href, navn, v, soeg) => `<li data-soeg="${esc(soegNorm(soeg))}"><a href="${href}">${prik(v)}<span>${esc(stort(navn))}</span>${skjult(`: ${VURDERING[v].navn.toLowerCase()}`)}</a></li>`;
-  const gruppe = (titel, items) => `<details><summary>${esc(titel)} <span class="antal">${items.length}</span></summary><ul class="jobliste">${items.join('')}</ul></details>`;
+  const gruppe = (titel, items) => `<details><summary>${esc(titel)} <span class="antal">${items.length}</span></summary><ul class="jobliste spalter">${items.join('')}</ul></details>`;
   const forklaring = `<ul class="zoner risiko-forklaring" aria-label="Forklaring på prikkerne">${Object.keys(VURDERING).map((v) => `<li>${prik(v)}${VURDERING[v].navn}</li>`).join('')}</ul>`;
   const soegefelt = (id, label, eks) => `<div class="soeg-felt"><label for="${id}" class="sr-only">${label}</label><input class="soeg" type="search" id="${id}" placeholder="${eks}" autocomplete="off" data-soeg-felt></div>`;
   const jobGrupper = JOB_GRUPPER.map((g) => gruppe(g, fag.filter((f) => f.gruppe === g).map((f) => linje(URL.fag(f), f.titel, f.vurdering, [f.titel, ...(f.andre_navne || [])].join(' | '))))).join('\n');
@@ -786,7 +786,7 @@ ${jobGrupper}
 <p class="ingen muted" hidden>Vi har ikke det job endnu. Prøv et andet ord, eller se gruppen, der ligner mest.</p>
 <h2 id="mest-beroert">Job, hvor AI kan klare flest opgaver</h2>
 <p>Af de ${fag.length} job på siden er det disse ${fag.filter((f) => f.vurdering === 'høj').length}, hvor AI allerede kan klare mange af de daglige opgaver. Det betyder ikke, at jobbene forsvinder, og listen er ikke en spådom. Den viser, hvor arbejdet ændrer sig mest.</p>
-<ul class="jobliste">${fag.filter((f) => f.vurdering === 'høj').map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>
+<ul class="jobliste spalter">${fag.filter((f) => f.vurdering === 'høj').map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>
 <p class="muted small">Det modsatte: <a href="${URL.jobIkkeAI}">Job AI ikke kan overtage</a>.</p>
 <h2 id="saadan-vurderer-vi">Sådan vurderer vi</h2>
 <p>Vi ser på, hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Vi bruger samme målestok for alle job:</p>
@@ -864,11 +864,11 @@ ${kort(URL.jobsamtale, 'fag', 'Jobsamtale med AI', 'Øv spørgsmål og få feedb
 <ul class="links">
 ${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
 ${kort(URL.nationalbanken, 'graf', 'Virksomheder med AI ansætter færre', 'Nationalbankens analyse kort fortalt')}
-${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 </ul>
 <h2>Til undervisere og vejledere</h2>
 <ul class="links">
 ${kort(URL.vejledning, 'samtale', 'Undervisning og vejledning', 'Forløb og spørgsmål til samtalen')}
+${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 </ul>`,
   });
 
