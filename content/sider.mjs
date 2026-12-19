@@ -113,7 +113,7 @@ export const om = {
   title: 'Om Tager AI mit job: hvem står bag, og hvordan arbejder vi?',
   description: 'Hvorfor Tager AI mit job findes, hvem der står bag, hvor tallene kommer fra, og hvad siden ikke er.',
   h1: 'Om Tager AI mit job',
-  opdateret: '2026-12-18',
+  opdateret: '2026-12-19',
   lede: 'Mange kan mærke, at AI ændrer arbejdslivet, men det er svært at få overblikket. Tager AI mit job giver et roligt og ærligt billede af, hvordan det står til i Danmark.',
   afsender: {
     navn: 'Kim',
@@ -123,11 +123,7 @@ export const om = {
   body: `
 
 <h2>Hvad siden gør</h2>
-<ul>
-<li><strong>Jobtemperaturen</strong> sammenligner ledighed og ledige stillinger i fag, hvor AI kan klare mange af opgaverne, med fag, hvor AI kun kan klare få. Det beregnes automatisk ud fra tal fra Danmarks Statistik.</li>
-<li><strong>Nyhederne</strong> samler danske artikler om AI og arbejde, så du kan følge med ét sted.</li>
-<li><strong>Fagsiderne</strong> giver et kort svar på, hvad AI betyder for netop dit fag.</li>
-</ul>
+<p><strong>Jobtemperaturen</strong> viser, om ledigheden udvikler sig dårligere i fag, hvor AI kan klare mange opgaver. <strong>Jobsiderne</strong> giver et kort svar for dit fag, og <strong>nyhederne</strong> samler danske artikler om AI og arbejde.</p>
 
 <h2>Sådan arbejder vi</h2>
 <ul>
@@ -138,11 +134,8 @@ export const om = {
 <li>Siden er lavet med AI-værktøjet Claude Code. Det gælder koden, datahentningen, vurderingerne og teksterne. Kim har gennemgået og redigeret indholdet og står inde for det. Tallene finder AI ikke på. <a href="/sadan-beregnes-barometeret/#ai-bag-siden">Læs mere</a>.</li>
 </ul>
 
-<h2>Hvad siden ikke er</h2>
-<p>Siden er ikke personlig rådgivning. Er du bekymret for dit job, så tal med din a-kasse, fagforening eller leder.</p>
-
-<h2>Privatliv</h2>
-<p>Siden bruger ingen cookies og sporer ikke de besøgende. Der er ingen reklamer.</p>
+<h2>Godt at vide</h2>
+<p>Siden er ikke personlig rådgivning. Er du bekymret for dit job, så tal med din a-kasse, fagforening eller leder. Siden bruger ingen cookies, sporer ikke de besøgende og har ingen reklamer.</p>
 `,
 };
 

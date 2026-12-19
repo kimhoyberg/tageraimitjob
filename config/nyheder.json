@@ -131,13 +131,5 @@
   "jobOrdIndeni": [
     "branche"
   ],
-  "udelukOrd": [
-    "GTA",
-    "computerspil",
-    "videospil",
-    "PlayStation",
-    "Xbox",
-    "Nintendo",
-    "fodbold"
-  ]
+  "udelukOrd": ["GTA", "computerspil", "videospil", "PlayStation", "Xbox", "Nintendo", "fodbold", "aktie", "indeks", "kursfald", "AI-katastrofe", "AI-hændelse"]
 }

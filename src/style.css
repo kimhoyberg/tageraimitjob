@@ -70,6 +70,7 @@ li{margin-bottom:6px}
 .zoner{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0;padding:0;font-size:.82rem}
 .zoner li{margin:0;display:flex;align-items:center;gap:6px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.88rem;color:var(--muted);margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.meta-tekst{display:block}
 .chart{margin:32px 0 0}
 .chart-plot{display:grid;grid-template-columns:32px 1fr;padding:8px 0}
 .chart-y{position:relative;font-size:.78rem;color:var(--muted)}
@@ -107,6 +108,7 @@ li{margin-bottom:6px}
 .ikon-laer{background:#e5ecf5;color:#3d5f8c}
 .ikon-maaler{background:#f8e5df;color:#b0503a}
 .ikon-pen{background:#ece8f4;color:#6a5a8e}
+.ikon-graf{background:#f6ecd6;color:#9a6510}
 .ikon-avis{background:#eaedf0;color:#55616c}
 .ikon-samtale{background:#e1efec;color:#2f6f63}
 .answer{font-size:1.15rem;padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);border-radius:0 var(--radius) var(--radius) 0;margin:24px 0 32px}
@@ -199,15 +201,12 @@ ol.steps li{margin-bottom:14px}
 .vurdering p{margin:0}
 .vurdering-navn{font-weight:700;margin-bottom:4px!important}
 .vurdering-note{margin-top:10px!important;font-size:.85rem;color:var(--muted)}
-.foerer-til{margin:32px 0 0}
-.foerer-til .baro-label{margin-bottom:6px}
-.foerer-til .jobliste{margin:0}
 .udd-tal dt{font-weight:600;margin-top:14px}
 .udd-tal dd{margin:4px 0 0}
 /* Sikre job: kendetegn, mærker og skift */
 .maerker{display:inline-flex;flex-wrap:wrap;gap:6px}
 .maerke{display:inline-block;padding:2px 10px;border-radius:999px;background:#e4efea;color:#2d6a5e;font-family:"Inter",system-ui,sans-serif;font-size:.78rem;font-weight:600;line-height:1.6;letter-spacing:0}
-.kendetegn-linje{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-14px 0 28px;font-size:.92rem}
+.kendetegn-linje{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-size:.92rem}
 .kendetegn{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:640px){.kendetegn{grid-template-columns:repeat(3,1fr)}}
 .kendetegn-kort{padding:20px}
@@ -222,7 +221,6 @@ ol.steps li{margin-bottom:14px}
 .skift-kort p:last-child{margin-bottom:0}
 .skift-fra-til{font-weight:600}
 .skift-links{color:var(--muted)}
-.under-liste{margin:18px 0 0}
 @media (max-width:639px){.sikker-liste li{display:block;padding:7px 0}.sikker-liste li a{padding:0 2px 6px}.sikker-liste .maerker{padding:0 2px}}
 h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .abo{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;line-height:1.5;color:var(--muted);vertical-align:1px}

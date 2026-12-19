@@ -260,11 +260,7 @@ function udviklingKort() {
   return `<section class="card udv" aria-labelledby="udv-titel">
 <p class="baro-label" id="udv-titel">Jobtemperaturen over tid</p>
 ${kurve(baro.historik)}
-<div class="meta">
-<span>${udvikling()}</span>
-<span>Opdateret <time datetime="${baro.beregnet}">${datoTekst(baro.beregnet)}</time></span>
-<span>Seneste ledighedstal: ${periodeTekst(baro.periode)}</span>
-</div>
+<p class="meta meta-tekst">${udvikling() ? `${udvikling()}. ` : ''}Tal til og med ${periodeTekst(baro.periode)}, opdateret <time datetime="${baro.beregnet}">${datoTekst(baro.beregnet)}</time>.</p>
 ${fejlNotits()}
 </section>`;
 }
@@ -345,6 +341,7 @@ const IKON = {
   haandvaerk: '<path d="M14.5 5.5a4 4 0 0 0-4.9 5.3L4 16.4a1.9 1.9 0 0 0 2.7 2.7l5.6-5.6a4 4 0 0 0 5.3-4.9l-2.4 2.4-2.1-.6-.6-2.1z"/>',
   laer: '<path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v10.5a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v10.5a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
   samtale: '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19.5 9H20a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2.5L17 18h-4"/>',
+  graf: '<path d="M3 7l6 6 4-4 8 8"/><path d="M15 18h6v-6"/>',
   maaler: '<path d="M3 16.5a9 9 0 1 1 18 0"/><path d="M12 16.5l4-5.5"/><circle cx="12" cy="16.5" r="1.3"/><path d="M5.6 10.1l1.2.9M12 7.5V9M18.4 10.1l-1.2.9"/>',
 };
 const ikon = (navn) => `<span class="ikon ikon-${navn}" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IKON[navn]}</svg></span>`;
@@ -353,12 +350,8 @@ function linkListe() {
   const kort = (href, ik, titel, under) => `<li><a class="med-ikon" href="${href}">${ikon(ik)}<span>${titel}<small>${under}</small></span></a></li>`;
   return `<h2>Læs mere</h2>
 <ul class="links">
-${kort(URL.fagOversigt, 'fag', 'Hvilke job kan AI erstatte?', `${fag.length} job og ${uddannelser.length} uddannelser`)}
-${kort(URL.jobIkkeAI, 'haandvaerk', 'Job AI ikke kan overtage', 'De sikreste fag, og veje derhen')}
-${kort(URL.guides, 'laer', 'Guides', 'Lær AI, ansøgning og jobsamtale')}
 ${kort(URL.eksperter, 'pen', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
-${kort(URL.nyheder, 'avis', 'Nyheder om AI og job', 'Fra danske medier')}
 </ul>`;
 }
 
@@ -487,7 +480,6 @@ ${aiMaaler()}
 </div>
 ${baro ? DEL_SCRIPT : ''}
 ${udviklingKort()}
-<p class="hvordan"><a href="${URL.metode}">Hvordan ved vi det?</a></p>
 ${noegletal()}
 ${nyheder()}
 ${forsideFaqHtml()}
@@ -545,7 +537,7 @@ function deltKilde(f) {
 function fagFaq(f) {
   if (!f.faq?.length) return [];
   const faq = [...f.faq];
-  if (!faq.some((x) => /^Kan AI erstatte/i.test(x.q))) {
+  if (!faq.some((x) => /^(Kan|Vil) AI erstatte/i.test(x.q))) {
     const smaa = (t) => t.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
     const svar = [`${f.kortSvar}`];
     if (f.opgaver_ai_kan_tage?.length) svar.push(`AI kan allerede fx ${smaa(f.opgaver_ai_kan_tage[0])}.`);
@@ -563,15 +555,14 @@ function fagTal(f) {
   if (!t) return `<h2>Tal for faget</h2><p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">jobtemperaturen</a> for hele Danmark.</p>`;
   if (t.type === 'stillinger') {
     return `<h2>Tal for faget</h2><div class="card">
-<p style="margin:0 0 4px">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: i gennemsnit <strong>${tal(t.stillinger)}</strong> pr. kvartal fra ${periodeTekst(t.periodeFra)} til ${periodeTekst(t.periode)}.</p>
-<p style="margin:0">Det er ${pct(t.aendring)} i forhold til de 4 kvartaler før.</p>
-<p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)}${deltKilde(f)} Tallene bygger på en stikprøve og svinger meget fra kvartal til kvartal, derfor viser vi et gennemsnit for et helt år. Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
+<p style="margin:0">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: <strong>${tal(t.stillinger)}</strong> pr. kvartal i gennemsnit fra ${periodeTekst(t.periodeFra)} til ${periodeTekst(t.periode)}. Det er ${pct(t.aendring)} i forhold til året før.</p>
+<p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)}${deltKilde(f)} Tallene bygger på en stikprøve, derfor viser vi et gennemsnit for et helt år. Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
 </div>`;
   }
   const sammenlign = t.landsAendring == null ? '' : ` I hele Danmark: ${pct(t.landsAendring)}.`;
   return `<h2>Tal for faget</h2><div class="card">
-<p style="margin:0 0 4px">Ledighed i ${esc(f.akasse.navn)}: <strong>${t.procent != null ? tal(t.procent, 1) + ' %' : '–'}</strong> i ${periodeTekst(t.periode)}${t.procentFoer != null ? ` (${tal(t.procentFoer, 1)} % for et år siden)` : ''}.${t.landsProcent != null ? ` For alle a-kassers medlemmer under ét er den ${tal(t.landsProcent, 1)} %.` : ''}</p>
-<p style="margin:0">Antal fuldtidsledige: ${tal(t.ledige)}, ${pct(t.aendring)} på et år.${sammenlign}</p>
+<p style="margin:0 0 4px">Ledighed i ${esc(f.akasse.navn)}: <strong>${t.procent != null ? tal(t.procent, 1) + ' %' : '–'}</strong> i ${periodeTekst(t.periode)}${t.procentFoer != null ? `, mod ${tal(t.procentFoer, 1)} % for et år siden` : ''}.${t.landsProcent != null ? ` I alle a-kasser: ${tal(t.landsProcent, 1)} %.` : ''}</p>
+<p style="margin:0">Fuldtidsledige: ${tal(t.ledige)}, ${pct(t.aendring)} på et år.${sammenlign}</p>
 <p class="muted small" style="margin:10px 0 0">${esc(f.akasse.forbehold)}${deltKilde(f)} Kilde: Danmarks Statistik (AUF01 og AUP03).</p>
 </div>`;
 }
@@ -603,7 +594,7 @@ function samletLog() {
 <p>Når vi ændrer vurderingen af et job eller en uddannelse, skriver vi det her med dato og begrundelse. Ændringen står også på jobbets eller uddannelsens egen side. Du kan følge nye målinger og ændringer i en nyhedslæser via vores <a href="/opdateringer.xml">RSS-feed</a>.</p>
 ${alle.length ? `<ul>${alle.map((e) => `<li><time datetime="${e.dato}">${datoTekst(e.dato)}</time>, <a href="${e.url}">${esc(e.navn)}</a>: ${esc(e.tekst)}</li>`).join('')}</ul>` : '<p class="muted">Loggen blev startet den 17. december 2026. Der er ingen ændringer endnu.</p>'}`;
 }
-const sidstOpdateret = (dato) => `<p class="muted small" style="margin-top:40px">Sidst opdateret <time datetime="${dato}">${datoTekst(dato)}</time> · <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a></p>`;
+const sidstOpdateret = (dato, link = true) => `<p class="muted small" style="margin-top:40px">Sidst opdateret <time datetime="${dato}">${datoTekst(dato)}</time>${link ? ` · <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a>` : ''}</p>`;
 
 // Delingsbillede pr. jobside: build skriver dist/og/<id>.html, og scripts/og-image.mjs tager et skærmbillede af den.
 // Reservebilledet kopieres først, så siden altid har et billede. ?v= skifter, når indholdet ændres.
@@ -673,11 +664,11 @@ for (const f of fag) {
 ${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
 <h1>Tager AI job som ${esc(f.titel)}?</h1>
 ${vurderingBoks(f.vurdering, '', VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
-<p class="kendetegn-linje"><span class="muted">Det menneskelige i jobbet bygger på:</span> ${maerker(f)}</p>
 ${f.kortSvar ? `<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>` : ''}
 ${(f.tekst || []).map((t) => `<p>${esc(t)}</p>`).join('\n')}
 ${liste('Opgaver AI kan tage', f.opgaver_ai_kan_tage)}
 ${liste('Det bliver hos mennesker', f.bliver_hos_mennesker)}
+<p class="kendetegn-linje"><span class="muted">Det menneskelige i jobbet bygger på:</span> ${maerker(f)}</p>
 ${liste('Det kan du gøre nu', f.det_kan_du_goere_nu)}
 <p><a href="${URL.laerAI}">Lær at bruge AI på arbejdet</a></p>
 ${fagTal(f)}
@@ -686,9 +677,8 @@ ${faq.length ? faqHtml(faq) : ''}
 ${seOgsaa.length || andre.length ? `<h2>Andre job</h2><ul class="jobliste">${[...seOgsaa, ...andre].map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
 ${f.vurdering !== 'lav' ? `<p><a href="${URL.jobIkkeAI}">Se sikrere fag med noget af det samme</a></p>` : ''}
 ${aendringsLog(f)}
-${sidstOpdateret(opd)}
+${sidstOpdateret(opd, false)}
 ${forkertLink(f.titel)}
-<p class="tilbage"><a href="${URL.fagOversigt}">Tilbage til Dit fag</a></p>
 </div>
 ${DEL_SCRIPT}`,
   });
@@ -748,15 +738,12 @@ for (const u of uddannelser) {
     body: `<div class="prose">
 ${topLinje(`${URL.fagOversigt}?vis=uddannelser`, 'Tilbage til uddannelserne')}
 <h1>Er ${esc(iSaetning(u.navn))} fremtidssikret med AI?</h1>
-${vurderingBoks(u.vurdering, 'Retning lige nu: ', UDD_TEKST[u.vurdering] + ' Beregnet som gennemsnittet af jobbene under "Fører typisk til".')}
+${vurderingBoks(u.vurdering, 'Retning lige nu: ', UDD_TEKST[u.vurdering])}
 ${liste('Det AI vil ændre', u.ai_vil_aendre)}
 ${liste('Det der bliver hos mennesker', u.bliver_hos_mennesker)}
-<h2>Godt råd</h2>
-<p>${esc(u.godt_raad)}</p>
-<div class="card foerer-til">
-<p class="baro-label">Fører typisk til</p>
+${u.godt_raad ? `<p class="answer"><strong>Godt råd:</strong> ${esc(u.godt_raad)}</p>` : ''}
+<h2>Fører typisk til</h2>
 <ul class="jobliste">${u.job.map((j) => `<li><a href="${URL.fag(j)}">${prik(j.vurdering)}<span>${esc(stort(j.titel))}</span>${skjult(`: ${VURDERING[j.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>
-</div>
 <h2>Tal for uddannelsen</h2>
 <dl class="udd-tal">
 ${led || !u.efter_afgang ? `<dt>Ledighed blandt nyuddannede</dt>
@@ -768,7 +755,6 @@ ${faqHtml(uddFaq(u))}
 ${aendringsLog(u)}
 ${sidstOpdateret(uddData.opdateret)}
 ${forkertLink(iSaetning(u.navn))}
-<p class="tilbage"><a href="${URL.fagOversigt}?vis=uddannelser">Tilbage til uddannelserne</a></p>
 </div>
 ${DEL_SCRIPT}`,
   });
@@ -798,7 +784,6 @@ ${forklaring}
 ${jobGrupper}
 </div>
 <p class="ingen muted" hidden>Vi har ikke det job endnu. Prøv et andet ord, eller se gruppen, der ligner mest.</p>
-<p class="muted small under-liste">Hvorfor er nogle job sikre? <a href="${URL.jobIkkeAI}">Se de tre kendetegn</a></p>
 <h2 id="mest-beroert">Job, hvor AI kan klare flest opgaver</h2>
 <p>Af de ${fag.length} job på siden er det disse ${fag.filter((f) => f.vurdering === 'høj').length}, hvor AI allerede kan klare mange af de daglige opgaver. Det betyder ikke, at jobbene forsvinder, og listen er ikke en spådom. Den viser, hvor arbejdet ændrer sig mest.</p>
 <ul class="jobliste">${fag.filter((f) => f.vurdering === 'høj').map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>
@@ -810,12 +795,9 @@ ${jobGrupper}
 <li><strong>Middel risiko:</strong> AI kan klare en del af opgaverne, men kernen i jobbet kræver mennesker.</li>
 <li><strong>Høj risiko:</strong> AI kan allerede klare mange af opgaverne. Der kan blive brug for færre, og arbejdet ændrer sig meget.</li>
 </ul>
-<p>Vurderingen er et skøn, ikke en beregning. Den bygger på, hvad AI kan i dag, og på forskning i, hvilke opgaver der er udsat for AI, bl.a. <a href="https://doi.org/10.54394/HETP0387">FN's arbejdsorganisation ILO</a>. Ændrer vi en vurdering, står det i <a href="${URL.metode}#aendringslog">ændringsloggen</a> med dato og begrundelse.</p>
+<p>Vurderingen er et skøn, ikke en beregning. Den bygger på, hvad AI kan i dag, og på forskning i, hvilke opgaver der er udsat for AI, bl.a. <a href="https://doi.org/10.54394/HETP0387">FN's arbejdsorganisation ILO</a>. AI udvikler sig hurtigt, og det kan ikke udelukkes, at AI og robotter en dag kan overtage mere, også i job med lav risiko i dag. Vi opdaterer vurderingerne, når der kommer ny viden, og ændringer står i <a href="${URL.metode}#aendringslog">ændringsloggen</a> med dato og begrundelse.</p>
 <p>Vurderingerne er lavet med hjælp fra AI-værktøjet Claude Code og gennemgået af Kim. Tallene på siden finder AI ikke på. <a href="${URL.metode}#ai-bag-siden">Læs mere om AI bag siden</a>.</p>
-<h2>Husk</h2>
-<p>Svarene bygger på, hvad AI kan i dag, og hvad forskningen ved nu. AI udvikler sig hurtigt, og ingen kan sige præcist, hvor teknologien er om fem eller ti år.</p>
-<p>Derfor kan det ikke udelukkes, at AI og robotter en dag kan overtage arbejdet helt, også i job med lav risiko i dag. Vi følger udviklingen og opdaterer svarene, når der kommer nye tal og ny viden.</p>
-<p class="muted small" style="margin-top:28px">Mangler dit job? Vi tilføjer løbende flere. Se også <a href="${URL.jobIkkeAI}">job AI ikke kan overtage</a>.</p>
+<p class="muted small" style="margin-top:28px">Mangler dit job? Vi tilføjer løbende flere.</p>
 </section>
 <section class="visning" data-visning="uddannelser" aria-label="Uddannelser">
 <p class="udd-intro">Ingen ved præcis, hvordan arbejdsmarkedet ser ud, når dit barn er færdiguddannet. Her viser vi retningen lige nu, bygget på de job uddannelserne fører til. Vi opdaterer hvert år i juli, når de nye ansøgertal kommer.</p>
@@ -881,7 +863,7 @@ ${kort(URL.jobsamtale, 'fag', 'Jobsamtale med AI', 'Øv spørgsmål og få feedb
 <h2>Hvad ved vi?</h2>
 <ul class="links">
 ${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
-${kort(URL.nationalbanken, 'maaler', 'Virksomheder med AI ansætter færre', 'Nationalbankens analyse kort fortalt')}
+${kort(URL.nationalbanken, 'graf', 'Virksomheder med AI ansætter færre', 'Nationalbankens analyse kort fortalt')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 </ul>
 <h2>Til undervisere og vejledere</h2>
@@ -970,7 +952,7 @@ ${temp}
   const kort = skift.map((x) => `<div class="card skift-kort">
 <p class="skift-fra-til">Fra <a href="${URL.fag(x.fraJob)}">${esc(x.fraJob.titel)}</a> → til <a href="${URL.fag(x.tilJob)}">${esc(x.tilJob.titel)}</a></p>
 <p>${esc(x.vej)}</p>
-${x.udd || x.kilde ? `<p class="small skift-links">${[x.udd ? `<a href="${URL.udd(x.udd)}">Om uddannelsen: ${esc(x.udd.navn)}</a>` : '', x.kilde ? `<a href="${esc(x.kilde)}" target="_blank" rel="noopener">Læs mere på UddannelsesGuiden<span class="sr-only"> (åbner i nyt vindue)</span></a>` : ''].filter(Boolean).join(' · ')}</p>` : ''}
+${x.udd ? `<p class="small skift-links"><a href="${URL.udd(x.udd)}">Om uddannelsen: ${esc(x.udd.navn)}</a></p>` : x.kilde ? `<p class="small skift-links"><a href="${esc(x.kilde)}" target="_blank" rel="noopener">Læs mere på UddannelsesGuiden<span class="sr-only"> (åbner i nyt vindue)</span></a></p>` : ''}
 </div>`).join('\n');
   side({
     url: URL.jobIkkeAI, title: s.title, description: s.description, opdateret: s.opdateret,
@@ -1143,7 +1125,9 @@ ${aiAfsnit()}
 <h3>1. Hvilke fag er udsat for AI?</h3>
 <p>Vi bruger ILO's forskningsbaserede indeks for, hvor meget generativ AI kan påvirke opgaverne i hvert fag (<a href="https://doi.org/10.54394/HETP0387">Gmyrek m.fl., 2025</a>, CC BY 4.0). Indekset giver hvert fag en score fra 0 til 1.</p>
 <p>Danske ledighedstal findes pr. a-kasse, ikke pr. fag. Derfor har vi koblet hver a-kasse til de 1–6 fag, de fleste medlemmer typisk har, og taget gennemsnittet af fagenes score. Den tredjedel af a-kasserne med højest score er “meget udsat”, og den tredjedel med lavest er “lidt udsat”. A-kasserne i midten indgår ikke.</p>
+<details class="forbehold"><summary>Se a-kasserne og deres fag</summary>
 ${gruppeTabel()}
+</details>
 <p class="small muted">Tværfaglige a-kasser (fx ASE, Krifa, Det Faglige Hus, Frie, Min A-kasse og A&amp;Til) indgår ikke, fordi deres medlemmer kommer fra mange forskellige fag. Koblingen mellem a-kasser og fag er vores eget skøn og den mest usikre del af metoden.</p>
 
 <h3>2. Tre indikatorer</h3>
@@ -1170,7 +1154,9 @@ ${cfg.niveauer.map((n, i, arr) => {
 <p class="small muted">Tallene i midten er normale udsving. Omkring 2 ud af 3 måneder før ChatGPT lå inden for “normal”.</p>
 
 <h3>5. Tallene lige nu</h3>
+<details class="forbehold"><summary>Se beregningen for den seneste måned</summary>
 ${metodeTabel()}
+</details>
 
 <h2>Det kan tallene ikke vise</h2>
 <ul>
