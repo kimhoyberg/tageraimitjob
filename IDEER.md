@@ -51,6 +51,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **Oprydning og ensartet design** (december 2026): færre gentagne links og spørgsmål, kortere tekster på job-, uddannelses- og Om-siden, store tabeller på metodesiden i fold-ud-bokse, strammere nyhedsfilter, ét kortudtryk med skygge, ens søgefelter, joblister i to spalter og kompakte nøgletal på mobil.
 - **Fra researchrapporten (december 2026):** nyuddannedes status 21 måneder efter afgang fra OVGARB10 på alle uddannelsessider, Del-knap og delingsbillede med måned på forsiden, artikel om Nationalbankens analyse, boks om AI-washing på nyhedssiden, kortere titler ud fra FAQ-spørgsmålene, liste over de mest berørte job på Dit fag, RSS-feed med nye målinger og ændrede vurderinger (`opdateringer.xml`), kolonnen "Nye tal hos kilden" på metodesiden, tastatur- og skærmlæserrettelser, `Article` på guides, synlige spørgsmål og svar på uddannelsessiderne, præcis henvisning til Humlum og Vestergaard, afsnittet "AI bag siden" på metodesiden om brugen af Claude Code.
 
 - **Fire rettelser fra researchrapporten** (december 2026): jobtemperaturen sammenlignes med månederne før ChatGPT ("så høj eller højere i 1 ud af 35 måneder"), jobmærket er forklaret med dato og link, ledighedstallet på jobsiderne siger nu, at det gælder a-kassernes medlemmer, og skabelonerne til delingsbilleder har `noindex`.
