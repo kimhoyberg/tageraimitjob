@@ -1,5 +1,5 @@
 {
-  "_forklaring": "Alle job på \"Dit fag\". vurdering er lav, middel eller høj: hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. opgaver er en valgfri liste over jobbets typiske opgaver: { \"tekst\", \"ai\" }, hvor ai er overtager (AI kan klare opgaven næsten selv), hjælper (AI gør den hurtigere) eller mennesker (AI kan kun hjælpe lidt). Findes den, vises den i stedet for opgaver_ai_kan_tage og bliver_hos_mennesker.",
+  "_forklaring": "Alle job på \"Dit fag\". vurdering er lav, middel eller høj: hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. isco er den ISCO-08-fagkode, jobbet er koblet til. Jobsidens opgaveliste kommer fra ILO's tal for den kode i data/ilo-opgaver.json.",
   "job": [
     {
       "id": "advokater",
@@ -56,36 +56,7 @@
       "seOgsaa": [
         "jurister"
       ],
-      "opgaver": [
-        {
-          "tekst": "Søge i love, domme og praksis.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive første udkast til breve og dokumenter.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Gennemgå kontrakter og finde vigtige punkter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forberede sager og processkrifter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Rådgive en klient i en svær situation.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Forhandle og møde i retten.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage det juridiske ansvar for et svar.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2611"
     },
     {
       "id": "arkitekt",
@@ -110,32 +81,7 @@
         "Styrk din dialog med bygherrer og din faglige vurdering."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Lave hurtige skitser og visualiseringer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Tegne og opdatere modeller.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive beskrivelser og tekster til konkurrencer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forstå bygherrens behov og stedet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Finde den gode idé og helheden.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Lede projektet og samarbejde med mange fag.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2161"
     },
     {
       "id": "bankraadgiver",
@@ -165,36 +111,7 @@
         "finansrådgiver",
         "kunderådgiver"
       ],
-      "opgaver": [
-        {
-          "tekst": "Besvare enkle spørgsmål om lån og konti.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Samle oplysninger til en kreditvurdering.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive udkast til aftaler og breve.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave beregninger og forslag til kunden.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Rådgive kunder om store beslutninger som bolig og pension.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere kunder, der ikke passer i skabelonen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Bygge tillid over tid.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2412"
     },
     {
       "id": "bogholdere",
@@ -242,40 +159,7 @@
           "a": "De automatiske værktøjer og mere analyse, budget og rådgivning."
         }
       ],
-      "opgaver": [
-        {
-          "tekst": "Læse bilag og bogføre dem.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Afstemme bank og konti.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Sende rykkere og følge op på betalinger.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave moms og månedsafslutning.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave rapporter og opgørelser til ledelsen.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Have overblik over virksomhedens økonomi.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Finde og forklare fejl, der ikke passer i et mønster.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive ledelsen om tal og budgetter.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "4311"
     },
     {
       "id": "butiksassistent",
@@ -306,32 +190,7 @@
         "salgsassistent",
         "kassemedarbejder"
       ],
-      "opgaver": [
-        {
-          "tekst": "Bestille varer og holde styr på lageret.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Besvare enkle spørgsmål på nettet.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Sætte priser og skilte.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Hjælpe og rådgive kunder i butikken.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Fylde varer op og holde butikken ren og indbydende.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Løse problemer med kunder på stedet.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "5223"
     },
     {
       "id": "bygningskonstruktoer",
@@ -357,36 +216,7 @@
         "Byg erfaring med projektledelse og byggeplads."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Beregne mængder og priser.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave tegninger og 3D-modeller ud fra krav.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive beskrivelser og udbudsmateriale.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Holde styr på tidsplaner og dokumentation.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lede byggeprojekter og koordinere håndværkere.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Løse problemer på byggepladsen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for, at byggeriet holder.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3112"
     },
     {
       "id": "chauffoerer",
@@ -444,32 +274,7 @@
         "navn": "Transport",
         "forbehold": "Tallet dækker alle ledige stillinger i transportbranchen, ikke kun chauffører."
       },
-      "opgaver": [
-        {
-          "tekst": "Planlægge ruter og leveringer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Holde afstand og bane med hjælp fra bilens systemer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Overvåge køretøjet og varsle om fejl.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Køre sikkert i trafik, sne og byggeri.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Læsse og levere varer og hjælpe kunder.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Håndtere uheld og uventede situationer.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "8332"
     },
     {
       "id": "dataanalytiker",
@@ -498,36 +303,7 @@
         "data analyst",
         "BI-konsulent"
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive forespørgsler og kode til at hente data.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave grafer og standardrapporter.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Finde mønstre i store mængder tal.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Rense og samle data fra forskellige kilder.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Stille de rigtige spørgsmål.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere, om tallene giver mening.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Forklare resultaterne, så andre kan bruge dem.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2120"
     },
     {
       "id": "designer",
@@ -557,32 +333,7 @@
         "modedesigner",
         "designteknolog"
       ],
-      "opgaver": [
-        {
-          "tekst": "Lave mange idéer og skitser hurtigt.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave billeder af, hvordan et produkt kan se ud.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde trends og materialer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Vælge den idé, der passer til kunden og brugerne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Arbejde med materialer og prototyper.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Samarbejde med produktion og indkøb.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2163"
     },
     {
       "id": "dyrlaege",
@@ -608,32 +359,7 @@
         "Byg videre på det praktiske og rådgivningen."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Booke tider og sende påmindelser.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive journal og regninger.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Læse billeder og prøvesvar.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Undersøge og behandle dyr.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Operere og tage blodprøver.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive ejere og landmænd.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2250"
     },
     {
       "id": "ejendomsmaegler",
@@ -659,32 +385,7 @@
         "Byg videre på kontakten og forhandlingen."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Skrive salgsopstillinger og annoncer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Beregne priser ud fra salg i området.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Samle dokumenter til en handel.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Vise boliger og møde købere og sælgere.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Forhandle prisen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for, at handlen går rigtigt til.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3334"
     },
     {
       "id": "ejendomsservicetekniker",
@@ -713,32 +414,7 @@
         "vicevært",
         "pedel"
       ],
-      "opgaver": [
-        {
-          "tekst": "Planlægge opgaver og registrere fejl.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Svare på enkle henvendelser fra beboere.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Styre varme og energi i bygningen.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Reparere og vedligeholde bygninger og udearealer.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Hjælpe beboere i hverdagen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Opdage problemer, før de bliver store.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "5153"
     },
     {
       "id": "elektriker",
@@ -764,32 +440,7 @@
         "Hold dig opdateret på solceller, ladestandere og styring."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Lave tilbud og materialelister.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde regler og tekniske data.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive dokumentation til kunden.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Trække kabler og installere i rigtige bygninger.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Finde fejl på stedet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Sørge for, at installationen er sikker.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "7411"
     },
     {
       "id": "forsikringsmedarbejder",
@@ -819,40 +470,7 @@
         "skadebehandler",
         "forsikringsrådgiver"
       ],
-      "opgaver": [
-        {
-          "tekst": "Behandle enkle skader.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Beregne priser og tilbud.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Besvare almindelige spørgsmål om dækning.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Gennemgå dokumenter og billeder i en skadesag.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive breve og afgørelser til kunder.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Vurdere store eller komplicerede skader.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Hjælpe kunder i en svær situation.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Opdage snyd, som systemerne ikke fanger.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "4312"
     },
     {
       "id": "frisoer",
@@ -878,32 +496,7 @@
         "Byg videre på dit håndværk og dine kunderelationer."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Booke tider og sende påmindelser.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Vise kunden, hvordan en frisure kan se ud.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive opslag til sociale medier.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Klippe og farve hår med hænderne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive kunden om stil.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Skabe en god stemning i stolen.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "5141"
     },
     {
       "id": "fuldmaegtig",
@@ -932,36 +525,7 @@
         "akademisk medarbejder",
         "specialkonsulent"
       ],
-      "opgaver": [
-        {
-          "tekst": "Finde og opsummere regler og rapporter.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive notater, svar og udkast til politikere og ledere.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave enkle analyser af tal.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Besvare henvendelser og spørgsmål fra borgere og virksomheder.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Vurdere, hvad der er politisk og fagligt vigtigt.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Samarbejde med mange parter og finde løsninger.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Stå inde for kvaliteten af det endelige svar.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2422"
     },
     {
       "id": "fysioterapeut",
@@ -987,32 +551,7 @@
         "Styrk din undersøgelse og din kontakt med patienterne."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Lave træningsprogrammer ud fra en beskrivelse.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive journal.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Sende øvelser og påmindelser til patienter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Undersøge kroppen med hænderne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Behandle og træne patienter.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Motivere og følge op, så patienten holder ved.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2264"
     },
     {
       "id": "grafikere",
@@ -1068,40 +607,7 @@
         "navn": "Udgivelse og produktion af medieindhold",
         "forbehold": "Tallet dækker alle ledige stillinger i medie- og udgivelsesbranchen, ikke kun grafikere."
       },
-      "opgaver": [
-        {
-          "tekst": "Lave billeder og illustrationer ud fra en beskrivelse.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave mange varianter af et design.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Fjerne baggrunde og rette billeder.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Tilpasse et design til mange formater.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Sætte layout på brochurer, opslag og præsentationer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forstå en kundes brand og behov.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Skabe en sammenhængende visuel identitet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere, hvad der virker, og forklare hvorfor.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2166"
     },
     {
       "id": "gymnasielaerer",
@@ -1127,32 +633,7 @@
         "Brug AI til forberedelse, så du får mere tid til eleverne."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Lave forslag til undervisningsforløb og opgaver.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Give en første feedback på skriftlige opgaver.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde materialer og eksempler.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Undervise og holde en klasse samlet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Motivere elever og se, hvem der har brug for hjælp.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Bedømme og tage ansvar for karakterer.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2330"
     },
     {
       "id": "hr-medarbejder",
@@ -1183,32 +664,7 @@
         "personalekonsulent",
         "HR-konsulent"
       ],
-      "opgaver": [
-        {
-          "tekst": "Besvare spørgsmål om regler for ferie og løn.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive stillingsopslag og kontrakter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Sortere ansøgninger efter faste krav.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Føre svære samtaler med ansatte og ledere.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Skabe trivsel og løse konflikter.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere mennesker ved ansættelser.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2423"
     },
     {
       "id": "haandvaerkere",
@@ -1261,32 +717,7 @@
         "navn": "Byggeri og anlæg",
         "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen. Elektrikere og VVS'ere er kun delvist med."
       },
-      "opgaver": [
-        {
-          "tekst": "Skrive tilbud og fakturaer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Planlægge opgaver og bestille materialer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde regler og vejledninger hurtigt.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Arbejde med hænderne i virkelige bygninger.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Løse uventede problemer på stedet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive kunden om den bedste løsning.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "7111"
     },
     {
       "id": "indkoeber",
@@ -1315,32 +746,7 @@
       "andre_navne": [
         "indkøbsassistent"
       ],
-      "opgaver": [
-        {
-          "tekst": "Sammenligne priser og leverandører.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive ordrer og mails.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave prognoser for, hvad der skal købes.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forhandle med leverandører.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Bygge relationer og vurdere, hvem man kan stole på.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Træffe beslutninger, når noget går galt i leverancen.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3323"
     },
     {
       "id": "industrioperatoer",
@@ -1368,32 +774,7 @@
       "andre_navne": [
         "procesoperatør"
       ],
-      "opgaver": [
-        {
-          "tekst": "Registrere produktion og kvalitet.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Overvåge maskiner og give besked om fejl.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde de rigtige indstillinger på maskinerne.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Passe og indstille maskiner.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Løse problemer, når produktionen stopper.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Holde øje med kvaliteten.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "8131"
     },
     {
       "id": "ingenioer",
@@ -1422,32 +803,7 @@
         "civilingeniør",
         "diplomingeniør"
       ],
-      "opgaver": [
-        {
-          "tekst": "Finde standarder og tekniske data.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave beregninger og simuleringer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive rapporter og dokumentation.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde løsninger på nye tekniske problemer.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for, at det holder og er sikkert.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Samarbejde med kunder, håndværkere og produktion.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2141"
     },
     {
       "id": "it-supporter",
@@ -1477,32 +833,7 @@
         "IT-supporter",
         "helpdesk"
       ],
-      "opgaver": [
-        {
-          "tekst": "Besvare de mest almindelige spørgsmål i en chat.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive vejledninger.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Finde løsninger på kendte fejl.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Løse fejl, der ikke står i manualen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Sætte udstyr op og reparere det.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Hjælpe brugere, der er frustrerede.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3512"
     },
     {
       "id": "jordemoder",
@@ -1529,32 +860,7 @@
         "Byg videre på det kliniske og menneskelige arbejde."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Skrive journal og notater.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Overvåge målinger under fødslen.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Sende information til gravide om forløbet.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Følge kvinder gennem graviditet og fødsel.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Handle hurtigt, når noget går galt.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Skabe ro og tryghed.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2222"
     },
     {
       "id": "journalister",
@@ -1608,36 +914,7 @@
         "navn": "a-kassen for Journalistik, Kommunikation og Sprog",
         "forbehold": "A-kassen dækker både journalister, kommunikatører og sprogfolk, så tallet er kun et groft billede."
       },
-      "opgaver": [
-        {
-          "tekst": "Transskribere interviews.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave resumeer, overskrifter og forslag til vinkler.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive korte nyheder ud fra tal og pressemeddelelser.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Researche baggrund og finde tal.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Opsøge kilder og få folk til at fortælle.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Afsløre noget, nogen helst vil skjule.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere, hvad der er sandt, og stå på mål for det.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2642"
     },
     {
       "id": "jurister",
@@ -1693,32 +970,7 @@
       "seOgsaa": [
         "advokater"
       ],
-      "opgaver": [
-        {
-          "tekst": "Finde love, regler og domme hurtigt.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Opsummere lange dokumenter og høringssvar.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive første udkast til notater, breve og kontrakter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Vurdere en konkret sag, hvor reglerne ikke giver et klart svar.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for en afgørelse over for borgere og kunder.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Forhandle og rådgive i svære situationer.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2611"
     },
     {
       "id": "kok",
@@ -1747,32 +999,7 @@
         "gastronom",
         "køkkenchef"
       ],
-      "opgaver": [
-        {
-          "tekst": "Lave menuforslag og opskrifter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Beregne indkøb og madspild.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave allergenlister og skilte.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave maden med hænderne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Smage til og holde kvaliteten.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Holde styr på køkkenet i travle perioder.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "5120"
     },
     {
       "id": "kommunikationsmedarbejder",
@@ -1801,40 +1028,7 @@
         "kommunikationskonsulent",
         "tekstforfatter"
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive nyheder og opslag til hjemmeside og sociale medier.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Rette sprog og lave korte versioner af tekster.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive pressemeddelelser og nyhedsbreve.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave enkle billeder og videoer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Følge med i, hvad der skrives om organisationen.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde den gode historie og vinkel.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive ledelsen i svære sager.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Kende organisationen og dens mennesker.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2432"
     },
     {
       "id": "kontorassistent",
@@ -1866,40 +1060,7 @@
         "administrativ medarbejder",
         "sekretær"
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive breve, mails og referater.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Taste og tjekke oplysninger i systemer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Planlægge møder og holde styr på kalendere.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Besvare enkle spørgsmål fra kunder og borgere.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Holde styr på sager og frister.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Hjælpe kolleger og kunder, når sagen er speciel.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Holde overblik og prioritere, når meget sker på én gang.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Være det faste ansigt, folk kan henvende sig til.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "4110"
     },
     {
       "id": "kundeservice",
@@ -1956,40 +1117,7 @@
         "navn": "HK's a-kasse",
         "forbehold": "Mange i kundeservice er medlem af HK, men HK dækker også kontor, handel og meget andet."
       },
-      "opgaver": [
-        {
-          "tekst": "Svare på enkle spørgsmål døgnet rundt via chat.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Sortere henvendelser og sende dem til den rette.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Finde den rigtige information i en stor vidensbase.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive svar på mails.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Opsummere en sag, før den gives videre.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Håndtere en utilfreds eller ked af det kunde.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Løse svære sager, der ikke står i manualen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Træffe beslutninger, der kræver skøn.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "4222"
     },
     {
       "id": "laborant",
@@ -2017,32 +1145,7 @@
       "andre_navne": [
         "laboratorietekniker"
       ],
-      "opgaver": [
-        {
-          "tekst": "Registrere og analysere resultater.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive rapporter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Styre automatiske analysemaskiner.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Udføre forsøg og prøver i laboratoriet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Opdage fejl i målinger.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Sikre kvalitet og sikkerhed.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3111"
     },
     {
       "id": "lagermedarbejder",
@@ -2072,32 +1175,7 @@
         "truckfører",
         "lagerekspedient"
       ],
-      "opgaver": [
-        {
-          "tekst": "Registrere varer ind og ud.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Planlægge, hvor varerne skal stå.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Styre robotter og scannere.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Plukke og pakke varer.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Køre truck og flytte gods.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Løse problemer, når noget mangler eller går i stykker.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "4321"
     },
     {
       "id": "landmand",
@@ -2126,32 +1204,7 @@
         "landbrugsmedhjælper",
         "jordbrugsassistent"
       ],
-      "opgaver": [
-        {
-          "tekst": "Planlægge gødning, foder og markarbejde ud fra data.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Holde øje med dyr og marker med sensorer og kameraer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave regnskab og indberetninger.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Passe dyr og marker hver dag.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Reparere og køre maskiner.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Træffe beslutninger om vejr, afgrøder og dyr.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "6130"
     },
     {
       "id": "leder",
@@ -2182,32 +1235,7 @@
         "mellemleder",
         "direktør"
       ],
-      "opgaver": [
-        {
-          "tekst": "Lave udkast til planer, rapporter og mails.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Samle tal og overblik.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forberede møder og referater.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Træffe beslutninger og tage ansvar.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Motivere og udvikle medarbejdere.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Håndtere konflikter og forandringer.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "1120"
     },
     {
       "id": "logistikmedarbejder",
@@ -2236,32 +1264,7 @@
         "speditør",
         "disponent"
       ],
-      "opgaver": [
-        {
-          "tekst": "Udfylde fragtpapirer og toldpapirer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Følge op på forsendelser.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Planlægge ruter og leveringer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Løse problemer, når noget går galt undervejs.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tale med kunder, chauffører og leverandører.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere, hvad der skal prioriteres.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "4323"
     },
     {
       "id": "laege",
@@ -2292,32 +1295,7 @@
         "praktiserende læge",
         "overlæge"
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive journalnotater ud fra samtalen.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde viden i forskning og vejledninger.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Læse røntgenbilleder og prøvesvar.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Undersøge patienter og stille diagnoser.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tale med patienter om svære beslutninger.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage det faglige og juridiske ansvar for behandlingen.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2211"
     },
     {
       "id": "laegesekretaer",
@@ -2346,40 +1324,7 @@
         "sundhedsadministrativ koordinator",
         "sekretær"
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive journalnotater ud fra diktat.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Booke og flytte tider.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Sende indkaldelser og breve til patienter.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Registrere diagnoser og behandlinger med de rigtige koder.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Holde styr på ventelister og frister.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Tage imod patienter, der er nervøse eller syge.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Koordinere forløb mellem afdelinger og fagfolk.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Opdage fejl og huller i et forløb.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3344"
     },
     {
       "id": "laerere",
@@ -2436,32 +1381,7 @@
         "navn": "Lærernes a-kasse (DLF-A)",
         "forbehold": "DLF-A dækker primært folkeskolelærere og giver et rimeligt godt billede af faget."
       },
-      "opgaver": [
-        {
-          "tekst": "Forberede undervisning og lave opgaver.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave opgaver i forskellige sværhedsgrader.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Give hurtig feedback på skriftlige opgaver.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skabe ro og tryghed i en klasse.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Se den enkelte elev og opdage, når noget er galt.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Samarbejde med forældre og kolleger.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2341"
     },
     {
       "id": "maler",
@@ -2489,32 +1409,7 @@
       "andre_navne": [
         "bygningsmaler"
       ],
-      "opgaver": [
-        {
-          "tekst": "Lave tilbud og beregne mængder.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Vise kunden, hvordan farverne kan se ud.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive mails og fakturaer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Male og forberede overflader med hænderne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vælge farver og materialer sammen med kunden.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Levere et pænt og holdbart resultat.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "7131"
     },
     {
       "id": "marketing",
@@ -2566,32 +1461,7 @@
           "a": "Bruge AI-værktøjer, forstå data og kunder og tænke strategisk."
         }
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive tekster til sociale medier og annoncer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave billeder og små videoer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Analysere data om kampagner.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lægge en strategi og vælge, hvad der er vigtigst.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Forstå kunderne og finde den gode idé.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for brandet og tonen.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2431"
     },
     {
       "id": "maskinmester",
@@ -2617,32 +1487,7 @@
         "Byg videre på ledelse og ansvar for drift."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Overvåge anlæg og forudsige fejl ud fra data.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive rapporter og planer for vedligehold.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde tekniske data og vejledninger.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Drive og reparere tekniske anlæg.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Handle hurtigt, når noget går galt.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Lede teknikere og håndværkere.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3151"
     },
     {
       "id": "mekaniker",
@@ -2672,32 +1517,7 @@
         "personvognsmekaniker",
         "cykelmekaniker"
       ],
-      "opgaver": [
-        {
-          "tekst": "Læse fejlkoder og foreslå årsager.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde reparationsvejledninger.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave tilbud.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Reparere biler og maskiner med hænderne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Finde de fejl, computeren ikke kan se.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Forklare kunden, hvad der skal gøres.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "7231"
     },
     {
       "id": "murer",
@@ -2722,32 +1542,7 @@
         "Bliv god til renovering, hvor der altid er brug for erfarne folk."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Lave tilbud og materialeberegninger.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde byggeregler og vejledninger.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive mails til kunder.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Mure, pudse og flise med hænderne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere gamle bygninger og deres materialer.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Arbejde i vind og vejr på pladsen.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "7112"
     },
     {
       "id": "oversaettere",
@@ -2798,40 +1593,7 @@
           "a": "Mere kvalitetssikring, fagoversættelse og kreativ tilpasning af tekster."
         }
       ],
-      "opgaver": [
-        {
-          "tekst": "Oversætte almindelige tekster.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave første udkast til længere oversættelser.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Oversætte tale i realtid i enkle situationer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Rette og kvalitetssikre maskinoversættelser.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Holde ordlister og fagudtryk ensartede.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Oversætte juridiske og medicinske tekster, hvor fejl er alvorlige.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Ramme tone, humor og kultur i kreative tekster.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for, at oversættelsen er korrekt.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2643"
     },
     {
       "id": "produktionsmedarbejder",
@@ -2860,32 +1622,7 @@
         "fabriksarbejder",
         "pakkeriarbejder"
       ],
-      "opgaver": [
-        {
-          "tekst": "Kontrollere kvalitet med kameraer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Planlægge vagter og opgaver.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Styre robotter, der løfter og pakker.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Pakke, montere og håndtere varer.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Reagere, når noget går galt ved linjen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Samarbejde med kollegerne på holdet.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "9329"
     },
     {
       "id": "programmoerer",
@@ -2942,36 +1679,7 @@
         "navn": "IT og telekommunikation",
         "forbehold": "Tallet dækker alle ledige stillinger i it-branchen, ikke kun programmører. Der findes ingen a-kasse, der dækker programmører alene."
       },
-      "opgaver": [
-        {
-          "tekst": "Skrive almindelig kode ud fra en beskrivelse.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive test og dokumentation.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Finde og forklare fejl.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Gennemgå andres kode.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forstå, hvad kunden og brugerne egentlig har brug for.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for, at et system er sikkert og virker i praksis.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Træffe valg om opbygning af store systemer.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2512"
     },
     {
       "id": "projektleder",
@@ -2996,32 +1704,7 @@
         "Styrk dine evner til ledelse og kommunikation."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Skrive referater og mails.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave planer, tidslinjer og statusrapporter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Holde styr på opgaver og risici.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Få mennesker til at arbejde sammen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Træffe beslutninger, når planen ikke holder.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Forhandle med kunder og ledelse.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "1219"
     },
     {
       "id": "psykologer",
@@ -3075,32 +1758,7 @@
         "navn": "Magistrenes a-kasse (MA)",
         "forbehold": "Mange psykologer er i Magistrenes a-kasse, men den dækker også mange andre akademikere, fx inden for kultur og humaniora."
       },
-      "opgaver": [
-        {
-          "tekst": "Skrive notater og journaler ud fra samtaler (med samtykke).",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forberede forløb og materialer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Give generel viden om fx søvn, stress og angst.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Opbygge tillid og en relation over tid.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere risiko og handle, når nogen har det rigtig skidt.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage fagligt ansvar for en behandling.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2634"
     },
     {
       "id": "paedagoger",
@@ -3153,32 +1811,7 @@
         "navn": "BUPL's a-kasse",
         "forbehold": "BUPL-A dækker primært pædagoger og giver et godt billede af faget."
       },
-      "opgaver": [
-        {
-          "tekst": "Skrive beskeder og nyhedsbreve til forældre.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Planlægge aktiviteter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Komme med idéer til lege og forløb.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skabe tryghed og relationer til børnene.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Se, når et barn har brug for hjælp.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Håndtere konflikter og følelser i en børnegruppe.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2342"
     },
     {
       "id": "paedagogisk-assistent",
@@ -3207,32 +1840,7 @@
         "PAU",
         "pædagogmedhjælper"
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive korte beskeder til forældre.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde idéer til aktiviteter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Lave planer for ugen.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Passe, trøste og lege med børn.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Støtte børn og voksne med særlige behov.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Skabe en tryg hverdag.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "5311"
     },
     {
       "id": "receptionist",
@@ -3260,32 +1868,7 @@
       "andre_navne": [
         "hotelreceptionist"
       ],
-      "opgaver": [
-        {
-          "tekst": "Besvare de mest almindelige spørgsmål.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Booke rum, tider og møder.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Sende beskeder og påmindelser.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Tage imod gæster med et smil og overblik.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Løse uventede problemer på stedet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Være værtsfunktionen for hele huset.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "4226"
     },
     {
       "id": "rengoeringsassistent",
@@ -3314,32 +1897,7 @@
         "servicemedarbejder",
         "rengøringsmedarbejder"
       ],
-      "opgaver": [
-        {
-          "tekst": "Planlægge ruter og opgaver.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Støvsuge og vaske gulve med robotter på store, åbne arealer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Bestille rengøringsmidler.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Gøre rent i mange forskellige rum og bygninger.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Se, hvor der er brug for ekstra indsats.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Arbejde sikkert med maskiner og midler.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "9112"
     },
     {
       "id": "revisorer",
@@ -3392,32 +1950,7 @@
         "navn": "Økonomernes a-kasse (CA)",
         "forbehold": "Revisorer er medlem af mange forskellige a-kasser. CA dækker mange økonomer og er derfor kun et groft billede."
       },
-      "opgaver": [
-        {
-          "tekst": "Læse og sortere bilag og fakturaer.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Bogføre og afstemme konti.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Gennemgå store mængder tal og finde afvigelser.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Vurdere, om et regnskab giver et retvisende billede.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Stå inde for regnskabet med sin underskrift og sit ansvar.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive kunder om skat, økonomi og svære valg.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2411"
     },
     {
       "id": "sagsbehandler",
@@ -3447,32 +1980,7 @@
         "sagsbehandler i kommunen",
         "kommunal sagsbehandler"
       ],
-      "opgaver": [
-        {
-          "tekst": "Svare på enkle spørgsmål om regler.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Samle oplysninger og regler i en sag.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive udkast til afgørelser og breve.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Tale med borgere og forstå deres situation.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Træffe afgørelser og stå inde for dem.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere sager, der ikke passer ind i reglerne.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3353"
     },
     {
       "id": "smed",
@@ -3501,32 +2009,7 @@
         "klejnsmed",
         "industrismed"
       ],
-      "opgaver": [
-        {
-          "tekst": "Lave tegninger om til programmer for maskiner.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Beregne materialer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive dokumentation og tilbud.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Svejse og bearbejde metal.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Montere og reparere på stedet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Løse tekniske problemer i praksis.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "7212"
     },
     {
       "id": "social-og-sundhedsassistent",
@@ -3555,32 +2038,7 @@
       "andre_navne": [
         "SOSU-assistent"
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive dokumentation og notater.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Holde styr på medicinlister og planer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Minde om opgaver og aftaler.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Pleje og behandle borgere og patienter.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Give medicin og observere tegn på sygdom.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Samarbejde med pårørende, læger og sygeplejersker.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3221"
     },
     {
       "id": "social-og-sundhedshjaelper",
@@ -3610,32 +2068,7 @@
         "SOSU-hjælper",
         "hjemmehjælper"
       ],
-      "opgaver": [
-        {
-          "tekst": "Planlægge ruter og besøg.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive korte notater ud fra tale.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Minde borgere om medicin og aftaler.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Hjælpe med personlig pleje og praktiske opgaver.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Skabe tryghed og kontakt for ældre og syge.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Opdage, når en borger ikke har det godt.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "5322"
     },
     {
       "id": "socialraadgiver",
@@ -3661,32 +2094,7 @@
         "Bliv stærk i samtalen og i de svære vurderinger."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Skrive notater og udkast til afgørelser.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Samle oplysninger og regler i en sag.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde muligheder for hjælp i lovgivningen.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Møde mennesker i svære situationer.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere, hvad der er bedst for et barn eller en familie.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Træffe beslutninger og stå inde for dem.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2635"
     },
     {
       "id": "sygeplejersker",
@@ -3741,32 +2149,7 @@
         "navn": "Din Sundhedsfaglige A-kasse (DSA)",
         "forbehold": "DSA dækker sygeplejersker og andre sundhedsfaglige grupper og giver et rimeligt billede af faget."
       },
-      "opgaver": [
-        {
-          "tekst": "Skrive notater og journaler ud fra tale.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Planlægge vagter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Holde øje med målinger og give besked ved afvigelser.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Pleje og drage omsorg for patienter.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vurdere en patient, der pludselig får det dårligt.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tale med pårørende i svære situationer.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2221"
     },
     {
       "id": "saelgere",
@@ -3822,32 +2205,7 @@
         "navn": "Engroshandel og detailhandel",
         "forbehold": "Tallet dækker alle ledige stillinger i handelsbranchen, ikke kun sælgere."
       },
-      "opgaver": [
-        {
-          "tekst": "Skrive produkttekster og tilbud.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Anbefale varer ud fra kundens tidligere køb.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forberede salgsmøder og følge op.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Opbygge tillid og relationer til kunder.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive om større og svære køb.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Mærke, hvad kunden egentlig har brug for.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3322"
     },
     {
       "id": "tandklinikassistent",
@@ -3873,32 +2231,7 @@
         "Byg videre på det kliniske arbejde og patientkontakten."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Booke tider og sende påmindelser.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive enkle notater.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Svare på almindelige spørgsmål fra patienter.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Assistere tandlægen ved behandlingen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Gøre instrumenter klar og holde hygiejnen.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage sig af patienter i stolen.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "3251"
     },
     {
       "id": "tandlaege",
@@ -3924,32 +2257,7 @@
         "Fokuser på patientkontakten og det praktiske håndværk."
       ],
       "opdateret": "2026-12-20",
-      "opgaver": [
-        {
-          "tekst": "Læse røntgenbilleder.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive journal og breve.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Planlægge behandlinger og indkaldelser.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Undersøge og behandle tænder med hænderne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Berolige nervøse patienter.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vælge den rigtige behandling sammen med patienten.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2261"
     },
     {
       "id": "toemrer",
@@ -3978,32 +2286,7 @@
         "snedker",
         "bygningssnedker"
       ],
-      "opgaver": [
-        {
-          "tekst": "Lave tilbud og beregne materialer.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde byggeregler.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Planlægge rækkefølgen af opgaver.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Bygge og reparere med hænderne.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tilpasse løsninger til gamle og skæve huse.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Samarbejde på byggepladsen.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "7115"
     },
     {
       "id": "vvs-installatoer",
@@ -4032,32 +2315,7 @@
         "VVS'er",
         "blikkenslager"
       ],
-      "opgaver": [
-        {
-          "tekst": "Lave tilbud og materialelister.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Finde regler og tekniske data.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Planlægge service og eftersyn.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Installere og reparere rør, vand og varme.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Finde fejl hos kunden.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive om løsninger på stedet.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "7126"
     },
     {
       "id": "webdesigner",
@@ -4086,32 +2344,7 @@
         "multimediedesigner",
         "UX-designer"
       ],
-      "opgaver": [
-        {
-          "tekst": "Lave forslag til design og layout.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave billeder og tekster.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive enkel kode til hjemmesider.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forstå brugerne og kundens behov.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Vælge den løsning, der virker bedst.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Teste med rigtige brugere.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2166"
     },
     {
       "id": "webudvikler",
@@ -4139,32 +2372,7 @@
       "andre_navne": [
         "frontendudvikler"
       ],
-      "opgaver": [
-        {
-          "tekst": "Skrive kode til almindelige funktioner.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Skrive tests og dokumentation.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Finde og rette enkle fejl.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Forstå kundens behov og oversætte dem til løsninger.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for sikkerhed og kvalitet.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tænke helheden i et system.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2513"
     },
     {
       "id": "oekonom",
@@ -4194,32 +2402,7 @@
         "analytiker",
         "cand.merc."
       ],
-      "opgaver": [
-        {
-          "tekst": "Hente og bearbejde tal.",
-          "ai": "overtager"
-        },
-        {
-          "tekst": "Lave modeller og prognoser.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Skrive analyser og notater.",
-          "ai": "hjælper"
-        },
-        {
-          "tekst": "Vurdere, hvad tallene betyder.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Rådgive ledere og politikere.",
-          "ai": "mennesker"
-        },
-        {
-          "tekst": "Tage ansvar for anbefalingerne.",
-          "ai": "mennesker"
-        }
-      ]
+      "isco": "2631"
     }
   ]
 }

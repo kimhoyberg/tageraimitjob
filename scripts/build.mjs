@@ -569,20 +569,28 @@ function fagTal(f) {
 </div>`;
 }
 
-// Opgaveliste: jobbets typiske opgaver, hver mærket med, hvad AI kan i dag.
-const OPGAVE_AI = {
-  overtager: ['AI kan overtage', 'AI kan klare opgaven næsten selv, men et menneske tjekker resultatet.'],
-  hjælper: ['AI hjælper', 'Opgaven går hurtigere med AI, men et menneske gør den.'],
-  mennesker: ['Bliver hos mennesker', 'AI kan kun hjælpe lidt.'],
-};
-function opgaveListe(opgaver) {
-  const orden = Object.keys(OPGAVE_AI);
-  for (const o of opgaver) if (!OPGAVE_AI[o.ai]) throw new Error(`Ukendt værdi for ai i opgaver: ${o.ai}`);
-  const sorteret = [...opgaver].sort((a, b) => orden.indexOf(a.ai) - orden.indexOf(b.ai));
+// Opgaveliste: opgaverne i jobbets fag (ISCO-08) med ILO's score for, hvor meget generativ AI kan udføre.
+const ilo = readJson('data/ilo-opgaver.json');
+const ILO_DOI = 'https://doi.org/10.54394/HETP0387';
+const ILO_DATA = 'https://github.com/pgmyrek/2025_GenAI_scores_ISCO08';
+const ILO_BEARBEJDNING = 'Opgaverne er oversat og forkortet af os. Det er en bearbejdning af et værk fra ILO, som ILO ikke har lavet, gennemgået eller godkendt. ILO har intet ansvar for indholdet.';
+// Grænserne følger ILO's egne bånd for opgavernes score (under 0,25, 0,25 til 0,49 og 0,50 og derover).
+const OPGAVE_AI = [
+  { min: 0.5, kort: 'meget', navn: 'AI kan klare meget', tekst: 'AI kan udføre en stor del af opgaven (0,50 eller mere).' },
+  { min: 0.25, kort: 'hjaelper', navn: 'AI kan hjælpe', tekst: 'AI kan udføre dele af opgaven (0,25 til 0,49).' },
+  { min: 0, kort: 'mennesker', navn: 'Bliver hos mennesker', tekst: 'AI kan kun udføre lidt af opgaven (under 0,25).' },
+];
+const opgaveNiveau = (score) => OPGAVE_AI.find((n) => score >= n.min);
+function opgaveListe(isco) {
+  const f = ilo.fag[isco];
+  if (!f) throw new Error(`Ingen ILO-opgaver for ISCO ${isco}`);
+  const sorteret = [...f.opgaver].sort((a, b) => b.score - a.score);
+  const brugt = OPGAVE_AI.filter((n) => sorteret.some((o) => opgaveNiveau(o.score) === n));
   return `<h2>Jobbets opgaver</h2>
-<p>Typiske opgaver i jobbet, og hvad AI kan klare af dem i dag. Listen er et skøn lavet med AI og er endnu ikke tjekket af folk, der arbejder i faget.</p>
-<ul class="opgaver">${sorteret.map((o) => `<li><span>${esc(o.tekst)}</span><span class="opg opg-${o.ai === 'hjælper' ? 'hjaelper' : o.ai}">${OPGAVE_AI[o.ai][0]}</span></li>`).join('')}</ul>
-<p class="muted small opg-forklaring">${orden.filter((k) => opgaver.some((o) => o.ai === k)).map((k) => `<strong>${OPGAVE_AI[k][0]}:</strong> ${OPGAVE_AI[k][1]}`).join(' ')}</p>`;
+<p>FN's arbejdsorganisation ILO har vurderet, hvor meget generativ AI kan udføre af hver opgave i faget ${esc(f.navn)} (ISCO ${isco}). Tallet går fra 0 (AI kan ikke udføre opgaven) til 1 (AI kan udføre hele opgaven). Det viser, hvad AI teknisk kan, ikke om jobbet forsvinder.</p>
+<ul class="opgaver">${sorteret.map((o) => { const n = opgaveNiveau(o.score); return `<li><span>${esc(o.tekst)}</span><span class="opg opg-${n.kort}">${n.navn}<span class="opg-tal">${skjult(', score ')}${tal(o.score, 2)}</span></span></li>`; }).join('')}</ul>
+<p class="muted small opg-forklaring">${brugt.map((n) => `<strong>${n.navn}:</strong> ${n.tekst}`).join(' ')} Fagets gennemsnit er ${tal(f.snit, 2)}.</p>
+<p class="muted small">Kilde: <a href="${ILO_DOI}">Gmyrek m.fl. (2025), ILO Working Paper 140</a>, © ILO, <a href="${ILO_DATA}">data</a> under CC BY 4.0. ${ILO_BEARBEJDNING} <a href="${URL.metode}#opgaver">Om opgavelisterne</a></p>`;
 }
 const liste = (titel, punkter) => (punkter?.length ? `<h2>${titel}</h2><ul>${punkter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 const UDD_TEKST = {
@@ -683,7 +691,7 @@ ${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
 ${vurderingBoks(f.vurdering, '', VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
 ${f.kortSvar ? `<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>` : ''}
 ${(f.tekst || []).map((t) => `<p>${esc(t)}</p>`).join('\n')}
-${f.opgaver?.length ? opgaveListe(f.opgaver) : `${liste('Opgaver AI kan tage', f.opgaver_ai_kan_tage)}
+${f.isco ? opgaveListe(f.isco) : `${liste('Opgaver AI kan tage', f.opgaver_ai_kan_tage)}
 ${liste('Det bliver hos mennesker', f.bliver_hos_mennesker)}`}
 <p class="kendetegn-linje"><span class="muted">Det menneskelige i jobbet bygger på:</span> ${maerker(f)}</p>
 ${liste('Det kan du gøre nu', f.det_kan_du_goere_nu)}
@@ -813,7 +821,7 @@ ${jobGrupper}
 <li><strong>Høj risiko:</strong> AI kan allerede klare mange af opgaverne. Der kan blive brug for færre, og arbejdet ændrer sig meget.</li>
 </ul>
 <p>Vurderingen er et skøn, ikke en beregning. Den bygger på, hvad AI kan i dag, og på forskning i, hvilke opgaver der er udsat for AI, bl.a. <a href="https://doi.org/10.54394/HETP0387">FN's arbejdsorganisation ILO</a>. AI udvikler sig hurtigt, og det kan ikke udelukkes, at AI og robotter en dag kan overtage mere, også i job med lav risiko i dag. Vi opdaterer vurderingerne, når der kommer ny viden, og ændringer står i <a href="${URL.metode}#aendringslog">ændringsloggen</a> med dato og begrundelse.</p>
-<p>Vurderingerne og opgavelisterne er lavet med AI-værktøjet Claude Code. Kim har tjekket, at de følger samme målestok, men er ikke ekspert i de enkelte fag, og listerne er endnu ikke tjekket af folk fra fagene. Arbejder du selv i et af fagene, hører vi gerne, hvis noget ikke passer. Tallene på siden finder AI ikke på. <a href="${URL.metode}#ai-bag-siden">Læs mere om AI bag siden</a>.</p>
+<p>Opgavelisterne på jobsiderne kommer fra ILO, som har vurderet hver opgave i faget. Mærket lav, middel eller høj risiko er derimod vores eget skøn, lavet med AI-værktøjet Claude Code og med samme målestok for alle job. Kim er ikke ekspert i de enkelte fag, og skønnene er ikke tjekket af folk fra fagene. Arbejder du selv i et af fagene, hører vi gerne, hvis noget ikke passer. Tallene på siden finder AI ikke på. <a href="${URL.metode}#ai-bag-siden">Læs mere om AI bag siden</a>.</p>
 <p class="muted small" style="margin-top:28px">Mangler dit job? Vi tilføjer løbende flere.</p>
 </section>
 <section class="visning" data-visning="uddannelser" aria-label="Uddannelser">
@@ -1191,10 +1199,15 @@ ${metodeTabel()}
 <li>Skønnet over, hvor meget arbejde AI laver, bygger på én dansk undersøgelse og på årlige tal for brug af AI.</li>
 </ul>
 
+<h2 id="opgaver">Opgavelisterne</h2>
+<p>Hver jobside viser jobbets opgaver, og hvor meget generativ AI kan udføre af hver af dem. Opgaverne og tallene kommer fra FN's arbejdsorganisation ILO, som i 2025 har vurderet 3.265 opgaver i 427 fag efter den internationale fagliste ISCO-08 (<a href="${ILO_DOI}">Gmyrek m.fl. 2025, ILO Working Paper 140</a>). Hvert job på siden er koblet til det fag i ISCO-08, der passer bedst. Nogle danske job dækker mere, end faget gør, og nogle af ILO's opgaver findes ikke i alle job i Danmark. Vi viser alle fagets opgaver, så vi ikke selv vælger, hvad der kommer med.</p>
+<p>ILO's tal er også lavet med hjælp fra AI. ILO har spurgt 1.640 ansatte i Polen og en gruppe eksperter, hvor meget AI kan udføre af en lang række opgaver. Ud fra det har to AI-modeller givet hver opgave i ISCO-08 en score, og eksperter har rettet en lille del af dem. Tallene viser, hvad AI teknisk kan udføre, ikke om job forsvinder. Til gengæld er metoden offentlig og ens for alle fag, og tallene er ikke vores eget skøn.</p>
+<p class="muted small">Data: <a href="${ILO_DATA}">ILO's opgavescores</a>, © ILO, CC BY 4.0. Tallene er gengivet uændret og afrundet til to decimaler. ${ILO_BEARBEJDNING}</p>
+
 <h2 id="ai-bag-siden">AI bag siden</h2>
-<p>Siden er lavet med AI-værktøjet Claude Code fra Anthropic. Det gælder koden, den automatiske hentning af data, vurderingerne af job og uddannelser, opgavelisterne og teksterne. Kim har gennemgået siden og står inde for beregningerne og for, hvordan tallene bliver fortalt. Kim er derimod ikke ekspert i de enkelte fag.</p>
-<p>Tallene finder AI ikke på. Jobtemperaturen og de andre tal hentes automatisk fra Danmarks Statistik og andre åbne kilder og beregnes efter de faste regler på denne side. Vurderingerne af de enkelte job er derimod et skøn, som AI har lavet ud fra samme målestok for alle job og ud fra den forskning, vi henviser til. Derfor står det på hver jobside, hvornår jobbet er vurderet, og ændringer står i ændringsloggen.</p>
-<p>Vurderingerne og opgavelisterne er endnu ikke tjekket af folk, der arbejder i fagene. Hvad AI kan i et bestemt fag, ved de bedst. Arbejder du selv i et af fagene og ser noget, der ikke passer, så <a href="mailto:${esc(om.afsender.kontakt)}?subject=${encodeURIComponent('Vurdering af et job')}">skriv til os</a>. Så retter vi det og skriver det i ændringsloggen.</p>
+<p>Siden er lavet med AI-værktøjet Claude Code fra Anthropic. Det gælder koden, den automatiske hentning af data, vurderingerne af job og uddannelser, oversættelsen af ILO's opgaver og teksterne. Kim har gennemgået siden og står inde for beregningerne og for, hvordan tallene bliver fortalt. Kim er derimod ikke ekspert i de enkelte fag.</p>
+<p>Tallene finder AI ikke på. Jobtemperaturen og de andre tal hentes automatisk fra Danmarks Statistik og andre åbne kilder og beregnes efter de faste regler på denne side. Mærket lav, middel eller høj risiko for de enkelte job er derimod et skøn, som AI har lavet ud fra samme målestok for alle job og ud fra den forskning, vi henviser til. Opgavelisterne er ikke vores skøn; de kommer fra ILO. Derfor står det på hver jobside, hvornår jobbet er vurderet, og ændringer står i ændringsloggen.</p>
+<p>Skønnene er endnu ikke tjekket af folk, der arbejder i fagene. Hvad AI kan i et bestemt fag, ved de bedst. Arbejder du selv i et af fagene og ser noget, der ikke passer, så <a href="mailto:${esc(om.afsender.kontakt)}?subject=${encodeURIComponent('Vurdering af et job')}">skriv til os</a>. Så retter vi det og skriver det i ændringsloggen.</p>
 
 ${samletLog()}
 

@@ -14,7 +14,7 @@ Siden skal give et roligt og enkelt svar. Derfor:
 
 ## Næste skridt
 
-- **Få opgavelisterne tjekket af folk fra fagene.** Vurderingerne og opgavelisterne er lavet med AI, og Kim er ikke ekspert i fagene. Det står nu ærligt på siden. Muligheder: knyt hvert job til en ISCO-kode og brug ILO's offentlige tal for, hvor udsat hver opgave er (skal tjekkes, om de er frit tilgængelige), og/eller bed fagforeninger og folk fra fagene om at læse listerne for deres fag.
+- **Få mærket lav, middel eller høj tjekket.** Opgavelisterne kommer nu fra ILO, men risikomærket på hvert job er stadig vores eget skøn lavet med AI. Nogle mærker passer ikke helt med ILO's gennemsnit for faget (fx receptionist 0,57 med middel risiko). Overvej at lade mærket følge ILO's gennemsnit og grader, og/eller bed folk fra fagene læse med.
 - **Mål brugen.** Se Search Console om 4–8 uger (se *Følg op senere*). Overvej GoatCounter: det er bygget ind og kræver kun en gratis konto på goatcounter.com og koden i `config/site.json`. Slås det til, skal "Ingen cookies og ingen sporing" i sidefoden ændres (fx "Ingen cookies. Vi tæller besøg anonymt"), og Om-siden skal forklare, hvad der tælles.
 - **Side om "Hvad vi ved, og hvad vi ikke ved"** med Yale Budget Lab som forbillede. Passer til sidens ærlige tone og gør ikke andre sider tungere.
 - **De Økonomiske Råd i boksen "Hvorfor er eksperterne uenige?"** i Nationalbank-artiklen. Bruges først, når tallene er tjekket i DØR, kapitel II.
@@ -48,7 +48,7 @@ Kun hvis målingerne viser, at der er brug for det.
 ## Lavet
 
 - **Printlayout og "Sådan citerer du tallene"** (december 2026): siderne printes uden menu og knapper, med svarene foldet ud og adressen nederst. Afsnittet om at citere står på metodesiden.
-- **Opgaveliste på alle 69 job** (december 2026): 6 til 8 typiske opgaver pr. job, mærket "AI kan overtage", "AI hjælper" eller "Bliver hos mennesker". Lavet med AI og endnu ikke tjekket af folk fra fagene; det står på siden.
+- **Opgaveliste på alle 69 job fra ILO** (december 2026): hvert job er koblet til en ISCO-08-kode, og jobsiden viser alle fagets opgaver med ILO's score (Gmyrek m.fl. 2025, CC BY 4.0), oversat og forkortet til dansk. Data i `data/ilo-opgaver.json`. Erstatter de opgavelister, AI selv havde skønnet.
 - **Oprydning og ensartet design** (december 2026): færre gentagne links og spørgsmål, kortere tekster på job-, uddannelses- og Om-siden, store tabeller på metodesiden i fold-ud-bokse, strammere nyhedsfilter, ét kortudtryk med skygge, ens søgefelter, joblister i to spalter og kompakte nøgletal på mobil.
 - **Fra researchrapporten (december 2026):** nyuddannedes status 21 måneder efter afgang fra OVGARB10 på alle uddannelsessider, Del-knap og delingsbillede med måned på forsiden, artikel om Nationalbankens analyse, boks om AI-washing på nyhedssiden, kortere titler ud fra FAQ-spørgsmålene, liste over de mest berørte job på Dit fag, RSS-feed med nye målinger og ændrede vurderinger (`opdateringer.xml`), kolonnen "Nye tal hos kilden" på metodesiden, tastatur- og skærmlæserrettelser, `Article` på guides, synlige spørgsmål og svar på uddannelsessiderne, præcis henvisning til Humlum og Vestergaard, afsnittet "AI bag siden" på metodesiden om brugen af Claude Code.
 

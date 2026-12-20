@@ -1,0 +1,3040 @@
+{
+ "_forklaring": "Opgaver og scores fra ILO for de fag (ISCO-08), som jobbene på siden er koblet til. score går fra 0 (generativ AI kan ikke udføre opgaven) til 1 (AI kan udføre hele opgaven). snit er fagets gennemsnit. tekst er vores danske, forkortede gengivelse af den engelske opgavetekst i en. Data er gengivet uændret fra ILO, kun afrundet til to decimaler. Bearbejdningen er ikke lavet, gennemgået eller godkendt af ILO.",
+ "kilde": "Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K., Troszyński, M. 2025. Generative AI and Jobs: A Refined Global Index of Occupational Exposure. ILO Working Paper 140. Geneva: International Labour Office. © ILO. https://doi.org/10.54394/HETP0387. Data: https://github.com/pgmyrek/2025_GenAI_scores_ISCO08. Licens: CC BY 4.0.",
+ "fag": {
+  "1120": {
+   "titel": "Managing Directors and Chief Executives",
+   "navn": "administrerende direktører og topledere",
+   "snit": 0.38,
+   "opgaver": [
+    {
+     "tekst": "Planlægge, lede og samordne, hvordan virksomheden eller organisationen fungerer.",
+     "score": 0.36,
+     "en": "Planning, directing and coordinating the general functioning of an enterprise or organization"
+    },
+    {
+     "tekst": "Gennemgå drift og resultater og rapportere til bestyrelsen.",
+     "score": 0.42,
+     "en": "Reviewing the operations and results of the enterprise, or organization and reporting to boards of directors and governing bodies"
+    },
+    {
+     "tekst": "Fastlægge mål, strategier og politikker.",
+     "score": 0.47,
+     "en": "Determining objectives, strategies, policies and programmes for the enterprise or organization"
+    },
+    {
+     "tekst": "Stå for den overordnede ledelse.",
+     "score": 0.32,
+     "en": "Providing overall leadership and management to the enterprise or organization"
+    },
+    {
+     "tekst": "Lægge og styre budgetter, holde øje med udgifter og bruge ressourcerne godt.",
+     "score": 0.41,
+     "en": "Establishing and managing budgets, controlling expenditure and ensuring the efficient use of resources"
+    },
+    {
+     "tekst": "Afsætte materialer, medarbejdere og penge til at gennemføre planerne.",
+     "score": 0.37,
+     "en": "Authorising material, human and financial resources to implement organizational policies and programmes"
+    },
+    {
+     "tekst": "Følge op på, om organisationen når sine mål.",
+     "score": 0.47,
+     "en": "Monitoring and evaluating performance of the organization or enterprise against established objectives and policies"
+    },
+    {
+     "tekst": "Rådføre sig med ledere under sig og gennemgå deres forslag og rapporter.",
+     "score": 0.34,
+     "en": "Consulting with senior subordinate staff and reviewing recommendations and reports"
+    },
+    {
+     "tekst": "Repræsentere organisationen ved møder, forhandlinger, konferencer og høringer.",
+     "score": 0.34,
+     "en": "Representing the organization at official occasions and board meetings, in negotiations, at conventions, seminars, public hearings and forums"
+    },
+    {
+     "tekst": "Udvælge eller godkende ledende medarbejdere.",
+     "score": 0.32,
+     "en": "Selecting or approving the selection of senior staff"
+    },
+    {
+     "tekst": "Sikre, at organisationen overholder love og regler.",
+     "score": 0.35,
+     "en": "Ensuring the organization complies with relevant legislation and regulations"
+    }
+   ]
+  },
+  "1219": {
+   "titel": "Business Services and Administration Managers Not Elsewhere Classified",
+   "navn": "ledere af administration og forretningsservice",
+   "snit": 0.42,
+   "opgaver": [
+    {
+     "tekst": "Give ledelsen støtte, analyser og råd om fx bygninger og administration.",
+     "score": 0.36,
+     "en": "Providing administrative, strategic planning and operational support, research and advice to senior management on matters such as the management of building facilities and administrative services"
+    },
+    {
+     "tekst": "Udvikle og styre organisationens administration og fysiske rammer.",
+     "score": 0.38,
+     "en": "Developing and managing the organization's administrative and physical resources"
+    },
+    {
+     "tekst": "Lave retningslinjer og procedurer, som medarbejderne skal følge.",
+     "score": 0.56,
+     "en": "Developing and implementing administrative and procedural statements and guidelines for use by staff in the organization"
+    },
+    {
+     "tekst": "Analysere svære spørgsmål om ressourcer og skrive rapporter, breve og indstillinger om dem.",
+     "score": 0.56,
+     "en": "Analysing complex resource management issues and initiatives that affect the organization, and preparing associated reports, correspondence and submissions"
+    },
+    {
+     "tekst": "Levere oplysninger og hjælp til regnskaber og budgetter.",
+     "score": 0.56,
+     "en": "Providing information and support for the preparation of financial reports and budgets"
+    },
+    {
+     "tekst": "Lede og udvikle medarbejderne, så arbejdet glider og oplysninger kommer til tiden.",
+     "score": 0.37,
+     "en": "Leading, managing and developing administrative staff to ensure smooth business operations and the provision of accurate and timely information"
+    },
+    {
+     "tekst": "Repræsentere virksomheden ved forhandlinger, konferencer og møder.",
+     "score": 0.37,
+     "en": "Representing the enterprise or organization in negotiations, and at conventions, seminars, public hearings and forums"
+    },
+    {
+     "tekst": "Lægge og styre budgetter, holde øje med udgifter og bruge ressourcerne godt.",
+     "score": 0.37,
+     "en": "Establishing and managing budgets, controlling expenditure and ensuring the efficient use of resources"
+    },
+    {
+     "tekst": "Planlægge og lede den daglige drift.",
+     "score": 0.37,
+     "en": "Planning and directing daily operations"
+    },
+    {
+     "tekst": "Have ansvar for ansættelse, oplæring og opfølgning på medarbejdere.",
+     "score": 0.3,
+     "en": "Overseeing the selection, training and performance of staff"
+    }
+   ]
+  },
+  "2120": {
+   "titel": "Mathematicians, Actuaries and Statisticians",
+   "navn": "matematikere, aktuarer og statistikere",
+   "snit": 0.56,
+   "opgaver": [
+    {
+     "tekst": "Udvikle og forbedre matematiske og statistiske metoder.",
+     "score": 0.54,
+     "en": "Studying, improving and developing mathematical, actuarial and statistical theories and techniques"
+    },
+    {
+     "tekst": "Rådgive om og bruge matematiske modeller inden for fx teknik, naturvidenskab og samfundsvidenskab.",
+     "score": 0.56,
+     "en": "Advising on or applying mathematical principles, models and techniques to a wide range of tasks in the fields of engineering, natural, social or life sciences"
+    },
+    {
+     "tekst": "Analysere problemer i virksomheder og lave matematiske modeller, som kan regnes på en computer.",
+     "score": 0.55,
+     "en": "Conducting logical analyses of management problems, especially in terms of input-output effectiveness, and formulating mathematical models of each problem usually for programmeming and solution by computer"
+    },
+    {
+     "tekst": "Udforme pensionsordninger og forsikringer.",
+     "score": 0.63,
+     "en": "Designing and putting into operation pension schemes and life, health, social and other types of insurance systems"
+    },
+    {
+     "tekst": "Bruge statistik og sandsynlighed til at vurdere de økonomiske følger af fremtidige hændelser.",
+     "score": 0.57,
+     "en": "Applying mathematics, statistics, probability and risk theory to assess potential financial impacts of future events"
+    },
+    {
+     "tekst": "Planlægge undersøgelser og lave spørgeskemaer.",
+     "score": 0.67,
+     "en": "Planning and organizing surveys and other statistical collections, and designing questionnaires"
+    },
+    {
+     "tekst": "Behandle, analysere og fortolke statistiske data og gøre dem klar til at blive offentliggjort.",
+     "score": 0.63,
+     "en": "Evaluating, processing, analysing, and interpreting statistical data and preparing them for publication"
+    },
+    {
+     "tekst": "Rådgive om indsamling af data og statistiske metoder og vurdere, hvor sikre resultaterne er.",
+     "score": 0.58,
+     "en": "Advising on or applying various data collection methods and statistical methods and techniques, and determining reliability of findings, especially in such fields as business or medicine as well as in other areas of natural, social or life sciences"
+    },
+    {
+     "tekst": "Skrive faglige artikler og rapporter.",
+     "score": 0.53,
+     "en": "Preparing scientific papers and reports"
+    },
+    {
+     "tekst": "Lede arbejdet for assistenter og medarbejdere, der arbejder med statistik.",
+     "score": 0.35,
+     "en": "Supervising the work of mathematical, actuarial and statistical assistants and statistical clerks"
+    }
+   ]
+  },
+  "2141": {
+   "titel": "Industrial and Production Engineers",
+   "navn": "produktionsingeniører",
+   "snit": 0.37,
+   "opgaver": [
+    {
+     "tekst": "Gennemgå organisationsplaner og projekter for at finde ud af, hvem der gør hvad, og hvor arbejde bliver gjort to gange.",
+     "score": 0.46,
+     "en": "Studying functional statements, organizational charts and project information to determine functions and responsibilities of workers and work units and to identify areas of duplication"
+    },
+    {
+     "tekst": "Måle arbejdet og lave standarder for, hvor lang tid opgaver tager.",
+     "score": 0.44,
+     "en": "Establishing work measurement programmes and analysing work samples to develop standards for labour utilization"
+    },
+    {
+     "tekst": "Analysere bemanding, indretning, produktionsplaner og omkostninger for at udnytte folk og maskiner bedst.",
+     "score": 0.46,
+     "en": "Analysing workforce utilization, facility layout, operational data and production schedules and costs to determine optimum worker and equipment efficiencies"
+    },
+    {
+     "tekst": "Lave krav til produktionen og bestemme materialer, udstyr, kapacitet og indretning af anlæg.",
+     "score": 0.39,
+     "en": "Developing specifications for manufacture, and determining materials, equipment, piping, material flows, capacities and layout of plant and systems"
+    },
+    {
+     "tekst": "Organisere mandskab og levering af materialer og udstyr i projekter.",
+     "score": 0.28,
+     "en": "Organizing and managing project labour and the delivery of materials, plant and equipment"
+    },
+    {
+     "tekst": "Lave regler for installation, kvalitetskontrol, afprøvning og vedligehold ud fra tekniske principper og sikkerhedsregler.",
+     "score": 0.36,
+     "en": "Establishing standards and policies for installation, modification, quality control, testing, inspection and maintenance according to engineering principles and safety regulations"
+    },
+    {
+     "tekst": "Inspicere anlæg for at forbedre og holde driften.",
+     "score": 0.24,
+     "en": "Inspecting plant to improve and maintain performance"
+    },
+    {
+     "tekst": "Lede vedligehold af bygninger og udstyr og samordne behov for nye anlæg.",
+     "score": 0.32,
+     "en": "Directing the maintenance of plant buildings and equipment, and coordinating the requirements for new designs, surveys and maintenance schedules"
+    },
+    {
+     "tekst": "Rådgive ledelsen om nye produktionsmetoder og nyt udstyr.",
+     "score": 0.36,
+     "en": "Advising management on new production methods, techniques and equipment"
+    },
+    {
+     "tekst": "Samarbejde med indkøb og lager, så materialerne kommer til tiden.",
+     "score": 0.36,
+     "en": "Liaising with materials buying, storing and controlling departments to ensure a steady flow of supplies"
+    }
+   ]
+  },
+  "2161": {
+   "titel": "Building Architects",
+   "navn": "arkitekter",
+   "snit": 0.37,
+   "opgaver": [
+    {
+     "tekst": "Udvikle nye eller bedre metoder inden for arkitektur.",
+     "score": 0.4,
+     "en": "Developing new or improved architectural theories and methods"
+    },
+    {
+     "tekst": "Besigtige byggegrunde og tale med bygherren om, hvilken slags bygning der skal opføres eller ændres.",
+     "score": 0.29,
+     "en": "Inspecting sites and consulting clients, management and other stakeholders to determine type, style and size of proposed buildings and alterations to existing buildings"
+    },
+    {
+     "tekst": "Give oplysninger om design, materialer og hvor lang tid byggeriet tager.",
+     "score": 0.33,
+     "en": "Providing information regarding designs, materials and estimated building times"
+    },
+    {
+     "tekst": "Lave projektmateriale som skitser og tegninger og samle konstruktion, teknik og æstetik i det endelige design.",
+     "score": 0.47,
+     "en": "Preparing project documentation, including sketches and scale drawings, and integrating structural, mechanical and aesthetic elements in final designs"
+    },
+    {
+     "tekst": "Skrive beskrivelser og kontrakter til entreprenører og indhente tilbud for bygherren.",
+     "score": 0.46,
+     "en": "Writing specifications and contract documents for use by builders and calling tenders on behalf of clients"
+    },
+    {
+     "tekst": "Tage de kontakter, der skal til, for at projektet holder på stil, pris, tid og regler.",
+     "score": 0.36,
+     "en": "Making necessary contacts to ensure feasibility of projects regarding style, cost, timing and compliance with regulations"
+    },
+    {
+     "tekst": "Finde de bedste løsninger på indeklima og brug af rummene og tegne dem.",
+     "score": 0.41,
+     "en": "Identifying and finding best solutions for problems regarding function and quality of interior environments of buildings and making necessary designs, drawings and plans"
+    },
+    {
+     "tekst": "Følge byggeriet, så det lever op til beskrivelser og kvalitetskrav.",
+     "score": 0.23,
+     "en": "Monitoring construction or rehabilitation work to ensure compliance with specifications and quality standards"
+    },
+    {
+     "tekst": "Samarbejde med og rådgive andre fagfolk.",
+     "score": 0.4,
+     "en": "Maintaining technical liaison and consultancy with other relevant specialists"
+    }
+   ]
+  },
+  "2163": {
+   "titel": "Product and Garment Designers",
+   "navn": "produkt- og tøjdesignere",
+   "snit": 0.35,
+   "opgaver": [
+    {
+     "tekst": "Finde ud af kundens mål og rammer for opgaven sammen med kunden.",
+     "score": 0.35,
+     "en": "Determining the objectives and constraints of the design brief by consulting with clients and stakeholders"
+    },
+    {
+     "tekst": "Udvikle idéer til tøj, tekstiler, industriprodukter, forbrugsvarer og smykker.",
+     "score": 0.32,
+     "en": "Formulating design concepts for clothing, textiles, industrial, commercial and consumer products, and jewellery"
+    },
+    {
+     "tekst": "Få det æstetiske til at gå op med teknik, funktion, miljø og produktion.",
+     "score": 0.35,
+     "en": "Harmonizing aesthetic considerations with technical, functional, ecological and production requirements"
+    },
+    {
+     "tekst": "Lave skitser, tegninger, prøver og modeller, der viser idéen.",
+     "score": 0.44,
+     "en": "Preparing sketches, diagrams, illustrations, plans, samples and models to communicate design concepts"
+    },
+    {
+     "tekst": "Forhandle løsninger med kunder, ledelse, salg og produktion.",
+     "score": 0.35,
+     "en": "Negotiating design solutions with clients, management, and sales and manufacturing staff"
+    },
+    {
+     "tekst": "Vælge og anbefale materialer, produktionsmetoder og overflader.",
+     "score": 0.34,
+     "en": "Selecting, specifying and recommending functional and aesthetic materials, production methods and finishes for manufacture"
+    },
+    {
+     "tekst": "Beskrive og dokumentere det valgte design til produktionen.",
+     "score": 0.51,
+     "en": "Detailing and documenting the selected design for production"
+    },
+    {
+     "tekst": "Få lavet prototyper og prøver.",
+     "score": 0.2,
+     "en": "Preparing and commissioning prototypes and samples"
+    },
+    {
+     "tekst": "Lede arbejdet med mønstre, værktøj og produktion.",
+     "score": 0.3,
+     "en": "Supervising the preparation of patterns, programmes and tooling, and of the manufacturing process"
+    }
+   ]
+  },
+  "2166": {
+   "titel": "Graphic and Multimedia Designers",
+   "navn": "grafiske designere og multimediedesignere",
+   "snit": 0.49,
+   "opgaver": [
+    {
+     "tekst": "Finde ud af kundens mål og rammer for opgaven sammen med kunden.",
+     "score": 0.41,
+     "en": "Determining the objectives and constraints of the design brief by consulting with clients and stakeholders"
+    },
+    {
+     "tekst": "Undersøge og analysere, hvad der skal kommunikeres.",
+     "score": 0.53,
+     "en": "Undertaking research and analysing functional communication requirements"
+    },
+    {
+     "tekst": "Udvikle idéer til, hvordan budskabet skal formidles.",
+     "score": 0.59,
+     "en": "Formulating design concepts for the subject to be communicated"
+    },
+    {
+     "tekst": "Lave skitser, illustrationer og layout, der viser idéen.",
+     "score": 0.56,
+     "en": "Preparing sketches, diagrams, illustrations and layouts to communicate design concepts"
+    },
+    {
+     "tekst": "Designe grafik og animation, der lever op til opgavens krav.",
+     "score": 0.52,
+     "en": "Designing complex graphics and animation to satisfy functional, aesthetic and creative requirements of the design brief"
+    },
+    {
+     "tekst": "Lave 2D- og 3D-billeder og animationer på computer.",
+     "score": 0.61,
+     "en": "Creating two-dimensional and three-dimensional images depicting objects in motion or illustrating a process, using computer animation or modelling programmes"
+    },
+    {
+     "tekst": "Forhandle løsninger med kunder, ledelse, salg og produktion.",
+     "score": 0.37,
+     "en": "Negotiating design solutions with clients, management, sales and production staff"
+    },
+    {
+     "tekst": "Vælge og anbefale materialer og medier til udgivelse eller visning.",
+     "score": 0.42,
+     "en": "Selecting, specifying or recommending functional and aesthetic materials and media for publication, delivery or display"
+    },
+    {
+     "tekst": "Beskrive og dokumentere det valgte design til produktionen.",
+     "score": 0.55,
+     "en": "Detailing and documenting the selected design for production"
+    },
+    {
+     "tekst": "Lede eller udføre produktionen i det valgte medie.",
+     "score": 0.38,
+     "en": "Supervising or carrying out production in the chosen media"
+    }
+   ]
+  },
+  "2211": {
+   "titel": "Generalist Medical Practitioners",
+   "navn": "praktiserende læger",
+   "snit": 0.29,
+   "opgaver": [
+    {
+     "tekst": "Undersøge patienter og tale med dem og deres familie for at finde ud af, hvordan de har det.",
+     "score": 0.16,
+     "en": "Conducting physical examinations of patients and interviewing them and their families to determine their health status"
+    },
+    {
+     "tekst": "Bestille blodprøver, røntgen og andre undersøgelser og vurdere svarene for at stille en diagnose.",
+     "score": 0.3,
+     "en": "Ordering laboratory tests, X-rays and other diagnostic procedures and analysing findings to determine the nature of disorders or illnesses"
+    },
+    {
+     "tekst": "Følge patienter over tid, ordinere medicin og behandling og rådgive om forebyggelse.",
+     "score": 0.22,
+     "en": "Providing continuing medical care for patients including prescribing, administering, counselling on and monitoring curative treatments and preventive measures"
+    },
+    {
+     "tekst": "Udføre mindre operationer og andre indgreb.",
+     "score": 0.13,
+     "en": "Performing surgery and other clinical procedures"
+    },
+    {
+     "tekst": "Rådgive om sundhed, kost og livsstil.",
+     "score": 0.31,
+     "en": "Advising individuals, families and communities on health, nutrition and lifestyle which aid prevention or treatment of disease and disorders"
+    },
+    {
+     "tekst": "Henvise patienter til sygehus, genoptræning eller andre behandlingssteder.",
+     "score": 0.31,
+     "en": "Providing referrals to patients and families for specialized care in hospitals, rehabilitation centres or other types of health care centres"
+    },
+    {
+     "tekst": "Opdage og håndtere komplikationer før, under og efter en fødsel og henvise videre.",
+     "score": 0.22,
+     "en": "Identifying, managing and providing referrals for complications before, during and after childbirth"
+    },
+    {
+     "tekst": "Skrive journal og udveksle oplysninger med speciallæger og andre sundhedsfolk.",
+     "score": 0.36,
+     "en": "Recording patients' medical information and history and exchanging information with specialist practitioners and other health workers as required for continuing medical care"
+    },
+    {
+     "tekst": "Indberette fødsler, dødsfald og smitsomme sygdomme til myndighederne.",
+     "score": 0.37,
+     "en": "Reporting births, deaths and notifiable diseases to government authorities to meet legal and professional requirements"
+    },
+    {
+     "tekst": "Forske i sundhed og formidle resultaterne.",
+     "score": 0.48,
+     "en": "Conducting research in human health and medical services and disseminating the findings such as through scientific reports"
+    },
+    {
+     "tekst": "Planlægge og deltage i indsatser, der skal forebygge almindelige sygdomme.",
+     "score": 0.31,
+     "en": "Planning and participating in programmes designed to prevent the occurrence and spread of common diseases"
+    }
+   ]
+  },
+  "2221": {
+   "titel": "Nursing Professionals",
+   "navn": "sygeplejersker",
+   "snit": 0.25,
+   "opgaver": [
+    {
+     "tekst": "Planlægge, give og evaluere pleje efter moderne sygeplejefaglige standarder.",
+     "score": 0.21,
+     "en": "Planning, providing and evaluating nursing care for patients according to the practice and standards of modern nursing"
+    },
+    {
+     "tekst": "Samordne plejen med læger og andre i behandlingsteamet.",
+     "score": 0.28,
+     "en": "Coordinating the care of patients in consultation with other health professionals and members of health teams"
+    },
+    {
+     "tekst": "Lave og føre plejeplaner for patientens fysiske, sociale og psykiske behandling.",
+     "score": 0.3,
+     "en": "Developing and implementing care plans for the biological, social and psychological treatment of patients in collaboration with other health professionals"
+    },
+    {
+     "tekst": "Give pleje og behandling, herunder medicin, og følge, hvordan patienten reagerer.",
+     "score": 0.11,
+     "en": "Planning and providing personal care, treatments and therapies including administering medications, and monitoring responses to treatment or care plan"
+    },
+    {
+     "tekst": "Rense sår og lægge forbindinger.",
+     "score": 0.06,
+     "en": "Cleaning wounds and applying surgical dressings and bandages"
+    },
+    {
+     "tekst": "Holde øje med smerter og lindre dem, også med smertestillende medicin.",
+     "score": 0.12,
+     "en": "Monitoring pain and discomfort experienced by patients and alleviating pain using a variety of therapies, including the use of painkilling drugs"
+    },
+    {
+     "tekst": "Planlægge og deltage i sundhedsundervisning og uddannelse af sygeplejersker.",
+     "score": 0.36,
+     "en": "Planning and participating in health education programmes, health promotion and nurse education activities in clinical and community settings"
+    },
+    {
+     "tekst": "Svare på spørgsmål fra patienter og pårørende om forebyggelse, behandling og pleje.",
+     "score": 0.37,
+     "en": "Answering questions from patients and families and providing information about prevention of ill-health, treatment and care"
+    },
+    {
+     "tekst": "Lede og samordne arbejdet for andet plejepersonale.",
+     "score": 0.26,
+     "en": "Supervising and coordinating the work of other nursing, health and personal care workers"
+    },
+    {
+     "tekst": "Forske i sygepleje og formidle resultaterne.",
+     "score": 0.46,
+     "en": "Conducting research on nursing practices and procedures and disseminating findings such as through scientific papers and reports"
+    }
+   ]
+  },
+  "2222": {
+   "titel": "Midwifery Professionals",
+   "navn": "jordemødre",
+   "snit": 0.3,
+   "opgaver": [
+    {
+     "tekst": "Planlægge, give og evaluere omsorg for kvinder og børn før, under og efter graviditet og fødsel.",
+     "score": 0.24,
+     "en": "Planning, providing and evaluating care and support services for women and babies before, during and after pregnancy and childbirth according to the practice and standards of modern midwifery care"
+    },
+    {
+     "tekst": "Rådgive kvinder og familier om sundhed, kost, fødsel, amning, spædbørn og prævention.",
+     "score": 0.27,
+     "en": "Providing advice to women and families and conducting community education on health, nutrition, hygiene, exercise, birth and emergency plans, breastfeeding, infant care, family planning and contraception, lifestyle and other topics related to pregnancy and childbirth"
+    },
+    {
+     "tekst": "Følge graviditet og fødsel, håndtere komplikationer og opdage tegn på, at en fødselslæge skal tilkaldes.",
+     "score": 0.22,
+     "en": "Assessing progress during pregnancy and childbirth, managing complications and recognizing warning signs requiring referral to a medical doctor with specialized skills in obstetrics"
+    },
+    {
+     "tekst": "Følge den nyfødtes helbred og opdage tegn på, at en børnelæge skal tilkaldes.",
+     "score": 0.2,
+     "en": "Monitoring the health status of newborns, managing complications and recognizing warning signs requiring referral to a medical doctor with specialized skills in neonatology"
+    },
+    {
+     "tekst": "Holde øje med smerter under fødslen og lindre dem, også med smertestillende medicin.",
+     "score": 0.14,
+     "en": "Monitoring pain and discomfort experienced by women during labour and delivery and alleviating pain using a variety of therapies, including the use of painkilling drugs"
+    },
+    {
+     "tekst": "Indberette fødsler til myndighederne.",
+     "score": 0.54,
+     "en": "Reporting births to government authorities to meet legal and professional requirements"
+    },
+    {
+     "tekst": "Forske i jordemoderarbejde og formidle resultaterne.",
+     "score": 0.52,
+     "en": "Conducting research on midwifery practices and procedures and disseminating findings such as through scientific papers and reports"
+    },
+    {
+     "tekst": "Planlægge og holde undervisning for andre i jordemoderfaget.",
+     "score": 0.28,
+     "en": "Planning and conducting midwifery education activities in clinical and community settings"
+    }
+   ]
+  },
+  "2250": {
+   "titel": "Veterinarians",
+   "navn": "dyrlæger",
+   "snit": 0.14,
+   "opgaver": [
+    {
+     "tekst": "Finde ud af, hvad dyret fejler, ved at undersøge det, tage prøver og bruge røntgen og ultralyd.",
+     "score": 0.21,
+     "en": "Determining the presence and nature of abnormal conditions by physical examination, laboratory testing and through diagnostic imaging techniques including radiography and ultrasound"
+    },
+    {
+     "tekst": "Behandle dyr med medicin og operationer og give bedøvelse.",
+     "score": 0.12,
+     "en": "Treating animals medically and surgically, and administering and prescribing drugs, analgesics, and general and local anaesthetics"
+    },
+    {
+     "tekst": "Operere, behandle sår og sætte brækkede knogler.",
+     "score": 0.09,
+     "en": "Performing surgery, dressing wounds and setting broken bones"
+    },
+    {
+     "tekst": "Hjælpe ved fødsler og behandle dyrs tænder.",
+     "score": 0.11,
+     "en": "Rendering obstetric and dental services to animals"
+    },
+    {
+     "tekst": "Deltage i arbejdet med at forebygge sygdomme hos dyr.",
+     "score": 0.17,
+     "en": "Participating in programmes designed to prevent the occurrence and spread of animal diseases"
+    },
+    {
+     "tekst": "Vaccinere og teste dyr for smitsomme sygdomme og melde udbrud til myndighederne.",
+     "score": 0.15,
+     "en": "Inoculating animals against, and testing for, infectious diseases and notifying authorities of outbreaks of infectious animal diseases"
+    },
+    {
+     "tekst": "Obducere dyr for at finde dødsårsagen.",
+     "score": 0.13,
+     "en": "Performing autopsies to determine cause of death"
+    },
+    {
+     "tekst": "Rådgive ejere om dyrenes sundhed, foder, hygiejne, avl og pasning.",
+     "score": 0.22,
+     "en": "Advising clients on health, nutrition and feeding, hygiene, breeding and care of animals"
+    },
+    {
+     "tekst": "Aflive dyr.",
+     "score": 0.1,
+     "en": "Providing euthanasia services for animals"
+    }
+   ]
+  },
+  "2261": {
+   "titel": "Dentists",
+   "navn": "tandlæger",
+   "snit": 0.15,
+   "opgaver": [
+    {
+     "tekst": "Stille diagnoser på sygdomme og skader i tænder, mund og kæbe ud fra røntgen, prøver og sygehistorie.",
+     "score": 0.14,
+     "en": "Diagnosing diseases, injuries, irregularities and malformations of teeth and associated structures in the mouth and jaw using a range of methods such as radiographs, salivary tests and medical histories"
+    },
+    {
+     "tekst": "Forebygge sygdom i munden, fx med tandkødsbehandling og fluor.",
+     "score": 0.12,
+     "en": "Providing preventative oral health care such as periodontal treatments, fluoride applications and oral health promotion"
+    },
+    {
+     "tekst": "Give bedøvelse, så patienten har mindst muligt ondt.",
+     "score": 0.07,
+     "en": "Administering anaesthetics to limit the amount of pain experienced by patients during procedures"
+    },
+    {
+     "tekst": "Ordinere medicin mod smerter efter behandlingen.",
+     "score": 0.17,
+     "en": "Prescribing medication for relief of ongoing  pain after procedures"
+    },
+    {
+     "tekst": "Lave fyldninger, kroner, broer, implantater og tandregulering.",
+     "score": 0.1,
+     "en": "Providing restorative oral care such as implants, complex crown and bridge restorations, and orthodontics, and repairing damaged and decayed teeth"
+    },
+    {
+     "tekst": "Trække tænder, tage vævsprøver og udføre andre indgreb.",
+     "score": 0.12,
+     "en": "Providing surgical treatments such as extraction of teeth, biopsy of tissue, and performing orthodontic treatment"
+    },
+    {
+     "tekst": "Tage mål og aftryk af kæbe og tænder til proteser.",
+     "score": 0.11,
+     "en": "Measuring and taking impressions of patients' jaws and teeth in order to determine the shape and size of dental prostheses"
+    },
+    {
+     "tekst": "Designe og tilpasse proteser eller skrive anvisninger til tandteknikeren.",
+     "score": 0.15,
+     "en": "Designing, making and fitting prosthodontic appliances such as space maintainers, bridges, and dentures, or writing fabrication instructions or prescriptions for dental prosthetic technicians"
+    },
+    {
+     "tekst": "Genskabe tyggefunktionen med faste og løse proteser.",
+     "score": 0.11,
+     "en": "Restoring oral function with removable and fixed oral prostheses"
+    },
+    {
+     "tekst": "Hjælpe med at opdage sygdomme som sukkersyge, der kan ses i munden.",
+     "score": 0.21,
+     "en": "Assisting in diagnosing general diseases having oral manifestations such as diabetes"
+    },
+    {
+     "tekst": "Vejlede patienter om tandpleje og kost.",
+     "score": 0.26,
+     "en": "Educating patients and families on dental hygiene, nutrition and other measures to take care of oral health"
+    },
+    {
+     "tekst": "Lede tandplejere, klinikassistenter og andet personale.",
+     "score": 0.27,
+     "en": "Supervising dental hygienists, dental assistants and other staff"
+    }
+   ]
+  },
+  "2264": {
+   "titel": "Physiotherapists",
+   "navn": "fysioterapeuter",
+   "snit": 0.28,
+   "opgaver": [
+    {
+     "tekst": "Teste muskler, nerver, led og funktion for at finde og vurdere patientens fysiske problemer.",
+     "score": 0.17,
+     "en": "Administering muscle, nerve, joint  functional ability and other tests to identify and assess physical problems of patients"
+    },
+    {
+     "tekst": "Sætte mål sammen med patienten og lægge en plan for behandling og træning.",
+     "score": 0.19,
+     "en": "Establishing treatment goals with patients and designing treatment programmes to reduce physical pain, strengthen muscles, improve cardiothoracic, cardiovascular and respiratory functions, restore joint mobility and improve balance and coordination"
+    },
+    {
+     "tekst": "Give behandling med træning, varme, kulde, massage, manipulation, vand, strøm, lys og ultralyd og følge op.",
+     "score": 0.17,
+     "en": "Developing, implementing and monitoring programmes and treatments using the therapeutic properties of exercise, heat, cold, massage, manipulation, hydrotherapy, electrotherapy, ultraviolet and infra-red light and ultrasound in the treatment of patients"
+    },
+    {
+     "tekst": "Vise patienten og familien, hvad de skal gøre derhjemme.",
+     "score": 0.23,
+     "en": "Instructing patients and their families in procedures to be continued outside clinical settings"
+    },
+    {
+     "tekst": "Skrive journal og dele oplysninger med andre sundhedsfolk.",
+     "score": 0.56,
+     "en": "Recording information on patients' health status and responses to treatment in medical records-keeping systems, and sharing information with other health professionals as required to ensure continuing and comprehensive care"
+    },
+    {
+     "tekst": "Lave indsatser, der skal opdage og forebygge almindelige fysiske skavanker.",
+     "score": 0.36,
+     "en": "Developing and implementing programmes for screening and prevention of common physical ailments and disorders"
+    },
+    {
+     "tekst": "Lede arbejdet for assistenter og andre.",
+     "score": 0.32,
+     "en": "Supervising the work of physiotherapy assistants and others"
+    }
+   ]
+  },
+  "2330": {
+   "titel": "Secondary Education Teachers",
+   "navn": "lærere i gymnasiet og andre ungdomsuddannelser",
+   "snit": 0.3,
+   "opgaver": [
+    {
+     "tekst": "Tilrettelægge og ændre undervisningsforløb efter læreplanen.",
+     "score": 0.47,
+     "en": "Designing and modifying curricula and preparing educational courses of study in accordance with curriculum guidelines"
+    },
+    {
+     "tekst": "Fastsætte og håndhæve regler for at holde ro og orden.",
+     "score": 0.23,
+     "en": "Establishing and enforcing rules for behaviour and procedures for maintaining order among students"
+    },
+    {
+     "tekst": "Forberede og holde undervisning, diskussioner og forsøg i et eller flere fag.",
+     "score": 0.27,
+     "en": "Preparing and giving lessons, discussions and demonstrations in one or more subjects"
+    },
+    {
+     "tekst": "Sætte klare mål for timer og forløb og fortælle eleverne om dem.",
+     "score": 0.32,
+     "en": "Establishing clear objectives for all lessons, units, and projects and communicating those objectives to students"
+    },
+    {
+     "tekst": "Gøre materialer og lokaler klar til undervisningen.",
+     "score": 0.24,
+     "en": "Preparing materials and classrooms for class activities"
+    },
+    {
+     "tekst": "Tilpasse undervisningen og materialerne til elevernes forskellige behov.",
+     "score": 0.26,
+     "en": "Adapting teaching methods and instructional materials to meet students' varying needs and interests"
+    },
+    {
+     "tekst": "Iagttage og vurdere elevernes præstationer og opførsel.",
+     "score": 0.26,
+     "en": "Observing and evaluating students’ performance and behaviour"
+    },
+    {
+     "tekst": "Lave, holde og rette prøver, opgaver og eksamener.",
+     "score": 0.35,
+     "en": "Preparing, administering and marking tests, assignments and examinations to evaluate pupils' progress"
+    },
+    {
+     "tekst": "Skrive om elevernes arbejde og tale med kolleger og forældre.",
+     "score": 0.34,
+     "en": "Preparing reports about pupils' work and conferring with other teachers and parents"
+    },
+    {
+     "tekst": "Deltage i møder om skolens undervisning og organisering.",
+     "score": 0.26,
+     "en": "Participating in meetings concerning the school's educational or organizational policies"
+    },
+    {
+     "tekst": "Planlægge og deltage i ture, idrætsdage og andre arrangementer.",
+     "score": 0.31,
+     "en": "Planning, organizing and participating in school activities such as excursions, sporting events and concerts"
+    }
+   ]
+  },
+  "2341": {
+   "titel": "Primary School Teachers",
+   "navn": "lærere i grundskolen",
+   "snit": 0.26,
+   "opgaver": [
+    {
+     "tekst": "Lave planer for undervisningen på kort og lang sigt efter læreplanen.",
+     "score": 0.47,
+     "en": "Preparing daily and longer term lesson plans in accordance with curriculum guidelines"
+    },
+    {
+     "tekst": "Undervise børn enkeltvis og i grupper med forskellige metoder og materialer og tilpasse til det enkelte barn.",
+     "score": 0.2,
+     "en": "Instructing children individually and in groups, using various teaching methods and materials (e.g. computers, books, games), adapting to children’s varying needs"
+    },
+    {
+     "tekst": "Holde ro og gode arbejdsvaner i klassen.",
+     "score": 0.16,
+     "en": "Maintaining discipline and good working habits in the classroom"
+    },
+    {
+     "tekst": "Planlægge og holde aktiviteter som idræt, koncerter og ture.",
+     "score": 0.26,
+     "en": "Planning and conduct activities with the children such as sporting activities, concerts and excursions"
+    },
+    {
+     "tekst": "Give og rette lektier og opgaver.",
+     "score": 0.34,
+     "en": "Assigning and grading class work and homework"
+    },
+    {
+     "tekst": "Lave, holde og rette prøver for at følge børnenes udvikling.",
+     "score": 0.28,
+     "en": "Preparing, administering, and grading tests and assignments to evaluate children’s progress"
+    },
+    {
+     "tekst": "Iagttage og vurdere børnenes faglige udvikling og opførsel.",
+     "score": 0.21,
+     "en": "Observing and evaluating children’s performance and behaviour"
+    },
+    {
+     "tekst": "Holde opsyn med børnene i timerne og i frikvartererne.",
+     "score": 0.19,
+     "en": "Supervising children during classes and at other times in the school day, including the playground during breaks"
+    },
+    {
+     "tekst": "Deltage i lærermøder og tale med kolleger om undervisningen.",
+     "score": 0.25,
+     "en": "Participating in staff meetings and other sessions, and conferring with other teachers concerning educational issues"
+    },
+    {
+     "tekst": "Forberede og holde forældremøder om børnenes udvikling og problemer.",
+     "score": 0.26,
+     "en": "Preparing for and attending parent meetings to discuss children’s progress and problems"
+    }
+   ]
+  },
+  "2342": {
+   "titel": "Early Childhood Educators",
+   "navn": "pædagoger for små børn",
+   "snit": 0.21,
+   "opgaver": [
+    {
+     "tekst": "Planlægge aktiviteter, der styrker børnenes motorik, samarbejde, sociale evner og selvtillid.",
+     "score": 0.28,
+     "en": "Planning and organizing individual and group activities designed to facilitate the development of children's motor skills, cooperative and social skills, confidence and understanding"
+    },
+    {
+     "tekst": "Styrke sproget gennem fortællinger, rollelege, sange, rim og samtaler.",
+     "score": 0.22,
+     "en": "Promoting language development through story-telling, role-play, songs, rhymes and informal conversations and discussions"
+    },
+    {
+     "tekst": "Lede aktiviteter med kunst, leg, musik og bevægelse.",
+     "score": 0.18,
+     "en": "Leading children in activities that provide opportunities for creative expression through the media of art, dramatic play, music and physical fitness"
+    },
+    {
+     "tekst": "Iagttage børnene for at følge deres udvikling og opdage tegn på problemer.",
+     "score": 0.19,
+     "en": "Observing children in order to evaluate progress and to detect signs of developmental, emotional or health related problems"
+    },
+    {
+     "tekst": "Holde øje med børnenes trivsel, ernæring og sikkerhed.",
+     "score": 0.25,
+     "en": "Observing and assessing nutritional health, welfare and safety needs of students and identifying factors which may impede students' progress"
+    },
+    {
+     "tekst": "Holde opsyn med børnenes leg og løse konflikter.",
+     "score": 0.18,
+     "en": "Supervising children's activities to ensure safety and resolve conflicts"
+    },
+    {
+     "tekst": "Hjælpe børnene med at lære at spise, klæde sig på og gå på toilettet.",
+     "score": 0.11,
+     "en": "Guiding and assisting children in the development of proper eating, dressing and toilet habits"
+    },
+    {
+     "tekst": "Tale med forældre og kolleger om børnenes udvikling og finde ud af, om andre skal inddrages.",
+     "score": 0.25,
+     "en": "Discussing progress or problems of children with parents and other staff members and identifying appropriate actions and referrals to other services"
+    },
+    {
+     "tekst": "Samarbejde med andre fagfolk, der arbejder med små børn.",
+     "score": 0.23,
+     "en": "Establishing and maintaining collaborative relationships with other service providers working with young children"
+    }
+   ]
+  },
+  "2411": {
+   "titel": "Accountants",
+   "navn": "revisorer og controllere",
+   "snit": 0.51,
+   "opgaver": [
+    {
+     "tekst": "Rådgive om og indføre systemer til budget, regnskab og økonomistyring.",
+     "score": 0.46,
+     "en": "Advising on, planning and installing budgetary, accounts controlling and other accounting policies and systems"
+    },
+    {
+     "tekst": "Udarbejde og påtegne regnskaber til ledelse, ejere og myndigheder.",
+     "score": 0.65,
+     "en": "Preparing and certifying financial statements for presentation to management, shareholders and statutory or other bodies"
+    },
+    {
+     "tekst": "Lave selvangivelser, rådgive om skat og føre sager med skattemyndighederne.",
+     "score": 0.47,
+     "en": "Preparing tax returns, advising on taxation problems and contesting disputed claims before tax officials"
+    },
+    {
+     "tekst": "Lave og vurdere budgetter og prognoser for overskud.",
+     "score": 0.52,
+     "en": "Preparing or reporting on profit forecasts and budgets"
+    },
+    {
+     "tekst": "Undersøge økonomien ved mistanke om svindel, betalingsstandsning og konkurs.",
+     "score": 0.42,
+     "en": "Conducting financial investigations in such matters as suspected fraud, insolvency and bankruptcy"
+    },
+    {
+     "tekst": "Revidere regnskaber og bogføring.",
+     "score": 0.43,
+     "en": "Auditing accounts and bookkeeping records"
+    },
+    {
+     "tekst": "Undersøge og rådgive ledelsen om økonomien i produktivitet, lager, salg og nye produkter.",
+     "score": 0.56,
+     "en": "Conducting investigations and advising management on financial aspects of productivity, stockholdings, sales, new products, etc."
+    },
+    {
+     "tekst": "Lave og styre systemer, der beregner, hvad produkter og ydelser koster.",
+     "score": 0.6,
+     "en": "Devising and controlling a system to determine unit cost of products and services"
+    }
+   ]
+  },
+  "2412": {
+   "titel": "Financial and Investment Advisers",
+   "navn": "finansielle rådgivere",
+   "snit": 0.57,
+   "opgaver": [
+    {
+     "tekst": "Skaffe og holde på kunder.",
+     "score": 0.39,
+     "en": "Building and maintaining a client base"
+    },
+    {
+     "tekst": "Tale med kunder om deres økonomi, mål og risikovillighed for at kunne lægge en plan.",
+     "score": 0.64,
+     "en": "Interviewing clients to determine financial status and objectives, risk tolerance and other information needed to develop financial plans and investment strategies"
+    },
+    {
+     "tekst": "Sætte økonomiske mål og lægge strategier for at nå dem.",
+     "score": 0.49,
+     "en": "Setting financial objectives, and developing and implementing strategies for achieving the financial objectives"
+    },
+    {
+     "tekst": "Købe og sælge aktier og obligationer for kunderne.",
+     "score": 0.66,
+     "en": "Arranging to buy and sell stocks and bonds for clients"
+    },
+    {
+     "tekst": "Følge investeringerne og ændre planerne, når kundens behov eller markedet ændrer sig.",
+     "score": 0.62,
+     "en": "Monitoring investment performance, and reviewing and revising investment plans based on modified needs and changes in markets"
+    },
+    {
+     "tekst": "Anbefale og formidle forsikringer.",
+     "score": 0.65,
+     "en": "Recommending and arranging insurance cover for clients"
+    }
+   ]
+  },
+  "2422": {
+   "titel": "Policy Administration Professionals",
+   "navn": "fuldmægtige i offentlig administration",
+   "snit": 0.42,
+   "opgaver": [
+    {
+     "tekst": "Tale med dem, der driver ordninger, og andre parter for at finde ud af, hvor der er brug for ny politik.",
+     "score": 0.31,
+     "en": "Liaising and consulting with programme administrators and other interested parties to identify policy needs"
+    },
+    {
+     "tekst": "Gennemgå regler og love for at finde fejl og forældede bestemmelser.",
+     "score": 0.42,
+     "en": "Reviewing existing policies and legislation to identify anomalies and out-of-date provisions"
+    },
+    {
+     "tekst": "Undersøge udviklingen i samfund og erhvervsliv og hvad borgerne forventer.",
+     "score": 0.5,
+     "en": "Researching social, economic and industrial trends, and client expectations of programmes and services provided"
+    },
+    {
+     "tekst": "Lave og analysere forslag til politik, skrive notater og anbefale løsninger.",
+     "score": 0.44,
+     "en": "Formulating and analysing policy options, preparing briefing papers and recommendations for policy changes, and advising on preferred options"
+    },
+    {
+     "tekst": "Vurdere virkninger, økonomi og om politikken er politisk og praktisk mulig.",
+     "score": 0.39,
+     "en": "Assessing impacts, financial implications, interactions with other programmes and political and administrative feasibility of policies"
+    },
+    {
+     "tekst": "Vurdere trusler og risici og lægge planer for at håndtere dem.",
+     "score": 0.44,
+     "en": "Conducting threat and risk assessments and developing responses"
+    },
+    {
+     "tekst": "Gennemgå drift og ordninger, så de passer med organisationens politik.",
+     "score": 0.44,
+     "en": "Reviewing operations and programmes to ensure consistency with policies of the organization"
+    }
+   ]
+  },
+  "2423": {
+   "titel": "Personnel and Careers Professionals",
+   "navn": "HR-medarbejdere og karrierevejledere",
+   "snit": 0.45,
+   "opgaver": [
+    {
+     "tekst": "Rådgive om og stå for rekruttering, oplæring, forfremmelse, løn og samarbejde mellem ledelse og medarbejdere.",
+     "score": 0.39,
+     "en": "Advising on and performing personnel functions relating to employee recruitment, placement, training, promotion, compensation, and employee-management relations or other areas of personnel policy"
+    },
+    {
+     "tekst": "Analysere jobbene i virksomheden, bl.a. gennem samtaler, og skrive stillingsbeskrivelser.",
+     "score": 0.53,
+     "en": "Studying and analysing jobs performed in an establishment by various means, including interviews with workers, supervisors and management, and writing detailed position, job or occupation descriptions from information obtained"
+    },
+    {
+     "tekst": "Samle oplysninger om fag og arbejde med fagklassifikationer.",
+     "score": 0.51,
+     "en": "Preparing occupational information or working on occupational classification systems"
+    },
+    {
+     "tekst": "Rådgive om jobanalyse i fx personaleadministration, planlægning af arbejdskraft og uddannelse.",
+     "score": 0.39,
+     "en": "Advising and working on the foregoing and other aspects of job and occupational analysis in such fields as personnel administration, workforce research and planning, training or occupational information and vocational guidance"
+    },
+    {
+     "tekst": "Vejlede folk om job, karrierevalg og uddannelse.",
+     "score": 0.43,
+     "en": "Studying and advising individuals on employment opportunities, career choices and further education or training that may be desirable"
+    }
+   ]
+  },
+  "2431": {
+   "titel": "Advertising and Marketing Professionals",
+   "navn": "medarbejdere i reklame og marketing",
+   "snit": 0.55,
+   "opgaver": [
+    {
+     "tekst": "Planlægge og tilrettelægge reklame og kampagner, der skal øge salget.",
+     "score": 0.51,
+     "en": "Planning, developing and organizing advertising policies and campaigns to support sales objectives"
+    },
+    {
+     "tekst": "Rådgive ledere og kunder om, hvordan de når deres målgrupper.",
+     "score": 0.47,
+     "en": "Advising managers and clients on strategies and campaigns to reach target markets, creating consumer awareness and effectively promoting the attributes of goods and services"
+    },
+    {
+     "tekst": "Skrive reklametekster og manuskripter og stå for produktion og indrykning.",
+     "score": 0.67,
+     "en": "Writing advertising copy and media scripts, and arranging television and film production and media placement"
+    },
+    {
+     "tekst": "Indsamle og analysere data om forbrugernes vaner og ønsker.",
+     "score": 0.65,
+     "en": "Collecting and analysing data regarding consumer patterns and preferences"
+    },
+    {
+     "tekst": "Fortolke og forudsige forbrugertrends.",
+     "score": 0.59,
+     "en": "Interpreting and predicting current and future consumer trends"
+    },
+    {
+     "tekst": "Undersøge efterspørgslen efter nye varer og ydelser.",
+     "score": 0.61,
+     "en": "Researching potential demand and market characteristics for new goods and services"
+    },
+    {
+     "tekst": "Lægge og gennemføre marketingplaner, der skal få virksomheden til at vokse.",
+     "score": 0.47,
+     "en": "Supporting business growth and development through the preparation and execution of marketing objectives, policies and programmes"
+    },
+    {
+     "tekst": "Bestille og lave markedsundersøgelser for at finde nye muligheder.",
+     "score": 0.61,
+     "en": "Commissioning and undertaking market research to identify market opportunities for new and existing goods and services"
+    },
+    {
+     "tekst": "Rådgive om alle dele af marketing som sortiment, priser, reklame og salgskanaler.",
+     "score": 0.44,
+     "en": "Advising on all elements of marketing such as product mix, pricing, advertising and sales promotion, selling and distribution channels"
+    }
+   ]
+  },
+  "2432": {
+   "titel": "Public Relations Professionals",
+   "navn": "kommunikations- og PR-medarbejdere",
+   "snit": 0.43,
+   "opgaver": [
+    {
+     "tekst": "Planlægge kampagner og kommunikationsstrategier.",
+     "score": 0.44,
+     "en": "Planning and organizing publicity campaigns and communication strategies"
+    },
+    {
+     "tekst": "Rådgive ledelsen om, hvordan beslutninger vil blive opfattet, og stå for pressemeddelelser.",
+     "score": 0.49,
+     "en": "Advising executives on the public relations implications of their policies, programmes and practices preparing and controlling the issue of news and press releases"
+    },
+    {
+     "tekst": "Bestille og lave undersøgelser af holdninger i befolkningen og planlægge kampagner ud fra dem.",
+     "score": 0.59,
+     "en": "Undertaking and commissioning public opinion research, analysing the findings and planning public relations and promotional campaigns"
+    },
+    {
+     "tekst": "Arrangere events, seminarer og konkurrencer, der skaber god omtale.",
+     "score": 0.33,
+     "en": "Organizing special events, seminars, entertainment, competitions and social functions to promote goodwill and favourable publicity"
+    },
+    {
+     "tekst": "Repræsentere organisationen og arrangere interviews med medierne.",
+     "score": 0.47,
+     "en": "Representing organizations and arranging interviews with publicity media"
+    },
+    {
+     "tekst": "Deltage i arrangementer for at fremme organisationen.",
+     "score": 0.33,
+     "en": "Attending business, social and other functions to promote the organization"
+    },
+    {
+     "tekst": "Bestille fotos og andre illustrationer.",
+     "score": 0.34,
+     "en": "Commissioning and obtaining photographs and other illustrative material"
+    },
+    {
+     "tekst": "Udvælge og rette materiale fra skribenter, fotografer og illustratorer.",
+     "score": 0.48,
+     "en": "Selecting, appraising and revising material submitted by publicity writers, photographers, illustrators and others to create favourable publicity"
+    }
+   ]
+  },
+  "2512": {
+   "titel": "Software Developers",
+   "navn": "softwareudviklere",
+   "snit": 0.53,
+   "opgaver": [
+    {
+     "tekst": "Undersøge og vurdere, hvad software og styresystemer skal kunne.",
+     "score": 0.61,
+     "en": "Researching, analysing and evaluating requirements for software applications and operating systems"
+    },
+    {
+     "tekst": "Designe og udvikle softwaresystemer.",
+     "score": 0.5,
+     "en": "Researching, designing, and developing computer software systems"
+    },
+    {
+     "tekst": "Vurdere samspillet mellem hardware og software sammen med ingeniører.",
+     "score": 0.45,
+     "en": "Consulting with engineering staff to evaluate interfaces between hardware and software"
+    },
+    {
+     "tekst": "Lave og lede test af software.",
+     "score": 0.66,
+     "en": "Developing and directing software testing and validation procedures"
+    },
+    {
+     "tekst": "Rette fejl i eksisterende software og tilpasse eller forbedre den.",
+     "score": 0.5,
+     "en": "Modifying existing software to correct errors, to adapt it to new hardware or to upgrade interfaces and improve performance"
+    },
+    {
+     "tekst": "Lede programmering og dokumentation.",
+     "score": 0.52,
+     "en": "Directing software programming and development of documentation"
+    },
+    {
+     "tekst": "Vurdere, udvikle og dokumentere vedligehold af systemer og programmer.",
+     "score": 0.53,
+     "en": "Assessing, developing, upgrading and documenting maintenance procedures for operating systems, communications environments and applications software"
+    },
+    {
+     "tekst": "Tale med kunder om vedligehold af systemet.",
+     "score": 0.45,
+     "en": "Consulting with customers concerning maintenance of software system"
+    }
+   ]
+  },
+  "2513": {
+   "titel": "Web and Multimedia Developers",
+   "navn": "web- og multimedieudviklere",
+   "snit": 0.6,
+   "opgaver": [
+    {
+     "tekst": "Designe og udvikle hjemmesider med både kreativitet og programmering.",
+     "score": 0.65,
+     "en": "Analysing, designing and developing Internet sites by applying a mixture of artistry and creativity with software programming and scripting languages and interfacing with operating environments"
+    },
+    {
+     "tekst": "Lave digitale animationer, præsentationer, spil, lyd, video og webapps.",
+     "score": 0.66,
+     "en": "Designing and developing digital animations, imaging, presentations, games, audio and video clips, and Internet applications using multimedia software, tools and utilities, interactive graphics and programming languages"
+    },
+    {
+     "tekst": "Tale med netværksfolk om sikkerhed, hosting, backup og adgang til hjemmesider.",
+     "score": 0.48,
+     "en": "Communicating with network specialists regarding web-related issues, such as security and hosting web sites, to control and enforce Internet and web server security, space allocation, user access, business continuity, web site backup and disaster recovery planning"
+    },
+    {
+     "tekst": "Skrive kode og samle den med billeder, lyd og andet til at bygge og drive hjemmesider.",
+     "score": 0.67,
+     "en": "Designing, developing and integrating computer code with other specialised inputs, such as image files, audio files and scripting languages, to produce, maintain and support web sites"
+    },
+    {
+     "tekst": "Hjælpe med at lægge strategier og planer for internet og web.",
+     "score": 0.56,
+     "en": "Assisting in analysing, specifying and developing Internet strategies, web-based methodologies and development plans"
+    }
+   ]
+  },
+  "2611": {
+   "titel": "Lawyers",
+   "navn": "advokater og jurister",
+   "snit": 0.36,
+   "opgaver": [
+    {
+     "tekst": "Give klienter juridisk rådgivning om mange emner og handle på deres vegne.",
+     "score": 0.32,
+     "en": "Giving clients legal advice on a wide variety of subjects and undertaking legal business on clients’ behalf"
+    },
+    {
+     "tekst": "Finde love, retsregler og tidligere domme, der passer til sagen.",
+     "score": 0.4,
+     "en": "Researching legal principles, statutes and previous court decisions related to specific cases"
+    },
+    {
+     "tekst": "Samle beviser, bl.a. ved at tale med klienter og vidner.",
+     "score": 0.32,
+     "en": "Gathering evidence to formulate a defence or to initiate legal actions, by such means as interviewing clients and witnesses to ascertain the facts of a case"
+    },
+    {
+     "tekst": "Vurdere oplysningerne og lægge strategi og argumenter for sagen.",
+     "score": 0.56,
+     "en": "Evaluating findings and develop strategies and arguments in preparation for presentation of cases"
+    },
+    {
+     "tekst": "Føre sager i retten og ved nævn og myndigheder.",
+     "score": 0.3,
+     "en": "Pleading clients’ cases before courts of law, tribunals and administrative boards or instructing barristers to plead in higher courts of justice"
+    },
+    {
+     "tekst": "Påtage sig sager og føre dem ved de højere retter.",
+     "score": 0.32,
+     "en": "Accepting briefs and pleading in the higher court"
+    },
+    {
+     "tekst": "Være anklager for staten.",
+     "score": 0.25,
+     "en": "Acting as prosecutor on behalf of the Government"
+    },
+    {
+     "tekst": "Forhandle forlig i juridiske tvister.",
+     "score": 0.34,
+     "en": "Negotiating settlements in matters which involve legal disputes"
+    },
+    {
+     "tekst": "Skrive udkast til love og bekendtgørelser.",
+     "score": 0.37,
+     "en": "Drafting legislation and preparing government regulations based on existing laws"
+    },
+    {
+     "tekst": "Skrive kontrakter, skøder og testamenter og juridiske vurderinger.",
+     "score": 0.46,
+     "en": "Drawing up legal documents such as contracts, real estate transactions and wills and preparing statements of legal opinions"
+    }
+   ]
+  },
+  "2631": {
+   "titel": "Economists",
+   "navn": "økonomer",
+   "snit": 0.55,
+   "opgaver": [
+    {
+     "tekst": "Forudsige ændringer i økonomien til brug for budgetter, planer og investeringer.",
+     "score": 0.47,
+     "en": "Forecasting changes in the economic environment for short-term budgeting, long-term planning and investment evaluation"
+    },
+    {
+     "tekst": "Lave anbefalinger og planer for økonomi, strategi og investeringer og vurdere, om projekter kan betale sig.",
+     "score": 0.58,
+     "en": "Formulating recommendations, policies and plans for the economy, corporate strategies and investment, and undertaking feasibility studies for projects"
+    },
+    {
+     "tekst": "Følge økonomiske data og rådgive om penge- og finanspolitik.",
+     "score": 0.57,
+     "en": "Monitoring economic data to assess the effectiveness, and advise on the appropriateness, of monetary and fiscal policies"
+    },
+    {
+     "tekst": "Forudsige produktion og forbrug af bestemte varer og ydelser.",
+     "score": 0.54,
+     "en": "Forecasting production and consumption of specific products and services based on records of past production and consumption and general economic and industry-specific conditions"
+    },
+    {
+     "tekst": "Lave prognoser for indtægter, udgifter, renter og valutakurser.",
+     "score": 0.62,
+     "en": "Preparing forecasts of income and expenditure, interest rates and exchange rates"
+    },
+    {
+     "tekst": "Analysere, hvad der påvirker beskæftigelse, løn og ledighed.",
+     "score": 0.65,
+     "en": "Analysing factors that determine labour force participation, employment, wages, unemployment and other labour market outcomes"
+    },
+    {
+     "tekst": "Bruge matematik og statistik til at teste økonomiske teorier og løse problemer.",
+     "score": 0.57,
+     "en": "Applying mathematical formulae and statistical techniques and apply to test economic theories and devise solutions to economic problems"
+    },
+    {
+     "tekst": "Samle, analysere og fortolke økonomiske data.",
+     "score": 0.64,
+     "en": "Compiling, analysing and interpreting economic data using economic theory and a variety of statistical and other techniques"
+    },
+    {
+     "tekst": "Vurdere følgerne af politiske beslutninger om offentlig økonomi og rådgive om økonomisk politik.",
+     "score": 0.57,
+     "en": "Evaluating the outcome of political decisions concerning public economy and finances and advising on economic policy and possible courses of action in the light of past, present and projected economic factors and trends"
+    },
+    {
+     "tekst": "Skrive faglige artikler og rapporter.",
+     "score": 0.53,
+     "en": "Preparing scholarly papers and reports"
+    },
+    {
+     "tekst": "Undersøge økonomiske problemer i enkelte virksomheder.",
+     "score": 0.55,
+     "en": "Examining problems related to the economic activities of individual companies"
+    },
+    {
+     "tekst": "Undersøge markedet for at sætte priser, vurdere potentiale og lægge forretningsstrategi.",
+     "score": 0.35,
+     "en": "Conducting research on market conditions in local, regional or national areas to set sales and pricing levels for goods and services, to assess market potential and future trends and to develop business strategies"
+    }
+   ]
+  },
+  "2634": {
+   "titel": "Psychologists",
+   "navn": "psykologer",
+   "snit": 0.39,
+   "opgaver": [
+    {
+     "tekst": "Lave og bruge test af fx intelligens og evner, vurdere resultaterne og rådgive ud fra dem.",
+     "score": 0.35,
+     "en": "Planning and carrying out tests to measure mental, physical and other characteristics such as intelligence, abilities, aptitudes, potentialities, etc., interpreting and evaluating results, and providing advice"
+    },
+    {
+     "tekst": "Analysere, hvordan arv, familie, arbejde og andre forhold påvirker tanker og adfærd.",
+     "score": 0.37,
+     "en": "Analysing the effect of heredity, social, occupational and other factors on individual thought and behaviour"
+    },
+    {
+     "tekst": "Holde samtaler og terapi med enkeltpersoner og grupper og følge op.",
+     "score": 0.28,
+     "en": "Conducting counselling or therapeutic interviews with individuals and groups, and providing follow-up services"
+    },
+    {
+     "tekst": "Holde kontakt med fx familie, skole eller arbejdsgiver og foreslå løsninger og behandling.",
+     "score": 0.26,
+     "en": "Maintaining required contacts, such as those with family members, educational authorities or employers, and recommending possible solutions to, and treatment of, problems"
+    },
+    {
+     "tekst": "Undersøge psykologiske forhold ved diagnose, behandling og forebyggelse af psykisk sygdom og tale med andre fagfolk.",
+     "score": 0.3,
+     "en": "Studying psychological factors in the diagnosis, treatment and prevention of mental illnesses and emotional or personality disorders, and conferring with related professionals"
+    },
+    {
+     "tekst": "Skrive faglige artikler og rapporter.",
+     "score": 0.54,
+     "en": "Preparing scholarly papers and reports"
+    },
+    {
+     "tekst": "Udvikle test, som lærere kan bruge til at tilrettelægge undervisningen.",
+     "score": 0.37,
+     "en": "Formulating achievement, diagnostic and predictive tests for use by teachers in planning methods and content of instruction"
+    },
+    {
+     "tekst": "Undersøge arbejdsmiljø, trivsel, motivation og ledelse på arbejdspladser.",
+     "score": 0.68,
+     "en": "Conducting surveys and research studies on job design, work groups, morale, motivation, supervision and management"
+    },
+    {
+     "tekst": "Udvikle teorier og metoder, der kan forklare menneskers adfærd.",
+     "score": 0.37,
+     "en": "Developing theories, models and methods to interpret and describe human behaviour"
+    }
+   ]
+  },
+  "2635": {
+   "titel": "Social Work and Counselling Professionals",
+   "navn": "socialrådgivere",
+   "snit": 0.28,
+   "opgaver": [
+    {
+     "tekst": "Tale med borgere, familier eller grupper for at vurdere deres situation og hvilken hjælp der er brug for.",
+     "score": 0.28,
+     "en": "Interviewing clients individually, in families, or in groups, to assess their situation and problems and determine the types of services required"
+    },
+    {
+     "tekst": "Analysere borgerens situation og foreslå forskellige veje til at løse problemerne.",
+     "score": 0.44,
+     "en": "Analysing the client's situation and presenting alternative approaches to resolving problems"
+    },
+    {
+     "tekst": "Skrive sagsakter og rapporter til retten og andre myndigheder.",
+     "score": 0.46,
+     "en": "Compiling case records or reports for courts and other legal proceedings"
+    },
+    {
+     "tekst": "Give rådgivning, samtaler og mægling og lede grupper, der hjælper folk med at løse sociale og personlige problemer.",
+     "score": 0.2,
+     "en": "Providing counselling, therapy and mediation services and facilitating group sessions to assist clients to develop skills and insights needed to deal with and resolve their social and personal problems"
+    },
+    {
+     "tekst": "Planlægge og sætte hjælp i gang, også akut, og henvise til økonomisk hjælp, retshjælp, bolig og behandling.",
+     "score": 0.34,
+     "en": "Planning and implementing programmes of assistance for clients including crisis intervention and referral to agencies that provide financial assistance, legal aid, housing, medical treatment and other services"
+    },
+    {
+     "tekst": "Undersøge sager om vold og omsorgssvigt og gribe ind for at beskytte børn og andre udsatte.",
+     "score": 0.14,
+     "en": "Investigating cases of abuse or neglect and taking action to protect children and other at risk persons"
+    },
+    {
+     "tekst": "Arbejde med dømte under og efter afsoning, så de kommer på rette vej.",
+     "score": 0.24,
+     "en": "Working with offenders during and after sentence, to help them to integrate into the community and to change attitudes and behaviour in order to reduce further offending"
+    },
+    {
+     "tekst": "Rådgive fængsler og myndigheder om, hvordan en dømt skal afsone eller løslades.",
+     "score": 0.17,
+     "en": "Providing advice to prison governors and to probation and parole review boards that helps determine whether, and under what conditions, an offender should be incarcerated, released from prison or undergo alternative correctional measures"
+    },
+    {
+     "tekst": "Tale borgergruppers sag og arbejde for løsninger på deres problemer.",
+     "score": 0.31,
+     "en": "Acting as advocates for client groups in the community and lobbying for solutions to problems affecting them"
+    },
+    {
+     "tekst": "Udvikle forebyggende indsatser til lokalsamfundet.",
+     "score": 0.3,
+     "en": "Developing prevention and intervention programmes to meet community needs"
+    },
+    {
+     "tekst": "Holde kontakt med andre myndigheder, skoler og sundhedsvæsenet om borgerens situation.",
+     "score": 0.26,
+     "en": "Maintaining contact with other social service agencies, educational institutions and health care providers involved with clients to provide information and obtain feedback on clients' overall situation and progress"
+    }
+   ]
+  },
+  "2642": {
+   "titel": "Journalists",
+   "navn": "journalister",
+   "snit": 0.54,
+   "opgaver": [
+    {
+     "tekst": "Finde nyheder gennem interviews, research, iagttagelse, arrangementer og dokumenter.",
+     "score": 0.46,
+     "en": "Collecting local, national and international news through interviews, investigation and observation, attending public events, seeking out records, reviewing written work, attending film and stage performances"
+    },
+    {
+     "tekst": "Indsamle, skrive og kommentere nyheder til aviser, blade, radio, tv og nettet.",
+     "score": 0.6,
+     "en": "Collecting, reporting and commenting on news and current affairs for publication in newspapers and periodicals, or for broadcasting by radio, television or webcast media"
+    },
+    {
+     "tekst": "Modtage, analysere og faktatjekke nyheder og tekster.",
+     "score": 0.64,
+     "en": "Receiving, analysing and verifying news and other copy for accuracy"
+    },
+    {
+     "tekst": "Interviewe politikere og andre kendte personer, også til radio og tv.",
+     "score": 0.37,
+     "en": "Interviewing politicians and other public figures at press conferences and on other occasions, including individual interviews recorded for radio, television or webcast media"
+    },
+    {
+     "tekst": "Undersøge og skrive om særlige områder som sundhed, videnskab og teknologi.",
+     "score": 0.53,
+     "en": "Researching and reporting on developments in specialized fields such as medicine, science and technology"
+    },
+    {
+     "tekst": "Skrive ledere og kommentarer om aktuelle emner.",
+     "score": 0.51,
+     "en": "Writing editorials and commentaries on topics of current interest to stimulate public interest and express the views of a publication or broadcasting station"
+    },
+    {
+     "tekst": "Skrive anmeldelser af bøger, musik og andre kunstværker.",
+     "score": 0.42,
+     "en": "Writing critical reviews of literary, musical and other artistic works based on knowledge, judgement and experience for newspapers, television, radio and other media"
+    },
+    {
+     "tekst": "Udvælge stof, rette sprog og fakta, tjekke det juridiske og sørge for ændringer.",
+     "score": 0.62,
+     "en": "Selecting material for publication, checking style, grammar, accuracy and legality of content and arranging for any necessary revisions"
+    },
+    {
+     "tekst": "Samarbejde med produktionen om korrektur lige før tryk.",
+     "score": 0.67,
+     "en": "Liaising with production staff in checking final proof copies immediately prior to printing"
+    },
+    {
+     "tekst": "Udvælge og lave pressemateriale for virksomheder og organisationer.",
+     "score": 0.56,
+     "en": "Selecting, assembling and preparing publicity material about business or other organizations for issue through press, radio, television and other media"
+    }
+   ]
+  },
+  "2643": {
+   "titel": "Translators, Interpreters and Other Linguists",
+   "navn": "oversættere og tolke",
+   "snit": 0.59,
+   "opgaver": [
+    {
+     "tekst": "Studere sprogs historie og ords og grammatikkens oprindelse og udvikling.",
+     "score": 0.4,
+     "en": "Studying relationships between ancient parent languages and modern language groups, tracing the origin and evolution of words, grammar and language forms, and presenting findings"
+    },
+    {
+     "tekst": "Rådgive om eller lave grammatikker, ordbøger og lignende.",
+     "score": 0.62,
+     "en": "Advising on or preparing language classification systems, grammars, dictionaries and similar materials"
+    },
+    {
+     "tekst": "Oversætte fra et sprog til et andet, så meningen, fagsproget og stilen bevares.",
+     "score": 0.64,
+     "en": "Translating from one language into another and ensuring that the correct meaning of the original is retained, that legal, technical or scientific works are correctly rendered, and that the phraseology and terminology of the spirit and style of literary works are conveyed as far as possible"
+    },
+    {
+     "tekst": "Udvikle metoder til at bruge computere og andre værktøjer til at gøre oversættelser hurtigere og bedre.",
+     "score": 0.67,
+     "en": "Developing methods for the use of computers and other instruments to improve productivity and quality of translation"
+    },
+    {
+     "tekst": "Tolke mellem talte sprog eller tegnsprog, især ved konferencer og møder.",
+     "score": 0.54,
+     "en": "Interpreting from a spoken or a signed language into another spoken or signed language , in particular at conferences, meetings and similar occasions, and ensuring that the correct meaning and, as far as possible, the spirit of the original are transmitted"
+    },
+    {
+     "tekst": "Gennemgå og rette oversættelser.",
+     "score": 0.7,
+     "en": "Revising and correcting translated material"
+    }
+   ]
+  },
+  "3111": {
+   "titel": "Chemical and Physical Science Technicians",
+   "navn": "laboranter og teknikere i kemi og fysik",
+   "snit": 0.26,
+   "opgaver": [
+    {
+     "tekst": "Tage prøver og gøre materialer og udstyr klar til forsøg og analyser.",
+     "score": 0.17,
+     "en": "Collecting samples and preparing materials and equipment for experiments, tests and analyses"
+    },
+    {
+     "tekst": "Udføre rutineanalyser i laboratoriet og hjælpe forskere med forsøg og test.",
+     "score": 0.26,
+     "en": "Carrying out routine laboratory tests and performing a variety of technical support functions to assist chemical and physical scientists in research, development, analysis and testing"
+    },
+    {
+     "tekst": "Holde styr på laboratoriets forbrug og kvalitet af materialer og beregne mængder og omkostninger til projekter.",
+     "score": 0.41,
+     "en": "Controlling the quality and quantity of laboratory supplies by testing samples and monitoring usage and preparing detailed estimates of quantities and costs of materials and labour required for projects, according to the specifications given"
+    },
+    {
+     "tekst": "Stille op, betjene og vedligeholde laboratorieudstyr, følge forsøg og beregne og registrere resultater.",
+     "score": 0.29,
+     "en": "Setting up, operating, and maintaining laboratory instruments and equipment, monitoring experiments, making observations, and calculating and recording results"
+    },
+    {
+     "tekst": "Forberede materialer til forsøg, fx fryse og skære prøver og blande kemikalier.",
+     "score": 0.15,
+     "en": "Preparing materials for experimentation such as freezing and slicing specimens and mixing chemicals"
+    },
+    {
+     "tekst": "Tage og teste jord- og vandprøver, registrere observationer og analysere data.",
+     "score": 0.27,
+     "en": "Collecting and testing earth and water samples, recording observations and analysing data in support of geologists or geophysicists"
+    }
+   ]
+  },
+  "3112": {
+   "titel": "Civil Engineering Technicians",
+   "navn": "bygningskonstruktører og byggeteknikere",
+   "snit": 0.28,
+   "opgaver": [
+    {
+     "tekst": "Udføre eller hjælpe med test af jord og byggematerialer på stedet og i laboratoriet.",
+     "score": 0.2,
+     "en": "Performing or assisting with field and laboratory tests of soils and construction materials"
+    },
+    {
+     "tekst": "Give teknisk hjælp ved byggeri og opmålinger og hjælpe med rapporter.",
+     "score": 0.36,
+     "en": "Providing technical assistance connected with the construction of buildings and other structures, and with surveys or the preparation of survey reports"
+    },
+    {
+     "tekst": "Sikre, at byggeriet følger beskrivelser, love og regler og holder kvaliteten.",
+     "score": 0.31,
+     "en": "Ensuring compliance with design specifications, relevant legislation and regulations, and maintenance of desired standards of materials and work"
+    },
+    {
+     "tekst": "Bruge byggeteknisk viden til at finde og løse problemer undervejs.",
+     "score": 0.28,
+     "en": "Applying technical knowledge of building and civil engineering principles and practices in order to identify and solve problems arising"
+    },
+    {
+     "tekst": "Hjælpe med at beregne mængder og omkostninger til materialer og arbejdskraft.",
+     "score": 0.41,
+     "en": "Assisting with the preparation of detailed estimates of quantities and costs of materials and labour required for projects, according to the specifications given"
+    },
+    {
+     "tekst": "Organisere vedligehold og reparationer.",
+     "score": 0.17,
+     "en": "Organizing maintenance and repairs"
+    },
+    {
+     "tekst": "Gennemgå bygninger under og efter byggeriet, så de overholder regler, planer og krav.",
+     "score": 0.26,
+     "en": "Inspecting buildings and structures during and after construction to ensure that they comply with building, grading, zoning and safety laws and approved plans, specifications and standards, as well as with other rules concerning quality and safety of buildings"
+    },
+    {
+     "tekst": "Gennemgå bygninger for brandfare og rådgive om, hvordan den fjernes.",
+     "score": 0.24,
+     "en": "Inspecting industrial plant, hotels, cinemas and other buildings and structures to detect fire hazards and advise on how they can be removed"
+    },
+    {
+     "tekst": "Rådgive om brandalarmer, sprinklere og materialer, der mindsker brandfare.",
+     "score": 0.27,
+     "en": "Advising on the installation of fire detectors and sprinkler systems and the use of materials in the construction of buildings, and means of transportation to reduce risk of fire and extent of damage and danger if fire occurs"
+    }
+   ]
+  },
+  "3151": {
+   "titel": "Ships' Engineers",
+   "navn": "maskinmestre og skibsmaskinister",
+   "snit": 0.23,
+   "opgaver": [
+    {
+     "tekst": "Styre og deltage i drift, vedligehold og reparation af maskiner og elektrisk og elektronisk udstyr.",
+     "score": 0.2,
+     "en": "Controlling and participating in the operation, maintenance and repair of mechanical, electrical and electronic equipment and machinery on board ship"
+    },
+    {
+     "tekst": "Bestille brændstof og reservedele og føre logbog over driften.",
+     "score": 0.31,
+     "en": "Ordering fuel and other engine-room department stores and maintaining record of operations"
+    },
+    {
+     "tekst": "Føre teknisk tilsyn med installation, vedligehold og reparation, så det følger krav og regler.",
+     "score": 0.24,
+     "en": "Performing technical supervision of the installation, maintenance and repair of ship’s machinery and equipment to ensure compliance with specifications and regulations"
+    },
+    {
+     "tekst": "Efterse og vedligeholde motorer og maskiner og reparere dem, når noget går galt.",
+     "score": 0.17,
+     "en": "Inspecting and conducting maintenance and emergency repairs to engines, machinery and auxiliary equipment"
+    },
+    {
+     "tekst": "Gå vagt i maskinrummet og holde øje med motorer og maskiner.",
+     "score": 0.23,
+     "en": "Standing engine room watch, monitoring and noting performance of engines, machinery and auxiliary equipment"
+    }
+   ]
+  },
+  "3221": {
+   "titel": "Nursing Associate Professionals",
+   "navn": "social- og sundhedsassistenter og andet plejepersonale",
+   "snit": 0.22,
+   "opgaver": [
+    {
+     "tekst": "Give pleje, omsorg, behandling og sundhedsråd efter plejeplaner fra sygeplejersker og læger.",
+     "score": 0.15,
+     "en": "Providing nursing and personal care and treatment and health advice to patients according to care plans established by health professionals"
+    },
+    {
+     "tekst": "Give medicin og anden behandling, holde øje med borgerens tilstand og henvise videre ved behov.",
+     "score": 0.12,
+     "en": "Administering medications and other treatments to patients, monitoring patients' condition and responses to treatment, and referring patients and their families to a health professional for specialised care as needed"
+    },
+    {
+     "tekst": "Rense sår og lægge forbindinger.",
+     "score": 0.07,
+     "en": "Cleaning wounds and applying surgical dressings"
+    },
+    {
+     "tekst": "Dokumentere borgerens tilstand og behandling i journalen.",
+     "score": 0.62,
+     "en": "Updating information on patients' condition and treatments received in record-keeping systems"
+    },
+    {
+     "tekst": "Hjælpe med at planlægge og styre plejen af den enkelte borger.",
+     "score": 0.27,
+     "en": "Assisting in planning and managing the care of individual patients"
+    },
+    {
+     "tekst": "Hjælpe med førstehjælp i akutte situationer.",
+     "score": 0.08,
+     "en": "Assisting in giving first-aid treatment in emergencies"
+    }
+   ]
+  },
+  "3251": {
+   "titel": "Dental Assistants and Therapists",
+   "navn": "tandklinikassistenter og tandplejere",
+   "snit": 0.16,
+   "opgaver": [
+    {
+     "tekst": "Vejlede om tandhygiejne, kost og forebyggelse.",
+     "score": 0.38,
+     "en": "Advising communities and individuals on dental hygiene, diet and other preventive measures to reduce potential risks to oral health"
+    },
+    {
+     "tekst": "Undersøge patienters mund og tænder for at vurdere tandsundheden.",
+     "score": 0.1,
+     "en": "Conducting visual and physical examinations of patients' mouths, teeth and related structures to assess oral health status"
+    },
+    {
+     "tekst": "Opdage patienter med dårlig tandsundhed eller sygdom, der skal henvises til tandlæge.",
+     "score": 0.22,
+     "en": "Identifying cases of patients with poor oral health or oral disease requiring referral to a dentist or other health professional"
+    },
+    {
+     "tekst": "Assistere tandlægen ved større behandlinger.",
+     "score": 0.1,
+     "en": "Assisting dentists during complex dental procedures"
+    },
+    {
+     "tekst": "Give fluor, rense tænder, lave enkle fyldninger, give lokalbedøvelse og andre rutinebehandlinger.",
+     "score": 0.08,
+     "en": "Providing fluoride treatments, cleaning and removing deposits from teeth, preparing cavities and placing fillings, administering local anaesthesia, and performing other types of basic or routine clinical dental procedures"
+    },
+    {
+     "tekst": "Gøre instrumenter og udstyr klar, rengøre og sterilisere dem.",
+     "score": 0.15,
+     "en": "Preparing, cleaning and sterilizing dental instruments, equipment and materials used in the examination and treatment of patients"
+    },
+    {
+     "tekst": "Gøre patienten klar til undersøgelse og forklare behandlingen.",
+     "score": 0.17,
+     "en": "Getting patients ready for examination or treatment including explaining procedures and correct positioning"
+    },
+    {
+     "tekst": "Tage aftryk og røntgenbilleder af tænderne.",
+     "score": 0.14,
+     "en": "Taking impressions of the mouth and dental radiographs to support diagnosis and fitting of dental prosthetics"
+    }
+   ]
+  },
+  "3322": {
+   "titel": "Commercial Sales Representatives",
+   "navn": "sælgere til erhverv",
+   "snit": 0.49,
+   "opgaver": [
+    {
+     "tekst": "Skaffe ordrer og sælge varer til butikker, industri og grossister.",
+     "score": 0.48,
+     "en": "Soliciting orders and selling goods to retail, industrial, wholesale and other establishments"
+    },
+    {
+     "tekst": "Sælge udstyr, forsyninger og service til virksomheder og privatpersoner.",
+     "score": 0.39,
+     "en": "Selling equipment, supplies and related services to business establishments or individuals"
+    },
+    {
+     "tekst": "Holde sig opdateret om markedet og om egne og konkurrenters produkter.",
+     "score": 0.61,
+     "en": "Obtaining and updating knowledge of market conditions and of employer’s and competitors’ goods and services"
+    },
+    {
+     "tekst": "Fortælle kunder om produkternes egenskaber og vise, hvordan de virker.",
+     "score": 0.47,
+     "en": "Providing prospective customers with information about the characteristics and functions of the products and equipment for sale, and demonstrating its use or qualities"
+    },
+    {
+     "tekst": "Give priser og betalingsbetingelser, registrere ordrer og aftale levering.",
+     "score": 0.54,
+     "en": "Quoting prices and credit terms, recording orders and arranging deliveries"
+    },
+    {
+     "tekst": "Give kundernes reaktioner og ønsker videre til leverandører og producenter.",
+     "score": 0.39,
+     "en": "Reporting customers’ reactions and requirements to suppliers and manufacturers"
+    },
+    {
+     "tekst": "Følge op på, om kunderne er tilfredse.",
+     "score": 0.56,
+     "en": "Following up clients to ensure satisfaction with products purchased"
+    }
+   ]
+  },
+  "3323": {
+   "titel": "Buyers",
+   "navn": "indkøbere",
+   "snit": 0.39,
+   "opgaver": [
+    {
+     "tekst": "Fastsætte eller forhandle kontraktvilkår og vælge leverandører.",
+     "score": 0.36,
+     "en": "Determining or negotiating contract terms and conditions, awarding supplier contracts or recommending contract awards for the purchase of equipment, raw materials, products, services and merchandise for resale"
+    },
+    {
+     "tekst": "Finde ud af behov og lager og fastsætte mængder, kvalitet, priser og leveringstid.",
+     "score": 0.51,
+     "en": "Obtaining information about requirements and stock and developing specifications for quantity and quality to be purchased, costs, delivery dates and other contract conditions"
+    },
+    {
+     "tekst": "Købe udstyr, materialer og ydelser til virksomheden.",
+     "score": 0.35,
+     "en": "Purchasing general and specialized equipment, materials or business services for use or for further processing by their establishment"
+    },
+    {
+     "tekst": "Indhente tilbud, tale med leverandører og gennemgå tilbuddene.",
+     "score": 0.37,
+     "en": "Inviting tenders, consulting with suppliers and reviewing quotations"
+    },
+    {
+     "tekst": "Købe varer, som butikker eller grossister skal sælge videre.",
+     "score": 0.48,
+     "en": "Purchasing merchandise for resale by retail or wholesale establishments"
+    },
+    {
+     "tekst": "Læse markedsrapporter og fagblade og besøge messer og fabrikker.",
+     "score": 0.4,
+     "en": "Studying market reports, trade periodicals and sales promotion materials and visiting trade shows, showrooms, factories and product design events"
+    },
+    {
+     "tekst": "Vælge de varer, der passer bedst til virksomhedens behov.",
+     "score": 0.43,
+     "en": "Selecting the merchandise or products that best fit the establishment's requirements"
+    },
+    {
+     "tekst": "Tale med leverandører og forhandle priser, rabatter, betaling og transport.",
+     "score": 0.32,
+     "en": "Interviewing  suppliers and negotiating prices, discounts, credit terms and transportation arrangements"
+    },
+    {
+     "tekst": "Styre fordelingen af varer og holde passende lager.",
+     "score": 0.25,
+     "en": "Overseeing distribution of merchandise to outlets and maintaining adequate stock levels"
+    },
+    {
+     "tekst": "Lægge leveringsplaner, følge dem og løse problemer med kunder og leverandører.",
+     "score": 0.49,
+     "en": "Establishing delivery schedules, monitoring progress and contacting clients and suppliers to resolve problems"
+    }
+   ]
+  },
+  "3334": {
+   "titel": "Real Estate Agents and Property Managers",
+   "navn": "ejendomsmæglere og ejendomsadministratorer",
+   "snit": 0.35,
+   "opgaver": [
+    {
+     "tekst": "Indhente oplysninger om boligen, ejerens forhold og hvad købere eller lejere søger.",
+     "score": 0.36,
+     "en": "Obtaining information about properties to be sold or leased, the circumstances of their owner and the needs of prospective buyers or tenants"
+    },
+    {
+     "tekst": "Fremvise boliger og forklare vilkårene for køb eller leje.",
+     "score": 0.33,
+     "en": "Showing properties to be sold or leased to prospective buyers or tenants and explaining terms of sale or conditions of rent or lease"
+    },
+    {
+     "tekst": "Hjælpe med forhandlinger mellem ejer og lejer om husleje og gebyrer.",
+     "score": 0.3,
+     "en": "Facilitating negotiations with tenants and owners on rents and fees"
+    },
+    {
+     "tekst": "Skrive købs- og lejeaftaler og beregne omkostninger.",
+     "score": 0.46,
+     "en": "Drawing up leasing and sale agreements and estimating costs"
+    },
+    {
+     "tekst": "Sørge for underskrift af aftaler og overdragelse af ejendomsretten.",
+     "score": 0.39,
+     "en": "Arranging signing of lease agreements and transfer of property rights"
+    },
+    {
+     "tekst": "Opkræve husleje og depositum og gennemgå boligen før, under og efter lejemålet.",
+     "score": 0.44,
+     "en": "Collecting rent and bond monies on behalf of owner and inspecting properties before, during and after tenancies"
+    },
+    {
+     "tekst": "Sørge for, at der er folk til at vedligeholde ejendommene.",
+     "score": 0.2,
+     "en": "Ensuring the availability of workers to perform maintenance of the properties"
+    }
+   ]
+  },
+  "3344": {
+   "titel": "Medical Secretaries",
+   "navn": "lægesekretærer",
+   "snit": 0.53,
+   "opgaver": [
+    {
+     "tekst": "Booke og bekræfte aftaler og give beskeder videre mellem læger og patienter.",
+     "score": 0.63,
+     "en": "Scheduling and confirming medical appointments and communicating messages for medical staff; and patients"
+    },
+    {
+     "tekst": "Skrive, registrere og gennemgå journaler, rapporter, dokumenter og breve.",
+     "score": 0.45,
+     "en": "Compiling, recording and reviewing medical charts, reports, documents and correspondence"
+    },
+    {
+     "tekst": "Tale med patienter for at udfylde skemaer og sygehistorie.",
+     "score": 0.51,
+     "en": "Interviewing patients to complete forms, documents and case histories"
+    },
+    {
+     "tekst": "Udfylde forsikringsblanketter og andre ansøgninger om betaling.",
+     "score": 0.66,
+     "en": "Completing insurance and other claims forms"
+    },
+    {
+     "tekst": "Holde styr på journaler, arkiv og faglitteratur.",
+     "score": 0.52,
+     "en": "Maintaining medical files and records and technical library"
+    },
+    {
+     "tekst": "Lave økonomiopgørelser og stå for fakturering.",
+     "score": 0.65,
+     "en": "Preparing financial statements and billing procedures"
+    },
+    {
+     "tekst": "Hjælpe med budgetter, kontrakter og indkøb.",
+     "score": 0.49,
+     "en": "Assisting in the preparation of budgets, drafting of contracts and purchasing or acquisition orders"
+    },
+    {
+     "tekst": "Lede arbejdet for andre kontormedarbejdere.",
+     "score": 0.34,
+     "en": "Supervising the work of office support workers and other office staff"
+    }
+   ]
+  },
+  "3353": {
+   "titel": "Government Social Benefits Officials",
+   "navn": "sagsbehandlere af offentlige ydelser",
+   "snit": 0.45,
+   "opgaver": [
+    {
+     "tekst": "Vejlede borgere og virksomheder om regler for offentlige ydelser og om deres rettigheder og pligter.",
+     "score": 0.37,
+     "en": "Advising individuals and organizations on government laws, rules and regulations concerning government benefit programmes and the determination and disbursement of payments or referral to services, as well as on the public’s rights and obligations"
+    },
+    {
+     "tekst": "Gennemgå ansøgninger og dokumenter for at afgøre, hvilken ydelse og hvor meget borgeren har ret til.",
+     "score": 0.5,
+     "en": "Examining applications and other relevant documents to determine types and amounts of benefit which individuals are eligible to receive"
+    },
+    {
+     "tekst": "Gennemgå papirer og tale med borgere for at vurdere, om de fortsat har ret til ydelsen.",
+     "score": 0.43,
+     "en": "Assessing documentation and interviewing benefit recipients to ensure eligibility for continuing benefits or services"
+    },
+    {
+     "tekst": "Holde sagerne opdateret og skrive afgørelser og rapporter om ret til ydelser, ophør og snyd.",
+     "score": 0.52,
+     "en": "Performing related administrative tasks to maintain client records and prepare reports on determinations regarding eligibility, referral decisions, termination of benefits and abuse or fraud"
+    }
+   ]
+  },
+  "3512": {
+   "titel": "Information and Communications Technology User Support Technicians",
+   "navn": "it-supportere",
+   "snit": 0.47,
+   "opgaver": [
+    {
+     "tekst": "Svare på brugernes spørgsmål om programmer og udstyr og løse problemerne.",
+     "score": 0.63,
+     "en": "Answering user inquiries regarding software or hardware operation to resolve problems"
+    },
+    {
+     "tekst": "Taste kommandoer og holde øje med, at systemerne kører rigtigt, og finde fejl.",
+     "score": 0.3,
+     "en": "Entering commands and observing system functioning to verify correct operations and detect errors"
+    },
+    {
+     "tekst": "Installere og lave mindre reparationer af udstyr og programmer.",
+     "score": 0.14,
+     "en": "Installing and performing minor repairs to hardware, software or peripheral equipment, following design or installation specifications"
+    },
+    {
+     "tekst": "Holde øje med den daglige drift af it- og netværkssystemer.",
+     "score": 0.47,
+     "en": "Overseeing the daily performance of communications and computer systems"
+    },
+    {
+     "tekst": "Sætte udstyr op til medarbejderne og sørge for kabler, styresystemer og programmer.",
+     "score": 0.27,
+     "en": "Setting up equipment for employee use and performing or ensuring proper installation of cables, operating systems or appropriate software"
+    },
+    {
+     "tekst": "Føre log over problemer, løsninger og installationer.",
+     "score": 0.57,
+     "en": "Maintaining records of daily data communication transactions, problems and remedial actions taken, or installation activities"
+    },
+    {
+     "tekst": "Genskabe de fejl, brugerne oplever.",
+     "score": 0.55,
+     "en": "Emulating or reproducing technical problems encountered by users"
+    },
+    {
+     "tekst": "Slå op i manualer og vejledninger for at finde og indføre løsninger.",
+     "score": 0.67,
+     "en": "Consulting user guides, technical manuals and other documents to research and implement solutions"
+    },
+    {
+     "tekst": "Hjælpe udviklere og andre it-folk med at udvikle og teste systemer.",
+     "score": 0.64,
+     "en": "Assisting applications programmers, systems developers and other ICT professionals to develop and test ICT products and services"
+    }
+   ]
+  },
+  "4110": {
+   "titel": "General Office Clerks",
+   "navn": "kontorassistenter",
+   "snit": 0.6,
+   "opgaver": [
+    {
+     "tekst": "Registrere, sortere og arkivere oplysninger.",
+     "score": 0.6,
+     "en": "Recording, preparing, sorting, classifying and filing information"
+    },
+    {
+     "tekst": "Sortere, åbne og sende post.",
+     "score": 0.39,
+     "en": "Sorting, opening and sending mail"
+    },
+    {
+     "tekst": "Kopiere og sende dokumenter.",
+     "score": 0.54,
+     "en": "Photocopying and faxing documents"
+    },
+    {
+     "tekst": "Skrive rutinemæssige rapporter og breve.",
+     "score": 0.65,
+     "en": "Preparing reports and correspondence of a routine nature"
+    },
+    {
+     "tekst": "Registrere udlevering af udstyr til medarbejdere.",
+     "score": 0.56,
+     "en": "Recording issue of equipment to staff"
+    },
+    {
+     "tekst": "Svare på henvendelser i telefon og mail eller sende dem videre.",
+     "score": 0.63,
+     "en": "Responding to telephone or electronic enquiries or forwarding to appropriate person"
+    },
+    {
+     "tekst": "Kontrollere tal, lave fakturaer og registrere betalinger.",
+     "score": 0.69,
+     "en": "Checking figures, preparing invoices and recording details of financial transactions made"
+    },
+    {
+     "tekst": "Skrive oplysninger ind på computer og korrekturlæse.",
+     "score": 0.71,
+     "en": "Transcribing information onto computers, and proofreading and correcting copy"
+    }
+   ]
+  },
+  "4222": {
+   "titel": "Contact Centre Information Clerks",
+   "navn": "medarbejdere i kundeservice og callcentre",
+   "snit": 0.58,
+   "opgaver": [
+    {
+     "tekst": "Tage imod opkald og beskeder fra kunder, svare på spørgsmål, bestille service og løse klager.",
+     "score": 0.56,
+     "en": "Dealing with incoming calls and messages from clients, whether to answer queries, handle calls for service or sort out complaints"
+    },
+    {
+     "tekst": "Finde ud af, hvad kunden har brug for, og registrere det i systemet.",
+     "score": 0.63,
+     "en": "Identifying requirements and entering events into a computer system"
+    },
+    {
+     "tekst": "Sende opgaver videre til andre afdelinger.",
+     "score": 0.52,
+     "en": "Dispatching tasks to other units, when relevant"
+    },
+    {
+     "tekst": "Fakturere og håndtere betalinger.",
+     "score": 0.61,
+     "en": "Invoicing or handling payments, where necessary"
+    },
+    {
+     "tekst": "Sende breve, information og andre dokumenter til kunder.",
+     "score": 0.66,
+     "en": "Sending letters, information sheets and other documents to clients"
+    },
+    {
+     "tekst": "Fortælle kunder om andre produkter og ydelser.",
+     "score": 0.52,
+     "en": "Advising clients of additional products or services"
+    }
+   ]
+  },
+  "4226": {
+   "titel": "Receptionists (general)",
+   "navn": "receptionister",
+   "snit": 0.57,
+   "opgaver": [
+    {
+     "tekst": "Tage imod og byde besøgende, gæster og kunder velkommen.",
+     "score": 0.37,
+     "en": "Receiving and welcoming visitors, guests or clients"
+    },
+    {
+     "tekst": "Booke aftaler for kunder.",
+     "score": 0.74,
+     "en": "Making appointments for clients"
+    },
+    {
+     "tekst": "Svare på opkald om oplysninger og aftaler.",
+     "score": 0.63,
+     "en": "Dealing with telephone requests for information or appointments"
+    },
+    {
+     "tekst": "Vise kunder hen til det rette sted eller den rette person.",
+     "score": 0.42,
+     "en": "Directing clients to appropriate location or person"
+    },
+    {
+     "tekst": "Udlevere brochurer og blanketter.",
+     "score": 0.69,
+     "en": "Supplying information pamphlets, brochures or forms"
+    }
+   ]
+  },
+  "4311": {
+   "titel": "Accounting and Bookkeeping Clerks",
+   "navn": "bogholdere",
+   "snit": 0.64,
+   "opgaver": [
+    {
+     "tekst": "Kontrollere tal, posteringer og bilag for fejl og rigtige konti.",
+     "score": 0.53,
+     "en": "Checking figures, postings and documents for correct entry, mathematical accuracy and proper codes"
+    },
+    {
+     "tekst": "Bruge regnskabsprogrammer til at registrere og analysere oplysninger.",
+     "score": 0.7,
+     "en": "Operating computers programmed with accounting software to record, store and analyse information"
+    },
+    {
+     "tekst": "Bogføre og opsummere økonomiske data i regnskabet.",
+     "score": 0.62,
+     "en": "Classifying, recording and summarizing numerical and financial data to compile and keep financial records, using journals and ledgers or computers"
+    },
+    {
+     "tekst": "Beregne og sende regninger, fakturaer og kontoudtog.",
+     "score": 0.71,
+     "en": "Calculating, preparing and issuing bills, invoices, account statements and other financial statements according to established procedures"
+    },
+    {
+     "tekst": "Lave rapporter og oversigter over indbetalinger, udgifter, debitorer, kreditorer og resultat.",
+     "score": 0.64,
+     "en": "Compiling statistical, financial, accounting or auditing reports and tables pertaining to such matters as cash receipts, expenditures, accounts payable and receivable, and profits and losses"
+    }
+   ]
+  },
+  "4312": {
+   "titel": "Statistical, Finance and Insurance Clerks",
+   "navn": "medarbejdere i forsikring, finans og statistik",
+   "snit": 0.64,
+   "opgaver": [
+    {
+     "tekst": "Behandle tilmeldinger, opsigelser, skader, ændringer og betalinger på forsikringer.",
+     "score": 0.67,
+     "en": "Processing insurance enrolments, cancellations, claims transactions, policy changes and payments"
+    },
+    {
+     "tekst": "Indsamle og samle statistiske og forsikringsmæssige data.",
+     "score": 0.65,
+     "en": "Obtaining and compiling statistical or actuarial data based on routine or special sources of information"
+    },
+    {
+     "tekst": "Beregne summer, gennemsnit og procenter og stille dem op i tabeller.",
+     "score": 0.65,
+     "en": "Calculating totals, averages, percentages and other details and presenting them in the required tabular form"
+    },
+    {
+     "tekst": "Lave økonomiske dokumenter og beregne renter, gebyrer og afgifter.",
+     "score": 0.6,
+     "en": "Preparing financial documents, and calculating interest or brokerage charges and stamp duties payable"
+    },
+    {
+     "tekst": "Holde styr på værdipapirer, der købes og sælges for kunder eller arbejdsgiveren.",
+     "score": 0.64,
+     "en": "Maintaining records of bonds, shares and other securities bought or sold on behalf of clients or employer"
+    }
+   ]
+  },
+  "4321": {
+   "titel": "Stock Clerks",
+   "navn": "lagermedarbejdere",
+   "snit": 0.37,
+   "opgaver": [
+    {
+     "tekst": "Styre modtagelse og afsendelse af varer og registrere det.",
+     "score": 0.39,
+     "en": "Arranging and controlling receipt and dispatch of goods and keeping relevant records"
+    },
+    {
+     "tekst": "Føre lagerregnskab, kontrollere udlevering, vurdere behov og bestille nye varer.",
+     "score": 0.43,
+     "en": "Maintaining stock records, verifying issue of goods, estimating needs and making requisitions of new stocks"
+    },
+    {
+     "tekst": "Modtage, opbevare og udlevere værktøj, reservedele og udstyr og registrere det.",
+     "score": 0.39,
+     "en": "Receiving, storing and issuing tools, spare parts, or various equipment and maintaining relevant records"
+    },
+    {
+     "tekst": "Veje varer ved modtagelse og afsendelse og registrere det.",
+     "score": 0.27,
+     "en": "Weighing goods received or produced, or for issue or dispatch and maintaining relevant records"
+    },
+    {
+     "tekst": "Lave lister over ting, der kommer på lager.",
+     "score": 0.38,
+     "en": "Compiling inventories of furniture and other items received for storage"
+    }
+   ]
+  },
+  "4323": {
+   "titel": "Transport Clerks",
+   "navn": "medarbejdere i transport og logistik",
+   "snit": 0.5,
+   "opgaver": [
+    {
+     "tekst": "Holde styr på og samordne tidsplaner for person- og godstransport.",
+     "score": 0.5,
+     "en": "Keeping records of operational aspects and coordinating the timing of passenger and freight transport"
+    },
+    {
+     "tekst": "Lede togtrafikken på en strækning og føre optegnelser.",
+     "score": 0.42,
+     "en": "Directing train routings within a division or zone of a railway system and keeping related records"
+    },
+    {
+     "tekst": "Lede og registrere håndtering af gods på en banegård.",
+     "score": 0.35,
+     "en": "Directing, controlling and keeping records of freight handling at a railway yard"
+    },
+    {
+     "tekst": "Samordne og registrere vejtransport, fx fordeling af biler og chauffører, læsning og lagring af gods.",
+     "score": 0.59,
+     "en": "Coordinating and keeping records of operational activities concerning road transport, such as allocation and scheduling of vehicles and drivers, loading and unloading of vehicles and storage of goods in transit"
+    },
+    {
+     "tekst": "Samordne og registrere lufttransport, fx passagerlister og fragtpapirer.",
+     "score": 0.55,
+     "en": "Coordinating and keeping records of operational activities concerning air transport of passengers and freight, such as passenger lists and freight manifests"
+    },
+    {
+     "tekst": "Lave rapporter til ledelsen.",
+     "score": 0.57,
+     "en": "Preparing reports for management"
+    }
+   ]
+  },
+  "5120": {
+   "titel": "Cooks",
+   "navn": "kokke",
+   "snit": 0.18,
+   "opgaver": [
+    {
+     "tekst": "Planlægge måltider og tilberede maden.",
+     "score": 0.19,
+     "en": "Planning meals, preparing and cooking foodstuffs"
+    },
+    {
+     "tekst": "Planlægge, lede og samordne køkkenhjælpernes arbejde.",
+     "score": 0.29,
+     "en": "Planning, supervising and coordinating the work of kitchen helpers"
+    },
+    {
+     "tekst": "Kontrollere madens kvalitet.",
+     "score": 0.17,
+     "en": "Checking the quality of food"
+    },
+    {
+     "tekst": "Veje, måle og blande ingredienser efter opskrift og egen vurdering.",
+     "score": 0.14,
+     "en": "Weighing, measuring and mixing ingredients according to recipes and personal judgement"
+    },
+    {
+     "tekst": "Styre temperaturen på ovne, grill og andet udstyr.",
+     "score": 0.25,
+     "en": "Regulating the temperature of ovens, grills, roasters and other cooking equipment"
+    },
+    {
+     "tekst": "Tjekke og gøre rent i køkkenet, så maden håndteres hygiejnisk og sikkert.",
+     "score": 0.15,
+     "en": "Inspecting and cleaning the kitchen, kitchen equipment and serving areas, to ensure safe and sanitary food handling practices"
+    },
+    {
+     "tekst": "Betjene store maskiner som grill, friture og stegeborde.",
+     "score": 0.1,
+     "en": "Operating large-volume cooking equipment such as grills, deep-fat fryers or griddles"
+    }
+   ]
+  },
+  "5141": {
+   "titel": "Hairdressers",
+   "navn": "frisører",
+   "snit": 0.17,
+   "opgaver": [
+    {
+     "tekst": "Klippe, vaske, farve og permanente hår.",
+     "score": 0.08,
+     "en": "Cutting, washing, tinting and waving hair"
+    },
+    {
+     "tekst": "Barbere og trimme skæg.",
+     "score": 0.07,
+     "en": "Shaving or trimming beards and moustaches"
+    },
+    {
+     "tekst": "Give hovedbundsbehandling.",
+     "score": 0.07,
+     "en": "Giving scalp treatment"
+    },
+    {
+     "tekst": "Tilpasse parykker efter kundens ønsker.",
+     "score": 0.12,
+     "en": "Fitting wigs according to customers’ requirements"
+    },
+    {
+     "tekst": "Rådgive om hårpleje, produkter og frisurer.",
+     "score": 0.22,
+     "en": "Providing advice on hair care, beauty products and hairstyles"
+    },
+    {
+     "tekst": "Lave fletninger og dreadlocks og sætte hår extensions i.",
+     "score": 0.11,
+     "en": "Styling hair into dreadlocks and braids and adding hair extensions"
+    },
+    {
+     "tekst": "Booke tider og tage imod betaling.",
+     "score": 0.6,
+     "en": "Arranging appointments and collecting payments"
+    },
+    {
+     "tekst": "Gøre rent og desinficere redskaber.",
+     "score": 0.12,
+     "en": "Cleaning work areas and sanitizing instruments"
+    }
+   ]
+  },
+  "5153": {
+   "titel": "Building Caretakers",
+   "navn": "ejendomsservicefolk og viceværter",
+   "snit": 0.27,
+   "opgaver": [
+    {
+     "tekst": "Lede arbejdet for rengøring, vedligehold og håndværkere.",
+     "score": 0.22,
+     "en": "Supervising the work of cleaning, housekeeping and building maintenance staff and contractors"
+    },
+    {
+     "tekst": "Deltage i rengøring, enkle reparationer og vedligehold indendørs.",
+     "score": 0.09,
+     "en": "Participating in cleaning, simple repairs and maintenance of building interiors"
+    },
+    {
+     "tekst": "Passe fyr og kedler, så der er varme og varmt vand.",
+     "score": 0.2,
+     "en": "Tending furnaces and boilers to ensure provision of heat and hot water"
+    },
+    {
+     "tekst": "Holde orden blandt beboere og gæster, fx ved støj eller misbrug af ejendommen.",
+     "score": 0.2,
+     "en": "Regulating conduct of tenants and visitors in such matters as noise abatement or misuse of property"
+    },
+    {
+     "tekst": "Hjælpe beboere, der ikke er hjemme, fx tage imod pakker.",
+     "score": 0.41,
+     "en": "Providing small services to absent tenants such as accepting deliveries on their behalf or providing requested information to callers"
+    },
+    {
+     "tekst": "Give ejeren besked, når der er brug for større reparationer.",
+     "score": 0.29,
+     "en": "Notifying management and owners of buildings of the need for major repairs"
+    },
+    {
+     "tekst": "Gå runder i bygningerne for at holde dem sikre.",
+     "score": 0.16,
+     "en": "Patrolling buildings to ensure security is maintained"
+    },
+    {
+     "tekst": "Udfylde skemaer og give beboere husorden.",
+     "score": 0.57,
+     "en": "Filling out registration forms and providing tenants with copies of rules"
+    }
+   ]
+  },
+  "5223": {
+   "titel": "Shop Sales Assistants",
+   "navn": "butiksassistenter",
+   "snit": 0.38,
+   "opgaver": [
+    {
+     "tekst": "Finde ud af, hvad kunden har brug for, og rådgive om varer, priser, levering og garanti.",
+     "score": 0.47,
+     "en": "Determining customer requirements and advising on product range, price, delivery, warranties and product use and care"
+    },
+    {
+     "tekst": "Vise og forklare butikkens varer og ydelser.",
+     "score": 0.45,
+     "en": "Demonstrating and explaining to customers the establishment's goods and services"
+    },
+    {
+     "tekst": "Sælge varer, tage imod betaling og registrere salget i kassen.",
+     "score": 0.55,
+     "en": "Selling goods and services, accepting payment by a variety of payment methods, preparing sales invoices and recording sales using cash registers"
+    },
+    {
+     "tekst": "Hjælpe med at styre lageret og tælle varer op.",
+     "score": 0.3,
+     "en": "Assisting with the ongoing management of stock such as product inventories and participating in stock takes"
+    },
+    {
+     "tekst": "Fylde op, sætte varer frem og pakke solgte varer ind.",
+     "score": 0.16,
+     "en": "Stacking and displaying goods for sale, and wrapping and packing goods sold"
+    }
+   ]
+  },
+  "5311": {
+   "titel": "Child Care Workers",
+   "navn": "pædagogiske assistenter og børnepassere",
+   "snit": 0.19,
+   "opgaver": [
+    {
+     "tekst": "Hjælpe børnene med at vaske sig, klæde sig på og spise.",
+     "score": 0.12,
+     "en": "Assisting children to wash, dress and feed themselves"
+    },
+    {
+     "tekst": "Følge børnene til og fra skole og ud at lege.",
+     "score": 0.16,
+     "en": "Taking children to and from school or outdoors for recreation"
+    },
+    {
+     "tekst": "Lege med børnene, læse højt og fortælle historier.",
+     "score": 0.18,
+     "en": "Playing games with children, or entertaining them by reading or storytelling"
+    },
+    {
+     "tekst": "Gøre materialer og udstyr klar til aktiviteter.",
+     "score": 0.25,
+     "en": "Assisting in the preparation of materials and equipment for children's education and recreational activities"
+    },
+    {
+     "tekst": "Guide børnenes opførsel og sociale udvikling.",
+     "score": 0.14,
+     "en": "Managing children's behaviour and guiding their social development"
+    },
+    {
+     "tekst": "Sætte grænser og lære børnene at passe på deres ting og rydde op.",
+     "score": 0.14,
+     "en": "Disciplining children and recommending or initiating other measures to control behaviour, such as caring for own clothing and picking up toys and books"
+    },
+    {
+     "tekst": "Holde øje med børnenes leg.",
+     "score": 0.14,
+     "en": "Observing and monitoring children's play activities"
+    },
+    {
+     "tekst": "Skrive ned om det enkelte barn, fx dagens iagttagelser, måltider og medicin.",
+     "score": 0.4,
+     "en": "Keeping records on individual children, including daily observations and information about activities, meals served, and medications administered"
+    }
+   ]
+  },
+  "5322": {
+   "titel": "Home-based Personal Care Workers",
+   "navn": "social- og sundhedshjælpere og hjemmehjælpere",
+   "snit": 0.25,
+   "opgaver": [
+    {
+     "tekst": "Hjælpe borgeren med personlig pleje som hygiejne, spisning, påklædning, bevægelse, medicin og forbindinger efter en plejeplan.",
+     "score": 0.1,
+     "en": "Assisting clients with personal and therapeutic care needs such as personal hygiene, feeding, dressing, physical mobility and exercise, communication, taking oral medications and changing dressings, usually as per care plans established by a health professional"
+    },
+    {
+     "tekst": "Dokumentere plejen og ændringer i borgerens tilstand og sige til, hvis noget skal følges op.",
+     "score": 0.47,
+     "en": "Maintaining records of client care, changes in condition and responses to care and treatment, and reporting concerns or providing referrals to a health or social services professional"
+    },
+    {
+     "tekst": "Hjælpe borgere, der har svært ved at bevæge sig, med at blive løftet og flyttet.",
+     "score": 0.08,
+     "en": "Positioning and lifting clients with physical mobility challenges, and helping transport them in wheelchairs and motor vehicles"
+    },
+    {
+     "tekst": "Give borgeren og familien støtte og råd om fx kost, hygiejne og at leve med sygdom.",
+     "score": 0.26,
+     "en": "Providing clients and families with emotional support and information and advice on topics such as nutrition, hygiene, exercise, caring for infants or adapting to disability or illness"
+    },
+    {
+     "tekst": "Holde hjemmet rent, skifte sengetøj og vaske tøj og op.",
+     "score": 0.11,
+     "en": "Maintaining clients' environmental hygiene standards, such as changing bed linen, washing clothes and dishes, and cleaning living quarters"
+    },
+    {
+     "tekst": "Give psykisk støtte, fx gennem samtale eller højtlæsning.",
+     "score": 0.27,
+     "en": "Providing psychological support to clients such as through conversation or reading aloud"
+    },
+    {
+     "tekst": "Planlægge, købe ind til, lave og servere mad efter borgerens behov.",
+     "score": 0.21,
+     "en": "Planning, purchasing, preparing, or serving meals to meet nutritional requirements and prescribed diets"
+    },
+    {
+     "tekst": "Støtte forældre og passe nyfødte efter fødslen.",
+     "score": 0.14,
+     "en": "Providing support to parents and care for newborns during the postpartum period"
+    },
+    {
+     "tekst": "Bestille og følge borgeren til læge og andre aftaler og klare andre ærinder.",
+     "score": 0.6,
+     "en": "Scheduling and accompanying clients for appointments with medical doctors and other health professionals or performing other errands"
+    }
+   ]
+  },
+  "6130": {
+   "titel": "Mixed Crop and Animal Producers",
+   "navn": "landmænd med både planter og dyr",
+   "snit": 0.19,
+   "opgaver": [
+    {
+     "tekst": "Følge markedet og beslutte, hvilke afgrøder og dyr der skal produceres, og planlægge produktionen.",
+     "score": 0.44,
+     "en": "Monitoring market activity and conditions, determining kinds and amounts of crops to be grown and animals to be raised, and planning and coordinating production accordingly"
+    },
+    {
+     "tekst": "Købe frø, gødning og andre forsyninger.",
+     "score": 0.17,
+     "en": "Purchasing seeds, fertilizer and other supplies"
+    },
+    {
+     "tekst": "Bearbejde jorden, så, plante, pleje og høste.",
+     "score": 0.09,
+     "en": "Performing operations such as land preparation, sowing, planting, cultivating and harvesting crops"
+    },
+    {
+     "tekst": "Producere eller købe foder.",
+     "score": 0.14,
+     "en": "Producing or buying fodder and other food supplies"
+    },
+    {
+     "tekst": "Avle, opdrætte og passe dyr.",
+     "score": 0.12,
+     "en": "Breeding, raising and tending animals"
+    },
+    {
+     "tekst": "Slagte dyr og gøre dyr og produkter klar til salg.",
+     "score": 0.09,
+     "en": "Killing and skinning animals, and preparing animals or animal products for market"
+    },
+    {
+     "tekst": "Leje eller investere i og vedligeholde bygninger, maskiner og udstyr.",
+     "score": 0.15,
+     "en": "Renting or investing in, and maintaining and cleaning farm buildings, machinery, equipment and structures"
+    },
+    {
+     "tekst": "Opbevare og forarbejde noget af produktionen.",
+     "score": 0.14,
+     "en": "Storing and carrying out some processing of produce"
+    },
+    {
+     "tekst": "Sælge og markedsføre produkterne, sørge for køb og transport og holde styr på regnskab og optegnelser.",
+     "score": 0.34,
+     "en": "Promoting and marketing products, arranging the sale, purchase and transportation of livestock, produce and supplies, and maintaining and evaluating records of farm activities and transactions"
+    },
+    {
+     "tekst": "Oplære og lede medarbejdere og ansætte og afskedige folk.",
+     "score": 0.24,
+     "en": "Training and supervising workers in animal care procedures, maintenance duties and health and safety precautions, and hiring and discharging workers and contractors"
+    }
+   ]
+  },
+  "7111": {
+   "titel": "House Builders",
+   "navn": "håndværkere, der bygger huse",
+   "snit": 0.14,
+   "opgaver": [
+    {
+     "tekst": "Gøre grunden klar til byggeriet.",
+     "score": 0.11,
+     "en": "Preparing ground for erecting building or other structures"
+    },
+    {
+     "tekst": "Rejse konstruktioner til taget og bygge og beklæde vægge.",
+     "score": 0.1,
+     "en": "Erecting structures to support roof, and building and covering walls with appropriate materials"
+    },
+    {
+     "tekst": "Sætte spær op og lægge tag.",
+     "score": 0.09,
+     "en": "Fixing rafters to roof and covering with roofing material"
+    },
+    {
+     "tekst": "Rette gulve af, så de bliver jævne.",
+     "score": 0.08,
+     "en": "Levelling floor to make it smooth and serviceable"
+    },
+    {
+     "tekst": "Vedligeholde og reparere bygninger.",
+     "score": 0.14,
+     "en": "Maintaining and repairing existing structures"
+    },
+    {
+     "tekst": "Sørge for, at underentreprenører udfører murer-, maler-, VVS- og elarbejde.",
+     "score": 0.17,
+     "en": "Arranging for specialized work such as bricklaying, painting, plumbing and electrical wiring to be done by subcontractors"
+    },
+    {
+     "tekst": "Samordne og lede underentreprenører og andre håndværkere.",
+     "score": 0.28,
+     "en": "Coordinating and supervising the activities of subcontractors, labourers and other workers"
+    }
+   ]
+  },
+  "7112": {
+   "titel": "Bricklayers and Related Workers",
+   "navn": "murere",
+   "snit": 0.09,
+   "opgaver": [
+    {
+     "tekst": "Mure med sten, tegl og blokke for at bygge eller reparere vægge, skorstene, ovne og andre konstruktioner.",
+     "score": 0.1,
+     "en": "Laying stone, brick and similar building blocks to construct or repair walls, partitions, fireplaces and other structures such as smokestacks, furnaces, converters, kilns and ovens, piers and abutments"
+    },
+    {
+     "tekst": "Lægge fliser og kantsten på fortove og belægninger.",
+     "score": 0.08,
+     "en": "Laying footpaths, kerbs and pavements"
+    },
+    {
+     "tekst": "Mure terrasser, havemure og andet til pynt.",
+     "score": 0.08,
+     "en": "Laying bricks or other masonry to build patios, garden walls and other decorative installations"
+    }
+   ]
+  },
+  "7115": {
+   "titel": "Carpenters and Joiners",
+   "navn": "tømrere og snedkere",
+   "snit": 0.13,
+   "opgaver": [
+    {
+     "tekst": "Lave, ændre og reparere træarbejde på værkstedet og på byggepladsen.",
+     "score": 0.14,
+     "en": "Making, altering and repairing structural and other woodwork at a workbench and on a construction site"
+    },
+    {
+     "tekst": "Bygge og rejse store trækonstruktioner på byggepladsen.",
+     "score": 0.1,
+     "en": "Constructing, erecting and installing heavy-framed wooden structures on building sites"
+    },
+    {
+     "tekst": "Sætte vægge, døre, karme, beklædning og paneler op og ændre dem.",
+     "score": 0.12,
+     "en": "Fitting, assembling and altering internal and external fixtures of buildings, such as walls, doors, door and window frames, facings and panelling"
+    },
+    {
+     "tekst": "Lave og reparere kulisser til teater, film og tv.",
+     "score": 0.15,
+     "en": "Making, repairing and fitting scenic equipment for theatrical performances and motion picture or television productions"
+    },
+    {
+     "tekst": "Bygge og reparere træinventar i tog, fly, skibe og andre køretøjer.",
+     "score": 0.15,
+     "en": "Constructing, assembling, altering and repairing wooden fixtures and fittings in train coaches, aircraft, ships, boats, floats and other vehicles"
+    }
+   ]
+  },
+  "7126": {
+   "titel": "Plumbers and Pipe Fitters",
+   "navn": "VVS-installatører",
+   "snit": 0.18,
+   "opgaver": [
+    {
+     "tekst": "Læse tegninger og beskrivelser for at finde ud af, hvordan rør og ventilation skal lægges, og hvilke materialer der skal bruges.",
+     "score": 0.25,
+     "en": "Examining blueprints, drawings and specifications to determine the layout of plumbing and ventilation systems and materials required"
+    },
+    {
+     "tekst": "Måle, skære, bøje, samle, installere, vedligeholde og reparere rør til afløb, varme, ventilation, vand og kloak.",
+     "score": 0.1,
+     "en": "Measuring, cutting, threading, bending, jointing, assembling, installing, maintaining and repairing pipes, fittings and fixtures of drainage, heating, ventilation, water supply and sewerage systems"
+    },
+    {
+     "tekst": "Installere gasapparater, opvaskemaskiner, vandvarmere, vaske og toiletter.",
+     "score": 0.1,
+     "en": "Installing gas appliances, dishwashers and water heaters, sinks and toilets using hand and power tools"
+    },
+    {
+     "tekst": "Lægge rør i jorden til kloak, dræn og vandledninger.",
+     "score": 0.1,
+     "en": "Laying clay, concrete or cast-iron pipes in ditches to form sewers, drains or water mains, or for other purposes"
+    },
+    {
+     "tekst": "Kontrollere og trykprøve installerede rør og anlæg.",
+     "score": 0.21,
+     "en": "Inspecting, examining and testing installed systems and pipes, using pressure gauge, hydrostatic testing, observation or other methods"
+    }
+   ]
+  },
+  "7131": {
+   "titel": "Painters and Related Workers",
+   "navn": "malere",
+   "snit": 0.13,
+   "opgaver": [
+    {
+     "tekst": "Rengøre og forberede vægge og andre flader til maling eller tapet.",
+     "score": 0.09,
+     "en": "Cleaning and preparing walls and other surfaces of buildings for painting or wallpapering"
+    },
+    {
+     "tekst": "Vælge og blande maling til den rette farve.",
+     "score": 0.19,
+     "en": "Selecting and preparing paints to required colours by mixing pigments and additives"
+    },
+    {
+     "tekst": "Male eller sprøjte maling og lak på flader og inventar.",
+     "score": 0.13,
+     "en": "Applying or spraying paint, varnish, and similar materials to surfaces, fixtures and fittings of buildings"
+    },
+    {
+     "tekst": "Måle op og sætte tapet og andre materialer op på vægge og lofter.",
+     "score": 0.1,
+     "en": "Measuring and hanging wallpaper or other fabrics on interior walls and ceilings"
+    },
+    {
+     "tekst": "Påføre maling, lak og bejdse med pensel, rulle og sprøjte.",
+     "score": 0.13,
+     "en": "Applying paints, varnishes and stains to surfaces using brushes, rollers and sprays"
+    }
+   ]
+  },
+  "7212": {
+   "titel": "Welders and Flame Cutters",
+   "navn": "smede og svejsere",
+   "snit": 0.13,
+   "opgaver": [
+    {
+     "tekst": "Svejse metaldele med gas, lysbue eller andre metoder.",
+     "score": 0.09,
+     "en": "Welding metal parts using gas flame, or an electric arc, thermite compound or other methods"
+    },
+    {
+     "tekst": "Betjene svejsemaskiner.",
+     "score": 0.13,
+     "en": "Operating resistance-welding machines"
+    },
+    {
+     "tekst": "Bruge svejsebrænder til at lave og reparere blyarbejde.",
+     "score": 0.09,
+     "en": "Using blowtorch to make and repair lead linings, pipes, floors and other lead fixtures"
+    },
+    {
+     "tekst": "Hårdlodde metaldele sammen.",
+     "score": 0.12,
+     "en": "Brazing metal parts together"
+    },
+    {
+     "tekst": "Skære metal med gas eller lysbue.",
+     "score": 0.1,
+     "en": "Cutting metal pieces using gas flame or an electric arc"
+    },
+    {
+     "tekst": "Lodde metaldele sammen i hånden.",
+     "score": 0.12,
+     "en": "Joining metal parts by hand soldering"
+    },
+    {
+     "tekst": "Holde øje med svejsningen, så materialet ikke bliver for varmt og slår sig.",
+     "score": 0.24,
+     "en": "Monitoring the fitting, burning, and welding processes to avoid overheating of parts or warping, shrinking, distortion or expansion of material"
+    },
+    {
+     "tekst": "Kontrollere emnerne for fejl og måle dem efter tegningen.",
+     "score": 0.16,
+     "en": "Examining work pieces for defects and measuring work pieces with straight edges or templates to ensure conformance with specifications"
+    }
+   ]
+  },
+  "7231": {
+   "titel": "Motor Vehicle Mechanics and Repairers",
+   "navn": "mekanikere",
+   "snit": 0.18,
+   "opgaver": [
+    {
+     "tekst": "Finde og stille diagnose på fejl i motorer og dele.",
+     "score": 0.25,
+     "en": "Detecting and diagnosing faults in engines and parts"
+    },
+    {
+     "tekst": "Montere, efterse, teste og servicere motorer i biler og motorcykler.",
+     "score": 0.2,
+     "en": "Fitting, examining, testing and servicing motor vehicle and motorcycle engines"
+    },
+    {
+     "tekst": "Udskifte motordele eller hele motorer.",
+     "score": 0.15,
+     "en": "Replacing engine components or complete engines"
+    },
+    {
+     "tekst": "Efterse, justere, skille ad, genopbygge og udskifte defekte dele.",
+     "score": 0.17,
+     "en": "Fitting, examining, adjusting, dismantling, rebuilding and replacing defective parts of motor vehicles"
+    },
+    {
+     "tekst": "Montere og justere motorer og bremser og justere styretøj og andre dele.",
+     "score": 0.18,
+     "en": "Installing or adjusting motors and brakes, and adjusting steering or other parts of motor vehicles"
+    },
+    {
+     "tekst": "Montere, justere og udskifte elektroniske dele i køretøjer.",
+     "score": 0.18,
+     "en": "Installing, adjusting, servicing and replacing mechatronics components of motor vehicles"
+    },
+    {
+     "tekst": "Lave planlagte eftersyn som olieskift og justering, så bilen kører godt og overholder miljøkrav.",
+     "score": 0.16,
+     "en": "Performing scheduled maintenance services, such as oil changes, lubrications and engine tune-ups, to achieve smoother running of vehicles and ensure compliance with pollution regulations"
+    },
+    {
+     "tekst": "Samle motorer og dele igen efter reparation.",
+     "score": 0.13,
+     "en": "Reassembling engines and parts after being repaired"
+    }
+   ]
+  },
+  "7411": {
+   "titel": "Building and Related Electricians",
+   "navn": "elektrikere",
+   "snit": 0.19,
+   "opgaver": [
+    {
+     "tekst": "Installere, vedligeholde og reparere elinstallationer i fx skoler, sygehuse, butikker og boliger.",
+     "score": 0.18,
+     "en": "Installing, maintaining and repairing electrical wiring systems and related equipment in various buildings such as schools, hospitals, commercial establishments, residential buildings and other structures"
+    },
+    {
+     "tekst": "Læse tegninger og diagrammer for at finde ud af rækkefølge og metode.",
+     "score": 0.28,
+     "en": "Examining blueprints, wiring diagrams and specifications to determine sequences and methods of operation"
+    },
+    {
+     "tekst": "Planlægge, hvordan ledninger, udstyr og armaturer skal installeres efter krav og standarder.",
+     "score": 0.2,
+     "en": "Planning layout and installation of electrical wiring, equipment and fixtures, based on job specifications and relevant standards"
+    },
+    {
+     "tekst": "Gennemgå elanlæg for at finde farer, fejl og behov for reparation.",
+     "score": 0.2,
+     "en": "Inspecting electrical systems, equipment and components to identify hazards, defects and the need for adjustment or repair"
+    },
+    {
+     "tekst": "Vælge, skære og forbinde ledninger og kabler.",
+     "score": 0.14,
+     "en": "Selecting, cutting and connecting wire and cable to terminals and connectors"
+    },
+    {
+     "tekst": "Måle op og afsætte, hvor installationen skal sidde.",
+     "score": 0.14,
+     "en": "Measuring and laying out installation reference points"
+    },
+    {
+     "tekst": "Placere og installere eltavler.",
+     "score": 0.14,
+     "en": "Positioning and installing electrical switchboards"
+    },
+    {
+     "tekst": "Måle, om strømkredsen er i orden.",
+     "score": 0.26,
+     "en": "Testing continuity of circuit"
+    }
+   ]
+  },
+  "8131": {
+   "titel": "Chemical Products Plant and Machine Operators",
+   "navn": "operatører i kemisk og farmaceutisk industri",
+   "snit": 0.24,
+   "opgaver": [
+    {
+     "tekst": "Stille maskiner og anlæg op, starte, styre, justere og stoppe dem.",
+     "score": 0.2,
+     "en": "Setting up, starting, controlling, adjusting and stopping machines and plant"
+    },
+    {
+     "tekst": "Holde øje med processer og overførsel af produkter efter sikkerhedsreglerne.",
+     "score": 0.3,
+     "en": "Monitoring reaction processes and transfers of products in conformity with safety procedures"
+    },
+    {
+     "tekst": "Overvåge målere og instrumenter på blandere, tørrere og andre maskiner.",
+     "score": 0.28,
+     "en": "Monitoring meters, gauges and electronic instrumentation on one or more chemical or formulation units, such as mixers, kettles, blenders, dryers, tabletting, encapsulation, granulation and coating machines"
+    },
+    {
+     "tekst": "Måle, veje og fylde ingredienser i efter opskriften.",
+     "score": 0.21,
+     "en": "Measuring, weighing and loading chemical ingredients following formulation cards"
+    },
+    {
+     "tekst": "Tage prøver, lave rutinetest og registrere produktionsdata.",
+     "score": 0.35,
+     "en": "Making samples and performing routine chemical and physical tests of products and recording production data"
+    },
+    {
+     "tekst": "Gøre rent og lave mindre reparationer på maskiner og anlæg.",
+     "score": 0.14,
+     "en": "Cleaning and performing minor repairs to machines and plant"
+    }
+   ]
+  },
+  "8332": {
+   "titel": "Heavy Truck and Lorry Drivers",
+   "navn": "lastbilchauffører",
+   "snit": 0.24,
+   "opgaver": [
+    {
+     "tekst": "Køre og passe en lastbil med eller uden anhænger for at transportere gods over korte eller lange afstande.",
+     "score": 0.14,
+     "en": "Driving and tending a heavy motor vehicle, such as a lorry with or without trailer or a dump-truck, to transport goods, liquids or heavy materials over short or long distances"
+    },
+    {
+     "tekst": "Finde de bedste ruter.",
+     "score": 0.7,
+     "en": "Determining the most appropriate routes"
+    },
+    {
+     "tekst": "Sørge for, at godset er stuvet og dækket sikkert af.",
+     "score": 0.18,
+     "en": "Ensuring goods are stowed and securely covered, to prevent loss and damage"
+    },
+    {
+     "tekst": "Hjælpe med eller stå for læsning og losning med kran, lift eller tip.",
+     "score": 0.11,
+     "en": "Assisting with or carrying out loading or unloading operations, using various lifting or tipping devices"
+    },
+    {
+     "tekst": "Lave mindre vedligehold på bilen og sørge for større reparationer.",
+     "score": 0.2,
+     "en": "Carrying out minor maintenance to vehicles, and arranging major maintenance and repairs"
+    },
+    {
+     "tekst": "Vurdere vægten, så lasten overholder grænserne og er fordelt sikkert.",
+     "score": 0.14,
+     "en": "Estimating weights to comply with load limitations, and ensuring the safe distribution of weights"
+    }
+   ]
+  },
+  "9112": {
+   "titel": "Cleaners and Helpers in Offices, Hotels and Other Establishments",
+   "navn": "rengøringsassistenter",
+   "snit": 0.12,
+   "opgaver": [
+    {
+     "tekst": "Feje, støvsuge, vaske og polere gulve, møbler og inventar i bygninger, busser, tog og fly.",
+     "score": 0.09,
+     "en": "Sweeping or vacuum cleaning, washing and polishing floors, furniture and other fixtures in buildings, coaches, buses, trams, trains and aircraft"
+    },
+    {
+     "tekst": "Rede senge, gøre badeværelser rent og fylde håndklæder og sæbe op.",
+     "score": 0.14,
+     "en": "Making beds, cleaning bathrooms, supplying towels, soap and related items"
+    },
+    {
+     "tekst": "Gøre køkkener rent og hjælpe med køkkenarbejde og opvask.",
+     "score": 0.12,
+     "en": "Cleaning kitchens and generally helping with kitchen work, including dishwashing"
+    },
+    {
+     "tekst": "Samle affald, tømme skraldespande og bringe affaldet væk.",
+     "score": 0.14,
+     "en": "Picking up rubbish, emptying garbage containers and taking contents to waste areas to removal"
+    }
+   ]
+  },
+  "9329": {
+   "titel": "Manufacturing Labourers Not Elsewhere Classified",
+   "navn": "produktionsmedarbejdere",
+   "snit": 0.12,
+   "opgaver": [
+    {
+     "tekst": "Flytte varer, materialer og udstyr til og fra arbejdspladsen.",
+     "score": 0.11,
+     "en": "Conveying goods, material, equipment and other items to work areas, and removing finished pieces"
+    },
+    {
+     "tekst": "Læsse og losse biler og vogne.",
+     "score": 0.11,
+     "en": "Loading and unloading vehicles, trucks and trolleys"
+    },
+    {
+     "tekst": "Fjerne blokeringer i maskiner og gøre maskiner, udstyr og værktøj rent.",
+     "score": 0.12,
+     "en": "Clearing machine blockages, cleaning machinery, equipment and tools"
+    },
+    {
+     "tekst": "Sortere produkter og dele i hånden.",
+     "score": 0.14,
+     "en": "Carrying out manual sorting of products or components"
+    }
+   ]
+  }
+ }
+}
