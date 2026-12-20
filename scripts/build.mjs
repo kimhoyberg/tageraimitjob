@@ -678,8 +678,8 @@ for (const f of fag) {
       mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
     }] : [])],
     body: `<div class="prose">
-${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
 <h1>Tager AI job som ${esc(f.titel)}?</h1>
+${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
 ${vurderingBoks(f.vurdering, '', VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
 ${f.kortSvar ? `<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>` : ''}
 ${(f.tekst || []).map((t) => `<p>${esc(t)}</p>`).join('\n')}
@@ -753,8 +753,8 @@ for (const u of uddannelser) {
     opdateret: uddData.opdateret,
     egenDato: true,
     body: `<div class="prose">
-${topLinje(`${URL.fagOversigt}?vis=uddannelser`, 'Tilbage til uddannelserne')}
 <h1>Er ${esc(iSaetning(u.navn))} fremtidssikret med AI?</h1>
+${topLinje(`${URL.fagOversigt}?vis=uddannelser`, 'Tilbage til uddannelserne')}
 ${vurderingBoks(u.vurdering, 'Retning lige nu: ', UDD_TEKST[u.vurdering])}
 ${liste('Det AI vil ændre', u.ai_vil_aendre)}
 ${liste('Det der bliver hos mennesker', u.bliver_hos_mennesker)}
