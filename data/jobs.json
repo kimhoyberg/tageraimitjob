@@ -25,7 +25,7 @@
         "Fokuser på rådgivning og relationen til klienten.",
         "Hold dig opdateret på regler for brug af AI i advokatbranchen."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "fag": "advokater",
       "description": "Kort svar: Nej, men AI overtager meget af læse- og skrivearbejdet. Se hvad AI betyder for advokater i Danmark.",
       "kortSvar": "Nej, men AI overtager meget af det tunge læse- og skrivearbejde.",
@@ -55,6 +55,36 @@
       },
       "seOgsaa": [
         "jurister"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Søge i love, domme og praksis.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive første udkast til breve og dokumenter.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Gennemgå kontrakter og finde vigtige punkter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forberede sager og processkrifter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Rådgive en klient i en svær situation.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Forhandle og møde i retten.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage det juridiske ansvar for et svar.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -79,7 +109,33 @@
         "Brug AI til skitser og visualiseringer, så du kan prøve flere idéer.",
         "Styrk din dialog med bygherrer og din faglige vurdering."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Lave hurtige skitser og visualiseringer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Tegne og opdatere modeller.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive beskrivelser og tekster til konkurrencer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forstå bygherrens behov og stedet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Finde den gode idé og helheden.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Lede projektet og samarbejde med mange fag.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "bankraadgiver",
@@ -104,10 +160,40 @@
         "Lær bankens AI-værktøjer, så du kan bruge tiden på rådgivning.",
         "Byg viden om de områder, kunderne har brug for hjælp til."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "finansrådgiver",
         "kunderådgiver"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Besvare enkle spørgsmål om lån og konti.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Samle oplysninger til en kreditvurdering.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive udkast til aftaler og breve.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave beregninger og forslag til kunden.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Rådgive kunder om store beslutninger som bolig og pension.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere kunder, der ikke passer i skabelonen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Bygge tillid over tid.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -214,11 +300,37 @@
         "Bliv god til de varer, du sælger, så du kan rådgive.",
         "Lær butikkens digitale systemer."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "ekspedient",
         "salgsassistent",
         "kassemedarbejder"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Bestille varer og holde styr på lageret.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Besvare enkle spørgsmål på nettet.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Sætte priser og skilte.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Hjælpe og rådgive kunder i butikken.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Fylde varer op og holde butikken ren og indbydende.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Løse problemer med kunder på stedet.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -244,7 +356,37 @@
         "Lær de nye AI-funktioner i tegne- og modelprogrammerne.",
         "Byg erfaring med projektledelse og byggeplads."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Beregne mængder og priser.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave tegninger og 3D-modeller ud fra krav.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive beskrivelser og udbudsmateriale.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Holde styr på tidsplaner og dokumentation.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lede byggeprojekter og koordinere håndværkere.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Løse problemer på byggepladsen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for, at byggeriet holder.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "chauffoerer",
@@ -269,7 +411,7 @@
         "Hold øje med forsøg med selvkørende kørsel i din branche.",
         "Overvej efteruddannelse, fx i logistik eller farligt gods."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "buschauffør",
         "lastbilchauffør",
@@ -301,7 +443,33 @@
         "kode": "H",
         "navn": "Transport",
         "forbehold": "Tallet dækker alle ledige stillinger i transportbranchen, ikke kun chauffører."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Planlægge ruter og leveringer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Holde afstand og bane med hjælp fra bilens systemer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Overvåge køretøjet og varsle om fejl.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Køre sikkert i trafik, sne og byggeri.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Læsse og levere varer og hjælpe kunder.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Håndtere uheld og uventede situationer.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "dataanalytiker",
@@ -325,10 +493,40 @@
         "Lær at bruge AI til analyser, men tjek altid resultaterne.",
         "Byg viden om det område, dataene handler om."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "data analyst",
         "BI-konsulent"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive forespørgsler og kode til at hente data.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave grafer og standardrapporter.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Finde mønstre i store mængder tal.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Rense og samle data fra forskellige kilder.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Stille de rigtige spørgsmål.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere, om tallene giver mening.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Forklare resultaterne, så andre kan bruge dem.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -353,11 +551,37 @@
         "Brug AI til idéer og skitser, men gør resultatet til dit eget.",
         "Byg viden om materialer, produktion og bæredygtighed."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "produktdesigner",
         "modedesigner",
         "designteknolog"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Lave mange idéer og skitser hurtigt.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave billeder af, hvordan et produkt kan se ud.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde trends og materialer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Vælge den idé, der passer til kunden og brugerne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Arbejde med materialer og prototyper.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Samarbejde med produktion og indkøb.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -383,7 +607,33 @@
         "Følg med i nye værktøjer til diagnose.",
         "Byg videre på det praktiske og rådgivningen."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Booke tider og sende påmindelser.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive journal og regninger.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Læse billeder og prøvesvar.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Undersøge og behandle dyr.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Operere og tage blodprøver.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive ejere og landmænd.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "ejendomsmaegler",
@@ -408,7 +658,33 @@
         "Brug AI til tekster og beregninger, men tjek altid tallene.",
         "Byg videre på kontakten og forhandlingen."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Skrive salgsopstillinger og annoncer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Beregne priser ud fra salg i området.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Samle dokumenter til en handel.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Vise boliger og møde købere og sælgere.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Forhandle prisen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for, at handlen går rigtigt til.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "ejendomsservicetekniker",
@@ -432,10 +708,36 @@
         "Lær de digitale systemer til drift og energi.",
         "Byg videre på dine praktiske færdigheder."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "vicevært",
         "pedel"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Planlægge opgaver og registrere fejl.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Svare på enkle henvendelser fra beboere.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Styre varme og energi i bygningen.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Reparere og vedligeholde bygninger og udearealer.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Hjælpe beboere i hverdagen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Opdage problemer, før de bliver store.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -461,7 +763,33 @@
         "Brug AI til tilbud og papirarbejde, så du får mere tid ude.",
         "Hold dig opdateret på solceller, ladestandere og styring."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Lave tilbud og materialelister.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde regler og tekniske data.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive dokumentation til kunden.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Trække kabler og installere i rigtige bygninger.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Finde fejl på stedet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Sørge for, at installationen er sikker.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "forsikringsmedarbejder",
@@ -549,7 +877,33 @@
         "Brug AI til opslag på sociale medier og bookinger.",
         "Byg videre på dit håndværk og dine kunderelationer."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Booke tider og sende påmindelser.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Vise kunden, hvordan en frisure kan se ud.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive opslag til sociale medier.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Klippe og farve hår med hænderne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive kunden om stil.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Skabe en god stemning i stolen.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "fuldmaegtig",
@@ -573,10 +927,40 @@
         "Brug AI til research og første udkast, men tjek altid kilderne.",
         "Bliv skarp på at vurdere og prioritere, ikke kun på at skrive."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "akademisk medarbejder",
         "specialkonsulent"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Finde og opsummere regler og rapporter.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive notater, svar og udkast til politikere og ledere.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave enkle analyser af tal.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Besvare henvendelser og spørgsmål fra borgere og virksomheder.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Vurdere, hvad der er politisk og fagligt vigtigt.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Samarbejde med mange parter og finde løsninger.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Stå inde for kvaliteten af det endelige svar.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -602,7 +986,33 @@
         "Brug AI til at skrive og planlægge, så du får mere tid til behandling.",
         "Styrk din undersøgelse og din kontakt med patienterne."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Lave træningsprogrammer ud fra en beskrivelse.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive journal.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Sende øvelser og påmindelser til patienter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Undersøge kroppen med hænderne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Behandle og træne patienter.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Motivere og følge op, så patienten holder ved.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "grafikere",
@@ -716,7 +1126,33 @@
         "Lær, hvordan eleverne bruger AI, så du kan lave gode opgaver.",
         "Brug AI til forberedelse, så du får mere tid til eleverne."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Lave forslag til undervisningsforløb og opgaver.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Give en første feedback på skriftlige opgaver.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde materialer og eksempler.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Undervise og holde en klasse samlet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Motivere elever og se, hvem der har brug for hjælp.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Bedømme og tage ansvar for karakterer.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "hr-medarbejder",
@@ -742,10 +1178,36 @@
         "Byg viden om reglerne for brug af AI i rekruttering, så det foregår fair.",
         "Styrk dine evner i samtaler og forandringer."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "personalekonsulent",
         "HR-konsulent"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Besvare spørgsmål om regler for ferie og løn.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive stillingsopslag og kontrakter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Sortere ansøgninger efter faste krav.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Føre svære samtaler med ansatte og ledere.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Skabe trivsel og løse konflikter.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere mennesker ved ansættelser.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -771,7 +1233,7 @@
         "Hold dig opdateret på nye teknologier som varmepumper og smarte installationer.",
         "Overvej at tage lærlinge. Der mangler faglærte."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "fag": "håndværkere",
       "description": "Kort svar: Nej. Håndværk er blandt de job, AI er længst fra at kunne overtage. Se hvad AI betyder for håndværkere i Danmark.",
       "kortSvar": "Nej. Håndværk kræver hænder og dømmekraft på stedet.",
@@ -798,7 +1260,33 @@
         "kode": "F",
         "navn": "Byggeri og anlæg",
         "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen. Elektrikere og VVS'ere er kun delvist med."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Skrive tilbud og fakturaer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Planlægge opgaver og bestille materialer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde regler og vejledninger hurtigt.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Arbejde med hænderne i virkelige bygninger.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Løse uventede problemer på stedet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive kunden om den bedste løsning.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "indkoeber",
@@ -823,9 +1311,35 @@
         "Lær at bruge AI til analyser af priser og lager.",
         "Styrk dine evner til forhandling og samarbejde."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "indkøbsassistent"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Sammenligne priser og leverandører.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive ordrer og mails.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave prognoser for, hvad der skal købes.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forhandle med leverandører.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Bygge relationer og vurdere, hvem man kan stole på.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Træffe beslutninger, når noget går galt i leverancen.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -850,9 +1364,35 @@
         "Lær de digitale styringer og robotter i produktionen.",
         "Tag efteruddannelse i automatik, hvis du kan."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "procesoperatør"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Registrere produktion og kvalitet.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Overvåge maskiner og give besked om fejl.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde de rigtige indstillinger på maskinerne.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Passe og indstille maskiner.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Løse problemer, når produktionen stopper.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Holde øje med kvaliteten.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -877,10 +1417,36 @@
         "Lær de AI-værktøjer, der kommer i dine fagprogrammer.",
         "Byg erfaring i at lede projekter og samarbejde."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "civilingeniør",
         "diplomingeniør"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Finde standarder og tekniske data.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave beregninger og simuleringer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive rapporter og dokumentation.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde løsninger på nye tekniske problemer.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for, at det holder og er sikkert.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Samarbejde med kunder, håndværkere og produktion.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -906,10 +1472,36 @@
         "Lær at bruge AI i supporten, så du kan tage de svære sager.",
         "Byg viden om sikkerhed og netværk."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "IT-supporter",
         "helpdesk"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Besvare de mest almindelige spørgsmål i en chat.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive vejledninger.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Finde løsninger på kendte fejl.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Løse fejl, der ikke står i manualen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Sætte udstyr op og reparere det.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Hjælpe brugere, der er frustrerede.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -936,7 +1528,33 @@
         "Lær de digitale overvågningsværktøjer godt at kende.",
         "Byg videre på det kliniske og menneskelige arbejde."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Skrive journal og notater.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Overvåge målinger under fødslen.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Sende information til gravide om forløbet.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Følge kvinder gennem graviditet og fødsel.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Handle hurtigt, når noget går galt.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Skabe ro og tryghed.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "journalister",
@@ -962,7 +1580,7 @@
         "Styrk det, AI ikke kan: kilder, vurdering og originale historier.",
         "Lær at afsløre AI-genererede falske billeder og tekster."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "fag": "journalister",
       "description": "Kort svar: Nej, men AI overtager rutineopgaver og presser mediernes økonomi. Se hvad AI betyder for journalister i Danmark.",
       "kortSvar": "Nej, men AI ændrer arbejdet, og nogle opgaver forsvinder.",
@@ -989,7 +1607,37 @@
         "kode": "41",
         "navn": "a-kassen for Journalistik, Kommunikation og Sprog",
         "forbehold": "A-kassen dækker både journalister, kommunikatører og sprogfolk, så tallet er kun et groft billede."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Transskribere interviews.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave resumeer, overskrifter og forslag til vinkler.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive korte nyheder ud fra tal og pressemeddelelser.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Researche baggrund og finde tal.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Opsøge kilder og få folk til at fortælle.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Afsløre noget, nogen helst vil skjule.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere, hvad der er sandt, og stå på mål for det.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "jurister",
@@ -1014,7 +1662,7 @@
         "Bliv god til at vurdere og forklare. Det er svært at automatisere.",
         "Følg din arbejdsplads' regler for brug af AI med fortrolige oplysninger."
       ],
-      "opdateret": "2026-11-23",
+      "opdateret": "2026-12-20",
       "fag": "jurister",
       "description": "Kort svar: Nej, men AI overtager meget af juristers læse- og skrivearbejde. Se hvad AI betyder for jurister i Danmark, og hvordan ledigheden udvikler sig.",
       "kortSvar": "Nej, men AI overtager meget af det tunge læse- og skrivearbejde.",
@@ -1044,6 +1692,32 @@
       },
       "seOgsaa": [
         "advokater"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Finde love, regler og domme hurtigt.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Opsummere lange dokumenter og høringssvar.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive første udkast til notater, breve og kontrakter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Vurdere en konkret sag, hvor reglerne ikke giver et klart svar.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for en afgørelse over for borgere og kunder.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Forhandle og rådgive i svære situationer.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1068,10 +1742,36 @@
         "Brug AI til menuplaner og indkøb, så du får mere tid ved komfuret.",
         "Byg videre på dit håndværk."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "gastronom",
         "køkkenchef"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Lave menuforslag og opskrifter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Beregne indkøb og madspild.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave allergenlister og skilte.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave maden med hænderne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Smage til og holde kvaliteten.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Holde styr på køkkenet i travle perioder.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1313,9 +2013,35 @@
         "Lær at bruge dataværktøjer til analyse.",
         "Byg videre på det praktiske laboratoriearbejde."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "laboratorietekniker"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Registrere og analysere resultater.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive rapporter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Styre automatiske analysemaskiner.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Udføre forsøg og prøver i laboratoriet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Opdage fejl i målinger.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Sikre kvalitet og sikkerhed.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1340,11 +2066,37 @@
         "Tag truckcertifikat og kurser i lagersystemer.",
         "Lær at arbejde sammen med robotter på lageret."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "lagerarbejder",
         "truckfører",
         "lagerekspedient"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Registrere varer ind og ud.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Planlægge, hvor varerne skal stå.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Styre robotter og scannere.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Plukke og pakke varer.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Køre truck og flytte gods.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Løse problemer, når noget mangler eller går i stykker.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1369,10 +2121,36 @@
         "Lær de digitale værktøjer til drift og indberetning.",
         "Følg med i robotter til malkning og markarbejde."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "landbrugsmedhjælper",
         "jordbrugsassistent"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Planlægge gødning, foder og markarbejde ud fra data.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Holde øje med dyr og marker med sensorer og kameraer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave regnskab og indberetninger.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Passe dyr og marker hver dag.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Reparere og køre maskiner.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Træffe beslutninger om vejr, afgrøder og dyr.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1398,11 +2176,37 @@
         "Lær selv at bruge AI, så du kan lede andre i at bruge det.",
         "Lav klare regler for brug af AI sammen med medarbejderne."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "chef",
         "mellemleder",
         "direktør"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Lave udkast til planer, rapporter og mails.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Samle tal og overblik.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forberede møder og referater.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Træffe beslutninger og tage ansvar.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Motivere og udvikle medarbejdere.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Håndtere konflikter og forandringer.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1427,10 +2231,36 @@
         "Lær de planlægningsværktøjer, der bruger AI.",
         "Byg videre på kontakt og problemløsning."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "speditør",
         "disponent"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Udfylde fragtpapirer og toldpapirer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Følge op på forsendelser.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Planlægge ruter og leveringer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Løse problemer, når noget går galt undervejs.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tale med kunder, chauffører og leverandører.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere, hvad der skal prioriteres.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1457,10 +2287,36 @@
         "Følg med i, hvilke AI-værktøjer der bliver godkendt i sundhedsvæsenet.",
         "Lær at vurdere, hvornår AI tager fejl."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "praktiserende læge",
         "overlæge"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive journalnotater ud fra samtalen.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde viden i forskning og vejledninger.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Læse røntgenbilleder og prøvesvar.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Undersøge patienter og stille diagnoser.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tale med patienter om svære beslutninger.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage det faglige og juridiske ansvar for behandlingen.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1548,7 +2404,7 @@
         "Lær eleverne at bruge AI med omtanke og kritisk sans.",
         "Tænk nye opgavetyper, hvor AI ikke kan løse det hele."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "folkeskolelærer",
         "skolelærer"
@@ -1579,7 +2435,33 @@
         "kode": "22",
         "navn": "Lærernes a-kasse (DLF-A)",
         "forbehold": "DLF-A dækker primært folkeskolelærere og giver et rimeligt godt billede af faget."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Forberede undervisning og lave opgaver.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave opgaver i forskellige sværhedsgrader.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Give hurtig feedback på skriftlige opgaver.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skabe ro og tryghed i en klasse.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Se den enkelte elev og opdage, når noget er galt.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Samarbejde med forældre og kolleger.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "maler",
@@ -1603,9 +2485,35 @@
         "Brug AI til tilbud og kundemails.",
         "Byg videre på dit håndværk og din rådgivning."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "bygningsmaler"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Lave tilbud og beregne mængder.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Vise kunden, hvordan farverne kan se ud.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive mails og fakturaer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Male og forberede overflader med hænderne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vælge farver og materialer sammen med kunden.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Levere et pænt og holdbart resultat.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1631,7 +2539,7 @@
         "Bliv god til at forstå data og kunder.",
         "Hold øje med regler om at mærke AI-indhold."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "marketing",
         "markedsføring"
@@ -1656,6 +2564,32 @@
         {
           "q": "Hvad skal man kunne i marketing fremover?",
           "a": "Bruge AI-værktøjer, forstå data og kunder og tænke strategisk."
+        }
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive tekster til sociale medier og annoncer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave billeder og små videoer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Analysere data om kampagner.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lægge en strategi og vælge, hvad der er vigtigst.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Forstå kunderne og finde den gode idé.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for brandet og tonen.",
+          "ai": "mennesker"
         }
       ]
     },
@@ -1682,7 +2616,33 @@
         "Lær de digitale systemer til overvågning og energi.",
         "Byg videre på ledelse og ansvar for drift."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Overvåge anlæg og forudsige fejl ud fra data.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive rapporter og planer for vedligehold.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde tekniske data og vejledninger.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Drive og reparere tekniske anlæg.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Handle hurtigt, når noget går galt.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Lede teknikere og håndværkere.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "mekaniker",
@@ -1706,11 +2666,37 @@
         "Lær om elbiler og deres elektronik.",
         "Brug AI til at finde vejledninger hurtigere."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "automekaniker",
         "personvognsmekaniker",
         "cykelmekaniker"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Læse fejlkoder og foreslå årsager.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde reparationsvejledninger.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave tilbud.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Reparere biler og maskiner med hænderne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Finde de fejl, computeren ikke kan se.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Forklare kunden, hvad der skal gøres.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1735,7 +2721,33 @@
         "Brug AI til tilbud og papirarbejde.",
         "Bliv god til renovering, hvor der altid er brug for erfarne folk."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Lave tilbud og materialeberegninger.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde byggeregler og vejledninger.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive mails til kunder.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Mure, pudse og flise med hænderne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere gamle bygninger og deres materialer.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Arbejde i vind og vejr på pladsen.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "oversaettere",
@@ -1843,10 +2855,36 @@
         "Sig ja til oplæring på nye maskiner og robotter.",
         "Overvej en uddannelse som industrioperatør."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "fabriksarbejder",
         "pakkeriarbejder"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Kontrollere kvalitet med kameraer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Planlægge vagter og opgaver.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Styre robotter, der løfter og pakker.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Pakke, montere og håndtere varer.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Reagere, når noget går galt ved linjen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Samarbejde med kollegerne på holdet.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1872,7 +2910,7 @@
         "Bliv god til at læse og vurdere kode kritisk.",
         "Kom tæt på brugerne og forretningen. Den forståelse er svær at automatisere."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "softwareudvikler",
         "udvikler"
@@ -1903,7 +2941,37 @@
         "kode": "K",
         "navn": "IT og telekommunikation",
         "forbehold": "Tallet dækker alle ledige stillinger i it-branchen, ikke kun programmører. Der findes ingen a-kasse, der dækker programmører alene."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Skrive almindelig kode ud fra en beskrivelse.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive test og dokumentation.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Finde og forklare fejl.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Gennemgå andres kode.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forstå, hvad kunden og brugerne egentlig har brug for.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for, at et system er sikkert og virker i praksis.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Træffe valg om opbygning af store systemer.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "projektleder",
@@ -1927,7 +2995,33 @@
         "Brug AI til referater og planer, så du får mere tid til mennesker.",
         "Styrk dine evner til ledelse og kommunikation."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Skrive referater og mails.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave planer, tidslinjer og statusrapporter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Holde styr på opgaver og risici.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Få mennesker til at arbejde sammen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Træffe beslutninger, når planen ikke holder.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Forhandle med kunder og ledelse.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "psykologer",
@@ -1953,7 +3047,7 @@
         "Tal med klienter om, hvordan de selv bruger chatbots.",
         "Brug den tid, AI sparer, på samtalerne."
       ],
-      "opdateret": "2026-11-23",
+      "opdateret": "2026-12-20",
       "fag": "psykologer",
       "description": "Kort svar: Nej. Terapi bygger på tillid og relationen mellem mennesker. Se hvad AI betyder for psykologer i Danmark.",
       "kortSvar": "Nej. Terapi bygger på tillid og relationen mellem mennesker, men AI ændrer noget af arbejdet omkring samtalerne.",
@@ -1980,7 +3074,33 @@
         "kode": "23",
         "navn": "Magistrenes a-kasse (MA)",
         "forbehold": "Mange psykologer er i Magistrenes a-kasse, men den dækker også mange andre akademikere, fx inden for kultur og humaniora."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Skrive notater og journaler ud fra samtaler (med samtykke).",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forberede forløb og materialer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Give generel viden om fx søvn, stress og angst.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Opbygge tillid og en relation over tid.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere risiko og handle, når nogen har det rigtig skidt.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage fagligt ansvar for en behandling.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "paedagoger",
@@ -2005,7 +3125,7 @@
         "Tal med børn og unge om, hvordan de bruger AI.",
         "Del erfaringer med kolleger om, hvad der virker."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "fag": "pædagoger",
       "description": "Kort svar: Nej. Pædagogers arbejde handler om relationer og nærvær. Se hvad AI betyder for pædagoger i Danmark.",
       "kortSvar": "Nej. Arbejdet med børn kræver nærvær, som AI ikke kan give.",
@@ -2032,7 +3152,33 @@
         "kode": "05",
         "navn": "BUPL's a-kasse",
         "forbehold": "BUPL-A dækker primært pædagoger og giver et godt billede af faget."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Skrive beskeder og nyhedsbreve til forældre.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Planlægge aktiviteter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Komme med idéer til lege og forløb.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skabe tryghed og relationer til børnene.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Se, når et barn har brug for hjælp.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Håndtere konflikter og følelser i en børnegruppe.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "paedagogisk-assistent",
@@ -2056,10 +3202,36 @@
         "Brug AI til idéer og planlægning, hvis din arbejdsplads tillader det.",
         "Overvej at læse videre til pædagog."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "PAU",
         "pædagogmedhjælper"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive korte beskeder til forældre.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde idéer til aktiviteter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave planer for ugen.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Passe, trøste og lege med børn.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Støtte børn og voksne med særlige behov.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Skabe en tryg hverdag.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2084,9 +3256,35 @@
         "Lær de bookingsystemer og chatbots, der kommer, så du styrer dem.",
         "Byg videre på service og problemløsning, som kræver et menneske."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "hotelreceptionist"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Besvare de mest almindelige spørgsmål.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Booke rum, tider og møder.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Sende beskeder og påmindelser.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Tage imod gæster med et smil og overblik.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Løse uventede problemer på stedet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Være værtsfunktionen for hele huset.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2111,10 +3309,36 @@
         "Lær at bruge de rengøringsrobotter, der kommer, så du styrer dem.",
         "Spørg efter kurser i hygiejne og nye metoder."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "servicemedarbejder",
         "rengøringsmedarbejder"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Planlægge ruter og opgaver.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Støvsuge og vaske gulve med robotter på store, åbne arealer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Bestille rengøringsmidler.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Gøre rent i mange forskellige rum og bygninger.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Se, hvor der er brug for ekstra indsats.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Arbejde sikkert med maskiner og midler.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2140,7 +3364,7 @@
         "Brug den sparede tid på rådgivning og kontakt med kunderne.",
         "Hold dig opdateret på nye regler for brug af AI i revision."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "fag": "revisorer",
       "description": "Kort svar: Nej, men mange rutineopgaver forsvinder. Se hvad AI betyder for revisorer, og hvordan ledigheden udvikler sig i Danmark.",
       "kortSvar": "Nej, men mange rutineopgaver i faget bliver automatiseret.",
@@ -2167,7 +3391,33 @@
         "kode": "39",
         "navn": "Økonomernes a-kasse (CA)",
         "forbehold": "Revisorer er medlem af mange forskellige a-kasser. CA dækker mange økonomer og er derfor kun et groft billede."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Læse og sortere bilag og fakturaer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Bogføre og afstemme konti.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Gennemgå store mængder tal og finde afvigelser.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Vurdere, om et regnskab giver et retvisende billede.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Stå inde for regnskabet med sin underskrift og sit ansvar.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive kunder om skat, økonomi og svære valg.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "sagsbehandler",
@@ -2192,10 +3442,36 @@
         "Lær, hvordan AI kan hjælpe med at finde regler og skrive udkast, men tjek altid svaret.",
         "Bliv stærk i samtalen med borgerne og i de svære sager."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "sagsbehandler i kommunen",
         "kommunal sagsbehandler"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Svare på enkle spørgsmål om regler.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Samle oplysninger og regler i en sag.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive udkast til afgørelser og breve.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Tale med borgere og forstå deres situation.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Træffe afgørelser og stå inde for dem.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere sager, der ikke passer ind i reglerne.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2220,10 +3496,36 @@
         "Lær de digitale maskiner og programmer at kende.",
         "Hold dine svejsecertifikater opdaterede."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "klejnsmed",
         "industrismed"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Lave tegninger om til programmer for maskiner.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Beregne materialer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive dokumentation og tilbud.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Svejse og bearbejde metal.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Montere og reparere på stedet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Løse tekniske problemer i praksis.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2249,9 +3551,35 @@
         "Bliv god til de digitale systemer i dit arbejde.",
         "Byg videre på din faglige viden om sygdom og pleje."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "SOSU-assistent"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive dokumentation og notater.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Holde styr på medicinlister og planer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Minde om opgaver og aftaler.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Pleje og behandle borgere og patienter.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Give medicin og observere tegn på sygdom.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Samarbejde med pårørende, læger og sygeplejersker.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2277,10 +3605,36 @@
         "Lær at bruge de digitale værktøjer til dokumentation, så du får mere tid hos borgerne.",
         "Overvej at læse videre til social- og sundhedsassistent."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "SOSU-hjælper",
         "hjemmehjælper"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Planlægge ruter og besøg.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive korte notater ud fra tale.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Minde borgere om medicin og aftaler.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Hjælpe med personlig pleje og praktiske opgaver.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Skabe tryghed og kontakt for ældre og syge.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Opdage, når en borger ikke har det godt.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2306,7 +3660,33 @@
         "Lær at bruge AI til dokumentation, så du får mere tid til borgerne.",
         "Bliv stærk i samtalen og i de svære vurderinger."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Skrive notater og udkast til afgørelser.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Samle oplysninger og regler i en sag.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde muligheder for hjælp i lovgivningen.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Møde mennesker i svære situationer.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere, hvad der er bedst for et barn eller en familie.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Træffe beslutninger og stå inde for dem.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "sygeplejersker",
@@ -2333,7 +3713,7 @@
         "Vær med, når din arbejdsplads tester AI. Din erfaring er vigtig.",
         "Hold fast i, at AI skal give mere tid til patienterne."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "fag": "sygeplejersker",
       "description": "Kort svar: Nej. AI kan lette dokumentationen, men omsorg og behandling kræver sygeplejersker. Se hvad AI betyder for faget i Danmark.",
       "kortSvar": "Nej. AI kan hjælpe med papirarbejdet, men pleje og behandling kræver mennesker.",
@@ -2360,7 +3740,33 @@
         "kode": "06",
         "navn": "Din Sundhedsfaglige A-kasse (DSA)",
         "forbehold": "DSA dækker sygeplejersker og andre sundhedsfaglige grupper og giver et rimeligt billede af faget."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Skrive notater og journaler ud fra tale.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Planlægge vagter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Holde øje med målinger og give besked ved afvigelser.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Pleje og drage omsorg for patienter.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere en patient, der pludselig får det dårligt.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tale med pårørende i svære situationer.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "saelgere",
@@ -2385,7 +3791,7 @@
         "Bliv endnu bedre til rådgivning og relationer.",
         "Lær de digitale salgskanaler at kende."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "salgskonsulent"
       ],
@@ -2415,7 +3821,33 @@
         "kode": "G",
         "navn": "Engroshandel og detailhandel",
         "forbehold": "Tallet dækker alle ledige stillinger i handelsbranchen, ikke kun sælgere."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Skrive produkttekster og tilbud.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Anbefale varer ud fra kundens tidligere køb.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forberede salgsmøder og følge op.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Opbygge tillid og relationer til kunder.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive om større og svære køb.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Mærke, hvad kunden egentlig har brug for.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "tandklinikassistent",
@@ -2440,7 +3872,33 @@
         "Lær klinikkens nye digitale systemer.",
         "Byg videre på det kliniske arbejde og patientkontakten."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Booke tider og sende påmindelser.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive enkle notater.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Svare på almindelige spørgsmål fra patienter.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Assistere tandlægen ved behandlingen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Gøre instrumenter klar og holde hygiejnen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage sig af patienter i stolen.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "tandlaege",
@@ -2465,7 +3923,33 @@
         "Lær de nye værktøjer til billeder og planlægning.",
         "Fokuser på patientkontakten og det praktiske håndværk."
       ],
-      "opdateret": "2026-11-25"
+      "opdateret": "2026-12-20",
+      "opgaver": [
+        {
+          "tekst": "Læse røntgenbilleder.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive journal og breve.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Planlægge behandlinger og indkaldelser.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Undersøge og behandle tænder med hænderne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Berolige nervøse patienter.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vælge den rigtige behandling sammen med patienten.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "toemrer",
@@ -2489,10 +3973,36 @@
         "Brug AI til tilbud og planlægning.",
         "Byg videre på dine faglige kompetencer, fx renovering og energi."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "snedker",
         "bygningssnedker"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Lave tilbud og beregne materialer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde byggeregler.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Planlægge rækkefølgen af opgaver.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Bygge og reparere med hænderne.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tilpasse løsninger til gamle og skæve huse.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Samarbejde på byggepladsen.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2517,10 +4027,36 @@
         "Brug AI til papirarbejdet.",
         "Hold dig opdateret på varmepumper og energi."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "VVS'er",
         "blikkenslager"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Lave tilbud og materialelister.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde regler og tekniske data.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Planlægge service og eftersyn.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Installere og reparere rør, vand og varme.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Finde fejl hos kunden.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive om løsninger på stedet.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2545,10 +4081,36 @@
         "Lær AI-værktøjerne til design og kode.",
         "Byg viden om brugeroplevelse og test."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "multimediedesigner",
         "UX-designer"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Lave forslag til design og layout.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave billeder og tekster.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive enkel kode til hjemmesider.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forstå brugerne og kundens behov.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vælge den løsning, der virker bedst.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Teste med rigtige brugere.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2573,9 +4135,35 @@
         "Brug AI-værktøjer til kode hver dag, og lær deres svagheder.",
         "Bliv stærk i kravsforståelse, arkitektur og sikkerhed."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "frontendudvikler"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive kode til almindelige funktioner.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive tests og dokumentation.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Finde og rette enkle fejl.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forstå kundens behov og oversætte dem til løsninger.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for sikkerhed og kvalitet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tænke helheden i et system.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -2600,11 +4188,37 @@
         "Brug AI til at arbejde hurtigere med data, men tjek resultaterne.",
         "Bliv stærk i at forklare og rådgive."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "controller",
         "analytiker",
         "cand.merc."
+      ],
+      "opgaver": [
+        {
+          "tekst": "Hente og bearbejde tal.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave modeller og prognoser.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive analyser og notater.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Vurdere, hvad tallene betyder.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive ledere og politikere.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for anbefalingerne.",
+          "ai": "mennesker"
+        }
       ]
     }
   ]

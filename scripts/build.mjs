@@ -582,7 +582,7 @@ function opgaveListe(opgaver) {
   return `<h2>Jobbets opgaver</h2>
 <p>Typiske opgaver i jobbet, og hvad AI kan klare af dem i dag.</p>
 <ul class="opgaver">${sorteret.map((o) => `<li><span>${esc(o.tekst)}</span><span class="opg opg-${o.ai === 'hjælper' ? 'hjaelper' : o.ai}">${OPGAVE_AI[o.ai][0]}</span></li>`).join('')}</ul>
-<p class="muted small opg-forklaring">${orden.map((k) => `<strong>${OPGAVE_AI[k][0]}:</strong> ${OPGAVE_AI[k][1]}`).join(' ')}</p>`;
+<p class="muted small opg-forklaring">${orden.filter((k) => opgaver.some((o) => o.ai === k)).map((k) => `<strong>${OPGAVE_AI[k][0]}:</strong> ${OPGAVE_AI[k][1]}`).join(' ')}</p>`;
 }
 const liste = (titel, punkter) => (punkter?.length ? `<h2>${titel}</h2><ul>${punkter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 const UDD_TEKST = {
