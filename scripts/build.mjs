@@ -103,6 +103,8 @@ ${ld}${gc}
 ${body}
 ${egenDato ? '' : opdateret ? `<p class="muted small" style="margin-top:40px">Opdateret <time datetime="${opdateret}">${datoTekst(opdateret)}</time></p>` : ''}
 </div></main>
+<p class="print-url">${esc(canonical)}</p>
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})})</script>
 <footer><div class="wrap">
 <p>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0).<br class="kun-mobil"> Nyheder linker til de oprindelige medier.</p>
 <p class="fod-linje"><span><a href="${URL.metode}">Sådan beregner vi jobtemperaturen</a></span><span>Ingen cookies og ingen sporing</span><span><a href="${URL.om}">Lavet af Kim</a></span></p>
@@ -567,6 +569,21 @@ function fagTal(f) {
 </div>`;
 }
 
+// Opgaveliste: jobbets typiske opgaver, hver mærket med, hvad AI kan i dag.
+const OPGAVE_AI = {
+  overtager: ['AI kan overtage', 'AI kan klare opgaven næsten selv, men et menneske tjekker resultatet.'],
+  hjælper: ['AI hjælper', 'Opgaven går hurtigere med AI, men et menneske gør den.'],
+  mennesker: ['Bliver hos mennesker', 'AI kan kun hjælpe lidt.'],
+};
+function opgaveListe(opgaver) {
+  const orden = Object.keys(OPGAVE_AI);
+  for (const o of opgaver) if (!OPGAVE_AI[o.ai]) throw new Error(`Ukendt værdi for ai i opgaver: ${o.ai}`);
+  const sorteret = [...opgaver].sort((a, b) => orden.indexOf(a.ai) - orden.indexOf(b.ai));
+  return `<h2>Jobbets opgaver</h2>
+<p>Typiske opgaver i jobbet, og hvad AI kan klare af dem i dag.</p>
+<ul class="opgaver">${sorteret.map((o) => `<li><span>${esc(o.tekst)}</span><span class="opg opg-${o.ai === 'hjælper' ? 'hjaelper' : o.ai}">${OPGAVE_AI[o.ai][0]}</span></li>`).join('')}</ul>
+<p class="muted small opg-forklaring">${orden.map((k) => `<strong>${OPGAVE_AI[k][0]}:</strong> ${OPGAVE_AI[k][1]}`).join(' ')}</p>`;
+}
 const liste = (titel, punkter) => (punkter?.length ? `<h2>${titel}</h2><ul>${punkter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 const UDD_TEKST = {
   lav: 'I de job, uddannelsen typisk fører til, kan AI kun klare en lille del af opgaverne.',
@@ -666,8 +683,8 @@ ${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
 ${vurderingBoks(f.vurdering, '', VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
 ${f.kortSvar ? `<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>` : ''}
 ${(f.tekst || []).map((t) => `<p>${esc(t)}</p>`).join('\n')}
-${liste('Opgaver AI kan tage', f.opgaver_ai_kan_tage)}
-${liste('Det bliver hos mennesker', f.bliver_hos_mennesker)}
+${f.opgaver?.length ? opgaveListe(f.opgaver) : `${liste('Opgaver AI kan tage', f.opgaver_ai_kan_tage)}
+${liste('Det bliver hos mennesker', f.bliver_hos_mennesker)}`}
 <p class="kendetegn-linje"><span class="muted">Det menneskelige i jobbet bygger på:</span> ${maerker(f)}</p>
 ${liste('Det kan du gøre nu', f.det_kan_du_goere_nu)}
 <p><a href="${URL.laerAI}">Lær at bruge AI på arbejdet</a></p>
@@ -1184,6 +1201,11 @@ ${samletLog()}
 <p>Data hentes automatisk flere gange i døgnet. Hvis en kilde ikke svarer, bruger vi de seneste gyldige tal og viser deres dato.</p>
 ${kildeStatus()}
 <p>Tal fra Danmarks Statistik og Eurostat er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. ILO's indeks er gengivet uændret under CC BY 4.0. Du kan hente vores beregnede tal som <a href="/data/barometer.json">JSON</a> og jobtemperaturen måned for måned som <a href="/data/jobtemperatur.csv" download>CSV-fil</a>, der kan åbnes i Excel.</p>
+
+<h2 id="citer">Sådan citerer du tallene</h2>
+<p>Du er velkommen til at citere jobtemperaturen og tallene på siden, fx i undervisning, opgaver og artikler, med kildeangivelse og link. Teksterne må ikke kopieres i deres helhed uden tilladelse. Skriv fx:</p>
+<p class="prompt">Kilde: Tager AI mit job? (tageraimitjob.dk), beregnet ud fra tal fra Danmarks Statistik. Set ${datoTekst(dataDato)}.</p>
+<p>Skriv gerne også, hvad tallet viser: Jobtemperaturen sammenligner ledigheden i fag, der er meget udsat for AI, med fag, der er lidt udsat, og med tiden før ChatGPT. Den kan ikke vise, om AI er årsagen.</p>
 </div>`,
 });
 

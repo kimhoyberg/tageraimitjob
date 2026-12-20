@@ -15,13 +15,9 @@ Siden skal give et roligt og enkelt svar. Derfor:
 ## Næste skridt
 
 - **Mål brugen.** Se Search Console om 4–8 uger (se *Følg op senere*). Overvej GoatCounter: det er bygget ind og kræver kun en gratis konto på goatcounter.com og koden i `config/site.json`. Slås det til, skal "Ingen cookies og ingen sporing" i sidefoden ændres (fx "Ingen cookies. Vi tæller besøg anonymt"), og Om-siden skal forklare, hvad der tælles.
-- **Opgaveliste pr. job:** 5–8 typiske opgaver mærket "AI hjælper", "AI kan overtage" og "bliver hos mennesker". Svarer direkte på det, folk spørger om, og er sådan de seriøse værktøjer (IAB Job-Futuromat, ILO) arbejder. Den største opgave, og den med mest værdi.
+- **Opgaveliste pr. job:** lavet for de 8 job med høj risiko (felt `opgaver` i `data/jobs.json`). Næste skridt: Kim gennemgår de 8, og derefter laves resten af de 69 job.
 - **Side om "Hvad vi ved, og hvad vi ikke ved"** med Yale Budget Lab som forbillede. Passer til sidens ærlige tone og gør ikke andre sider tungere.
 - **De Økonomiske Råd i boksen "Hvorfor er eksperterne uenige?"** i Nationalbank-artiklen. Bruges først, når tallene er tjekket i DØR, kapitel II.
-
-**Små ting, der ikke kræver vedligehold**
-- **Udskriftsvenlige job- og uddannelsessider.** Et enkelt printlayout uden menu og knapper, så studievejledere og jobcentre kan dele siderne på papir.
-- **"Sådan citerer du tallene"** ved CSV-filen på metodesiden.
 
 ## Måske senere
 
@@ -51,6 +47,8 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **Printlayout og "Sådan citerer du tallene"** (december 2026): siderne printes uden menu og knapper, med svarene foldet ud og adressen nederst. Afsnittet om at citere står på metodesiden.
+- **Opgaveliste på de 8 job med høj risiko** (december 2026).
 - **Oprydning og ensartet design** (december 2026): færre gentagne links og spørgsmål, kortere tekster på job-, uddannelses- og Om-siden, store tabeller på metodesiden i fold-ud-bokse, strammere nyhedsfilter, ét kortudtryk med skygge, ens søgefelter, joblister i to spalter og kompakte nøgletal på mobil.
 - **Fra researchrapporten (december 2026):** nyuddannedes status 21 måneder efter afgang fra OVGARB10 på alle uddannelsessider, Del-knap og delingsbillede med måned på forsiden, artikel om Nationalbankens analyse, boks om AI-washing på nyhedssiden, kortere titler ud fra FAQ-spørgsmålene, liste over de mest berørte job på Dit fag, RSS-feed med nye målinger og ændrede vurderinger (`opdateringer.xml`), kolonnen "Nye tal hos kilden" på metodesiden, tastatur- og skærmlæserrettelser, `Article` på guides, synlige spørgsmål og svar på uddannelsessiderne, præcis henvisning til Humlum og Vestergaard, afsnittet "AI bag siden" på metodesiden om brugen af Claude Code.
 

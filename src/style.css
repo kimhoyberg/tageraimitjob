@@ -281,3 +281,27 @@ h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .forbehold summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.forbehold summary::after{transition:none}}
 .forbehold p{margin:12px 0 0}
+/* Opgaveliste på jobsiderne */
+.opgaver{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.opgaver li{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:12px 2px;border-bottom:1px solid var(--line);line-height:1.45}
+.opg{flex:none;padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.opg-overtager{background:#f9e3dc;color:#9c3d28}
+.opg-hjaelper{background:#f6eed4;color:#7a5c08}
+.opg-mennesker{background:#e1efe8;color:#2a6450}
+.opg-forklaring{margin:14px 0 0}
+@media (max-width:639px){.opgaver li{flex-direction:column;align-items:flex-start;gap:6px}.opgaver .opg{order:-1}}
+.print-url{display:none}
+@media print{
+@page{margin:16mm}
+body{background:#fff;color:#000;font-size:11pt;line-height:1.5;display:block;min-height:0}
+header.top,footer,.top-linje,.del-knap,.menu-knap,.find-job,.skift,.soeg-felt,.risiko-forklaring,.chart-dot,.forbehold summary::after,.faq summary::after{display:none!important}
+main{padding:0}
+.wrap{max-width:none;padding:0}
+h1{font-size:24pt}h2{font-size:15pt;margin:20pt 0 6pt;break-after:avoid}h3{break-after:avoid}
+.card,.answer,.vurdering,.citat,.forbehold,.links a,.stat{box-shadow:none!important;border:1px solid #ccc;break-inside:avoid}
+li,tr,.faq details{break-inside:avoid}
+a{color:#000}
+.prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;color:#555;word-break:break-all}
+.jobliste.spalter{columns:2}
+.print-url{display:block;margin:24pt 0 0;padding-top:8pt;border-top:1px solid #ccc;font-size:9pt;color:#555}
+}

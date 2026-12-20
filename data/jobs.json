@@ -1,5 +1,5 @@
 {
-  "_forklaring": "Alle job på \"Dit fag\". vurdering er lav, middel eller høj: hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI.",
+  "_forklaring": "Alle job på \"Dit fag\". vurdering er lav, middel eller høj: hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. opgaver er en valgfri liste over jobbets typiske opgaver: { \"tekst\", \"ai\" }, hvor ai er overtager (AI kan klare opgaven næsten selv), hjælper (AI gør den hurtigere) eller mennesker (AI kan kun hjælpe lidt). Findes den, vises den i stedet for opgaver_ai_kan_tage og bliver_hos_mennesker.",
   "job": [
     {
       "id": "advokater",
@@ -133,7 +133,7 @@
         "Byg ovenpå med budget, analyse eller løn.",
         "Bliv den, der forstår tallene, ikke kun den, der taster dem."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "fag": "bogholdere",
       "description": "Kort svar: Delvist. Rutinebogføring automatiseres hurtigt, men overblik og kontrol kræver stadig mennesker. Se hvad AI betyder for bogholdere.",
       "kortSvar": "Delvist. Meget af det daglige bogholderi bliver automatiseret.",
@@ -154,6 +154,40 @@
         {
           "q": "Hvad bør en bogholder lære nu?",
           "a": "De automatiske værktøjer og mere analyse, budget og rådgivning."
+        }
+      ],
+      "opgaver": [
+        {
+          "tekst": "Læse bilag og bogføre dem.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Afstemme bank og konti.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Sende rykkere og følge op på betalinger.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave moms og månedsafslutning.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave rapporter og opgørelser til ledelsen.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Have overblik over virksomhedens økonomi.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Finde og forklare fejl, der ikke passer i et mønster.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive ledelsen om tal og budgetter.",
+          "ai": "mennesker"
         }
       ]
     },
@@ -452,10 +486,44 @@
         "Lær de nye systemer til skadesbehandling.",
         "Byg viden om de svære sager og kunderådgivning."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "skadebehandler",
         "forsikringsrådgiver"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Behandle enkle skader.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Beregne priser og tilbud.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Besvare almindelige spørgsmål om dækning.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Gennemgå dokumenter og billeder i en skadesag.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive breve og afgørelser til kunder.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Vurdere store eller komplicerede skader.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Hjælpe kunder i en svær situation.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Opdage snyd, som systemerne ikke fanger.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -559,7 +627,7 @@
         "Flyt dig mod koncepter, strategi og rådgivning.",
         "Hold øje med ophavsret ved brug af AI-billeder."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "grafisk designer"
       ],
@@ -589,7 +657,41 @@
         "kode": "J",
         "navn": "Udgivelse og produktion af medieindhold",
         "forbehold": "Tallet dækker alle ledige stillinger i medie- og udgivelsesbranchen, ikke kun grafikere."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Lave billeder og illustrationer ud fra en beskrivelse.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave mange varianter af et design.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Fjerne baggrunde og rette billeder.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Tilpasse et design til mange formater.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Sætte layout på brochurer, opslag og præsentationer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Forstå en kundes brand og behov.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Skabe en sammenhængende visuel identitet.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Vurdere, hvad der virker, og forklare hvorfor.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "gymnasielaerer",
@@ -994,10 +1096,44 @@
         "Brug AI til udkast, men giv teksten din egen stemme.",
         "Byg videre på strategi, rådgivning og relationer."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "kommunikationskonsulent",
         "tekstforfatter"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive nyheder og opslag til hjemmeside og sociale medier.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Rette sprog og lave korte versioner af tekster.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Skrive pressemeddelelser og nyhedsbreve.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Lave enkle billeder og videoer.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Følge med i, hvad der skrives om organisationen.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Finde den gode historie og vinkel.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Rådgive ledelsen i svære sager.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Kende organisationen og dens mennesker.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1024,11 +1160,45 @@
         "Byg viden om dit område, så du kan tage de sager, der kræver et menneske.",
         "Spørg efter kurser i nye systemer, før de bliver indført."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "kontorfuldmægtig",
         "administrativ medarbejder",
         "sekretær"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive breve, mails og referater.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Taste og tjekke oplysninger i systemer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Planlægge møder og holde styr på kalendere.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Besvare enkle spørgsmål fra kunder og borgere.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Holde styr på sager og frister.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Hjælpe kolleger og kunder, når sagen er speciel.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Holde overblik og prioritere, når meget sker på én gang.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Være det faste ansigt, folk kan henvende sig til.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1054,7 +1224,7 @@
         "Bliv god til de svære sager og samtaler.",
         "Spørg din arbejdsgiver om efteruddannelse i de nye værktøjer."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "kundeservice",
         "callcenter"
@@ -1085,7 +1255,41 @@
         "kode": "15",
         "navn": "HK's a-kasse",
         "forbehold": "Mange i kundeservice er medlem af HK, men HK dækker også kontor, handel og meget andet."
-      }
+      },
+      "opgaver": [
+        {
+          "tekst": "Svare på enkle spørgsmål døgnet rundt via chat.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Sortere henvendelser og sende dem til den rette.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Finde den rigtige information i en stor vidensbase.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Skrive svar på mails.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Opsummere en sag, før den gives videre.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Håndtere en utilfreds eller ked af det kunde.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Løse svære sager, der ikke står i manualen.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Træffe beslutninger, der kræver skøn.",
+          "ai": "mennesker"
+        }
+      ]
     },
     {
       "id": "laborant",
@@ -1281,10 +1485,44 @@
         "Bliv god til de nye tale-til-tekst-værktøjer, så du kan tjekke dem.",
         "Byg videre på koordinering og patientkontakt, hvor du er svær at erstatte."
       ],
-      "opdateret": "2026-11-25",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "sundhedsadministrativ koordinator",
         "sekretær"
+      ],
+      "opgaver": [
+        {
+          "tekst": "Skrive journalnotater ud fra diktat.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Booke og flytte tider.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Sende indkaldelser og breve til patienter.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Registrere diagnoser og behandlinger med de rigtige koder.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Holde styr på ventelister og frister.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Tage imod patienter, der er nervøse eller syge.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Koordinere forløb mellem afdelinger og fagfolk.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Opdage fejl og huller i et forløb.",
+          "ai": "mennesker"
+        }
       ]
     },
     {
@@ -1522,7 +1760,7 @@
         "Lær at rette og kvalitetssikre maskinoversættelser effektivt.",
         "Fokuser på kreative og kulturelle opgaver."
       ],
-      "opdateret": "2026-11-22",
+      "opdateret": "2026-12-20",
       "andre_navne": [
         "tolk"
       ],
@@ -1546,6 +1784,40 @@
         {
           "q": "Hvad laver oversættere i fremtiden?",
           "a": "Mere kvalitetssikring, fagoversættelse og kreativ tilpasning af tekster."
+        }
+      ],
+      "opgaver": [
+        {
+          "tekst": "Oversætte almindelige tekster.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Lave første udkast til længere oversættelser.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Oversætte tale i realtid i enkle situationer.",
+          "ai": "overtager"
+        },
+        {
+          "tekst": "Rette og kvalitetssikre maskinoversættelser.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Holde ordlister og fagudtryk ensartede.",
+          "ai": "hjælper"
+        },
+        {
+          "tekst": "Oversætte juridiske og medicinske tekster, hvor fejl er alvorlige.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Ramme tone, humor og kultur i kreative tekster.",
+          "ai": "mennesker"
+        },
+        {
+          "tekst": "Tage ansvar for, at oversættelsen er korrekt.",
+          "ai": "mennesker"
         }
       ]
     },
