@@ -580,7 +580,7 @@ function opgaveListe(opgaver) {
   for (const o of opgaver) if (!OPGAVE_AI[o.ai]) throw new Error(`Ukendt værdi for ai i opgaver: ${o.ai}`);
   const sorteret = [...opgaver].sort((a, b) => orden.indexOf(a.ai) - orden.indexOf(b.ai));
   return `<h2>Jobbets opgaver</h2>
-<p>Typiske opgaver i jobbet, og hvad AI kan klare af dem i dag.</p>
+<p>Typiske opgaver i jobbet, og hvad AI kan klare af dem i dag. Listen er et skøn lavet med AI og er endnu ikke tjekket af folk, der arbejder i faget.</p>
 <ul class="opgaver">${sorteret.map((o) => `<li><span>${esc(o.tekst)}</span><span class="opg opg-${o.ai === 'hjælper' ? 'hjaelper' : o.ai}">${OPGAVE_AI[o.ai][0]}</span></li>`).join('')}</ul>
 <p class="muted small opg-forklaring">${orden.filter((k) => opgaver.some((o) => o.ai === k)).map((k) => `<strong>${OPGAVE_AI[k][0]}:</strong> ${OPGAVE_AI[k][1]}`).join(' ')}</p>`;
 }
@@ -813,7 +813,7 @@ ${jobGrupper}
 <li><strong>Høj risiko:</strong> AI kan allerede klare mange af opgaverne. Der kan blive brug for færre, og arbejdet ændrer sig meget.</li>
 </ul>
 <p>Vurderingen er et skøn, ikke en beregning. Den bygger på, hvad AI kan i dag, og på forskning i, hvilke opgaver der er udsat for AI, bl.a. <a href="https://doi.org/10.54394/HETP0387">FN's arbejdsorganisation ILO</a>. AI udvikler sig hurtigt, og det kan ikke udelukkes, at AI og robotter en dag kan overtage mere, også i job med lav risiko i dag. Vi opdaterer vurderingerne, når der kommer ny viden, og ændringer står i <a href="${URL.metode}#aendringslog">ændringsloggen</a> med dato og begrundelse.</p>
-<p>Vurderingerne er lavet med hjælp fra AI-værktøjet Claude Code og gennemgået af Kim. Tallene på siden finder AI ikke på. <a href="${URL.metode}#ai-bag-siden">Læs mere om AI bag siden</a>.</p>
+<p>Vurderingerne og opgavelisterne er lavet med AI-værktøjet Claude Code. Kim har tjekket, at de følger samme målestok, men er ikke ekspert i de enkelte fag, og listerne er endnu ikke tjekket af folk fra fagene. Arbejder du selv i et af fagene, hører vi gerne, hvis noget ikke passer. Tallene på siden finder AI ikke på. <a href="${URL.metode}#ai-bag-siden">Læs mere om AI bag siden</a>.</p>
 <p class="muted small" style="margin-top:28px">Mangler dit job? Vi tilføjer løbende flere.</p>
 </section>
 <section class="visning" data-visning="uddannelser" aria-label="Uddannelser">
@@ -1192,8 +1192,9 @@ ${metodeTabel()}
 </ul>
 
 <h2 id="ai-bag-siden">AI bag siden</h2>
-<p>Siden er lavet med AI-værktøjet Claude Code fra Anthropic. Det gælder koden, den automatiske hentning af data, vurderingerne af job og uddannelser og teksterne. Kim har gennemgået indholdet og står inde for det.</p>
+<p>Siden er lavet med AI-værktøjet Claude Code fra Anthropic. Det gælder koden, den automatiske hentning af data, vurderingerne af job og uddannelser, opgavelisterne og teksterne. Kim har gennemgået siden og står inde for beregningerne og for, hvordan tallene bliver fortalt. Kim er derimod ikke ekspert i de enkelte fag.</p>
 <p>Tallene finder AI ikke på. Jobtemperaturen og de andre tal hentes automatisk fra Danmarks Statistik og andre åbne kilder og beregnes efter de faste regler på denne side. Vurderingerne af de enkelte job er derimod et skøn, som AI har lavet ud fra samme målestok for alle job og ud fra den forskning, vi henviser til. Derfor står det på hver jobside, hvornår jobbet er vurderet, og ændringer står i ændringsloggen.</p>
+<p>Vurderingerne og opgavelisterne er endnu ikke tjekket af folk, der arbejder i fagene. Hvad AI kan i et bestemt fag, ved de bedst. Arbejder du selv i et af fagene og ser noget, der ikke passer, så <a href="mailto:${esc(om.afsender.kontakt)}?subject=${encodeURIComponent('Vurdering af et job')}">skriv til os</a>. Så retter vi det og skriver det i ændringsloggen.</p>
 
 ${samletLog()}
 

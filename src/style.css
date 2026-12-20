@@ -86,7 +86,7 @@ li{margin-bottom:6px}
 @media (min-width:640px){.stats{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto)}.stat{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}.stat .lbl:first-child{align-self:start}.stat .src{align-self:end}}
 @supports not (grid-template-rows:subgrid){@media (min-width:640px){.stat .lbl:first-child{min-height:3em}}}
 .stat{padding:24px}
-@media (max-width:639px){.stats{gap:10px}.stat{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:16px 20px}.stat .lbl:first-child{grid-column:1;grid-row:1}.stat .num{grid-column:2;grid-row:1/span 2;margin:0;font-size:1.9rem}.stat .lbl:last-child{grid-column:1;grid-row:2;margin:4px 0 0;font-size:var(--lille)}}
+@media (max-width:639px){.stats{gap:10px;grid-auto-rows:1fr}.stat{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;column-gap:16px;padding:16px 20px}.stat .lbl:first-child{grid-column:1/-1;grid-row:1}.stat .num{grid-column:2;grid-row:2;align-self:end;margin:6px 0 0;font-size:2.1rem;line-height:1}.stat .lbl:last-child{grid-column:1;grid-row:2;align-self:end;margin:6px 0 0;font-size:var(--lille)}}
 .stat .num{font-size:2.5rem;font-weight:700;line-height:1.1;margin:10px 0 12px;letter-spacing:-.01em}
 .stats-kilde{margin:14px 0 0}
 .stat .lbl{font-size:.95rem;margin:0;line-height:1.5}
