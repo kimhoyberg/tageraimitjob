@@ -1,5 +1,5 @@
 {
-  "_forklaring": "Alle job på \"Dit fag\". Risikomærket (lav, middel eller høj) står ikke her; det beregnes ud fra ILO's inddeling af jobbets fag (isco) i data/ilo-opgaver.json. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. isco er den ISCO-08-fagkode, jobbet er koblet til. Jobsidens opgaveliste kommer fra ILO's tal for den kode i data/ilo-opgaver.json.",
+  "_forklaring": "Alle job på \"Dit fag\". Risikomærket (lav, middel eller høj) står ikke her; det beregnes ud fra ILO's inddeling af jobbets fag (isco) i data/ilo-opgaver.json. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. isco er den ISCO-08-fagkode, jobbet er koblet til. disco er valgfri og bruges kun til løn, hvor Danmarks Statistik har sin egen kode for faget. Jobsidens opgaveliste kommer fra ILO's tal for den kode i data/ilo-opgaver.json.",
   "job": [
     {
       "id": "advokater",
@@ -1880,7 +1880,8 @@
         "navn": "BUPL's a-kasse",
         "forbehold": "BUPL-A dækker primært pædagoger og giver et godt billede af faget."
       },
-      "isco": "2342"
+      "isco": "2342",
+      "disco": "2343"
     },
     {
       "id": "paedagogisk-assistent",

@@ -556,24 +556,36 @@ function fagFaq(f) {
   return faq;
 }
 
+// Løn i faget fra Danmarks Statistik (LONS20). Vises kun, hvor mindst 1.000 fuldtidsansatte ligger bag tallet.
+const loen = readJson('data/loen.json', { fag: {} });
+function loenKort(f) {
+  const l = loen.fag[f.disco || f.isco];
+  if (!l || !(l.antal >= 1000)) return '';
+  const gruppe = l.kode.length < 4 ? ', hele gruppen' : '';
+  return `<div class="card loen-kort">
+<p style="margin:0">Gennemsnitlig månedsløn: <strong>${tal(l.kr)} kr.</strong> før skat i ${esc(l.aar)}, inkl. pension.</p>
+<p class="muted small" style="margin:10px 0 0">Gælder faget “${esc(l.navn)}” (DISCO ${esc(l.kode)}${gruppe}) med ${tal(l.antal)} fuldtidsansatte. Elever og unge under 18 år er ikke med, og lønnen varierer meget med erfaring og arbejdsgiver. Kilde: <a href="${esc(loen.url)}">Danmarks Statistik (LONS20)</a>.</p>
+</div>`;
+}
 function fagTal(f) {
-  if (!f.akasse && !f.stillinger) return '';
+  const l = loenKort(f);
+  if (!f.akasse && !f.stillinger) return l ? `<h2>Tal for faget</h2>${l}` : '';
   let t = baro?.fag?.[f.id];
   // Data skal passe til fagets kilde (kan være ude af trit lige efter, at et fag er ændret).
   if (t && (t.type === 'stillinger' ? !f.stillinger : !f.akasse)) t = null;
-  if (!t) return `<h2>Tal for faget</h2><p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">jobtemperaturen</a> for hele Danmark.</p>`;
+  if (!t) return `<h2>Tal for faget</h2><p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">jobtemperaturen</a> for hele Danmark.</p>${l}`;
   if (t.type === 'stillinger') {
     return `<h2>Tal for faget</h2><div class="card">
 <p style="margin:0">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: <strong>${tal(t.stillinger)}</strong> pr. kvartal i gennemsnit fra ${periodeTekst(t.periodeFra)} til ${periodeTekst(t.periode)}. Det er ${pct(t.aendring)} i forhold til året før.</p>
 <p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)}${deltKilde(f)} Tallene bygger på en stikprøve, derfor viser vi et gennemsnit for et helt år. Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
-</div>`;
+</div>${l}`;
   }
   const sammenlign = t.landsAendring == null ? '' : ` I hele Danmark: ${pct(t.landsAendring)}.`;
   return `<h2>Tal for faget</h2><div class="card">
 <p style="margin:0 0 4px">Ledighed i ${esc(f.akasse.navn)}: <strong>${t.procent != null ? tal(t.procent, 1) + ' %' : '–'}</strong> i ${periodeTekst(t.periode)}${t.procentFoer != null ? `, mod ${tal(t.procentFoer, 1)} % for et år siden` : ''}.${t.landsProcent != null ? ` I alle a-kasser: ${tal(t.landsProcent, 1)} %.` : ''}</p>
 <p style="margin:0">Fuldtidsledige: ${tal(t.ledige)}, ${pct(t.aendring)} på et år.${sammenlign}</p>
 <p class="muted small" style="margin:10px 0 0">${esc(f.akasse.forbehold)}${deltKilde(f)} Kilde: Danmarks Statistik (AUF01 og AUP03).</p>
-</div>`;
+</div>${l}`;
 }
 
 // Opgaveliste: opgaverne i jobbets fag (ISCO-08) med ILO's score for, hvor meget generativ AI kan udføre.
