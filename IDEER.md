@@ -63,7 +63,7 @@ Kun hvis målingerne viser, at der er brug for det.
 - **Del-knap** øverst på job- og uddannelsessider. Åbner telefonens delingsmenu eller kopierer linket.
 - **"Er vurderingen forkert? Skriv til os"** nederst på job- og uddannelsessider med en udfyldt mail.
 - **Bedre 404-side** med "Find dit job" og links til de vigtigste sider.
-- **Fulde navn i licensen** (Kim Høyberg) og kontaktmailen kim@kpeconsult.dk.
+- **Fulde navn i licensen** (Kim Høyberg) og kontaktmailen hey@kimhoyberg.com.
 - **Betalingsmur tjekkes pr. artikel** hos alle syv medier med betalingsmur: Ingeniøren, Version2, Berlingske, Politiken, Computerworld, Børsen og Altinget. Gratis artikler får intet mærke, og en gratis udgave af samme historie foretrækkes.
 - **Privat mail på GitHub** er slået til. Historikken er samlet, og de gamle grene er slettet, så den private mail står ikke længere i nogen commit.
 - **Oprydning i koden:** ubrugt CSS fra det første design er fjernet, og der er ingen tankestreger i sidetitler, kommentarer, logbeskeder eller README.

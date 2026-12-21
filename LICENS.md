@@ -20,7 +20,7 @@ Alle tekster og redaktionelt indhold er © Kim Høyberg. Alle rettigheder forbeh
 - metodebeskrivelsen og de øvrige tekster, som `scripts/build.mjs` sætter ind på siden
 - navnet *Tager AI mit job* og logoet
 
-Spørgsmål om brug af teksterne: kim@kpeconsult.dk
+Spørgsmål om brug af teksterne: hey@kimhoyberg.com
 
 ## Andres indhold
 
