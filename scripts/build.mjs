@@ -390,6 +390,23 @@ function datasetLd() {
   };
 }
 
+// Strukturerede data for jobdataene (schema.org/Dataset).
+function jobDatasetLd() {
+  return {
+    '@context': 'https://schema.org', '@type': 'Dataset',
+    name: 'AI og job i Danmark: risikomærke, ILO-tal og løn pr. job | Tager AI mit job?',
+    description: `${fag.length} danske job koblet til ILO's fagliste (ISCO-08) med ILO's vurdering af, hvor meget generativ AI kan udføre af fagets opgaver, og gennemsnitlig månedsløn fra Danmarks Statistik.`,
+    url: site.url + URL.metode + '#opgaver', inLanguage: 'da', license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
+    creator: { '@type': 'Person', name: om.afsender.navn || site.navn, url: site.url + URL.om },
+    isBasedOn: [ILO_DOI, ILO_DATA, loen.url],
+    spatialCoverage: { '@type': 'Place', name: 'Danmark' },
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site.url}/data/job.json` },
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${site.url}/data/job.csv` },
+    ],
+  };
+}
+
 // Kort FAQ på forsiden (med FAQPage JSON-LD). Svarene henviser til barometerets aktuelle værdi.
 function forsideFaq() {
   const status = baro ? `Jobtemperaturen er lige nu “${baro.niveau.toLowerCase()}”: ${betydningNu(baro.niveau).replace(/^./, (c) => c.toLowerCase())}` : 'Jobtemperaturen følger udviklingen måned for måned.';
@@ -544,23 +561,32 @@ function deltKilde(f) {
 
 // Ekstra FAQ: "Kan AI erstatte [fag]?" bygges ud fra fagets eget indhold (kun de oprindelige fagsider har FAQ).
 function fagFaq(f) {
-  if (!f.faq?.length) return [];
-  const faq = [...f.faq];
-  if (!faq.some((x) => /^(Kan|Vil) AI erstatte/i.test(x.q))) {
+  const faq = [...(f.faq || [])];
+  if (f.kortSvar && !faq.some((x) => /^(Kan|Vil) AI erstatte/i.test(x.q))) {
     const smaa = (t) => t.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
     const svar = [`${f.kortSvar}`];
     if (f.opgaver_ai_kan_tage?.length) svar.push(`AI kan allerede fx ${smaa(f.opgaver_ai_kan_tage[0])}.`);
     if (f.bliver_hos_mennesker?.length) svar.push(`Men det er svært for AI: ${smaa(f.bliver_hos_mennesker[0])}.`);
     faq.splice(1, 0, { q: `Kan AI erstatte ${f.fag || f.titel}?`, a: svar.join(' ') });
   }
+  // Tallene i hele sætninger, så de kan citeres (også af søgemaskiner og AI-assistenter).
+  const i = ilo.fag[f.isco];
+  if (i) {
+    const s = [...i.opgaver].sort((a, b) => b.score - a.score);
+    const smaa = (t) => t.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
+    faq.push({ q: `Hvor udsat er job som ${f.titel} for AI?`, a: `Ifølge FN's arbejdsorganisation ILO kan generativ AI i gennemsnit udføre ${tal(i.snit, 2)} af opgaverne i faget ${i.navn} på en skala fra 0 (slet ikke) til 1 (helt). Det svarer til ${VURDERING[f.vurdering].navn.toLowerCase()} på denne side. Mest udsat er at ${smaa(s[0].tekst)} (${tal(s[0].score, 2)}), mindst udsat er at ${smaa(s.at(-1).tekst)} (${tal(s.at(-1).score, 2)}). Kilde: Gmyrek m.fl. (2025), ILO Working Paper 140.` });
+  }
+  const l = loenTal(f);
+  if (l) faq.push({ q: `Hvad tjener en ${f.titel}?`, a: `Den gennemsnitlige månedsløn i faget “${l.navn}” var ${tal(l.kr)} kr. før skat i ${l.aar}, inkl. pension. Lønnen varierer meget med erfaring og arbejdsgiver. Kilde: Danmarks Statistik, tabel LONS20.` });
   return faq;
 }
 
 // Løn i faget fra Danmarks Statistik (LONS20). Vises kun, hvor mindst 1.000 fuldtidsansatte ligger bag tallet.
 const loen = readJson('data/loen.json', { fag: {} });
+const loenTal = (f) => { const l = loen.fag[f.disco || f.isco]; return l && l.antal >= 1000 ? l : null; };
 function loenKort(f) {
-  const l = loen.fag[f.disco || f.isco];
-  if (!l || !(l.antal >= 1000)) return '';
+  const l = loenTal(f);
+  if (!l) return '';
   const gruppe = l.kode.length < 4 ? ', hele gruppen' : '';
   return `<div class="card loen-kort">
 <p style="margin:0">Gennemsnitlig månedsløn: <strong>${tal(l.kr)} kr.</strong> før skat i ${esc(l.aar)}, inkl. pension.</p>
@@ -1146,7 +1172,7 @@ const g = cfg.grundlag;
 side({
   url: URL.metode,
   title: 'Sådan beregner vi jobtemperaturen: kilder, metode og forbehold',
-  jsonld: [datasetLd()].filter(Boolean),
+  jsonld: [datasetLd(), jobDatasetLd()].filter(Boolean),
   description: 'Sådan beregner vi, hvor meget arbejde AI laver, og om AI koster job i Danmark: kilder, beregninger, valg og forbehold, i almindeligt sprog.',
   opdateret: dataDato.slice(0, 10),
   body: `<div class="prose">
@@ -1232,7 +1258,7 @@ ${samletLog()}
 <h2>Opdatering og datakilder</h2>
 <p>Data hentes automatisk flere gange i døgnet. Hvis en kilde ikke svarer, bruger vi de seneste gyldige tal og viser deres dato.</p>
 ${kildeStatus()}
-<p>Tal fra Danmarks Statistik og Eurostat er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. ILO's indeks er gengivet uændret under CC BY 4.0. Du kan hente vores beregnede tal som <a href="/data/barometer.json">JSON</a> og jobtemperaturen måned for måned som <a href="/data/jobtemperatur.csv" download>CSV-fil</a>, der kan åbnes i Excel.</p>
+<p>Tal fra Danmarks Statistik og Eurostat er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. ILO's indeks er gengivet uændret under CC BY 4.0. Du kan hente vores beregnede tal som <a href="/data/barometer.json">JSON</a> og jobtemperaturen måned for måned som <a href="/data/jobtemperatur.csv" download>CSV-fil</a>, der kan åbnes i Excel. Alle job med risikomærke, ILO-tal og løn ligger som <a href="/data/job.json">JSON</a> og <a href="/data/job.csv" download>CSV-fil</a>.</p>
 
 <h2 id="citer">Sådan citerer du tallene</h2>
 <p>Du er velkommen til at citere jobtemperaturen og tallene på siden, fx i undervisning, opgaver og artikler, med kildeangivelse og link. Teksterne må ikke kopieres i deres helhed uden tilladelse. Skriv fx:</p>
@@ -1308,6 +1334,63 @@ if (baro?.historik?.length) {
     ...baro.historik.map((h) => [h.periode.replace('M', '-'), niv(h.z), h.z.toFixed(2).replace('.', ','), h.vaerdi].join(';'))];
   writeFileSync(`${DIST}/data/jobtemperatur.csv`, '\uFEFF' + linjer.join('\r\n') + '\r\n');
 }
+
+// Åbne data for alle job (JSON og CSV): risikomærke, ILO-tal og løn med kilder.
+const jobData = fag.map((f) => {
+  const i = ilo.fag[f.isco];
+  const l = loenTal(f);
+  return {
+    id: f.id, titel: f.titel, url: site.url + URL.fag(f), risiko: f.vurdering, vurderet: f.opdateret,
+    isco: f.isco, ilo_fag: i.titel, ilo_snit: i.snit, ilo_grad: i.grad,
+    loen_kr: l?.kr ?? null, loen_aar: l?.aar ?? null, loen_disco: l?.kode ?? null,
+  };
+});
+writeFileSync(`${DIST}/data/job.json`, JSON.stringify({
+  _forklaring: 'Alle job på tageraimitjob.dk. risiko (lav, middel eller høj) følger ILO\'s inddeling af faget (ilo_grad): grad 3 og 4 er høj, grad 1 og 2 middel, resten lav. ilo_snit er ILO\'s gennemsnit for, hvor meget generativ AI kan udføre af fagets opgaver (0 til 1). loen_kr er gennemsnitlig månedsløn før skat inkl. pension fra Danmarks Statistik (LONS20) og er tom, hvor færre end 1.000 fuldtidsansatte ligger bag tallet.',
+  kilder: [ilo.kilde, `${loen.kilde}: ${loen.url}`],
+  licens: 'Data: CC BY 4.0. Angiv kilden som "Tager AI mit job? (tageraimitjob.dk)" og de oprindelige kilder.',
+  job: jobData,
+}, null, 2) + '\n');
+const csvFelt = (v) => (v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : `"${String(v).replace(/"/g, '""')}"`);
+const jobFelter = Object.keys(jobData[0]);
+writeFileSync(`${DIST}/data/job.csv`, '\uFEFF' + [jobFelter.join(';'), ...jobData.map((d) => jobFelter.map((k) => csvFelt(d[k])).join(';'))].join('\r\n') + '\r\n');
+
+// llms.txt: kort oversigt over siden til AI-assistenter og andre maskiner (se llmstxt.org).
+writeFileSync(`${DIST}/llms.txt`, `# ${site.navn}
+
+> Dansk side, der roligt og ærligt viser, hvad generativ AI betyder for job og uddannelser i Danmark. Jobtemperaturen måler hver måned, om ledigheden i fag meget udsat for AI afviger fra mønsteret før ChatGPT, ud fra tal fra Danmarks Statistik. Risikomærket og opgavelisterne på jobsiderne kommer fra FN's arbejdsorganisation ILO (Gmyrek m.fl. 2025). Tallene viser, hvad AI teknisk kan, ikke om job forsvinder.
+
+Siden er lavet med AI-værktøjet Claude Code og redigeret af ${om.afsender?.navn || site.navn}. Tal finder AI ikke på; de hentes automatisk fra åbne kilder.
+
+## Vigtigste sider
+
+- [Jobtemperaturen](${site.url}/): status lige nu for det danske arbejdsmarked
+- [Dit fag](${site.url}${URL.fagOversigt}): ${fag.length} job og ${uddannelser.length} uddannelser
+- [Job AI ikke kan overtage](${site.url}${URL.jobIkkeAI})
+- [Sådan beregnes tallene](${site.url}${URL.metode}): metode, kilder, forbehold og ændringslog
+- [Nyheder](${site.url}${URL.nyheder}): overskrifter fra danske medier om AI og job
+- [Om siden](${site.url}${URL.om})
+
+## Job
+
+${fag.map((f) => `- [${stort(f.titel)}](${site.url}${URL.fag(f)}): ${VURDERING[f.vurdering].navn.toLowerCase()}, ILO-gennemsnit ${String(ilo.fag[f.isco].snit).replace('.', ',')}`).join('\n')}
+
+## Uddannelser
+
+${uddannelser.map((u) => `- [${u.navn}](${site.url}${URL.udd(u)}): ${VURDERING[u.vurdering].navn.toLowerCase()}`).join('\n')}
+
+## Data
+
+- [Alle job som JSON](${site.url}/data/job.json) og [CSV](${site.url}/data/job.csv): risikomærke, ILO-tal og løn
+- [Jobtemperaturen som JSON](${site.url}/data/barometer.json) og [CSV](${site.url}/data/jobtemperatur.csv)
+
+## Kilder og licens
+
+- ${ilo.kilde}
+- ${loen.kilde}: ${loen.url}
+- Danmarks Statistik, tabel AUF01, AUP03 m.fl. (CC BY 4.0)
+- Data fra siden må bruges under CC BY 4.0 med kildeangivelse. Tekster: © ${om.afsender?.navn || site.navn}, korte citater med kilde og link er i orden.
+`);
 
 // RSS-feed med nye målinger af jobtemperaturen og ændringer i vurderingerne.
 // En måling får datoen for den dag, vi første gang så den (data/history.json), så datoen altid er sand.

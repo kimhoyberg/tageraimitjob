@@ -185,6 +185,13 @@
       "kode": "2611",
       "navn": "Advokatarbejde"
     },
+    "2619": {
+      "kr": 64600,
+      "aar": "2025",
+      "antal": 18217,
+      "kode": "2619",
+      "navn": "Andet juridisk arbejde"
+    },
     "2622": {
       "kr": 53800,
       "aar": "2025",

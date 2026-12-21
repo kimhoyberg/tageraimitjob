@@ -46,6 +46,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **Lettere at citere for søgemaskiner og AI-assistenter** (december 2026): spørgsmål og svar med ILO-tal og løn på alle jobsider, åbne data for alle job (`/data/job.json` og `/data/job.csv`, markeret som datasæt) og `/llms.txt`.
 - **Løn pr. job** (december 2026): gennemsnitlig månedsløn fra Danmarks Statistik (LONS20) på jobsiderne, hentet hver mandag. Vises kun med mindst 1.000 fuldtidsansatte bag tallet.
 - **8 nye job** (december 2026): advokatsekretær, lønbogholder, bibliotekar, tekstforfatter, politibetjent, tjener, farmaceut og sundhedsplejerske.
 - **Risikomærket følger ILO** (december 2026): grad 3 og 4 er høj, grad 1 og 2 middel, resten lav. 25 af 69 job skiftede mærke; hvert skift står i ændringsloggen.
