@@ -14,7 +14,7 @@ Siden skal give et roligt og enkelt svar. Derfor:
 
 ## Næste skridt
 
-- **Få mærket lav, middel eller høj tjekket.** Opgavelisterne kommer nu fra ILO, men risikomærket på hvert job er stadig vores eget skøn lavet med AI. Nogle mærker passer ikke helt med ILO's gennemsnit for faget (fx receptionist 0,57 med middel risiko). Overvej at lade mærket følge ILO's gennemsnit og grader, og/eller bed folk fra fagene læse med.
+- **Bed folk fra fagene læse med.** Risikomærket og opgavelisterne kommer nu fra ILO, men koblingen af job til ILO's fag og teksterne er lavet med AI. Send fx en mail til nogle fagforeninger med links til deres jobsider.
 - **Mål brugen.** Se Search Console om 4–8 uger (se *Følg op senere*). Overvej GoatCounter: det er bygget ind og kræver kun en gratis konto på goatcounter.com og koden i `config/site.json`. Slås det til, skal "Ingen cookies og ingen sporing" i sidefoden ændres (fx "Ingen cookies. Vi tæller besøg anonymt"), og Om-siden skal forklare, hvad der tælles.
 - **Side om "Hvad vi ved, og hvad vi ikke ved"** med Yale Budget Lab som forbillede. Passer til sidens ærlige tone og gør ikke andre sider tungere.
 - **De Økonomiske Råd i boksen "Hvorfor er eksperterne uenige?"** i Nationalbank-artiklen. Bruges først, når tallene er tjekket i DØR, kapitel II.
@@ -47,6 +47,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **Risikomærket følger ILO** (december 2026): grad 3 og 4 er høj, grad 1 og 2 middel, resten lav. 25 af 69 job skiftede mærke; hvert skift står i ændringsloggen.
 - **Printlayout og "Sådan citerer du tallene"** (december 2026): siderne printes uden menu og knapper, med svarene foldet ud og adressen nederst. Afsnittet om at citere står på metodesiden.
 - **Opgaveliste på alle 69 job fra ILO** (december 2026): hvert job er koblet til en ISCO-08-kode, og jobsiden viser alle fagets opgaver med ILO's score (Gmyrek m.fl. 2025, CC BY 4.0), oversat og forkortet til dansk. Data i `data/ilo-opgaver.json`. Erstatter de opgavelister, AI selv havde skønnet.
 - **Oprydning og ensartet design** (december 2026): færre gentagne links og spørgsmål, kortere tekster på job-, uddannelses- og Om-siden, store tabeller på metodesiden i fold-ud-bokse, strammere nyhedsfilter, ét kortudtryk med skygge, ens søgefelter, joblister i to spalter og kompakte nøgletal på mobil.

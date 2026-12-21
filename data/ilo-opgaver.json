@@ -1,11 +1,13 @@
 {
- "_forklaring": "Opgaver og scores fra ILO for de fag (ISCO-08), som jobbene på siden er koblet til. score går fra 0 (generativ AI kan ikke udføre opgaven) til 1 (AI kan udføre hele opgaven). snit er fagets gennemsnit. tekst er vores danske, forkortede gengivelse af den engelske opgavetekst i en. Data er gengivet uændret fra ILO, kun afrundet til to decimaler. Bearbejdningen er ikke lavet, gennemgået eller godkendt af ILO.",
+ "_forklaring": "Opgaver og scores fra ILO for de fag (ISCO-08), som jobbene på siden er koblet til. score går fra 0 (generativ AI kan ikke udføre opgaven) til 1 (AI kan udføre hele opgaven). snit er fagets gennemsnit og sd spredningen mellem opgaverne. grad er ILO's inddeling af faget (potential25): Exposed: Gradient 1 til 4, Minimal Exposure eller Not Exposed. tekst er vores danske, forkortede gengivelse af den engelske opgavetekst i en. Data er gengivet uændret fra ILO, kun afrundet til to decimaler. Bearbejdningen er ikke lavet, gennemgået eller godkendt af ILO.",
  "kilde": "Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K., Troszyński, M. 2025. Generative AI and Jobs: A Refined Global Index of Occupational Exposure. ILO Working Paper 140. Geneva: International Labour Office. © ILO. https://doi.org/10.54394/HETP0387. Data: https://github.com/pgmyrek/2025_GenAI_scores_ISCO08. Licens: CC BY 4.0.",
  "fag": {
   "1120": {
    "titel": "Managing Directors and Chief Executives",
    "navn": "administrerende direktører og topledere",
    "snit": 0.38,
+   "sd": 0.06,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Planlægge, lede og samordne, hvordan virksomheden eller organisationen fungerer.",
@@ -68,6 +70,8 @@
    "titel": "Business Services and Administration Managers Not Elsewhere Classified",
    "navn": "ledere af administration og forretningsservice",
    "snit": 0.42,
+   "sd": 0.1,
+   "grad": "Exposed: Gradient 2",
    "opgaver": [
     {
      "tekst": "Give ledelsen støtte, analyser og råd om fx bygninger og administration.",
@@ -125,6 +129,8 @@
    "titel": "Mathematicians, Actuaries and Statisticians",
    "navn": "matematikere, aktuarer og statistikere",
    "snit": 0.56,
+   "sd": 0.09,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Udvikle og forbedre matematiske og statistiske metoder.",
@@ -182,6 +188,8 @@
    "titel": "Industrial and Production Engineers",
    "navn": "produktionsingeniører",
    "snit": 0.37,
+   "sd": 0.07,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Gennemgå organisationsplaner og projekter for at finde ud af, hvem der gør hvad, og hvor arbejde bliver gjort to gange.",
@@ -239,6 +247,8 @@
    "titel": "Building Architects",
    "navn": "arkitekter",
    "snit": 0.37,
+   "sd": 0.08,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Udvikle nye eller bedre metoder inden for arkitektur.",
@@ -291,6 +301,8 @@
    "titel": "Product and Garment Designers",
    "navn": "produkt- og tøjdesignere",
    "snit": 0.35,
+   "sd": 0.09,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Finde ud af kundens mål og rammer for opgaven sammen med kunden.",
@@ -343,6 +355,8 @@
    "titel": "Graphic and Multimedia Designers",
    "navn": "grafiske designere og multimediedesignere",
    "snit": 0.49,
+   "sd": 0.09,
+   "grad": "Exposed: Gradient 2",
    "opgaver": [
     {
      "tekst": "Finde ud af kundens mål og rammer for opgaven sammen med kunden.",
@@ -400,6 +414,8 @@
    "titel": "Generalist Medical Practitioners",
    "navn": "praktiserende læger",
    "snit": 0.29,
+   "sd": 0.1,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Undersøge patienter og tale med dem og deres familie for at finde ud af, hvordan de har det.",
@@ -462,6 +478,8 @@
    "titel": "Nursing Professionals",
    "navn": "sygeplejersker",
    "snit": 0.25,
+   "sd": 0.13,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Planlægge, give og evaluere pleje efter moderne sygeplejefaglige standarder.",
@@ -519,6 +537,8 @@
    "titel": "Midwifery Professionals",
    "navn": "jordemødre",
    "snit": 0.3,
+   "sd": 0.15,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Planlægge, give og evaluere omsorg for kvinder og børn før, under og efter graviditet og fødsel.",
@@ -566,6 +586,8 @@
    "titel": "Veterinarians",
    "navn": "dyrlæger",
    "snit": 0.14,
+   "sd": 0.05,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Finde ud af, hvad dyret fejler, ved at undersøge det, tage prøver og bruge røntgen og ultralyd.",
@@ -618,6 +640,8 @@
    "titel": "Dentists",
    "navn": "tandlæger",
    "snit": 0.15,
+   "sd": 0.06,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Stille diagnoser på sygdomme og skader i tænder, mund og kæbe ud fra røntgen, prøver og sygehistorie.",
@@ -685,6 +709,8 @@
    "titel": "Physiotherapists",
    "navn": "fysioterapeuter",
    "snit": 0.28,
+   "sd": 0.14,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Teste muskler, nerver, led og funktion for at finde og vurdere patientens fysiske problemer.",
@@ -727,6 +753,8 @@
    "titel": "Secondary Education Teachers",
    "navn": "lærere i gymnasiet og andre ungdomsuddannelser",
    "snit": 0.3,
+   "sd": 0.07,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Tilrettelægge og ændre undervisningsforløb efter læreplanen.",
@@ -789,6 +817,8 @@
    "titel": "Primary School Teachers",
    "navn": "lærere i grundskolen",
    "snit": 0.26,
+   "sd": 0.09,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Lave planer for undervisningen på kort og lang sigt efter læreplanen.",
@@ -846,6 +876,8 @@
    "titel": "Early Childhood Educators",
    "navn": "pædagoger for små børn",
    "snit": 0.21,
+   "sd": 0.05,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Planlægge aktiviteter, der styrker børnenes motorik, samarbejde, sociale evner og selvtillid.",
@@ -898,6 +930,8 @@
    "titel": "Accountants",
    "navn": "revisorer og controllere",
    "snit": 0.51,
+   "sd": 0.08,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Rådgive om og indføre systemer til budget, regnskab og økonomistyring.",
@@ -945,6 +979,8 @@
    "titel": "Financial and Investment Advisers",
    "navn": "finansielle rådgivere",
    "snit": 0.57,
+   "sd": 0.11,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Skaffe og holde på kunder.",
@@ -982,6 +1018,8 @@
    "titel": "Policy Administration Professionals",
    "navn": "fuldmægtige i offentlig administration",
    "snit": 0.42,
+   "sd": 0.06,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Tale med dem, der driver ordninger, og andre parter for at finde ud af, hvor der er brug for ny politik.",
@@ -1024,6 +1062,8 @@
    "titel": "Personnel and Careers Professionals",
    "navn": "HR-medarbejdere og karrierevejledere",
    "snit": 0.45,
+   "sd": 0.07,
+   "grad": "Exposed: Gradient 2",
    "opgaver": [
     {
      "tekst": "Rådgive om og stå for rekruttering, oplæring, forfremmelse, løn og samarbejde mellem ledelse og medarbejdere.",
@@ -1056,6 +1096,8 @@
    "titel": "Advertising and Marketing Professionals",
    "navn": "medarbejdere i reklame og marketing",
    "snit": 0.55,
+   "sd": 0.09,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Planlægge og tilrettelægge reklame og kampagner, der skal øge salget.",
@@ -1108,6 +1150,8 @@
    "titel": "Public Relations Professionals",
    "navn": "kommunikations- og PR-medarbejdere",
    "snit": 0.43,
+   "sd": 0.09,
+   "grad": "Exposed: Gradient 2",
    "opgaver": [
     {
      "tekst": "Planlægge kampagner og kommunikationsstrategier.",
@@ -1155,6 +1199,8 @@
    "titel": "Software Developers",
    "navn": "softwareudviklere",
    "snit": 0.53,
+   "sd": 0.07,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Undersøge og vurdere, hvad software og styresystemer skal kunne.",
@@ -1202,6 +1248,8 @@
    "titel": "Web and Multimedia Developers",
    "navn": "web- og multimedieudviklere",
    "snit": 0.6,
+   "sd": 0.08,
+   "grad": "Exposed: Gradient 4",
    "opgaver": [
     {
      "tekst": "Designe og udvikle hjemmesider med både kreativitet og programmering.",
@@ -1234,6 +1282,8 @@
    "titel": "Lawyers",
    "navn": "advokater og jurister",
    "snit": 0.36,
+   "sd": 0.09,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Give klienter juridisk rådgivning om mange emner og handle på deres vegne.",
@@ -1291,6 +1341,8 @@
    "titel": "Economists",
    "navn": "økonomer",
    "snit": 0.55,
+   "sd": 0.08,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Forudsige ændringer i økonomien til brug for budgetter, planer og investeringer.",
@@ -1358,6 +1410,8 @@
    "titel": "Psychologists",
    "navn": "psykologer",
    "snit": 0.39,
+   "sd": 0.14,
+   "grad": "Exposed: Gradient 1",
    "opgaver": [
     {
      "tekst": "Lave og bruge test af fx intelligens og evner, vurdere resultaterne og rådgive ud fra dem.",
@@ -1410,6 +1464,8 @@
    "titel": "Social Work and Counselling Professionals",
    "navn": "socialrådgivere",
    "snit": 0.28,
+   "sd": 0.1,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Tale med borgere, familier eller grupper for at vurdere deres situation og hvilken hjælp der er brug for.",
@@ -1472,6 +1528,8 @@
    "titel": "Journalists",
    "navn": "journalister",
    "snit": 0.54,
+   "sd": 0.1,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Finde nyheder gennem interviews, research, iagttagelse, arrangementer og dokumenter.",
@@ -1529,6 +1587,8 @@
    "titel": "Translators, Interpreters and Other Linguists",
    "navn": "oversættere og tolke",
    "snit": 0.59,
+   "sd": 0.11,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Studere sprogs historie og ords og grammatikkens oprindelse og udvikling.",
@@ -1566,6 +1626,8 @@
    "titel": "Chemical and Physical Science Technicians",
    "navn": "laboranter og teknikere i kemi og fysik",
    "snit": 0.26,
+   "sd": 0.09,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Tage prøver og gøre materialer og udstyr klar til forsøg og analyser.",
@@ -1603,6 +1665,8 @@
    "titel": "Civil Engineering Technicians",
    "navn": "bygningskonstruktører og byggeteknikere",
    "snit": 0.28,
+   "sd": 0.07,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Udføre eller hjælpe med test af jord og byggematerialer på stedet og i laboratoriet.",
@@ -1655,6 +1719,8 @@
    "titel": "Ships' Engineers",
    "navn": "maskinmestre og skibsmaskinister",
    "snit": 0.23,
+   "sd": 0.05,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Styre og deltage i drift, vedligehold og reparation af maskiner og elektrisk og elektronisk udstyr.",
@@ -1687,6 +1753,8 @@
    "titel": "Nursing Associate Professionals",
    "navn": "social- og sundhedsassistenter og andet plejepersonale",
    "snit": 0.22,
+   "sd": 0.21,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Give pleje, omsorg, behandling og sundhedsråd efter plejeplaner fra sygeplejersker og læger.",
@@ -1724,6 +1792,8 @@
    "titel": "Dental Assistants and Therapists",
    "navn": "tandklinikassistenter og tandplejere",
    "snit": 0.16,
+   "sd": 0.1,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Vejlede om tandhygiejne, kost og forebyggelse.",
@@ -1771,6 +1841,8 @@
    "titel": "Commercial Sales Representatives",
    "navn": "sælgere til erhverv",
    "snit": 0.49,
+   "sd": 0.08,
+   "grad": "Exposed: Gradient 2",
    "opgaver": [
     {
      "tekst": "Skaffe ordrer og sælge varer til butikker, industri og grossister.",
@@ -1813,6 +1885,8 @@
    "titel": "Buyers",
    "navn": "indkøbere",
    "snit": 0.39,
+   "sd": 0.08,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Fastsætte eller forhandle kontraktvilkår og vælge leverandører.",
@@ -1870,6 +1944,8 @@
    "titel": "Real Estate Agents and Property Managers",
    "navn": "ejendomsmæglere og ejendomsadministratorer",
    "snit": 0.35,
+   "sd": 0.09,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Indhente oplysninger om boligen, ejerens forhold og hvad købere eller lejere søger.",
@@ -1912,6 +1988,8 @@
    "titel": "Medical Secretaries",
    "navn": "lægesekretærer",
    "snit": 0.53,
+   "sd": 0.11,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Booke og bekræfte aftaler og give beskeder videre mellem læger og patienter.",
@@ -1959,6 +2037,8 @@
    "titel": "Government Social Benefits Officials",
    "navn": "sagsbehandlere af offentlige ydelser",
    "snit": 0.45,
+   "sd": 0.07,
+   "grad": "Exposed: Gradient 2",
    "opgaver": [
     {
      "tekst": "Vejlede borgere og virksomheder om regler for offentlige ydelser og om deres rettigheder og pligter.",
@@ -1986,6 +2066,8 @@
    "titel": "Information and Communications Technology User Support Technicians",
    "navn": "it-supportere",
    "snit": 0.47,
+   "sd": 0.19,
+   "grad": "Exposed: Gradient 2",
    "opgaver": [
     {
      "tekst": "Svare på brugernes spørgsmål om programmer og udstyr og løse problemerne.",
@@ -2038,6 +2120,8 @@
    "titel": "General Office Clerks",
    "navn": "kontorassistenter",
    "snit": 0.6,
+   "sd": 0.1,
+   "grad": "Exposed: Gradient 4",
    "opgaver": [
     {
      "tekst": "Registrere, sortere og arkivere oplysninger.",
@@ -2085,6 +2169,8 @@
    "titel": "Contact Centre Information Clerks",
    "navn": "medarbejdere i kundeservice og callcentre",
    "snit": 0.58,
+   "sd": 0.06,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Tage imod opkald og beskeder fra kunder, svare på spørgsmål, bestille service og løse klager.",
@@ -2122,6 +2208,8 @@
    "titel": "Receptionists (general)",
    "navn": "receptionister",
    "snit": 0.57,
+   "sd": 0.17,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Tage imod og byde besøgende, gæster og kunder velkommen.",
@@ -2154,6 +2242,8 @@
    "titel": "Accounting and Bookkeeping Clerks",
    "navn": "bogholdere",
    "snit": 0.64,
+   "sd": 0.07,
+   "grad": "Exposed: Gradient 4",
    "opgaver": [
     {
      "tekst": "Kontrollere tal, posteringer og bilag for fejl og rigtige konti.",
@@ -2186,6 +2276,8 @@
    "titel": "Statistical, Finance and Insurance Clerks",
    "navn": "medarbejdere i forsikring, finans og statistik",
    "snit": 0.64,
+   "sd": 0.02,
+   "grad": "Exposed: Gradient 4",
    "opgaver": [
     {
      "tekst": "Behandle tilmeldinger, opsigelser, skader, ændringer og betalinger på forsikringer.",
@@ -2218,6 +2310,8 @@
    "titel": "Stock Clerks",
    "navn": "lagermedarbejdere",
    "snit": 0.37,
+   "sd": 0.06,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Styre modtagelse og afsendelse af varer og registrere det.",
@@ -2250,6 +2344,8 @@
    "titel": "Transport Clerks",
    "navn": "medarbejdere i transport og logistik",
    "snit": 0.5,
+   "sd": 0.1,
+   "grad": "Exposed: Gradient 3",
    "opgaver": [
     {
      "tekst": "Holde styr på og samordne tidsplaner for person- og godstransport.",
@@ -2287,6 +2383,8 @@
    "titel": "Cooks",
    "navn": "kokke",
    "snit": 0.18,
+   "sd": 0.06,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Planlægge måltider og tilberede maden.",
@@ -2329,6 +2427,8 @@
    "titel": "Hairdressers",
    "navn": "frisører",
    "snit": 0.17,
+   "sd": 0.18,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Klippe, vaske, farve og permanente hår.",
@@ -2376,6 +2476,8 @@
    "titel": "Building Caretakers",
    "navn": "ejendomsservicefolk og viceværter",
    "snit": 0.27,
+   "sd": 0.16,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Lede arbejdet for rengøring, vedligehold og håndværkere.",
@@ -2423,6 +2525,8 @@
    "titel": "Shop Sales Assistants",
    "navn": "butiksassistenter",
    "snit": 0.38,
+   "sd": 0.16,
+   "grad": "Exposed: Gradient 1",
    "opgaver": [
     {
      "tekst": "Finde ud af, hvad kunden har brug for, og rådgive om varer, priser, levering og garanti.",
@@ -2455,6 +2559,8 @@
    "titel": "Child Care Workers",
    "navn": "pædagogiske assistenter og børnepassere",
    "snit": 0.19,
+   "sd": 0.09,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Hjælpe børnene med at vaske sig, klæde sig på og spise.",
@@ -2502,6 +2608,8 @@
    "titel": "Home-based Personal Care Workers",
    "navn": "social- og sundhedshjælpere og hjemmehjælpere",
    "snit": 0.25,
+   "sd": 0.18,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Hjælpe borgeren med personlig pleje som hygiejne, spisning, påklædning, bevægelse, medicin og forbindinger efter en plejeplan.",
@@ -2554,6 +2662,8 @@
    "titel": "Mixed Crop and Animal Producers",
    "navn": "landmænd med både planter og dyr",
    "snit": 0.19,
+   "sd": 0.11,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Følge markedet og beslutte, hvilke afgrøder og dyr der skal produceres, og planlægge produktionen.",
@@ -2611,6 +2721,8 @@
    "titel": "House Builders",
    "navn": "håndværkere, der bygger huse",
    "snit": 0.14,
+   "sd": 0.07,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Gøre grunden klar til byggeriet.",
@@ -2653,6 +2765,8 @@
    "titel": "Bricklayers and Related Workers",
    "navn": "murere",
    "snit": 0.09,
+   "sd": 0.01,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Mure med sten, tegl og blokke for at bygge eller reparere vægge, skorstene, ovne og andre konstruktioner.",
@@ -2675,6 +2789,8 @@
    "titel": "Carpenters and Joiners",
    "navn": "tømrere og snedkere",
    "snit": 0.13,
+   "sd": 0.02,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Lave, ændre og reparere træarbejde på værkstedet og på byggepladsen.",
@@ -2707,6 +2823,8 @@
    "titel": "Plumbers and Pipe Fitters",
    "navn": "VVS-installatører",
    "snit": 0.18,
+   "sd": 0.1,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Læse tegninger og beskrivelser for at finde ud af, hvordan rør og ventilation skal lægges, og hvilke materialer der skal bruges.",
@@ -2739,6 +2857,8 @@
    "titel": "Painters and Related Workers",
    "navn": "malere",
    "snit": 0.13,
+   "sd": 0.04,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Rengøre og forberede vægge og andre flader til maling eller tapet.",
@@ -2771,6 +2891,8 @@
    "titel": "Welders and Flame Cutters",
    "navn": "smede og svejsere",
    "snit": 0.13,
+   "sd": 0.05,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Svejse metaldele med gas, lysbue eller andre metoder.",
@@ -2818,6 +2940,8 @@
    "titel": "Motor Vehicle Mechanics and Repairers",
    "navn": "mekanikere",
    "snit": 0.18,
+   "sd": 0.04,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Finde og stille diagnose på fejl i motorer og dele.",
@@ -2865,6 +2989,8 @@
    "titel": "Building and Related Electricians",
    "navn": "elektrikere",
    "snit": 0.19,
+   "sd": 0.06,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Installere, vedligeholde og reparere elinstallationer i fx skoler, sygehuse, butikker og boliger.",
@@ -2912,6 +3038,8 @@
    "titel": "Chemical Products Plant and Machine Operators",
    "navn": "operatører i kemisk og farmaceutisk industri",
    "snit": 0.24,
+   "sd": 0.07,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Stille maskiner og anlæg op, starte, styre, justere og stoppe dem.",
@@ -2949,6 +3077,8 @@
    "titel": "Heavy Truck and Lorry Drivers",
    "navn": "lastbilchauffører",
    "snit": 0.24,
+   "sd": 0.22,
+   "grad": "Minimal Exposure",
    "opgaver": [
     {
      "tekst": "Køre og passe en lastbil med eller uden anhænger for at transportere gods over korte eller lange afstande.",
@@ -2986,6 +3116,8 @@
    "titel": "Cleaners and Helpers in Offices, Hotels and Other Establishments",
    "navn": "rengøringsassistenter",
    "snit": 0.12,
+   "sd": 0.02,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Feje, støvsuge, vaske og polere gulve, møbler og inventar i bygninger, busser, tog og fly.",
@@ -3013,6 +3145,8 @@
    "titel": "Manufacturing Labourers Not Elsewhere Classified",
    "navn": "produktionsmedarbejdere",
    "snit": 0.12,
+   "sd": 0.02,
+   "grad": "Not Exposed",
    "opgaver": [
     {
      "tekst": "Flytte varer, materialer og udstyr til og fra arbejdspladsen.",

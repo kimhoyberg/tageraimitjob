@@ -131,7 +131,7 @@ export const om = {
 <li>Vi bruger kun åbne tal, som alle kan tjekke.</li>
 <li>Vi viser kun overskrift og link til nyhederne. Hele artiklen læser du hos mediet.</li>
 <li>Vi forsøger at undgå både skræmmekampagner og hype.</li>
-<li>Siden er lavet med AI-værktøjet Claude Code. Det gælder koden, datahentningen, vurderingerne og teksterne. Kim har gennemgået og redigeret siden, men er ikke ekspert i de enkelte fag, og vurderingerne er endnu ikke tjekket af folk fra fagene. Opgavelisterne på jobsiderne kommer fra ILO. Tallene finder AI ikke på. <a href="/sadan-beregnes-barometeret/#ai-bag-siden">Læs mere</a>.</li>
+<li>Siden er lavet med AI-værktøjet Claude Code. Det gælder koden, datahentningen og teksterne. Kim har gennemgået og redigeret siden, men er ikke ekspert i de enkelte fag, og teksterne er endnu ikke tjekket af folk fra fagene. Risikomærket og opgavelisterne på jobsiderne kommer fra ILO. Tallene finder AI ikke på. <a href="/sadan-beregnes-barometeret/#ai-bag-siden">Læs mere</a>.</li>
 </ul>
 
 <h2>Godt at vide</h2>

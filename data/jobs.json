@@ -1,11 +1,10 @@
 {
-  "_forklaring": "Alle job på \"Dit fag\". vurdering er lav, middel eller høj: hvor stor en del af jobbets daglige opgaver AI kan udføre i dag. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. isco er den ISCO-08-fagkode, jobbet er koblet til. Jobsidens opgaveliste kommer fra ILO's tal for den kode i data/ilo-opgaver.json.",
+  "_forklaring": "Alle job på \"Dit fag\". Risikomærket (lav, middel eller høj) står ikke her; det beregnes ud fra ILO's inddeling af jobbets fag (isco) i data/ilo-opgaver.json. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger og seOgsaa er valgfrie og findes kun på de oprindelige fagsider. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. isco er den ISCO-08-fagkode, jobbet er koblet til. Jobsidens opgaveliste kommer fra ILO's tal for den kode i data/ilo-opgaver.json.",
   "job": [
     {
       "id": "advokater",
       "titel": "advokat",
       "gruppe": "Ledelse, jura og økonomi",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -25,10 +24,10 @@
         "Fokuser på rådgivning og relationen til klienten.",
         "Hold dig opdateret på regler for brug af AI i advokatbranchen."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "advokater",
-      "description": "Kort svar: Nej, men AI overtager meget af læse- og skrivearbejdet. Se hvad AI betyder for advokater i Danmark.",
-      "kortSvar": "Nej, men AI overtager meget af det tunge læse- og skrivearbejde.",
+      "description": "Kort svar: Nej. AI hjælper meget med at læse og skrive, men det meste af arbejdet kræver en advokat. Se hvad AI betyder for advokater i Danmark.",
+      "kortSvar": "Nej. AI kan hjælpe meget med det tunge læse- og skrivearbejde, men det meste af arbejdet kræver stadig en advokat.",
       "tekst": [
         "AI kan hurtigt gennemgå kontrakter, finde domme og skrive første udkast. Det er opgaver, der før tog mange timer.",
         "En advokat skal stadig rådgive, forhandle, møde i retten og stå inde for sit arbejde. Kunderne vil have et menneske, de kan stole på.",
@@ -56,13 +55,18 @@
       "seOgsaa": [
         "jurister"
       ],
-      "isco": "2611"
+      "isco": "2611",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "arkitekt",
       "titel": "arkitekt",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -80,14 +84,19 @@
         "Brug AI til skitser og visualiseringer, så du kan prøve flere idéer.",
         "Styrk din dialog med bygherrer og din faglige vurdering."
       ],
-      "opdateret": "2026-12-20",
-      "isco": "2161"
+      "opdateret": "2026-12-21",
+      "isco": "2161",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "bankraadgiver",
       "titel": "bankrådgiver",
       "gruppe": "Ledelse, jura og økonomi",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -106,18 +115,23 @@
         "Lær bankens AI-værktøjer, så du kan bruge tiden på rådgivning.",
         "Byg viden om de områder, kunderne har brug for hjælp til."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "finansrådgiver",
         "kunderådgiver"
       ],
-      "isco": "2412"
+      "isco": "2412",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "bogholdere",
       "titel": "bogholder",
       "gruppe": "Kontor og administration",
-      "vurdering": "høj",
       "bygger_paa": [
         "ansvar"
       ],
@@ -136,7 +150,7 @@
         "Byg ovenpå med budget, analyse eller løn.",
         "Bliv den, der forstår tallene, ikke kun den, der taster dem."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "bogholdere",
       "description": "Kort svar: Delvist. Rutinebogføring automatiseres hurtigt, men overblik og kontrol kræver stadig mennesker. Se hvad AI betyder for bogholdere.",
       "kortSvar": "Delvist. Meget af det daglige bogholderi bliver automatiseret.",
@@ -165,7 +179,6 @@
       "id": "butiksassistent",
       "titel": "butiksassistent",
       "gruppe": "Handel og service",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer"
@@ -184,19 +197,24 @@
         "Bliv god til de varer, du sælger, så du kan rådgive.",
         "Lær butikkens digitale systemer."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "ekspedient",
         "salgsassistent",
         "kassemedarbejder"
       ],
-      "isco": "5223"
+      "isco": "5223",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra lav til middel risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "bygningskonstruktoer",
       "titel": "bygningskonstruktør",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "middel",
       "bygger_paa": [
         "haender",
         "ansvar"
@@ -215,14 +233,19 @@
         "Lær de nye AI-funktioner i tegne- og modelprogrammerne.",
         "Byg erfaring med projektledelse og byggeplads."
       ],
-      "opdateret": "2026-12-20",
-      "isco": "3112"
+      "opdateret": "2026-12-21",
+      "isco": "3112",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "chauffoerer",
       "titel": "chauffør",
       "gruppe": "Transport og lager",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -241,7 +264,7 @@
         "Hold øje med forsøg med selvkørende kørsel i din branche.",
         "Overvej efteruddannelse, fx i logistik eller farligt gods."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "buschauffør",
         "lastbilchauffør",
@@ -280,7 +303,6 @@
       "id": "dataanalytiker",
       "titel": "dataanalytiker",
       "gruppe": "It og teknik",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -298,18 +320,23 @@
         "Lær at bruge AI til analyser, men tjek altid resultaterne.",
         "Byg viden om det område, dataene handler om."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "data analyst",
         "BI-konsulent"
       ],
-      "isco": "2120"
+      "isco": "2120",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "designer",
       "titel": "designer",
       "gruppe": "Kreative fag og kommunikation",
-      "vurdering": "middel",
       "bygger_paa": [
         "haender"
       ],
@@ -327,19 +354,24 @@
         "Brug AI til idéer og skitser, men gør resultatet til dit eget.",
         "Byg viden om materialer, produktion og bæredygtighed."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "produktdesigner",
         "modedesigner",
         "designteknolog"
       ],
-      "isco": "2163"
+      "isco": "2163",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "dyrlaege",
       "titel": "dyrlæge",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "ansvar"
@@ -358,14 +390,13 @@
         "Følg med i nye værktøjer til diagnose.",
         "Byg videre på det praktiske og rådgivningen."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "2250"
     },
     {
       "id": "ejendomsmaegler",
       "titel": "ejendomsmægler",
       "gruppe": "Handel og service",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -384,14 +415,19 @@
         "Brug AI til tekster og beregninger, men tjek altid tallene.",
         "Byg videre på kontakten og forhandlingen."
       ],
-      "opdateret": "2026-12-20",
-      "isco": "3334"
+      "opdateret": "2026-12-21",
+      "isco": "3334",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "ejendomsservicetekniker",
       "titel": "ejendomsservicetekniker",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -409,7 +445,7 @@
         "Lær de digitale systemer til drift og energi.",
         "Byg videre på dine praktiske færdigheder."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "vicevært",
         "pedel"
@@ -420,7 +456,6 @@
       "id": "elektriker",
       "titel": "elektriker",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "ansvar"
@@ -439,14 +474,13 @@
         "Brug AI til tilbud og papirarbejde, så du får mere tid ude.",
         "Hold dig opdateret på solceller, ladestandere og styring."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "7411"
     },
     {
       "id": "forsikringsmedarbejder",
       "titel": "forsikringsmedarbejder",
       "gruppe": "Ledelse, jura og økonomi",
-      "vurdering": "høj",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -465,7 +499,7 @@
         "Lær de nye systemer til skadesbehandling.",
         "Byg viden om de svære sager og kunderådgivning."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "skadebehandler",
         "forsikringsrådgiver"
@@ -476,7 +510,6 @@
       "id": "frisoer",
       "titel": "frisør",
       "gruppe": "Handel og service",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer"
@@ -495,14 +528,13 @@
         "Brug AI til opslag på sociale medier og bookinger.",
         "Byg videre på dit håndværk og dine kunderelationer."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "5141"
     },
     {
       "id": "fuldmaegtig",
       "titel": "fuldmægtig",
       "gruppe": "Kontor og administration",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -520,18 +552,23 @@
         "Brug AI til research og første udkast, men tjek altid kilderne.",
         "Bliv skarp på at vurdere og prioritere, ikke kun på at skrive."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "akademisk medarbejder",
         "specialkonsulent"
       ],
-      "isco": "2422"
+      "isco": "2422",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "fysioterapeut",
       "titel": "fysioterapeut",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer"
@@ -550,14 +587,13 @@
         "Brug AI til at skrive og planlægge, så du får mere tid til behandling.",
         "Styrk din undersøgelse og din kontakt med patienterne."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "2264"
     },
     {
       "id": "grafikere",
       "titel": "grafiker",
       "gruppe": "Kreative fag og kommunikation",
-      "vurdering": "høj",
       "bygger_paa": [
         "ansvar"
       ],
@@ -576,7 +612,7 @@
         "Flyt dig mod koncepter, strategi og rådgivning.",
         "Hold øje med ophavsret ved brug af AI-billeder."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "grafisk designer"
       ],
@@ -607,13 +643,18 @@
         "navn": "Udgivelse og produktion af medieindhold",
         "forbehold": "Tallet dækker alle ledige stillinger i medie- og udgivelsesbranchen, ikke kun grafikere."
       },
-      "isco": "2166"
+      "isco": "2166",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra høj til middel risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "gymnasielaerer",
       "titel": "gymnasielærer",
       "gruppe": "Undervisning og børn",
-      "vurdering": "lav",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -632,14 +673,13 @@
         "Lær, hvordan eleverne bruger AI, så du kan lave gode opgaver.",
         "Brug AI til forberedelse, så du får mere tid til eleverne."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "2330"
     },
     {
       "id": "hr-medarbejder",
       "titel": "HR-medarbejder",
       "gruppe": "Kontor og administration",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -659,7 +699,7 @@
         "Byg viden om reglerne for brug af AI i rekruttering, så det foregår fair.",
         "Styrk dine evner i samtaler og forandringer."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "personalekonsulent",
         "HR-konsulent"
@@ -670,7 +710,6 @@
       "id": "haandvaerkere",
       "titel": "håndværker",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -689,7 +728,7 @@
         "Hold dig opdateret på nye teknologier som varmepumper og smarte installationer.",
         "Overvej at tage lærlinge. Der mangler faglærte."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "håndværkere",
       "description": "Kort svar: Nej. Håndværk er blandt de job, AI er længst fra at kunne overtage. Se hvad AI betyder for håndværkere i Danmark.",
       "kortSvar": "Nej. Håndværk kræver hænder og dømmekraft på stedet.",
@@ -723,7 +762,6 @@
       "id": "indkoeber",
       "titel": "indkøber",
       "gruppe": "Handel og service",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -742,17 +780,22 @@
         "Lær at bruge AI til analyser af priser og lager.",
         "Styrk dine evner til forhandling og samarbejde."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "indkøbsassistent"
       ],
-      "isco": "3323"
+      "isco": "3323",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "industrioperatoer",
       "titel": "industrioperatør",
       "gruppe": "Produktion og landbrug",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -770,7 +813,7 @@
         "Lær de digitale styringer og robotter i produktionen.",
         "Tag efteruddannelse i automatik, hvis du kan."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "procesoperatør"
       ],
@@ -780,7 +823,6 @@
       "id": "ingenioer",
       "titel": "ingeniør",
       "gruppe": "It og teknik",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -798,18 +840,23 @@
         "Lær de AI-værktøjer, der kommer i dine fagprogrammer.",
         "Byg erfaring i at lede projekter og samarbejde."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "civilingeniør",
         "diplomingeniør"
       ],
-      "isco": "2141"
+      "isco": "2141",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "it-supporter",
       "titel": "it-supporter",
       "gruppe": "It og teknik",
-      "vurdering": "middel",
       "bygger_paa": [
         "haender",
         "naervaer"
@@ -828,7 +875,7 @@
         "Lær at bruge AI i supporten, så du kan tage de svære sager.",
         "Byg viden om sikkerhed og netværk."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "IT-supporter",
         "helpdesk"
@@ -839,7 +886,6 @@
       "id": "jordemoder",
       "titel": "jordemoder",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer",
@@ -859,14 +905,13 @@
         "Lær de digitale overvågningsværktøjer godt at kende.",
         "Byg videre på det kliniske og menneskelige arbejde."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "2222"
     },
     {
       "id": "journalister",
       "titel": "journalist",
       "gruppe": "Kreative fag og kommunikation",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -886,7 +931,7 @@
         "Styrk det, AI ikke kan: kilder, vurdering og originale historier.",
         "Lær at afsløre AI-genererede falske billeder og tekster."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "journalister",
       "description": "Kort svar: Nej, men AI overtager rutineopgaver og presser mediernes økonomi. Se hvad AI betyder for journalister i Danmark.",
       "kortSvar": "Nej, men AI ændrer arbejdet, og nogle opgaver forsvinder.",
@@ -914,13 +959,18 @@
         "navn": "a-kassen for Journalistik, Kommunikation og Sprog",
         "forbehold": "A-kassen dækker både journalister, kommunikatører og sprogfolk, så tallet er kun et groft billede."
       },
-      "isco": "2642"
+      "isco": "2642",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "jurister",
       "titel": "jurist",
       "gruppe": "Ledelse, jura og økonomi",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -939,10 +989,10 @@
         "Bliv god til at vurdere og forklare. Det er svært at automatisere.",
         "Følg din arbejdsplads' regler for brug af AI med fortrolige oplysninger."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "jurister",
-      "description": "Kort svar: Nej, men AI overtager meget af juristers læse- og skrivearbejde. Se hvad AI betyder for jurister i Danmark, og hvordan ledigheden udvikler sig.",
-      "kortSvar": "Nej, men AI overtager meget af det tunge læse- og skrivearbejde.",
+      "description": "Kort svar: Nej. AI hjælper meget med juristers læse- og skrivearbejde, men vurdering og ansvar kræver mennesker. Se hvad AI betyder for jurister i Danmark, og hvordan ledigheden udvikler sig.",
+      "kortSvar": "Nej. AI kan hjælpe meget med det tunge læse- og skrivearbejde, men det meste af arbejdet kræver stadig en jurist.",
       "tekst": [
         "Jurister arbejder i ministerier, kommuner, virksomheder, fagforeninger og forsikringsselskaber. Meget af arbejdet handler om at læse regler, skrive notater og vurdere sager.",
         "AI kan finde regler og domme, opsummere lange dokumenter og skrive udkast. Det sparer tid, men AI kan tage fejl og opfinde kilder.",
@@ -951,7 +1001,7 @@
       "faq": [
         {
           "q": "Vil AI erstatte jurister?",
-          "a": "Nej. AI tager meget af læse- og skrivearbejdet, men vurdering, ansvar og rådgivning kræver stadig jurister."
+          "a": "Nej. AI hjælper meget med læse- og skrivearbejdet, men vurdering, ansvar og rådgivning kræver stadig jurister."
         },
         {
           "q": "Hvilke juridiske opgaver kan AI løse?",
@@ -970,13 +1020,18 @@
       "seOgsaa": [
         "advokater"
       ],
-      "isco": "2611"
+      "isco": "2611",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "kok",
       "titel": "kok",
       "gruppe": "Handel og service",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -994,7 +1049,7 @@
         "Brug AI til menuplaner og indkøb, så du får mere tid ved komfuret.",
         "Byg videre på dit håndværk."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "gastronom",
         "køkkenchef"
@@ -1005,7 +1060,6 @@
       "id": "kommunikationsmedarbejder",
       "titel": "kommunikationsmedarbejder",
       "gruppe": "Kreative fag og kommunikation",
-      "vurdering": "høj",
       "bygger_paa": [
         "ansvar"
       ],
@@ -1023,18 +1077,23 @@
         "Brug AI til udkast, men giv teksten din egen stemme.",
         "Byg videre på strategi, rådgivning og relationer."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "kommunikationskonsulent",
         "tekstforfatter"
       ],
-      "isco": "2432"
+      "isco": "2432",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra høj til middel risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "kontorassistent",
       "titel": "kontorassistent",
       "gruppe": "Kontor og administration",
-      "vurdering": "høj",
       "bygger_paa": [
         "naervaer"
       ],
@@ -1054,7 +1113,7 @@
         "Byg viden om dit område, så du kan tage de sager, der kræver et menneske.",
         "Spørg efter kurser i nye systemer, før de bliver indført."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "kontorfuldmægtig",
         "administrativ medarbejder",
@@ -1066,7 +1125,6 @@
       "id": "kundeservice",
       "titel": "kundeservicemedarbejder",
       "gruppe": "Kontor og administration",
-      "vurdering": "høj",
       "bygger_paa": [
         "naervaer"
       ],
@@ -1085,7 +1143,7 @@
         "Bliv god til de svære sager og samtaler.",
         "Spørg din arbejdsgiver om efteruddannelse i de nye værktøjer."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "kundeservice",
         "callcenter"
@@ -1123,7 +1181,6 @@
       "id": "laborant",
       "titel": "laborant",
       "gruppe": "Produktion og landbrug",
-      "vurdering": "middel",
       "bygger_paa": [
         "haender"
       ],
@@ -1141,17 +1198,22 @@
         "Lær at bruge dataværktøjer til analyse.",
         "Byg videre på det praktiske laboratoriearbejde."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "laboratorietekniker"
       ],
-      "isco": "3111"
+      "isco": "3111",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "lagermedarbejder",
       "titel": "lagermedarbejder",
       "gruppe": "Transport og lager",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -1169,7 +1231,7 @@
         "Tag truckcertifikat og kurser i lagersystemer.",
         "Lær at arbejde sammen med robotter på lageret."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "lagerarbejder",
         "truckfører",
@@ -1181,7 +1243,6 @@
       "id": "landmand",
       "titel": "landmand",
       "gruppe": "Produktion og landbrug",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -1199,7 +1260,7 @@
         "Lær de digitale værktøjer til drift og indberetning.",
         "Følg med i robotter til malkning og markarbejde."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "landbrugsmedhjælper",
         "jordbrugsassistent"
@@ -1210,7 +1271,6 @@
       "id": "leder",
       "titel": "leder",
       "gruppe": "Ledelse, jura og økonomi",
-      "vurdering": "lav",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -1229,7 +1289,7 @@
         "Lær selv at bruge AI, så du kan lede andre i at bruge det.",
         "Lav klare regler for brug af AI sammen med medarbejderne."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "chef",
         "mellemleder",
@@ -1241,7 +1301,6 @@
       "id": "logistikmedarbejder",
       "titel": "logistikmedarbejder",
       "gruppe": "Transport og lager",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -1259,18 +1318,23 @@
         "Lær de planlægningsværktøjer, der bruger AI.",
         "Byg videre på kontakt og problemløsning."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "speditør",
         "disponent"
       ],
-      "isco": "4323"
+      "isco": "4323",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "laege",
       "titel": "læge",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer",
@@ -1290,7 +1354,7 @@
         "Følg med i, hvilke AI-værktøjer der bliver godkendt i sundhedsvæsenet.",
         "Lær at vurdere, hvornår AI tager fejl."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "praktiserende læge",
         "overlæge"
@@ -1301,7 +1365,6 @@
       "id": "laegesekretaer",
       "titel": "lægesekretær",
       "gruppe": "Kontor og administration",
-      "vurdering": "høj",
       "bygger_paa": [
         "naervaer"
       ],
@@ -1319,7 +1382,7 @@
         "Bliv god til de nye tale-til-tekst-værktøjer, så du kan tjekke dem.",
         "Byg videre på koordinering og patientkontakt, hvor du er svær at erstatte."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "sundhedsadministrativ koordinator",
         "sekretær"
@@ -1330,7 +1393,6 @@
       "id": "laerere",
       "titel": "lærer",
       "gruppe": "Undervisning og børn",
-      "vurdering": "lav",
       "bygger_paa": [
         "naervaer"
       ],
@@ -1349,7 +1411,7 @@
         "Lær eleverne at bruge AI med omtanke og kritisk sans.",
         "Tænk nye opgavetyper, hvor AI ikke kan løse det hele."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "folkeskolelærer",
         "skolelærer"
@@ -1387,7 +1449,6 @@
       "id": "maler",
       "titel": "maler",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -1405,7 +1466,7 @@
         "Brug AI til tilbud og kundemails.",
         "Byg videre på dit håndværk og din rådgivning."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "bygningsmaler"
       ],
@@ -1415,7 +1476,6 @@
       "id": "marketing",
       "titel": "marketingmedarbejder",
       "gruppe": "Kreative fag og kommunikation",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -1434,7 +1494,7 @@
         "Bliv god til at forstå data og kunder.",
         "Hold øje med regler om at mærke AI-indhold."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "marketing",
         "markedsføring"
@@ -1461,13 +1521,18 @@
           "a": "Bruge AI-værktøjer, forstå data og kunder og tænke strategisk."
         }
       ],
-      "isco": "2431"
+      "isco": "2431",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "maskinmester",
       "titel": "maskinmester",
       "gruppe": "It og teknik",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "ansvar"
@@ -1486,14 +1551,13 @@
         "Lær de digitale systemer til overvågning og energi.",
         "Byg videre på ledelse og ansvar for drift."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "3151"
     },
     {
       "id": "mekaniker",
       "titel": "mekaniker",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -1511,7 +1575,7 @@
         "Lær om elbiler og deres elektronik.",
         "Brug AI til at finde vejledninger hurtigere."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "automekaniker",
         "personvognsmekaniker",
@@ -1523,7 +1587,6 @@
       "id": "murer",
       "titel": "murer",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -1541,14 +1604,13 @@
         "Brug AI til tilbud og papirarbejde.",
         "Bliv god til renovering, hvor der altid er brug for erfarne folk."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "7112"
     },
     {
       "id": "oversaettere",
       "titel": "oversætter",
       "gruppe": "Kreative fag og kommunikation",
-      "vurdering": "høj",
       "bygger_paa": [
         "ansvar"
       ],
@@ -1567,7 +1629,7 @@
         "Lær at rette og kvalitetssikre maskinoversættelser effektivt.",
         "Fokuser på kreative og kulturelle opgaver."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "tolk"
       ],
@@ -1599,7 +1661,6 @@
       "id": "produktionsmedarbejder",
       "titel": "produktionsmedarbejder",
       "gruppe": "Produktion og landbrug",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -1617,7 +1678,7 @@
         "Sig ja til oplæring på nye maskiner og robotter.",
         "Overvej en uddannelse som industrioperatør."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "fabriksarbejder",
         "pakkeriarbejder"
@@ -1628,7 +1689,6 @@
       "id": "programmoerer",
       "titel": "programmør",
       "gruppe": "It og teknik",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -1647,7 +1707,7 @@
         "Bliv god til at læse og vurdere kode kritisk.",
         "Kom tæt på brugerne og forretningen. Den forståelse er svær at automatisere."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "softwareudvikler",
         "udvikler"
@@ -1679,13 +1739,18 @@
         "navn": "IT og telekommunikation",
         "forbehold": "Tallet dækker alle ledige stillinger i it-branchen, ikke kun programmører. Der findes ingen a-kasse, der dækker programmører alene."
       },
-      "isco": "2512"
+      "isco": "2512",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "projektleder",
       "titel": "projektleder",
       "gruppe": "Ledelse, jura og økonomi",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -1703,14 +1768,13 @@
         "Brug AI til referater og planer, så du får mere tid til mennesker.",
         "Styrk dine evner til ledelse og kommunikation."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "1219"
     },
     {
       "id": "psykologer",
       "titel": "psykolog",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -1730,7 +1794,7 @@
         "Tal med klienter om, hvordan de selv bruger chatbots.",
         "Brug den tid, AI sparer, på samtalerne."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "psykologer",
       "description": "Kort svar: Nej. Terapi bygger på tillid og relationen mellem mennesker. Se hvad AI betyder for psykologer i Danmark.",
       "kortSvar": "Nej. Terapi bygger på tillid og relationen mellem mennesker, men AI ændrer noget af arbejdet omkring samtalerne.",
@@ -1758,13 +1822,18 @@
         "navn": "Magistrenes a-kasse (MA)",
         "forbehold": "Mange psykologer er i Magistrenes a-kasse, men den dækker også mange andre akademikere, fx inden for kultur og humaniora."
       },
-      "isco": "2634"
+      "isco": "2634",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra lav til middel risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "paedagoger",
       "titel": "pædagog",
       "gruppe": "Undervisning og børn",
-      "vurdering": "lav",
       "bygger_paa": [
         "naervaer"
       ],
@@ -1783,7 +1852,7 @@
         "Tal med børn og unge om, hvordan de bruger AI.",
         "Del erfaringer med kolleger om, hvad der virker."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "pædagoger",
       "description": "Kort svar: Nej. Pædagogers arbejde handler om relationer og nærvær. Se hvad AI betyder for pædagoger i Danmark.",
       "kortSvar": "Nej. Arbejdet med børn kræver nærvær, som AI ikke kan give.",
@@ -1817,7 +1886,6 @@
       "id": "paedagogisk-assistent",
       "titel": "pædagogisk assistent",
       "gruppe": "Undervisning og børn",
-      "vurdering": "lav",
       "bygger_paa": [
         "naervaer"
       ],
@@ -1835,7 +1903,7 @@
         "Brug AI til idéer og planlægning, hvis din arbejdsplads tillader det.",
         "Overvej at læse videre til pædagog."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "PAU",
         "pædagogmedhjælper"
@@ -1846,7 +1914,6 @@
       "id": "receptionist",
       "titel": "receptionist",
       "gruppe": "Kontor og administration",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer"
       ],
@@ -1864,17 +1931,22 @@
         "Lær de bookingsystemer og chatbots, der kommer, så du styrer dem.",
         "Byg videre på service og problemløsning, som kræver et menneske."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "hotelreceptionist"
       ],
-      "isco": "4226"
+      "isco": "4226",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "rengoeringsassistent",
       "titel": "rengøringsassistent",
       "gruppe": "Handel og service",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -1892,7 +1964,7 @@
         "Lær at bruge de rengøringsrobotter, der kommer, så du styrer dem.",
         "Spørg efter kurser i hygiejne og nye metoder."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "servicemedarbejder",
         "rengøringsmedarbejder"
@@ -1903,7 +1975,6 @@
       "id": "revisorer",
       "titel": "revisor",
       "gruppe": "Ledelse, jura og økonomi",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -1922,7 +1993,7 @@
         "Brug den sparede tid på rådgivning og kontakt med kunderne.",
         "Hold dig opdateret på nye regler for brug af AI i revision."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "revisorer",
       "description": "Kort svar: Nej, men mange rutineopgaver forsvinder. Se hvad AI betyder for revisorer, og hvordan ledigheden udvikler sig i Danmark.",
       "kortSvar": "Nej, men mange rutineopgaver i faget bliver automatiseret.",
@@ -1950,13 +2021,18 @@
         "navn": "Økonomernes a-kasse (CA)",
         "forbehold": "Revisorer er medlem af mange forskellige a-kasser. CA dækker mange økonomer og er derfor kun et groft billede."
       },
-      "isco": "2411"
+      "isco": "2411",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "sagsbehandler",
       "titel": "sagsbehandler",
       "gruppe": "Kontor og administration",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -1975,7 +2051,7 @@
         "Lær, hvordan AI kan hjælpe med at finde regler og skrive udkast, men tjek altid svaret.",
         "Bliv stærk i samtalen med borgerne og i de svære sager."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "sagsbehandler i kommunen",
         "kommunal sagsbehandler"
@@ -1986,7 +2062,6 @@
       "id": "smed",
       "titel": "smed",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -2004,7 +2079,7 @@
         "Lær de digitale maskiner og programmer at kende.",
         "Hold dine svejsecertifikater opdaterede."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "klejnsmed",
         "industrismed"
@@ -2015,7 +2090,6 @@
       "id": "social-og-sundhedsassistent",
       "titel": "social- og sundhedsassistent",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer"
@@ -2034,7 +2108,7 @@
         "Bliv god til de digitale systemer i dit arbejde.",
         "Byg videre på din faglige viden om sygdom og pleje."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "SOSU-assistent"
       ],
@@ -2044,7 +2118,6 @@
       "id": "social-og-sundhedshjaelper",
       "titel": "social- og sundhedshjælper",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer"
@@ -2063,7 +2136,7 @@
         "Lær at bruge de digitale værktøjer til dokumentation, så du får mere tid hos borgerne.",
         "Overvej at læse videre til social- og sundhedsassistent."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "SOSU-hjælper",
         "hjemmehjælper"
@@ -2074,7 +2147,6 @@
       "id": "socialraadgiver",
       "titel": "socialrådgiver",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer",
         "ansvar"
@@ -2093,14 +2165,19 @@
         "Lær at bruge AI til dokumentation, så du får mere tid til borgerne.",
         "Bliv stærk i samtalen og i de svære vurderinger."
       ],
-      "opdateret": "2026-12-20",
-      "isco": "2635"
+      "opdateret": "2026-12-21",
+      "isco": "2635",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til lav risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "sygeplejersker",
       "titel": "sygeplejerske",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer",
@@ -2121,7 +2198,7 @@
         "Vær med, når din arbejdsplads tester AI. Din erfaring er vigtig.",
         "Hold fast i, at AI skal give mere tid til patienterne."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "fag": "sygeplejersker",
       "description": "Kort svar: Nej. AI kan lette dokumentationen, men omsorg og behandling kræver sygeplejersker. Se hvad AI betyder for faget i Danmark.",
       "kortSvar": "Nej. AI kan hjælpe med papirarbejdet, men pleje og behandling kræver mennesker.",
@@ -2155,7 +2232,6 @@
       "id": "saelgere",
       "titel": "sælger",
       "gruppe": "Handel og service",
-      "vurdering": "middel",
       "bygger_paa": [
         "naervaer"
       ],
@@ -2174,7 +2250,7 @@
         "Bliv endnu bedre til rådgivning og relationer.",
         "Lær de digitale salgskanaler at kende."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "salgskonsulent"
       ],
@@ -2211,7 +2287,6 @@
       "id": "tandklinikassistent",
       "titel": "tandklinikassistent",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "naervaer"
@@ -2230,14 +2305,13 @@
         "Lær klinikkens nye digitale systemer.",
         "Byg videre på det kliniske arbejde og patientkontakten."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "3251"
     },
     {
       "id": "tandlaege",
       "titel": "tandlæge",
       "gruppe": "Sundhed og omsorg",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender",
         "ansvar"
@@ -2256,14 +2330,13 @@
         "Lær de nye værktøjer til billeder og planlægning.",
         "Fokuser på patientkontakten og det praktiske håndværk."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "isco": "2261"
     },
     {
       "id": "toemrer",
       "titel": "tømrer",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -2281,7 +2354,7 @@
         "Brug AI til tilbud og planlægning.",
         "Byg videre på dine faglige kompetencer, fx renovering og energi."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "snedker",
         "bygningssnedker"
@@ -2292,7 +2365,6 @@
       "id": "vvs-installatoer",
       "titel": "VVS-installatør",
       "gruppe": "Håndværk og byggeri",
-      "vurdering": "lav",
       "bygger_paa": [
         "haender"
       ],
@@ -2310,7 +2382,7 @@
         "Brug AI til papirarbejdet.",
         "Hold dig opdateret på varmepumper og energi."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "VVS'er",
         "blikkenslager"
@@ -2321,7 +2393,6 @@
       "id": "webdesigner",
       "titel": "webdesigner",
       "gruppe": "Kreative fag og kommunikation",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -2339,7 +2410,7 @@
         "Lær AI-værktøjerne til design og kode.",
         "Byg viden om brugeroplevelse og test."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "multimediedesigner",
         "UX-designer"
@@ -2350,7 +2421,6 @@
       "id": "webudvikler",
       "titel": "webudvikler",
       "gruppe": "It og teknik",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -2368,17 +2438,22 @@
         "Brug AI-værktøjer til kode hver dag, og lær deres svagheder.",
         "Bliv stærk i kravsforståelse, arkitektur og sikkerhed."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "frontendudvikler"
       ],
-      "isco": "2513"
+      "isco": "2513",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     },
     {
       "id": "oekonom",
       "titel": "økonom",
       "gruppe": "Ledelse, jura og økonomi",
-      "vurdering": "middel",
       "bygger_paa": [
         "ansvar"
       ],
@@ -2396,13 +2471,19 @@
         "Brug AI til at arbejde hurtigere med data, men tjek resultaterne.",
         "Bliv stærk i at forklare og rådgive."
       ],
-      "opdateret": "2026-12-20",
+      "opdateret": "2026-12-21",
       "andre_navne": [
         "controller",
         "analytiker",
         "cand.merc."
       ],
-      "isco": "2631"
+      "isco": "2631",
+      "aendringer": [
+        {
+          "dato": "2026-12-21",
+          "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
+        }
+      ]
     }
   ]
 }
