@@ -40,7 +40,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 - **Tjek tallene fra researchrapporten** i originalerne, før de bruges (Nationalbanken er tjekket og brugt): Humlum og Vestergaard (2,8 % og 41 % → 93 %), Stanford (19 % for 22–25-årige), DØR om jobopslag, Challenger (AI-begrundede fyringer). DI's tal om 12 % højere vækst bruges ikke uden den originale analyse.
 - **Search Console om 4–8 uger:** Er de ikke-indekserede sider kommet med? Hvilke sider har mange visninger, men lav CTR på placering 1–5? Dér hjælper en bedre titel eller beskrivelse.
-- **Juli hvert år:** Nye søgetal for uddannelser. "Opdater uddannelsestal" giver besked (rød kørsel), hvis listen over de mest søgte ændrer sig. Så skal der skrives tekster til nye uddannelser i `data/uddannelser.json`.
+- **Juli hvert år:** ufsn.dk afviser GitHubs servere, så søgetal og ledighed for nyuddannede hentes i hånden: bed Claude køre `NODE_USE_ENV_PROXY=1 node scripts/hent-uddannelser.mjs` i en session. Kørslen "Opdater uddannelsestal" bliver rød fra juli, indtil det er gjort. Nye søgetal for uddannelser. "Opdater uddannelsestal" giver besked (rød kørsel), hvis listen over de mest søgte ændrer sig. Så skal der skrives tekster til nye uddannelser i `data/uddannelser.json`.
 - **Altinget og Politiken:** Tjek mærkerne, når de første artikler fra dem kommer i nyhedslisten. Politikens tegn er sikkert, men ikke prøvet på en rigtig artikel. Altingets tegn bygger på ét gratis debatindlæg ud af 12, så et betalt indlæg kan ved en fejl stå uden mærke.
 - **GitHub Actions:** Repoet er offentligt, så planlagte kørsler slås fra efter 60 dage uden aktivitet. Kørslerne gemmer selv nye data jævnligt, så det bør ikke ske. Sker det, slås de til igen under fanen *Actions*.
 

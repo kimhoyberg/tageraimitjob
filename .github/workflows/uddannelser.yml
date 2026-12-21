@@ -31,7 +31,9 @@ jobs:
       - name: Hent uddannelsestal
         id: hent
         continue-on-error: true
-        run: node scripts/hent-uddannelser.mjs
+        # ufsn.dk afviser GitHubs servere, så søgetal og ledighed hentes én gang om året uden for GitHub.
+        # Fra juli bliver kørslen rød, indtil årets søgetal er hentet. Se øverst i scripts/hent-uddannelser.mjs.
+        run: node scripts/hent-uddannelser.mjs --uden-ufs
 
       - name: Hent løn pr. fag (Danmarks Statistik, LONS20)
         id: loen
@@ -59,5 +61,5 @@ jobs:
       - name: Meld fejl eller ændret liste
         if: steps.hent.outcome == 'failure' || steps.loen.outcome == 'failure'
         run: |
-          echo "::error::Se trinnene 'Hent uddannelsestal' og 'Hent løn pr. fag': en kilde fejlede, eller listen over de mest søgte uddannelser har ændret sig."
+          echo "::error::Se trinnene 'Hent uddannelsestal' og 'Hent løn pr. fag': en kilde fejlede, listen over de mest søgte uddannelser har ændret sig, eller årets søgetal skal hentes uden for GitHub."
           exit 1

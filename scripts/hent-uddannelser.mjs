@@ -9,8 +9,13 @@
 //
 // Hver uddannelse fortæller under "kilder", hvor dens tal står. Tekster og "fører_til" røres ikke.
 // Fejler en kilde, beholdes de gamle tal for den, og scriptet slutter med fejlkode 1, så GitHub giver besked.
-// Brug:  node scripts/hent-uddannelser.mjs          (opdaterer filen)
-//        node scripts/hent-uddannelser.mjs --tjek   (viser ændringer uden at gemme)
+// ufsn.dk afviser GitHubs servere (HTTP 406), så den ugentlige kørsel bruger --uden-ufs og henter kun tallene
+// fra Danmarks Statistik. Søgning og ledighed (punkt 1 og 2) skifter én gang om året; fra juli giver kørslen besked,
+// når årets søgetal mangler, og så hentes de fra en almindelig forbindelse, fx en Claude-session:
+//        NODE_USE_ENV_PROXY=1 node scripts/hent-uddannelser.mjs   (NODE_USE_ENV_PROXY kun bag en proxy)
+// Brug:  node scripts/hent-uddannelser.mjs            (opdaterer filen)
+//        node scripts/hent-uddannelser.mjs --tjek     (viser ændringer uden at gemme)
+//        node scripts/hent-uddannelser.mjs --uden-ufs (springer tallene fra ufsn.dk over)
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -26,6 +31,7 @@ const ZOOM_SIDE = `${UFS}/statistik/uddannelseszoom/`;
 const DST_URL = 'https://www.statistikbanken.dk/UDDAKT35';
 const OVG_URL = 'https://www.statistikbanken.dk/OVGARB10';
 const tjek = process.argv.includes('--tjek');
+const udenUfs = process.argv.includes('--uden-ufs');
 
 const data = readJson(FIL);
 const fejl = [];
@@ -161,7 +167,8 @@ async function efterAfgang() {
 }
 
 const kontrol = { ...(data.kontrol || {}) };
-for (const [navn, fn] of [['søgning', soegning], ['ledighed', ledighed], ['tilgang', tilgang], ['efter afgang', efterAfgang]]) {
+const dele = [['søgning', soegning], ['ledighed', ledighed], ['tilgang', tilgang], ['efter afgang', efterAfgang]].filter(([n]) => !udenUfs || !['søgning', 'ledighed'].includes(n));
+for (const [navn, fn] of dele) {
   try {
     const res = await fn();
     if (navn === 'søgning') kontrol.soegning = res;
@@ -183,6 +190,11 @@ if (!tjek) writeJson(FIL, data);
 const listeAendret = ['soegning', 'tilgang'].some((k) => Object.entries(kontrol[k] || {}).some(([n, v]) => Array.isArray(v) && v.length));
 if (listeAendret) {
   fejl.push('Listen over de mest søgte uddannelser har ændret sig (se ovenfor). Tilføj eller fjern uddannelser i data/uddannelser.json, se README.');
+}
+// Søgetallene kommer 5. juli. Mangler årets tal fra juli, skal de hentes uden for GitHub (se øverst).
+const nu = new Date();
+if (udenUfs && nu.getMonth() >= 6 && Number(kontrol.soegning?.aar) < nu.getFullYear()) {
+  fejl.push(`Søgetal og ledighed for ${nu.getFullYear()} er ikke hentet endnu. ufsn.dk afviser GitHub, så kør scriptet uden --uden-ufs fra en almindelig forbindelse, fx en Claude-session (se øverst i scripts/hent-uddannelser.mjs).`);
 }
 if (fejl.length) {
   console.error(`Fejl:\n  ${fejl.join('\n  ')}`);
