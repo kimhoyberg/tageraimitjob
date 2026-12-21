@@ -27,7 +27,6 @@ Kun hvis målingerne viser, at der er brug for det.
 - **Sammenlign to job.** Vælg to job og se dem side om side. Kun hvis tallene viser, at folk ser på flere job efter hinanden.
 - **Månedens udvikling i ord.** En kort, automatisk tekst, når Danmarks Statistik udgiver nye tal: "Ledigheden i de udsatte fag steg fra 3,9 til 4,2 %". Kun tal, ingen tolkning. Skal erstatte en eksisterende linje, ikke lægges oveni.
 - **AI-udbredelse og Danmark og EU** på metodesiden, ikke forsiden: tidsserier fra ITAV28 (virksomheder: 15 % i 2023, 59 % i 2026) og BEBRIT09 (befolkningen: 36 % i 2024, 68 % i 2026), og Eurostat-tallene, der allerede hentes. Opdateres én gang om året i september. Skriv altid definitionen, fordi DI og Dansk Erhverv måler 70–80 % på en anden måde.
-- **Medianløn pr. job fra LONS20** (løn pr. DISCO-08-kode). Kræver, at hvert job kobles til en DISCO-kode. Den kobling gør det også muligt at vise ILO's eksponeringsgrad direkte.
 - **RSS-feed med vores egne udvalgte nyheder.**
 
 **Skal afklares først**
@@ -47,6 +46,8 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **Løn pr. job** (december 2026): gennemsnitlig månedsløn fra Danmarks Statistik (LONS20) på jobsiderne, hentet hver mandag. Vises kun med mindst 1.000 fuldtidsansatte bag tallet.
+- **8 nye job** (december 2026): advokatsekretær, lønbogholder, bibliotekar, tekstforfatter, politibetjent, tjener, farmaceut og sundhedsplejerske.
 - **Risikomærket følger ILO** (december 2026): grad 3 og 4 er høj, grad 1 og 2 middel, resten lav. 25 af 69 job skiftede mærke; hvert skift står i ændringsloggen.
 - **Printlayout og "Sådan citerer du tallene"** (december 2026): siderne printes uden menu og knapper, med svarene foldet ud og adressen nederst. Afsnittet om at citere står på metodesiden.
 - **Opgaveliste på alle 69 job fra ILO** (december 2026): hvert job er koblet til en ISCO-08-kode, og jobsiden viser alle fagets opgaver med ILO's score (Gmyrek m.fl. 2025, CC BY 4.0), oversat og forkortet til dansk. Data i `data/ilo-opgaver.json`. Erstatter de opgavelister, AI selv havde skønnet.

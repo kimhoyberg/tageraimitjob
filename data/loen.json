@@ -87,6 +87,13 @@
       "kode": "2261",
       "navn": "Tandlægearbejde"
     },
+    "2262": {
+      "kr": 82700,
+      "aar": "2025",
+      "antal": 5108,
+      "kode": "2262",
+      "navn": "Farmaceutarbejde"
+    },
     "2264": {
       "kr": 46100,
       "aar": "2025",
@@ -178,6 +185,13 @@
       "kode": "2611",
       "navn": "Advokatarbejde"
     },
+    "2622": {
+      "kr": 53800,
+      "aar": "2025",
+      "antal": 1901,
+      "kode": "2622",
+      "navn": "Bibliotekararbejde og andet informationsarbejde"
+    },
     "2631": {
       "kr": 62700,
       "aar": "2025",
@@ -198,6 +212,13 @@
       "antal": 16933,
       "kode": "2635",
       "navn": "Socialrådgivningsarbejde"
+    },
+    "2641": {
+      "kr": 51100,
+      "aar": "2025",
+      "antal": 182,
+      "kode": "2641",
+      "navn": "Forfatterarbejde"
     },
     "2642": {
       "kr": 58700,
@@ -269,6 +290,13 @@
       "kode": "3334",
       "navn": "Ejendomsmægler- og ejendomsadministratorarbejde"
     },
+    "3342": {
+      "kr": 49200,
+      "aar": "2025",
+      "antal": 1295,
+      "kode": "3342",
+      "navn": "Advokatsekretærarbejde"
+    },
     "3344": {
       "kr": 42600,
       "aar": "2025",
@@ -325,6 +353,13 @@
       "kode": "4312",
       "navn": "Almindeligt kontorarbejde vedrørende statistik, finansielle transaktioner og forsikringer"
     },
+    "4313": {
+      "kr": 52500,
+      "aar": "2025",
+      "antal": 2067,
+      "kode": "4313",
+      "navn": "Almindeligt kontorarbejde inden for lønbehandling"
+    },
     "4321": {
       "kr": 40200,
       "aar": "2025",
@@ -345,6 +380,13 @@
       "antal": 8675,
       "kode": "5120",
       "navn": "Kokkearbejde (ekskl. køkkenchefarbejde)"
+    },
+    "5131": {
+      "kr": 31900,
+      "aar": "2025",
+      "antal": 6439,
+      "kode": "5131",
+      "navn": "Tjenerarbejde"
     },
     "5141": {
       "kr": 36800,
@@ -380,6 +422,13 @@
       "antal": 69021,
       "kode": "5322",
       "navn": "Social- og sundhedsarbejde i private hjem (inkl. plejehjem)"
+    },
+    "5412": {
+      "kr": 48100,
+      "aar": "2025",
+      "antal": 9898,
+      "kode": "5412",
+      "navn": "Politiarbejde"
     },
     "6130": {
       "kr": 36500,

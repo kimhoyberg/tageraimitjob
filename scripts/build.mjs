@@ -618,7 +618,7 @@ const UDD_TEKST = {
 };
 const vurderingBoks = (v, overskrift = '', tekst = VURDERING[v].tekst, note = '') => `<div class="vurdering vurdering-${VURDERING[v].kort}">${prik(v)}<div><p class="vurdering-navn">${overskrift}${VURDERING[v].navn}</p><p>${tekst}</p>${note ? `<p class="vurdering-note">${note}</p>` : ''}</div></div>`;
 // Forklaring under mærket på jobsiderne: hvad mærket måler, og hvornår det er vurderet.
-const MAERKE_NOTE = (dato) => `Mærket viser, hvor mange af opgaverne AI kan klare. Det siger ikke, om jobbet forsvinder.${dato ? ` Vurderet ${datoTekst(dato)}.` : ''} <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a>`;
+const MAERKE_NOTE = (dato) => `Mærket bygger på ILO's vurdering af, hvor meget AI kan udføre af fagets opgaver. Det siger ikke, om jobbet forsvinder.${dato ? ` Vurderet ${datoTekst(dato)}.` : ''} <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a>`;
 // Del-knap: bruger telefonens egen delingsmenu; ellers kopieres linket. Vises kun, når JavaScript kører.
 
 // "Er vurderingen forkert?" åbner en mail med jobbets navn udfyldt.

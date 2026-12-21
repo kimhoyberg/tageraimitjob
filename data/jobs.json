@@ -2485,6 +2485,243 @@
           "tekst": "Mærket er ændret fra middel til høj risiko. Mærket følger nu ILO's inddeling af faget i stedet for vores eget skøn."
         }
       ]
+    },
+    {
+      "id": "advokatsekretaer",
+      "titel": "advokatsekretær",
+      "gruppe": "Kontor og administration",
+      "bygger_paa": [
+        "ansvar",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive udkast til standarddokumenter og breve.",
+        "Korrekturlæse og tjekke dokumenter.",
+        "Planlægge møder og holde styr på frister."
+      ],
+      "bliver_hos_mennesker": [
+        "Holde styr på sager, hvor en fejl kan få store følger.",
+        "Tale med klienter, der står i en svær situation.",
+        "Vide, hvad advokaten har brug for, før advokaten selv siger det."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de AI-værktøjer, kontoret bruger til dokumenter og korrektur, og hvor de tager fejl.",
+        "Byg faglig viden om et retsområde, så du kan mere end at sætte dokumenter op.",
+        "Bliv den, der tjekker AI's udkast, så du står for kvaliteten."
+      ],
+      "opdateret": "2026-12-21",
+      "andre_navne": [
+        "juridisk sekretær",
+        "advokatassistent"
+      ],
+      "isco": "3342"
+    },
+    {
+      "id": "loenbogholder",
+      "titel": "lønbogholder",
+      "gruppe": "Kontor og administration",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Registrere timer, ferie og fravær.",
+        "Beregne løn og fradrag.",
+        "Finde fejl i timesedler og lønberegninger."
+      ],
+      "bliver_hos_mennesker": [
+        "Forstå overenskomster og særlige aftaler.",
+        "Svare kolleger, når lønnen ser forkert ud.",
+        "Stå inde for, at alle får den rigtige løn."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær lønsystemets automatiske funktioner at kende, så du styrer dem.",
+        "Byg viden om overenskomster, skat og pension, hvor reglerne er svære.",
+        "Øv dig i at forklare løn, så kolleger forstår deres lønseddel."
+      ],
+      "opdateret": "2026-12-21",
+      "andre_navne": [
+        "lønmedarbejder",
+        "lønadministrator",
+        "lønkonsulent"
+      ],
+      "isco": "4313"
+    },
+    {
+      "id": "bibliotekar",
+      "titel": "bibliotekar",
+      "gruppe": "Kreative fag og kommunikation",
+      "bygger_paa": [
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Katalogisere og ordne materialer.",
+        "Søge i databaser og finde kilder.",
+        "Skrive anbefalinger og beskrivelser."
+      ],
+      "bliver_hos_mennesker": [
+        "Hjælpe borgere, der ikke selv kan finde vej i det digitale.",
+        "Skabe arrangementer og et sted, folk kommer for at mødes.",
+        "Vurdere, hvilke kilder man kan stole på."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær AI-værktøjerne til søgning, så du kan vise borgerne, hvordan de bruges.",
+        "Byg viden om kildekritik og AI, for det får mange brug for hjælp til.",
+        "Arbejd med formidling og arrangementer, der kræver et menneske."
+      ],
+      "opdateret": "2026-12-21",
+      "andre_navne": [
+        "informationsspecialist",
+        "biblioteksformidler"
+      ],
+      "isco": "2622"
+    },
+    {
+      "id": "tekstforfatter",
+      "titel": "tekstforfatter",
+      "gruppe": "Kreative fag og kommunikation",
+      "bygger_paa": [
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive første udkast til tekster.",
+        "Rette sprog og stavning.",
+        "Skrive vejledninger og manualer ud fra noter."
+      ],
+      "bliver_hos_mennesker": [
+        "Finde den idé og vinkel, der får teksten til at virke.",
+        "Forstå kunden og målgruppen.",
+        "Stå inde for, at teksten er sand og passer til afsenderen."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær at bruge AI til udkast og varianter, så du bruger tiden på idéen.",
+        "Byg viden om et fagområde, så du kan mere end at skrive pænt.",
+        "Øv dig i at redigere og vurdere tekster kritisk."
+      ],
+      "opdateret": "2026-12-21",
+      "andre_navne": [
+        "copywriter",
+        "forfatter",
+        "teknisk skribent",
+        "skribent"
+      ],
+      "isco": "2641"
+    },
+    {
+      "id": "politibetjent",
+      "titel": "politibetjent",
+      "gruppe": "Handel og service",
+      "bygger_paa": [
+        "haender",
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive udkast til rapporter.",
+        "Finde oplysninger i registre.",
+        "Gennemgå store mængder materiale i efterforskning."
+      ],
+      "bliver_hos_mennesker": [
+        "Rykke ud og handle på stedet.",
+        "Tale med borgere, ofre og mistænkte.",
+        "Bruge magt og tage ansvar for det."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de digitale værktøjer, politiet indfører, og deres regler.",
+        "Byg viden om databeskyttelse og AI, så du ved, hvad der må bruges hvordan."
+      ],
+      "opdateret": "2026-12-21",
+      "andre_navne": [
+        "politi",
+        "betjent",
+        "politiassistent"
+      ],
+      "isco": "5412"
+    },
+    {
+      "id": "tjener",
+      "titel": "tjener",
+      "gruppe": "Handel og service",
+      "bygger_paa": [
+        "haender",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Tage imod bookinger.",
+        "Tage imod betaling.",
+        "Lave forslag til vin og menu."
+      ],
+      "bliver_hos_mennesker": [
+        "Servere og skabe en god stemning ved bordet.",
+        "Læse gæsterne og løse problemer med det samme.",
+        "Holde gang i en travl aften sammen med køkkenet."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær restaurantens booking- og kassesystemer godt.",
+        "Byg viden om mad og vin, så du kan rådgive gæsterne."
+      ],
+      "opdateret": "2026-12-21",
+      "andre_navne": [
+        "servitrice",
+        "serveringsmedarbejder"
+      ],
+      "isco": "5131"
+    },
+    {
+      "id": "farmaceut",
+      "titel": "farmaceut",
+      "gruppe": "Sundhed og omsorg",
+      "bygger_paa": [
+        "ansvar",
+        "naervaer"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Finde viden om bivirkninger og interaktioner.",
+        "Føre og tjekke registre over medicin.",
+        "Skrive udkast til vejledninger og rapporter."
+      ],
+      "bliver_hos_mennesker": [
+        "Stå inde for, at medicinen er rigtig og sikker.",
+        "Rådgive patienter og læger i den konkrete situation.",
+        "Fremstille og kontrollere medicin."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de AI-værktøjer, der bruges til medicinviden, og hvor de kan tage fejl.",
+        "Byg viden om rådgivning og patientsikkerhed."
+      ],
+      "opdateret": "2026-12-21",
+      "andre_navne": [
+        "apoteker",
+        "cand.pharm."
+      ],
+      "isco": "2262"
+    },
+    {
+      "id": "sundhedsplejerske",
+      "titel": "sundhedsplejerske",
+      "gruppe": "Sundhed og omsorg",
+      "bygger_paa": [
+        "naervaer",
+        "ansvar"
+      ],
+      "opgaver_ai_kan_tage": [
+        "Skrive journal og notater.",
+        "Finde viden om børns udvikling og sundhed.",
+        "Planlægge besøg."
+      ],
+      "bliver_hos_mennesker": [
+        "Besøge familier og opbygge tillid.",
+        "Se, når et barn eller en forælder ikke trives.",
+        "Rådgive i den konkrete situation."
+      ],
+      "det_kan_du_goere_nu": [
+        "Lær de digitale journalsystemer og AI-værktøjer, din kommune indfører.",
+        "Brug den tid, AI sparer på papirarbejde, på familierne."
+      ],
+      "opdateret": "2026-12-21",
+      "andre_navne": [
+        "sundhedsplejersker"
+      ],
+      "isco": "2221"
     }
   ]
 }

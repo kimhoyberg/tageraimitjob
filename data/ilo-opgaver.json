@@ -705,6 +705,80 @@
     }
    ]
   },
+  "2262": {
+   "titel": "Pharmacists",
+   "navn": "farmaceuter",
+   "snit": 0.33,
+   "sd": 0.09,
+   "grad": "Minimal Exposure",
+   "opgaver": [
+    {
+     "tekst": "Tage imod recepter, tjekke patientens medicin og sikre rigtig dosis og at midlerne passer sammen, før medicinen udleveres.",
+     "score": 0.34,
+     "en": "Receiving prescriptions for medicinal products from medical doctors and other health professionals, checking patients' medicine histories, and ensuring proper dosage and methods of administration and drug compatibility before dispensing"
+    },
+    {
+     "tekst": "Fremstille eller føre tilsyn med fremstilling og mærkning af medicin.",
+     "score": 0.24,
+     "en": "Preparing or supervising the preparation and labelling of liquid medicines, ointments, powders, tablets and other medications to fill prescriptions"
+    },
+    {
+     "tekst": "Rådgive læger og kunder om bivirkninger, dosis, opbevaring og om midler, der ikke må tages sammen.",
+     "score": 0.5,
+     "en": "Providing information and advice to prescribers and clients regarding drug interactions, incompatibility and contraindications, side effects, dosage and proper medication storage"
+    },
+    {
+     "tekst": "Samarbejde med andre sundhedsfolk om at følge og vurdere patienters medicinbehandling.",
+     "score": 0.31,
+     "en": "Collaborating with other health care professionals to plan, monitor, review, and evaluate the quality and effectiveness of the medicine therapy of individual patients, and the effectiveness of particular drugs or therapies"
+    },
+    {
+     "tekst": "Føre recepter og registrere udlevering af euforiserende og farlige stoffer efter reglerne.",
+     "score": 0.41,
+     "en": "Maintaining prescription files and recording issue of narcotics, poisons and habit-forming drugs in accordance with legal and professional requirements"
+    },
+    {
+     "tekst": "Opbevare vacciner og andre lægemidler, der kan blive dårlige.",
+     "score": 0.11,
+     "en": "Storing and preserving vaccines, serums and other drugs subject to deterioration"
+    },
+    {
+     "tekst": "Rådgive om og udlevere håndkøbsmedicin og hjælpemidler.",
+     "score": 0.35,
+     "en": "Advising clients on and supplying non-prescription medicines and diagnostic and therapeutic aids for common conditions"
+    },
+    {
+     "tekst": "Lede og samordne arbejdet for farmakonomer, praktikanter og ekspedienter.",
+     "score": 0.34,
+     "en": "Supervising and coordinating the work of pharmacy technicians, pharmacy interns and pharmacy sales assistants"
+    },
+    {
+     "tekst": "Forske i at udvikle og forbedre lægemidler og lignende produkter.",
+     "score": 0.32,
+     "en": "Conducting research to develop and improve pharmaceuticals, cosmetics and related chemical products"
+    },
+    {
+     "tekst": "Tale med kemikere og ingeniører om fremstilling og ingredienser.",
+     "score": 0.34,
+     "en": "Conferring with chemists, engineering professionals and other professionals about manufacturing techniques and ingredients"
+    },
+    {
+     "tekst": "Teste og analysere lægemidler for at sikre, at de lever op til kravene.",
+     "score": 0.36,
+     "en": "Testing and analysing drugs to determine their identity, purity and strength in relation to specified standards"
+    },
+    {
+     "tekst": "Vurdere etiketter, emballage og reklame for lægemidler.",
+     "score": 0.37,
+     "en": "Evaluating labels, packaging and advertising of drug products"
+    },
+    {
+     "tekst": "Samle viden om risici ved bestemte lægemidler.",
+     "score": 0.36,
+     "en": "Developing information and risks of particular drugs"
+    }
+   ]
+  },
   "2264": {
    "titel": "Physiotherapists",
    "navn": "fysioterapeuter",
@@ -1337,6 +1411,60 @@
     }
    ]
   },
+  "2622": {
+   "titel": "Librarians and Related Information Professionals",
+   "navn": "bibliotekarer og informationsspecialister",
+   "snit": 0.55,
+   "sd": 0.04,
+   "grad": "Exposed: Gradient 3",
+   "opgaver": [
+    {
+     "tekst": "Opbygge og vedligeholde en samling af bøger, tidsskrifter og andre trykte og digitale materialer.",
+     "score": 0.54,
+     "en": "Organizing, developing and maintaining a systematic collection of books, periodicals and other printed or audiovisually and digitally recorded material"
+    },
+    {
+     "tekst": "Udvælge og anbefale nye bøger og materialer.",
+     "score": 0.51,
+     "en": "Selecting and recommending acquisitions of books and other printed or audiovisually and digitally recorded material"
+    },
+    {
+     "tekst": "Ordne, klassificere og katalogisere materialerne.",
+     "score": 0.55,
+     "en": "Organizing, classifying and cataloguing library material"
+    },
+    {
+     "tekst": "Styre udlån og lån fra andre biblioteker.",
+     "score": 0.5,
+     "en": "Managing library borrowing and interlibrary loan facilities and information networks"
+    },
+    {
+     "tekst": "Finde materialer og give oplysninger til brugerne ud fra samlingen og databaser.",
+     "score": 0.56,
+     "en": "Retrieving material and providing information to business and other users based on the collection itself or on library and information-network systems"
+    },
+    {
+     "tekst": "Undersøge brugernes behov og tilpasse bibliotekets tilbud.",
+     "score": 0.55,
+     "en": "Conducting research and analysing or modifying library and information services in accordance with changes in users' needs"
+    },
+    {
+     "tekst": "Udvikle systemer til at ordne, klassificere og finde information.",
+     "score": 0.62,
+     "en": "Devising and implementing schemes and conceptual models for the storage, organization, classification and retrieval of information"
+    },
+    {
+     "tekst": "Skrive faglige artikler og rapporter.",
+     "score": 0.55,
+     "en": "Preparing scholarly papers and reports"
+    },
+    {
+     "tekst": "Søge i databaser og andre kilder og hjælpe brugerne med at finde materialer.",
+     "score": 0.62,
+     "en": "Performing manual, on-line and interactive media reference searches, making interlibrary loans and performing other functions to assist users in accessing library materials"
+    }
+   ]
+  },
   "2631": {
    "titel": "Economists",
    "navn": "økonomer",
@@ -1521,6 +1649,45 @@
      "tekst": "Holde kontakt med andre myndigheder, skoler og sundhedsvæsenet om borgerens situation.",
      "score": 0.26,
      "en": "Maintaining contact with other social service agencies, educational institutions and health care providers involved with clients to provide information and obtain feedback on clients' overall situation and progress"
+    }
+   ]
+  },
+  "2641": {
+   "titel": "Authors and Related Writers",
+   "navn": "forfattere og tekstforfattere",
+   "snit": 0.55,
+   "sd": 0.09,
+   "grad": "Exposed: Gradient 3",
+   "opgaver": [
+    {
+     "tekst": "Finde på, skrive og redigere romaner, skuespil, manuskripter, digte og andre tekster.",
+     "score": 0.45,
+     "en": "Conceiving, writing and editing novels, plays, scripts, poetry and other material for publication or presentation"
+    },
+    {
+     "tekst": "Researche fakta og andre oplysninger.",
+     "score": 0.55,
+     "en": "Conducting research to establish factual content and to obtain other necessary information"
+    },
+    {
+     "tekst": "Skrive manuskripter og programmer til teater, film, radio og tv.",
+     "score": 0.43,
+     "en": "Writing scripts and continuities and preparing programmes for stage, film, radio and television productions"
+    },
+    {
+     "tekst": "Gennemgå specifikationer, noter og tegninger og skrive manualer og vejledninger.",
+     "score": 0.63,
+     "en": "Analysing material, such as specifications, notes and drawings, and creating manuals, instructions for use, user guides and other documents to explain clearly and concisely the installation, operation and maintenance of software, electronic, mechanical and other equipment"
+    },
+    {
+     "tekst": "Skrive brochurer, håndbøger og lignende.",
+     "score": 0.56,
+     "en": "Writing brochures, handbooks and similar technical publications"
+    },
+    {
+     "tekst": "Udvælge tekster, rette sprog og fakta og læse korrektur før tryk.",
+     "score": 0.66,
+     "en": "Selecting material for publication, checking style, grammar and accuracy of content, arranging for any necessary revisions and checks proof copies before printing"
     }
    ]
   },
@@ -1984,6 +2151,50 @@
     }
    ]
   },
+  "3342": {
+   "titel": "Legal Secretaries",
+   "navn": "advokatsekretærer",
+   "snit": 0.55,
+   "sd": 0.13,
+   "grad": "Exposed: Gradient 3",
+   "opgaver": [
+    {
+     "tekst": "Lave og behandle juridiske dokumenter som skøder, testamenter, erklæringer og processkrifter.",
+     "score": 0.6,
+     "en": "Preparing and processing legal documents and papers, such as deeds, wills, affidavits and briefs"
+    },
+    {
+     "tekst": "Gennemgå og korrekturlæse dokumenter og breve, så de følger de juridiske regler.",
+     "score": 0.63,
+     "en": "Reviewing and proofreading documents and correspondence to ensure compliance with legal procedures"
+    },
+    {
+     "tekst": "Sende juridiske breve til klienter, vidner og retten.",
+     "score": 0.51,
+     "en": "Mailing, faxing or arranging for delivery of legal correspondence to clients, witnesses and court officials"
+    },
+    {
+     "tekst": "Ordne og holde styr på dokumenter, sagsmapper og juridisk litteratur.",
+     "score": 0.57,
+     "en": "Organizing and maintaining documents, case files and law libraries"
+    },
+    {
+     "tekst": "Tage imod ønsker om møder og planlægge og arrangere dem.",
+     "score": 0.74,
+     "en": "Screening requests for meetings, and scheduling and organizing meetings"
+    },
+    {
+     "tekst": "Hjælpe med budgetter, udgifter, kontrakter og indkøb.",
+     "score": 0.46,
+     "en": "Assisting in the preparation of budgets, monitoring of expenditures, drafting of contracts and purchasing or acquisition orders"
+    },
+    {
+     "tekst": "Lede arbejdet for andre kontormedarbejdere.",
+     "score": 0.34,
+     "en": "Supervising the work of office support workers"
+    }
+   ]
+  },
   "3344": {
    "titel": "Medical Secretaries",
    "navn": "lægesekretærer",
@@ -2306,6 +2517,40 @@
     }
    ]
   },
+  "4313": {
+   "titel": "Payroll Clerks",
+   "navn": "lønbogholdere",
+   "snit": 0.61,
+   "sd": 0.08,
+   "grad": "Exposed: Gradient 4",
+   "opgaver": [
+    {
+     "tekst": "Registrere fremmøde, ferie og overarbejde for at beregne løn og ydelser.",
+     "score": 0.67,
+     "en": "Maintaining records of employee attendance, leave and overtime to calculate pay and benefit entitlements, using manual or computerized systems"
+    },
+    {
+     "tekst": "Lave og kontrollere lønsedler med brutto- og nettoløn og fradrag som skat, kontingent og pension.",
+     "score": 0.58,
+     "en": "Preparing and verifying statements of earnings for employees, indicating gross and net salaries and deductions such as taxes, union dues, garnishments and insurance and pension plans"
+    },
+    {
+     "tekst": "Udbetale løn og ydelser.",
+     "score": 0.58,
+     "en": "Preparing employee payments and benefit payments by cheque or electronic transfer"
+    },
+    {
+     "tekst": "Gennemgå timesedler og lønberegninger for at finde og rette fejl.",
+     "score": 0.51,
+     "en": "Reviewing time sheets, work charts, wage computation and other information to detect and reconcile payroll discrepancies"
+    },
+    {
+     "tekst": "Kontrollere fremmøde, timer og lønreguleringer og registrere dem.",
+     "score": 0.7,
+     "en": "Verifying attendance, hours worked and pay adjustments, and posting information onto designated records"
+    }
+   ]
+  },
   "4321": {
    "titel": "Stock Clerks",
    "navn": "lagermedarbejdere",
@@ -2420,6 +2665,50 @@
      "tekst": "Betjene store maskiner som grill, friture og stegeborde.",
      "score": 0.1,
      "en": "Operating large-volume cooking equipment such as grills, deep-fat fryers or griddles"
+    }
+   ]
+  },
+  "5131": {
+   "titel": "Waiters",
+   "navn": "tjenere",
+   "snit": 0.28,
+   "sd": 0.16,
+   "grad": "Minimal Exposure",
+   "opgaver": [
+    {
+     "tekst": "Dække borde.",
+     "score": 0.14,
+     "en": "Setting tables with clean linen, cutlery, crockery and glassware"
+    },
+    {
+     "tekst": "Tage imod gæsterne og give dem menukort og vinkort.",
+     "score": 0.33,
+     "en": "Greeting customers and presenting them with menus and beverage lists"
+    },
+    {
+     "tekst": "Rådgive om mad og drikke.",
+     "score": 0.33,
+     "en": "Advising on food and beverage choices"
+    },
+    {
+     "tekst": "Tage imod bestillinger og give dem videre til køkken og bar.",
+     "score": 0.41,
+     "en": "Taking orders for food and drinks and passing order to kitchen or bar staff"
+    },
+    {
+     "tekst": "Servere mad og drikke ved bordene.",
+     "score": 0.17,
+     "en": "Serving food and beverages to clients at tables"
+    },
+    {
+     "tekst": "Rydde borde og bære service ud i køkkenet.",
+     "score": 0.08,
+     "en": "Clearing tables and returning dishes and cutlery to kitchen"
+    },
+    {
+     "tekst": "Komme med regningen og tage imod betaling.",
+     "score": 0.52,
+     "en": "Presenting bills, accepting payment and operating point of sales machines and cash registers"
     }
    ]
   },
@@ -2655,6 +2944,35 @@
      "tekst": "Bestille og følge borgeren til læge og andre aftaler og klare andre ærinder.",
      "score": 0.6,
      "en": "Scheduling and accompanying clients for appointments with medical doctors and other health professionals or performing other errands"
+    }
+   ]
+  },
+  "5412": {
+   "titel": "Police Officers",
+   "navn": "politibetjente",
+   "snit": 0.14,
+   "sd": 0.03,
+   "grad": "Not Exposed",
+   "opgaver": [
+    {
+     "tekst": "Patruljere for at holde ro og orden, rykke ud ved nødsituationer og håndhæve love og regler.",
+     "score": 0.12,
+     "en": "Patrolling a specific area to maintain public order, responding to emergencies, protecting people and property and enforcing laws and regulations"
+    },
+    {
+     "tekst": "Finde, forfølge og anholde mistænkte.",
+     "score": 0.12,
+     "en": "Identifying, pursuing and arresting suspects and perpetrators of criminal acts"
+    },
+    {
+     "tekst": "Dirigere trafikken og tage ledelsen ved ulykker.",
+     "score": 0.19,
+     "en": "Directing traffic and assuming authority in the event of accidents"
+    },
+    {
+     "tekst": "Hjælpe ofre for ulykker, forbrydelser og katastrofer.",
+     "score": 0.13,
+     "en": "Providing emergency assistance to victims of accidents, crimes and natural disasters"
     }
    ]
   },
