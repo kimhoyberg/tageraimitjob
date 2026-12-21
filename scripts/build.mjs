@@ -757,7 +757,7 @@ for (const u of uddannelser) {
     og: ogUdd(u),
     aktiv: URL.fagOversigt,
     title: `Er ${iSaetning(u.navn)} fremtidssikret med AI? | Tager AI mit job?`,
-    description: `Hvad betyder AI for ${iSaetning(u.navn)}? Se de job, uddannelsen fører til, hvad AI vil ændre, og hvad der bliver hos mennesker.`,
+    description: `Hvad betyder AI for ${iSaetning(u.navn)}? ${led ? `Ledigheden blandt nyuddannede er ${tal(led.procent, 0)} %. ` : ''}Se jobbene, uddannelsen fører til, hvad AI vil ændre, og hvad der bliver hos mennesker.`,
     opdateret: uddData.opdateret,
     egenDato: true,
     body: `<div class="prose">

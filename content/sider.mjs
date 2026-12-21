@@ -3,7 +3,7 @@
 export const jobIkkeAI = {
   slug: 'job-ai-ikke-kan-overtage',
   title: 'Job AI ikke kan overtage: de sikreste fag i Danmark',
-  description: 'Hvilke job kan AI ikke overtage? Se de fag, hvor hænder, omsorg og nærvær gør mennesker svære at erstatte.',
+  description: 'Hvilke job kan AI ikke overtage? Se de fag, hvor hænder, omsorg og nærvær gør mennesker svære at erstatte, fx tømrer, elektriker, sygeplejerske og pædagog.',
   h1: 'Job AI ikke kan overtage',
   opdateret: '2026-11-25',
   // Selve listen over sikre job og skiftene bygges automatisk ud fra data/jobs.json og data/skift.json.
