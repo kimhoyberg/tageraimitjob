@@ -1,5 +1,5 @@
 {
-  "beregnet": "2026-12-22T19:31:11.791Z",
+  "beregnet": "2026-12-22T19:53:40.057Z",
   "z": 1.3286389444210165,
   "vaerdi": 72,
   "niveau": "Varmere end normalt",
@@ -459,7 +459,7 @@
       "hoej": 1.8900000000000001
     },
     "eu": {
-      "hentet": "2026-12-22T19:30:52.164Z",
+      "hentet": "2026-12-22T19:53:20.014Z",
       "virksomheder": {
         "EU27_2020": {
           "2021": 7.65,
@@ -543,6 +543,20 @@
       "stillinger": 3973,
       "aendring": -4.224927675988432
     },
+    "elektriker": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4295,
+      "aendring": -0.8884786245889398
+    },
+    "forsikringsmedarbejder": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 1732,
+      "aendring": -25.755627009646297
+    },
     "grafikere": {
       "type": "stillinger",
       "periode": "2026K3",
@@ -595,6 +609,33 @@
       "landsProcent": 3.3
     },
     "kundeservice": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 6193,
+      "aendring": 7.573388917839163,
+      "landsAendring": 6.896467692607611,
+      "procent": 3.5,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
+    "lagermedarbejder": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 3973,
+      "aendring": -4.224927675988432
+    },
+    "leder": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 3769,
+      "aendring": 16.2195497995683,
+      "landsAendring": 6.896467692607611,
+      "procent": 3,
+      "procentFoer": 2.6,
+      "landsProcent": 3.3
+    },
+    "laegesekretaer": {
       "type": "akasse",
       "periode": "2026M10",
       "ledige": 6193,
@@ -687,6 +728,30 @@
       "periodeFra": "2025K4",
       "stillinger": 9635,
       "aendring": -7.62888574647077
+    },
+    "toemrer": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4295,
+      "aendring": -0.8884786245889398
+    },
+    "webudvikler": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 2995,
+      "aendring": -12.313323572474378
+    },
+    "oekonom": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 2792,
+      "aendring": 10.007880220646182,
+      "landsAendring": 6.896467692607611,
+      "procent": 4.1,
+      "procentFoer": 3.7,
+      "landsProcent": 3.3
     }
   }
 }
