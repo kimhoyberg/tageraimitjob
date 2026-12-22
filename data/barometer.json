@@ -1,5 +1,5 @@
 {
-  "beregnet": "2026-12-22T19:53:40.057Z",
+  "beregnet": "2026-12-22T20:48:45.442Z",
   "z": 1.3286389444210165,
   "vaerdi": 72,
   "niveau": "Varmere end normalt",
@@ -459,7 +459,7 @@
       "hoej": 1.8900000000000001
     },
     "eu": {
-      "hentet": "2026-12-22T19:53:20.014Z",
+      "hentet": "2026-12-22T20:48:26.813Z",
       "virksomheder": {
         "EU27_2020": {
           "2021": 7.65,
@@ -536,12 +536,26 @@
       "stillinger": 9635,
       "aendring": -7.62888574647077
     },
+    "bygningskonstruktoer": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4295,
+      "aendring": -0.8884786245889398
+    },
     "chauffoerer": {
       "type": "stillinger",
       "periode": "2026K3",
       "periodeFra": "2025K4",
       "stillinger": 3973,
       "aendring": -4.224927675988432
+    },
+    "ejendomsmaegler": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 1882,
+      "aendring": 32.7689594356261
     },
     "elektriker": {
       "type": "stillinger",
@@ -557,6 +571,16 @@
       "stillinger": 1732,
       "aendring": -25.755627009646297
     },
+    "fysioterapeut": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1251,
+      "aendring": 3.9036544850498345,
+      "landsAendring": 6.896467692607611,
+      "procent": 1.3,
+      "procentFoer": 1.3,
+      "landsProcent": 3.3
+    },
     "grafikere": {
       "type": "stillinger",
       "periode": "2026K3",
@@ -571,12 +595,39 @@
       "stillinger": 4295,
       "aendring": -0.8884786245889398
     },
+    "industrioperatoer": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 6064,
+      "aendring": -10.794409709452001
+    },
+    "ingenioer": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 12623,
+      "aendring": 22.589103622414285,
+      "landsAendring": 6.896467692607611,
+      "procent": 3.8,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
     "it-supporter": {
       "type": "stillinger",
       "periode": "2026K3",
       "periodeFra": "2025K4",
       "stillinger": 2995,
       "aendring": -12.313323572474378
+    },
+    "jordemoder": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1251,
+      "aendring": 3.9036544850498345,
+      "landsAendring": 6.896467692607611,
+      "procent": 1.3,
+      "procentFoer": 1.3,
+      "landsProcent": 3.3
     },
     "journalister": {
       "type": "akasse",
@@ -596,6 +647,23 @@
       "landsAendring": 6.896467692607611,
       "procent": 3.8,
       "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
+    "kok": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4655,
+      "aendring": -3.0055214084800497
+    },
+    "kommunikationsmedarbejder": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1582,
+      "aendring": 6.747638326585692,
+      "landsAendring": 6.896467692607611,
+      "procent": 6.6,
+      "procentFoer": 6,
       "landsProcent": 3.3
     },
     "kontorassistent": {
@@ -635,6 +703,13 @@
       "procentFoer": 2.6,
       "landsProcent": 3.3
     },
+    "logistikmedarbejder": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 3973,
+      "aendring": -4.224927675988432
+    },
     "laegesekretaer": {
       "type": "akasse",
       "periode": "2026M10",
@@ -654,6 +729,37 @@
       "procent": 1.9,
       "procentFoer": 2.1,
       "landsProcent": 3.3
+    },
+    "maler": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4295,
+      "aendring": -0.8884786245889398
+    },
+    "mekaniker": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1388,
+      "aendring": 8.862745098039216,
+      "landsAendring": 6.896467692607611,
+      "procent": 2.2,
+      "procentFoer": 2,
+      "landsProcent": 3.3
+    },
+    "murer": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4295,
+      "aendring": -0.8884786245889398
+    },
+    "produktionsmedarbejder": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 6064,
+      "aendring": -10.794409709452001
     },
     "programmoerer": {
       "type": "stillinger",
@@ -702,6 +808,26 @@
       "procentFoer": 3.7,
       "landsProcent": 3.3
     },
+    "smed": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1388,
+      "aendring": 8.862745098039216,
+      "landsAendring": 6.896467692607611,
+      "procent": 2.2,
+      "procentFoer": 2,
+      "landsProcent": 3.3
+    },
+    "social-og-sundhedsassistent": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 2329,
+      "aendring": -7.725832012678291,
+      "landsAendring": 6.896467692607611,
+      "procent": 1.8,
+      "procentFoer": 2,
+      "landsProcent": 3.3
+    },
     "social-og-sundhedshjaelper": {
       "type": "akasse",
       "periode": "2026M10",
@@ -729,7 +855,24 @@
       "stillinger": 9635,
       "aendring": -7.62888574647077
     },
+    "tandklinikassistent": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 6193,
+      "aendring": 7.573388917839163,
+      "landsAendring": 6.896467692607611,
+      "procent": 3.5,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
     "toemrer": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4295,
+      "aendring": -0.8884786245889398
+    },
+    "vvs-installatoer": {
       "type": "stillinger",
       "periode": "2026K3",
       "periodeFra": "2025K4",
@@ -751,6 +894,43 @@
       "landsAendring": 6.896467692607611,
       "procent": 4.1,
       "procentFoer": 3.7,
+      "landsProcent": 3.3
+    },
+    "advokatsekretaer": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 6193,
+      "aendring": 7.573388917839163,
+      "landsAendring": 6.896467692607611,
+      "procent": 3.5,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
+    "loenbogholder": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 6193,
+      "aendring": 7.573388917839163,
+      "landsAendring": 6.896467692607611,
+      "procent": 3.5,
+      "procentFoer": 3.3,
+      "landsProcent": 3.3
+    },
+    "tjener": {
+      "type": "stillinger",
+      "periode": "2026K3",
+      "periodeFra": "2025K4",
+      "stillinger": 4655,
+      "aendring": -3.0055214084800497
+    },
+    "sundhedsplejerske": {
+      "type": "akasse",
+      "periode": "2026M10",
+      "ledige": 1251,
+      "aendring": 3.9036544850498345,
+      "landsAendring": 6.896467692607611,
+      "procent": 1.3,
+      "procentFoer": 1.3,
       "landsProcent": 3.3
     }
   }
