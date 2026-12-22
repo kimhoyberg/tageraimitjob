@@ -1,5 +1,5 @@
 {
-  "_forklaring": "Alle job på \"Dit fag\". Risikomærket (lav, middel eller høj) står ikke her; det beregnes ud fra ILO's inddeling af jobbets fag (isco) i data/ilo-opgaver.json. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger, seOgsaa og kilder er valgfrie og findes kun på jobsider med egen tekst. kilder er en liste af {navn, url} med de kilder, der er brugt i teksten. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. isco er den ISCO-08-fagkode, jobbet er koblet til. disco er valgfri og bruges kun til løn, hvor Danmarks Statistik har sin egen kode for faget. Jobsidens opgaveliste kommer fra ILO's tal for den kode i data/ilo-opgaver.json.",
+  "_forklaring": "Alle job på \"Dit fag\". Risikomærket (lav, middel eller høj) står ikke her; det beregnes ud fra ILO's inddeling af jobbets fag (isco) i data/ilo-opgaver.json. Felterne fag, description, kortSvar, tekst, faq, akasse, stillinger, seOgsaa og kilder er valgfrie og findes kun på jobsider med egen tekst. kilder er en liste af {navn, url} med de kilder, der er brugt i teksten. Skriv {ansatte: fuldtidsansatte ...} i tekst for at få en sætning med antal ansatte i faget nu og i 2022; tallene kommer fra data/loen.json og opdateres selv. bygger_paa er en liste med en eller flere af haender, naervaer og ansvar: det, der gør jobbet svært for AI. isco er den ISCO-08-fagkode, jobbet er koblet til. disco er valgfri og bruges kun til løn, hvor Danmarks Statistik har sin egen kode for faget. Jobsidens opgaveliste kommer fra ILO's tal for den kode i data/ilo-opgaver.json.",
   "job": [
     {
       "id": "advokater",
@@ -125,8 +125,8 @@
       "kortSvar": "Delvist. AI kan klare meget af forberedelsen og de enkle spørgsmål, men store beslutninger om bolig og økonomi kræver stadig en rådgiver.",
       "tekst": [
         "Bankrådgivning er bygget på tal, regler og tekst. Derfor er en stor del af opgaverne noget, som AI kan hjælpe med eller klare selv.",
-        "Bankerne er i gang med at spare. Nordea har meldt ud, at banken nedlægger 1.500 stillinger i 2026 og 2027, og Danske Bank har nedlagt 420, heraf 230 i Danmark. Flere banker peger på AI som en af grundene. Tallene gælder hele bankerne, ikke kun rådgiverne.",
-        "Selve rådgiverfaget er endnu ikke blevet mindre. Danmarks Statistiks lønstatistik viser 17.213 fuldtidsansatte finansielle rådgivere i 2025 mod 16.893 i 2022. De nye fyringer kan først ses i tallene senere.",
+        "Flere store banker meldte om besparelser i 2026. Nordea har meldt ud, at banken nedlægger 1.500 stillinger i 2026 og 2027, og Danske Bank meldte i februar 2026, at 420 stillinger bliver nedlagt, heraf 230 i Danmark. Flere banker peger på AI som en af grundene. Tallene gælder hele bankerne, ikke kun rådgiverne.",
+        "{ansatte: fuldtidsansatte finansielle rådgivere} Fyringerne i 2026 kan først ses i tallene for 2026 og frem.",
         "De enkle spørgsmål flytter til app og chat. Tilbage er samtalerne om boligkøb, skilsmisse, pension og andre valg, hvor meget står på spil."
       ],
       "faq": [
@@ -260,7 +260,7 @@
       "tekst": [
         "En butiksassistent laver mange forskellige ting. AI kan klare en del af det, der handler om oplysninger: priser, bestillinger og enkle spørgsmål på nettet.",
         "Det, der foregår på gulvet i butikken, er sværere. Varer skal på hylderne, kunder skal hjælpes, og nogen skal gribe ind, når noget går galt.",
-        "Indtil nu er der blevet flere i faget. Danmarks Statistiks lønstatistik viser 38.692 fuldtidsansatte med salgsarbejde i butik i 2025 mod 35.581 i 2022. Det er ca. 9 % flere.",
+        "{ansatte: fuldtidsansatte med salgsarbejde i butik}",
         "Det største pres kommer ikke kun fra AI. Selvbetjening og handel på nettet ændrer også, hvad der er brug for i butikkerne."
       ],
       "faq": [
@@ -975,7 +975,7 @@
       "tekst": [
         "En stor del af it-support er de samme spørgsmål igen og igen: glemte adgangskoder, printere og programmer, der driller. Dem kan en AI-chat ofte svare på med det samme.",
         "Når fejlen er ny, eller når udstyr skal sættes op eller skiftes, skal der stadig et menneske til. Det samme gælder, når brugeren ikke selv kan forklare, hvad der er galt.",
-        "Faget er vokset. Danmarks Statistiks lønstatistik viser 9.791 fuldtidsansatte i it-support i 2025 mod 8.512 i 2022. Det er ca. 15 % flere, altså mere end på hele arbejdsmarkedet.",
+        "{ansatte: fuldtidsansatte i it-support}",
         "De enkleste sager har også været der, hvor nye supportere lærte faget. Tager AI dem, bliver det vigtigere at få erfaring på andre måder, fx i praktik eller som elev."
       ],
       "faq": [
@@ -985,7 +985,7 @@
         },
         {
           "q": "Er der stadig brug for it-supportere?",
-          "a": "Ja. Antallet af fuldtidsansatte i faget steg fra 2022 til 2025 ifølge Danmarks Statistiks lønstatistik. Men tallene siger ikke noget sikkert om de næste år."
+          "a": "Ja. Nogen skal løse de nye fejl, sætte udstyr op og holde AI-værktøjerne ved lige. Men der bliver nok færre af de enkle sager, og ingen ved sikkert, hvad det betyder for antallet af job."
         },
         {
           "q": "Hvad bør en it-supporter lære nu?",
@@ -1248,18 +1248,18 @@
         "sekretær"
       ],
       "fag": "kontorassistenter",
-      "description": "Kort svar: Delvist. AI kan klare mange rutineopgaver på et kontor, men antallet af kontoransatte er indtil nu vokset. Se opgaver, løn og ledighed.",
-      "kortSvar": "Delvist. AI kan klare mange af rutineopgaverne, men der er ikke blevet færre kontoransatte indtil nu.",
+      "description": "Kort svar: Delvist. AI kan klare mange rutineopgaver på et kontor, men ikke det hele. Se opgaver, løn, ledighed og antal ansatte.",
+      "kortSvar": "Delvist. AI kan klare mange af rutineopgaverne, men de særlige sager og overblikket kræver stadig mennesker.",
       "tekst": [
         "Kontorarbejde er et af de fag, hvor AI kan klare flest af opgaverne. Breve, referater, indtastning og enkle svar på mails er netop det, som AI er god til.",
-        "Alligevel er faget vokset. I Danmarks Statistiks lønstatistik var der 80.007 fuldtidsansatte med almindeligt kontorarbejde i 2025 mod 77.198 i 2022, året hvor ChatGPT kom. Det er ca. 4 % flere, og på hele arbejdsmarkedet var væksten ca. 5 %.",
-        "Arbejderbevægelsens Erhvervsråd fandt i 2026 det samme mønster: flere i almindeligt kontorarbejde, men et lille fald på omkring 300 i almindeligt sekretærarbejde. Erhvervsrådet skriver, at faldet ikke kun kan forklares med AI.",
-        "Det kan ændre sig. Nationalbanken har fundet, at virksomheder, der begynder at bruge AI, især ansætter færre nye. Derfor kan det blive sværere at få det første kontorjob, også selv om få bliver fyret."
+        "{ansatte: fuldtidsansatte med almindeligt kontorarbejde}",
+        "Arbejderbevægelsens Erhvervsråd undersøgte i 2026 de første tre år efter ChatGPT. Der var blevet flere i almindeligt kontorarbejde, men omkring 300 færre i almindeligt sekretærarbejde. Erhvervsrådet skriver, at faldet ikke kun kan forklares med AI.",
+        "Nationalbanken fandt samme år, at virksomheder, der begynder at bruge AI, især ansætter færre nye. Derfor kan det blive sværere at få det første kontorjob, også selv om få bliver fyret."
       ],
       "faq": [
         {
           "q": "Vil AI erstatte kontorassistenter?",
-          "a": "Delvist. AI kan skrive, taste og sortere, men de særlige sager og overblikket kræver stadig mennesker. Indtil nu er der ikke blevet færre kontoransatte i Danmark."
+          "a": "Delvist. AI kan skrive, taste og sortere, men de særlige sager og overblikket kræver stadig mennesker."
         },
         {
           "q": "Er det en god idé at uddanne sig til kontorassistent nu?",
@@ -1541,7 +1541,7 @@
         "Læger er et af de fag, hvor AI allerede er en del af hverdagen. Mindst én ud af syv praktiserende læger bruger AI, der lytter med og skriver et udkast til journalen, ifølge en artikel i Ugeskrift for Læger fra marts 2026.",
         "Det sparer ikke altid tid. En forsker fra Københavns Universitet har i to år fulgt brugen af talegenkendelse på et dansk hospital. Lægerne blev i gennemsnit afbrudt over 40 gange på en vagt for at rette fejl.",
         "Lægen skal stadig undersøge patienten, vælge behandlingen og stå inde for den. Derfor ændrer AI mere på, hvordan læger arbejder, end på om der er brug for dem.",
-        "Antallet af læger vokser. Danmarks Statistiks lønstatistik viser 19.848 fuldtidsansatte med almindeligt lægearbejde i 2025 mod 18.914 i 2022."
+        "{ansatte: fuldtidsansatte med almindeligt lægearbejde}"
       ],
       "faq": [
         {
@@ -2159,7 +2159,7 @@
       "tekst": [
         "En pædagogisk assistent er sammen med børn det meste af dagen. At trøste, lege, hjælpe med tøjet og holde øje på legepladsen er ikke noget, AI kan.",
         "Det skriftlige fylder mindre, men her kan AI hjælpe. Den kan fx lave et udkast til en besked til forældrene eller foreslå aktiviteter til en regnvejrsdag.",
-        "Antallet af ansatte har været ret stabilt. Danmarks Statistiks lønstatistik viser 40.746 fuldtidsansatte med børneomsorgsarbejde i 2025 mod 39.794 i 2022. Tallet dækker hele gruppen, ikke kun pædagogiske assistenter.",
+        "{ansatte: fuldtidsansatte med børneomsorgsarbejde} Tallet for faget dækker hele gruppen, ikke kun pædagogiske assistenter.",
         "Hvor mange job der er i fremtiden, afhænger mere af, hvor mange børn der bliver født, og hvor mange penge kommunerne bruger, end af AI."
       ],
       "faq": [
@@ -2256,9 +2256,9 @@
       "kortSvar": "Nej, ikke som det ser ud nu. Robotter kan vaske store gulve, men det meste rengøring kræver stadig mennesker.",
       "tekst": [
         "Rengøring er et af de fag, hvor AI på en computer kan mindst. Her er det robotter, der er værd at holde øje med.",
-        "Robotterne er i gang, men kun med en lille del. Rengøringsfirmaet ISS har 850 rengøringsrobotter hos sine kunder. De vasker mest gulve på store, åbne arealer, som svarer til 3 % af det område, ISS gør rent. Toiletter, borde og dørhåndtag klares stadig af medarbejdere.",
+        "Robotterne er i gang, men kun med en lille del. I september 2026 havde rengøringsfirmaet ISS 850 rengøringsrobotter hos sine kunder. De vasker mest gulve på store, åbne arealer, som svarer til 3 % af det område, ISS gør rent. Toiletter, borde og dørhåndtag klares stadig af medarbejdere.",
         "ISS er også begyndt at undersøge robotter, der ligner mennesker. Firmaet siger selv, at teknikken er på et meget tidligt stadie, og at det ikke ved, om det bliver til noget.",
-        "Antallet af ansatte svinger lidt fra år til år, men er ikke faldet samlet set. Danmarks Statistiks lønstatistik viser 40.815 fuldtidsansatte i 2025 mod 40.021 i 2022."
+        "{ansatte: fuldtidsansatte med rengøring uden for private hjem} Antallet i faget svinger en del fra år til år."
       ],
       "faq": [
         {
@@ -2465,7 +2465,7 @@
       "tekst": [
         "Det meste af arbejdet som social- og sundhedshjælper sker med hænderne og tæt på andre mennesker. Hjælp til bad, mad og tøj er noget af det, AI er dårligst til.",
         "AI kan derimod hjælpe med det, der ligger rundt om plejen, fx korte notater ud fra tale og planlægning af ruter.",
-        "Der er mangel på arbejdskraft i ældreplejen, skriver forskningscentret VIVE. Faget vokser også. Danmarks Statistiks lønstatistik viser 69.021 fuldtidsansatte i 2025 mod 59.533 i 2022. Det meste af stigningen kom fra 2022 til 2023. Tallet dækker social- og sundhedsarbejde i hjemmet og på plejehjem.",
+        "Der er mangel på arbejdskraft i ældreplejen, skrev forskningscentret VIVE i 2024. {ansatte: fuldtidsansatte med social- og sundhedsarbejde i hjemmet og på plejehjem} Antallet i faget steg særligt meget fra 2022 til 2023.",
         "Derfor er spørgsmålet nok mere, om AI kan give bedre tid til borgerne, end om den kan tage jobbet."
       ],
       "faq": [
@@ -2533,7 +2533,7 @@
         "Socialrådgivere bruger meget tid på at skrive. AI kan lave udkast til referater og notater og hjælpe med at finde de rigtige regler.",
         "Det kræver omtanke, for en fejl i en sag kan ramme et menneske hårdt. Dataetisk Råd anbefalede i november 2026, at sagsbehandleren gennemgår og godkender hvert referat, som AI har skrevet, før det bliver brugt i en sag. Ansvaret skal altid ligge hos et menneske.",
         "Rådet peger også på, at den faglige vurdering og forholdet til borgeren stadig skal være det centrale.",
-        "Faget vokser. Danmarks Statistiks lønstatistik viser 16.933 fuldtidsansatte socialrådgivere i 2025 mod 15.495 i 2022. Det er ca. 9 % flere."
+        "{ansatte: fuldtidsansatte socialrådgivere}"
       ],
       "faq": [
         {

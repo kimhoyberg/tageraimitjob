@@ -1,532 +1,988 @@
 {
-  "_forklaring": "Gennemsnitlig månedsløn pr. fag (DISCO-08) fra Danmarks Statistik, tabel LONS20: standardberegnet månedsfortjeneste før skat, inkl. pension og personalegoder, alle sektorer, time- og fastlønnede, uden unge og elever. kr er afrundet til nærmeste 100 kr. antal er antal fuldtidsbeskæftigede i lønstatistikken. kode og navn er den kode i tabellen, tallet gælder; er den kortere end fagets kode, gælder tallet hele gruppen, fordi faget ikke findes alene i tabellen. Siden viser kun løn, hvor antal er mindst 1.000. Opdateres af scripts/hent-loen.mjs.",
+  "_forklaring": "Gennemsnitlig månedsløn pr. fag (DISCO-08) fra Danmarks Statistik, tabel LONS20: standardberegnet månedsfortjeneste før skat, inkl. pension og personalegoder, alle sektorer, time- og fastlønnede, uden unge og elever. kr er afrundet til nærmeste 100 kr. antal er antal fuldtidsbeskæftigede i lønstatistikken. kode og navn er den kode i tabellen, tallet gælder; er den kortere end fagets kode, gælder tallet hele gruppen, fordi faget ikke findes alene i tabellen. ansatte er antal fuldtidsansatte i det seneste år og i 2022, og alle er det samme for hele arbejdsmarkedet; de bruges i jobsidernes tekst. Siden viser kun løn og ansatte, hvor antal er mindst 1.000. Opdateres af scripts/hent-loen.mjs.",
   "kilde": "Danmarks Statistik, tabel LONS20 (CC BY 4.0)",
   "url": "https://www.statistikbanken.dk/LONS20",
+  "alle": {
+    "aar": "2025",
+    "antal": 1811626,
+    "foerAar": "2022",
+    "foer": 1728968
+  },
   "fag": {
     "1120": {
       "kr": 126900,
       "aar": "2025",
       "antal": 16040,
       "kode": "1120",
-      "navn": "Øverste virksomhedsledelse"
+      "navn": "Øverste virksomhedsledelse",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 16040,
+        "foerAar": "2022",
+        "foer": 15008
+      }
     },
     "1219": {
       "kr": 80600,
       "aar": "2025",
       "antal": 10400,
       "kode": "1219",
-      "navn": "Ledelse inden for anden forretningsservice og andre administrative funktioner"
+      "navn": "Ledelse inden for anden forretningsservice og andre administrative funktioner",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 10400,
+        "foerAar": "2022",
+        "foer": 9474
+      }
     },
     "2120": {
       "kr": 78700,
       "aar": "2025",
       "antal": 1841,
       "kode": "2120",
-      "navn": "Arbejde med matematiske, aktuariske og statistiske metoder og teorier"
+      "navn": "Arbejde med matematiske, aktuariske og statistiske metoder og teorier",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 1841,
+        "foerAar": "2022",
+        "foer": 1587
+      }
     },
     "2141": {
       "kr": 70300,
       "aar": "2025",
       "antal": 10560,
       "kode": "2141",
-      "navn": "Ingeniørarbejde i industri og produktion"
+      "navn": "Ingeniørarbejde i industri og produktion",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 10560,
+        "foerAar": "2022",
+        "foer": 8268
+      }
     },
     "2161": {
       "kr": 60900,
       "aar": "2025",
       "antal": 4113,
       "kode": "2161",
-      "navn": "Arbejde med bygningsarkitektur"
+      "navn": "Arbejde med bygningsarkitektur",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 4113,
+        "foerAar": "2022",
+        "foer": 3546
+      }
     },
     "2163": {
       "kr": 54000,
       "aar": "2025",
       "antal": 2480,
       "kode": "2163",
-      "navn": "Arbejde med produkt- og tøjdesign"
+      "navn": "Arbejde med produkt- og tøjdesign",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 2480,
+        "foerAar": "2022",
+        "foer": 2153
+      }
     },
     "2166": {
       "kr": 49200,
       "aar": "2025",
       "antal": 1637,
       "kode": "2166",
-      "navn": "Arbejde med grafisk og multimediedesign"
+      "navn": "Arbejde med grafisk og multimediedesign",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 1637,
+        "foerAar": "2022",
+        "foer": 1662
+      }
     },
     "2211": {
       "kr": 82200,
       "aar": "2025",
       "antal": 19848,
       "kode": "2211",
-      "navn": "Almindeligt lægearbejde"
+      "navn": "Almindeligt lægearbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 19848,
+        "foerAar": "2022",
+        "foer": 18914
+      }
     },
     "2221": {
       "kr": 51800,
       "aar": "2025",
       "antal": 54920,
       "kode": "2221",
-      "navn": "Sygeplejerskearbejde"
+      "navn": "Sygeplejerskearbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 54920,
+        "foerAar": "2022",
+        "foer": 53522
+      }
     },
     "2222": {
       "kr": 50800,
       "aar": "2025",
       "antal": 2022,
       "kode": "2222",
-      "navn": "Jordemoderarbejde"
+      "navn": "Jordemoderarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 2022,
+        "foerAar": "2022",
+        "foer": 1789
+      }
     },
     "2250": {
       "kr": 63300,
       "aar": "2025",
       "antal": 1012,
       "kode": "2250",
-      "navn": "Dyrlægearbejde"
+      "navn": "Dyrlægearbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 1012,
+        "foerAar": "2022",
+        "foer": 961
+      }
     },
     "2261": {
       "kr": 74700,
       "aar": "2025",
       "antal": 1275,
       "kode": "2261",
-      "navn": "Tandlægearbejde"
+      "navn": "Tandlægearbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 1275,
+        "foerAar": "2022",
+        "foer": 1240
+      }
     },
     "2262": {
       "kr": 82700,
       "aar": "2025",
       "antal": 5108,
       "kode": "2262",
-      "navn": "Farmaceutarbejde"
+      "navn": "Farmaceutarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 5108,
+        "foerAar": "2022",
+        "foer": 4285
+      }
     },
     "2264": {
       "kr": 46100,
       "aar": "2025",
       "antal": 8236,
       "kode": "2264",
-      "navn": "Fysioterapeut- og afspændingspædagogarbejde"
+      "navn": "Fysioterapeut- og afspændingspædagogarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 8236,
+        "foerAar": "2022",
+        "foer": 8076
+      }
     },
     "2330": {
       "kr": 57800,
       "aar": "2025",
       "antal": 12876,
       "kode": "2330",
-      "navn": "Almen undervisning efter grundskoleniveau"
+      "navn": "Almen undervisning efter grundskoleniveau",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 12876,
+        "foerAar": "2022",
+        "foer": 13070
+      }
     },
     "2341": {
       "kr": 51800,
       "aar": "2025",
       "antal": 59484,
       "kode": "2341",
-      "navn": "Undervisning på grundskoleniveau (inkl. 10. klasse)"
+      "navn": "Undervisning på grundskoleniveau (inkl. 10. klasse)",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 59484,
+        "foerAar": "2022",
+        "foer": 61165
+      }
     },
     "2343": {
       "kr": 44000,
       "aar": "2025",
       "antal": 58198,
       "kode": "2343",
-      "navn": "Pædagogisk arbejde"
+      "navn": "Pædagogisk arbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 58198,
+        "foerAar": "2022",
+        "foer": 56485
+      }
     },
     "2411": {
       "kr": 68400,
       "aar": "2025",
       "antal": 14770,
       "kode": "2411",
-      "navn": "Revisions- og regnskabscontrollerarbejde"
+      "navn": "Revisions- og regnskabscontrollerarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 14770,
+        "foerAar": "2022",
+        "foer": 12293
+      }
     },
     "2412": {
       "kr": 68600,
       "aar": "2025",
       "antal": 17213,
       "kode": "2412",
-      "navn": "Rådgivning inden for finans, pension, forsikring og investering"
+      "navn": "Rådgivning inden for finans, pension, forsikring og investering",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 17213,
+        "foerAar": "2022",
+        "foer": 16893
+      }
     },
     "2422": {
       "kr": 73600,
       "aar": "2025",
       "antal": 6800,
       "kode": "2422",
-      "navn": "Arbejde med virksomhedsstrategi/policy"
+      "navn": "Arbejde med virksomhedsstrategi/policy",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 6800,
+        "foerAar": "2022",
+        "foer": 5135
+      }
     },
     "2423": {
       "kr": 71100,
       "aar": "2025",
       "antal": 5573,
       "kode": "2423",
-      "navn": "Arbejde med analyse og rådgivning inden for HR"
+      "navn": "Arbejde med analyse og rådgivning inden for HR",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 5573,
+        "foerAar": "2022",
+        "foer": 5518
+      }
     },
     "2431": {
       "kr": 60100,
       "aar": "2025",
       "antal": 12480,
       "kode": "2431",
-      "navn": "Arbejde inden for reklame og marketing"
+      "navn": "Arbejde inden for reklame og marketing",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 12480,
+        "foerAar": "2022",
+        "foer": 10798
+      }
     },
     "2432": {
       "kr": 60300,
       "aar": "2025",
       "antal": 2617,
       "kode": "2432",
-      "navn": "Arbejde inden for PR"
+      "navn": "Arbejde inden for PR",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 2617,
+        "foerAar": "2022",
+        "foer": 2409
+      }
     },
     "2512": {
       "kr": 69800,
       "aar": "2025",
       "antal": 33310,
       "kode": "2512",
-      "navn": "Softwareudvikling"
+      "navn": "Softwareudvikling",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 33310,
+        "foerAar": "2022",
+        "foer": 27672
+      }
     },
     "2513": {
       "kr": 57500,
       "aar": "2025",
       "antal": 3310,
       "kode": "2513",
-      "navn": "Web- og multimedieudvikling"
+      "navn": "Web- og multimedieudvikling",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 3310,
+        "foerAar": "2022",
+        "foer": 3317
+      }
     },
     "2611": {
       "kr": 81100,
       "aar": "2025",
       "antal": 4547,
       "kode": "2611",
-      "navn": "Advokatarbejde"
+      "navn": "Advokatarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 4547,
+        "foerAar": "2022",
+        "foer": 3850
+      }
     },
     "2619": {
       "kr": 64600,
       "aar": "2025",
       "antal": 18217,
       "kode": "2619",
-      "navn": "Andet juridisk arbejde"
+      "navn": "Andet juridisk arbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 18217,
+        "foerAar": "2022",
+        "foer": 16433
+      }
     },
     "2622": {
       "kr": 53800,
       "aar": "2025",
       "antal": 1901,
       "kode": "2622",
-      "navn": "Bibliotekararbejde og andet informationsarbejde"
+      "navn": "Bibliotekararbejde og andet informationsarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 1901,
+        "foerAar": "2022",
+        "foer": 2219
+      }
     },
     "2631": {
       "kr": 62700,
       "aar": "2025",
       "antal": 5908,
       "kode": "2631",
-      "navn": "Arbejde inden for samfundsøkonomi"
+      "navn": "Arbejde inden for samfundsøkonomi",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 5908,
+        "foerAar": "2022",
+        "foer": 5651
+      }
     },
     "2634": {
       "kr": 55500,
       "aar": "2025",
       "antal": 7500,
       "kode": "2634",
-      "navn": "Arbejde inden for psykologi"
+      "navn": "Arbejde inden for psykologi",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 7500,
+        "foerAar": "2022",
+        "foer": 7706
+      }
     },
     "2635": {
       "kr": 47100,
       "aar": "2025",
       "antal": 16933,
       "kode": "2635",
-      "navn": "Socialrådgivningsarbejde"
+      "navn": "Socialrådgivningsarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 16933,
+        "foerAar": "2022",
+        "foer": 15495
+      }
     },
     "2641": {
       "kr": 51100,
       "aar": "2025",
       "antal": 182,
       "kode": "2641",
-      "navn": "Forfatterarbejde"
+      "navn": "Forfatterarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 182,
+        "foerAar": "2022",
+        "foer": 213
+      }
     },
     "2642": {
       "kr": 58700,
       "aar": "2025",
       "antal": 7777,
       "kode": "2642",
-      "navn": "Journalistisk arbejde"
+      "navn": "Journalistisk arbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 7777,
+        "foerAar": "2022",
+        "foer": 8091
+      }
     },
     "2643": {
       "kr": 47700,
       "aar": "2025",
       "antal": 532,
       "kode": "2643",
-      "navn": "Translatørarbejde og andet sprogvidenskabeligt arbejde"
+      "navn": "Translatørarbejde og andet sprogvidenskabeligt arbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 532,
+        "foerAar": "2022",
+        "foer": 753
+      }
     },
     "3111": {
       "kr": 53100,
       "aar": "2025",
       "antal": 8356,
       "kode": "3111",
-      "navn": "Teknikerarbejde inden for kemisk, fysisk, biologisk og bioteknologisk videnskab"
+      "navn": "Teknikerarbejde inden for kemisk, fysisk, biologisk og bioteknologisk videnskab",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 8356,
+        "foerAar": "2022",
+        "foer": 8254
+      }
     },
     "3112": {
       "kr": 58500,
       "aar": "2025",
       "antal": 12295,
       "kode": "3112",
-      "navn": "Teknikerarbejde inden for byggeri- og anlæg"
+      "navn": "Teknikerarbejde inden for byggeri- og anlæg",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 12295,
+        "foerAar": "2022",
+        "foer": 11157
+      }
     },
     "3151": {
       "kr": 73300,
       "aar": "2025",
       "antal": 643,
       "kode": "3151",
-      "navn": "Teknikerarbejde inden for skibsfart"
+      "navn": "Teknikerarbejde inden for skibsfart",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 643,
+        "foerAar": "2022",
+        "foer": 629
+      }
     },
     "3221": {
       "kr": 41800,
       "aar": "2025",
       "antal": 220,
       "kode": "3221",
-      "navn": "Assisterende arbejde inden for sygepleje"
+      "navn": "Assisterende arbejde inden for sygepleje",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 220,
+        "foerAar": "2022",
+        "foer": 231
+      }
     },
     "3251": {
       "kr": 44900,
       "aar": "2025",
       "antal": 4460,
       "kode": "3251",
-      "navn": "Arbejde med tandpleje"
+      "navn": "Arbejde med tandpleje",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 4460,
+        "foerAar": "2022",
+        "foer": 4095
+      }
     },
     "3322": {
       "kr": 59300,
       "aar": "2025",
       "antal": 29572,
       "kode": "3322",
-      "navn": "Salgsarbejde (agenter)"
+      "navn": "Salgsarbejde (agenter)",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 29572,
+        "foerAar": "2022",
+        "foer": 28780
+      }
     },
     "3323": {
       "kr": 57300,
       "aar": "2025",
       "antal": 10503,
       "kode": "3323",
-      "navn": "Indkøbsarbejde (agenter)"
+      "navn": "Indkøbsarbejde (agenter)",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 10503,
+        "foerAar": "2022",
+        "foer": 9641
+      }
     },
     "3334": {
       "kr": 56000,
       "aar": "2025",
       "antal": 2359,
       "kode": "3334",
-      "navn": "Ejendomsmægler- og ejendomsadministratorarbejde"
+      "navn": "Ejendomsmægler- og ejendomsadministratorarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 2359,
+        "foerAar": "2022",
+        "foer": 2102
+      }
     },
     "3342": {
       "kr": 49200,
       "aar": "2025",
       "antal": 1295,
       "kode": "3342",
-      "navn": "Advokatsekretærarbejde"
+      "navn": "Advokatsekretærarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 1295,
+        "foerAar": "2022",
+        "foer": 1495
+      }
     },
     "3344": {
       "kr": 42600,
       "aar": "2025",
       "antal": 6919,
       "kode": "3344",
-      "navn": "Lægesekretærarbejde"
+      "navn": "Lægesekretærarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 6919,
+        "foerAar": "2022",
+        "foer": 7402
+      }
     },
     "3353": {
       "kr": 50900,
       "aar": "2025",
       "antal": 1213,
       "kode": "3353",
-      "navn": "Formidling af offentlige ydelser"
+      "navn": "Formidling af offentlige ydelser",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 1213,
+        "foerAar": "2022",
+        "foer": 929
+      }
     },
     "3512": {
       "kr": 53000,
       "aar": "2025",
       "antal": 9791,
       "kode": "3512",
-      "navn": "Brugersupportarbejde inden for informations- og kommunikationsteknologi"
+      "navn": "Brugersupportarbejde inden for informations- og kommunikationsteknologi",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 9791,
+        "foerAar": "2022",
+        "foer": 8512
+      }
     },
     "4110": {
       "kr": 48200,
       "aar": "2025",
       "antal": 80007,
       "kode": "4110",
-      "navn": "Almindeligt kontorarbejde"
+      "navn": "Almindeligt kontorarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 80007,
+        "foerAar": "2022",
+        "foer": 77198
+      }
     },
     "4222": {
       "kr": 40100,
       "aar": "2025",
       "antal": 3674,
       "kode": "4222",
-      "navn": "Informationsarbejde på kundekontaktcentre"
+      "navn": "Informationsarbejde på kundekontaktcentre",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 3674,
+        "foerAar": "2022",
+        "foer": 3617
+      }
     },
     "4226": {
       "kr": 37000,
       "aar": "2025",
       "antal": 2586,
       "kode": "4226",
-      "navn": "Almindeligt receptionistarbejde, ekskl. hotelreceptionistarbejde"
+      "navn": "Almindeligt receptionistarbejde, ekskl. hotelreceptionistarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 2586,
+        "foerAar": "2022",
+        "foer": 2138
+      }
     },
     "4311": {
       "kr": 48300,
       "aar": "2025",
       "antal": 8774,
       "kode": "4311",
-      "navn": "Almindeligt regnskabs- og bogføringsarbejde"
+      "navn": "Almindeligt regnskabs- og bogføringsarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 8774,
+        "foerAar": "2022",
+        "foer": 8985
+      }
     },
     "4312": {
       "kr": 54300,
       "aar": "2025",
       "antal": 8001,
       "kode": "4312",
-      "navn": "Almindeligt kontorarbejde vedrørende statistik, finansielle transaktioner og forsikringer"
+      "navn": "Almindeligt kontorarbejde vedrørende statistik, finansielle transaktioner og forsikringer",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 8001,
+        "foerAar": "2022",
+        "foer": 8045
+      }
     },
     "4313": {
       "kr": 52500,
       "aar": "2025",
       "antal": 2067,
       "kode": "4313",
-      "navn": "Almindeligt kontorarbejde inden for lønbehandling"
+      "navn": "Almindeligt kontorarbejde inden for lønbehandling",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 2067,
+        "foerAar": "2022",
+        "foer": 1649
+      }
     },
     "4321": {
       "kr": 40200,
       "aar": "2025",
       "antal": 13722,
       "kode": "4321",
-      "navn": "Lagerekspeditionsarbejde"
+      "navn": "Lagerekspeditionsarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 13722,
+        "foerAar": "2022",
+        "foer": 12315
+      }
     },
     "4323": {
       "kr": 52100,
       "aar": "2025",
       "antal": 3105,
       "kode": "4323",
-      "navn": "Registreringsarbejde inden for transport- og trafikstyring"
+      "navn": "Registreringsarbejde inden for transport- og trafikstyring",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 3105,
+        "foerAar": "2022",
+        "foer": 3309
+      }
     },
     "5120": {
       "kr": 37800,
       "aar": "2025",
       "antal": 8675,
       "kode": "5120",
-      "navn": "Kokkearbejde (ekskl. køkkenchefarbejde)"
+      "navn": "Kokkearbejde (ekskl. køkkenchefarbejde)",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 8675,
+        "foerAar": "2022",
+        "foer": 7304
+      }
     },
     "5131": {
       "kr": 31900,
       "aar": "2025",
       "antal": 6439,
       "kode": "5131",
-      "navn": "Tjenerarbejde"
+      "navn": "Tjenerarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 6439,
+        "foerAar": "2022",
+        "foer": 5866
+      }
     },
     "5141": {
       "kr": 36800,
       "aar": "2025",
       "antal": 411,
       "kode": "5141",
-      "navn": "Frisørarbejde"
+      "navn": "Frisørarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 411,
+        "foerAar": "2022",
+        "foer": 468
+      }
     },
     "5153": {
       "kr": 43400,
       "aar": "2025",
       "antal": 14800,
       "kode": "5153",
-      "navn": "Ejendomsinspektørarbejde"
+      "navn": "Ejendomsinspektørarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 14800,
+        "foerAar": "2022",
+        "foer": 14834
+      }
     },
     "5223": {
       "kr": 35200,
       "aar": "2025",
       "antal": 38692,
       "kode": "5223",
-      "navn": "Salgsarbejde i butik"
+      "navn": "Salgsarbejde i butik",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 38692,
+        "foerAar": "2022",
+        "foer": 35581
+      }
     },
     "5311": {
       "kr": 33500,
       "aar": "2025",
       "antal": 40746,
       "kode": "5311",
-      "navn": "Børneomsorgsarbejde"
+      "navn": "Børneomsorgsarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 40746,
+        "foerAar": "2022",
+        "foer": 39794
+      }
     },
     "5322": {
       "kr": 42200,
       "aar": "2025",
       "antal": 69021,
       "kode": "5322",
-      "navn": "Social- og sundhedsarbejde i private hjem (inkl. plejehjem)"
+      "navn": "Social- og sundhedsarbejde i private hjem (inkl. plejehjem)",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 69021,
+        "foerAar": "2022",
+        "foer": 59533
+      }
     },
     "5412": {
       "kr": 48100,
       "aar": "2025",
       "antal": 9898,
       "kode": "5412",
-      "navn": "Politiarbejde"
+      "navn": "Politiarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 9898,
+        "foerAar": "2022",
+        "foer": 9883
+      }
     },
     "6130": {
       "kr": 36500,
       "aar": "2025",
       "antal": 133,
       "kode": "6130",
-      "navn": "Arbejde med dyrkning af plantevækst og opdræt af dyr"
+      "navn": "Arbejde med dyrkning af plantevækst og opdræt af dyr",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 133,
+        "foerAar": "2022",
+        "foer": 113
+      }
     },
     "7111": {
       "kr": 48500,
       "aar": "2025",
       "antal": 26668,
       "kode": "711",
-      "navn": "Bygningsarbejde (ekskl. medhjælpere)"
+      "navn": "Bygningsarbejde (ekskl. medhjælpere)",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 26668,
+        "foerAar": "2022",
+        "foer": 24853
+      }
     },
     "7112": {
       "kr": 51400,
       "aar": "2025",
       "antal": 3981,
       "kode": "7112",
-      "navn": "Murer- og brolægningsarbejde"
+      "navn": "Murer- og brolægningsarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 3981,
+        "foerAar": "2022",
+        "foer": 4317
+      }
     },
     "7115": {
       "kr": 48700,
       "aar": "2025",
       "antal": 15535,
       "kode": "7115",
-      "navn": "Tømrer- og bygningssnedkerarbejde"
+      "navn": "Tømrer- og bygningssnedkerarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 15535,
+        "foerAar": "2022",
+        "foer": 15520
+      }
     },
     "7126": {
       "kr": 56300,
       "aar": "2025",
       "antal": 6780,
       "kode": "7126",
-      "navn": "VVS-arbejde"
+      "navn": "VVS-arbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 6780,
+        "foerAar": "2022",
+        "foer": 6277
+      }
     },
     "7131": {
       "kr": 43000,
       "aar": "2025",
       "antal": 4604,
       "kode": "7131",
-      "navn": "Malerarbejde"
+      "navn": "Malerarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 4604,
+        "foerAar": "2022",
+        "foer": 4567
+      }
     },
     "7212": {
       "kr": 50600,
       "aar": "2025",
       "antal": 4469,
       "kode": "7212",
-      "navn": "Svejsearbejde og skærebrænding"
+      "navn": "Svejsearbejde og skærebrænding",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 4469,
+        "foerAar": "2022",
+        "foer": 4499
+      }
     },
     "7231": {
       "kr": 48400,
       "aar": "2025",
       "antal": 10870,
       "kode": "7231",
-      "navn": "Mekanikerarbejde inden for motorkøretøjer"
+      "navn": "Mekanikerarbejde inden for motorkøretøjer",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 10870,
+        "foerAar": "2022",
+        "foer": 10774
+      }
     },
     "7411": {
       "kr": 53500,
       "aar": "2025",
       "antal": 16362,
       "kode": "7411",
-      "navn": "Elektrikerarbejde"
+      "navn": "Elektrikerarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 16362,
+        "foerAar": "2022",
+        "foer": 14626
+      }
     },
     "8131": {
       "kr": 60400,
       "aar": "2025",
       "antal": 5631,
       "kode": "8131",
-      "navn": "Operatørarbejde ved fremstilling af kemiske produkter"
+      "navn": "Operatørarbejde ved fremstilling af kemiske produkter",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 5631,
+        "foerAar": "2022",
+        "foer": 3546
+      }
     },
     "8332": {
       "kr": 44600,
       "aar": "2025",
       "antal": 16847,
       "kode": "8332",
-      "navn": "Lastbilchauffører"
+      "navn": "Lastbilchauffører",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 16847,
+        "foerAar": "2022",
+        "foer": 16998
+      }
     },
     "9112": {
       "kr": 35400,
       "aar": "2025",
       "antal": 40815,
       "kode": "9112",
-      "navn": "Rengøringsarbejde undtagen i private hjem"
+      "navn": "Rengøringsarbejde undtagen i private hjem",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 40815,
+        "foerAar": "2022",
+        "foer": 40021
+      }
     },
     "9329": {
       "kr": 40400,
       "aar": "2025",
       "antal": 6985,
       "kode": "9329",
-      "navn": "Andet manuelt produktionsarbejde"
+      "navn": "Andet manuelt produktionsarbejde",
+      "ansatte": {
+        "aar": "2025",
+        "antal": 6985,
+        "foerAar": "2022",
+        "foer": 8966
+      }
     }
   }
 }

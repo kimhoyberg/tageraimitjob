@@ -529,6 +529,7 @@ const JOB_GRUPPER = ['Kontor og administration', 'Sundhed og omsorg', 'Undervisn
 const jobById = new Map(fag.map((f) => [f.id, f]));
 const KENDETEGN = jobIkkeAI.kendetegn;
 for (const f of fag) {
+  for (const t of f.tekst || []) if (/[{}]/.test(t.replace(/\{ansatte: [^}]+\}/g, ''))) throw new Error(`Job ${f.id}: ukendt felt i teksten: "${t}"`);
   if (!f.bygger_paa?.length || f.bygger_paa.some((k) => !KENDETEGN[k])) throw new Error(`Job ${f.id}: bygger_paa skal være en eller flere af ${Object.keys(KENDETEGN).join(', ')}`);
   if (!VURDERING[f.vurdering]) throw new Error(`Job ${f.id}: ukendt vurdering "${f.vurdering}"`);
   if (!JOB_GRUPPER.includes(f.gruppe)) throw new Error(`Job ${f.id}: ukendt gruppe "${f.gruppe}"`);
@@ -594,6 +595,20 @@ function fagFaq(f) {
 // Løn i faget fra Danmarks Statistik (LONS20). Vises kun, hvor mindst 1.000 fuldtidsansatte ligger bag tallet.
 const loen = readJson('data/loen.json', { fag: {} });
 const loenTal = (f) => { const l = loen.fag[f.disco || f.isco]; return l && l.antal >= 1000 ? l : null; };
+// {ansatte: fuldtidsansatte ...} i et jobs tekst bliver til sætninger med antal ansatte nu og i 2022 (LONS20).
+// Ordene følger tallene (flere, færre eller stort set det samme), så teksten passer, når nye tal kommer.
+function medAnsatte(t, f) {
+  return t.replace(/\{ansatte: ([^}]+)\}/g, (_, hvem) => {
+    const a = loenTal(f)?.ansatte;
+    if (!a) return '';
+    const pctAendring = (x) => Math.round((x.antal / x.foer - 1) * 100);
+    const ord = (p) => `ca. ${Math.abs(p)} % ${p > 0 ? 'flere' : 'færre'}`;
+    const p = pctAendring(a);
+    const alle = loen.alle?.aar === a.aar && loen.alle.foerAar === a.foerAar ? pctAendring(loen.alle) : null;
+    const hele = alle === null ? '' : ` For hele arbejdsmarkedet er tallet ${alle ? `${alle > 0 ? 'steget' : 'faldet'} ca. ${Math.abs(alle)} %` : 'stort set det samme'}.`;
+    return `Danmarks Statistiks lønstatistik viser ${tal(a.antal)} ${hvem} i ${a.aar} mod ${tal(a.foer)} i ${a.foerAar}, året hvor ChatGPT kom. Det er ${p ? ord(p) : 'stort set det samme'}.${hele}`;
+  }).trim();
+}
 function loenKort(f) {
   const l = loenTal(f);
   if (!l) return '';
@@ -744,7 +759,7 @@ for (const f of fag) {
 ${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
 ${vurderingBoks(f.vurdering, '', VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
 ${f.kortSvar ? `<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>` : ''}
-${(f.tekst || []).map((t) => `<p>${esc(t)}</p>`).join('\n')}
+${(f.tekst || []).map((t) => medAnsatte(t, f)).filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('\n')}
 ${f.kilder?.length ? `<p class="muted small">Kilder: ${f.kilder.map((k) => `<a href="${esc(k.url)}">${esc(k.navn)}</a>`).join(', ')}.</p>` : ''}
 ${f.isco ? opgaveListe(f.isco) : `${liste('Opgaver AI kan tage', f.opgaver_ai_kan_tage)}
 ${liste('Det bliver hos mennesker', f.bliver_hos_mennesker)}`}

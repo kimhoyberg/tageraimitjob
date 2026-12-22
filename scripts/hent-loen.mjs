@@ -4,6 +4,8 @@
 // standardberegnede månedsfortjeneste (før skat, inkl. pension og personalegoder) for alle sektorer,
 // time- og fastlønnede, uden unge og elever. Findes koden ikke i tabellen, eller er tallet ikke offentliggjort,
 // bruges gruppen over (de tre første cifre), og det står i filen.
+// Antal fuldtidsansatte gemmes også for 2022 (året hvor ChatGPT kom), for faget og for hele arbejdsmarkedet,
+// så jobsiderne selv kan skrive, hvordan antallet har udviklet sig.
 // Tallene kommer én gang om året, så scriptet køres sammen med uddannelsestallene hver mandag.
 // Brug:  node scripts/hent-loen.mjs
 import { readJson, writeJson } from './lib/util.mjs';
@@ -11,6 +13,7 @@ import { hentTabel, tabelInfo } from './lib/dst.mjs';
 
 const FIL = 'data/loen.json';
 const TABEL = 'LONS20';
+const FOER = '2022';
 const job = readJson('data/jobs.json').job;
 // Feltet disco på et job bruges, hvor Danmark har sin egen kode for faget (fx 2343 for pædagoger).
 const koder = [...new Set(job.map((j) => j.disco || j.isco))].sort();
@@ -22,7 +25,7 @@ const navn = Object.fromEntries(arbf.map((v) => [v.id, v.text.replace(/^\d+\s+/,
 const hentKoder = [...new Set(koder.flatMap((k) => [k, k.slice(0, 3)]).filter((k) => findes.has(k)))];
 
 const { rows } = await hentTabel(TABEL, {
-  ARBF: hentKoder,
+  ARBF: ['TOT', ...hentKoder],
   LONGRP: ['VOK'],
   'LØNMÅL': ['MDRSNIT', 'ANTAL'],
 });
@@ -33,6 +36,12 @@ for (const r of rows) {
   const k = `${r.ARBF}|${r['LØNMÅL']}`;
   if (!senest[k] || r.tid > senest[k].tid) senest[k] = r;
 }
+// Antal fuldtidsansatte i det seneste år og i 2022. Mangler et af tallene, udelades feltet.
+const ansatte = (kode) => {
+  const nu = senest[`${kode}|ANTAL`];
+  const foer = rows.find((r) => r.ARBF === kode && r['LØNMÅL'] === 'ANTAL' && r.tid === FOER);
+  return nu?.vaerdi && foer?.vaerdi && nu.tid > FOER ? { aar: nu.tid, antal: nu.vaerdi, foerAar: FOER, foer: foer.vaerdi } : null;
+};
 const fag = {};
 const mangler = [];
 for (const kode of koder) {
@@ -45,14 +54,16 @@ for (const kode of koder) {
     antal: senest[`${brugt}|ANTAL`]?.vaerdi ?? null,
     kode: brugt,
     navn: navn[brugt],
+    ansatte: ansatte(brugt),
   };
 }
 
 const gammel = readJson(FIL, {});
 writeJson(FIL, {
-  _forklaring: 'Gennemsnitlig månedsløn pr. fag (DISCO-08) fra Danmarks Statistik, tabel LONS20: standardberegnet månedsfortjeneste før skat, inkl. pension og personalegoder, alle sektorer, time- og fastlønnede, uden unge og elever. kr er afrundet til nærmeste 100 kr. antal er antal fuldtidsbeskæftigede i lønstatistikken. kode og navn er den kode i tabellen, tallet gælder; er den kortere end fagets kode, gælder tallet hele gruppen, fordi faget ikke findes alene i tabellen. Siden viser kun løn, hvor antal er mindst 1.000. Opdateres af scripts/hent-loen.mjs.',
+  _forklaring: 'Gennemsnitlig månedsløn pr. fag (DISCO-08) fra Danmarks Statistik, tabel LONS20: standardberegnet månedsfortjeneste før skat, inkl. pension og personalegoder, alle sektorer, time- og fastlønnede, uden unge og elever. kr er afrundet til nærmeste 100 kr. antal er antal fuldtidsbeskæftigede i lønstatistikken. kode og navn er den kode i tabellen, tallet gælder; er den kortere end fagets kode, gælder tallet hele gruppen, fordi faget ikke findes alene i tabellen. ansatte er antal fuldtidsansatte i det seneste år og i 2022, og alle er det samme for hele arbejdsmarkedet; de bruges i jobsidernes tekst. Siden viser kun løn og ansatte, hvor antal er mindst 1.000. Opdateres af scripts/hent-loen.mjs.',
   kilde: 'Danmarks Statistik, tabel LONS20 (CC BY 4.0)',
   url: 'https://www.statistikbanken.dk/LONS20',
+  alle: ansatte('TOT'),
   fag,
 });
 const aendret = Object.keys(fag).filter((k) => JSON.stringify(fag[k]) !== JSON.stringify(gammel.fag?.[k]));
