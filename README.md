@@ -89,7 +89,7 @@ Skriv ændringen i `aendringer` på jobbet (eller uddannelsen i `data/uddannelse
 
 Ændringen vises nederst på jobbets side og samlet under "Ændringslog for vurderingerne" på metodesiden. Den nyeste står øverst.
 
-De 17 oprindelige fagsider har desuden `fag`, `description`, `kortSvar`, `tekst`, `faq` og evt. `akasse` eller `stillinger`. Med `akasse.kode` (tabel AUF01 i Statistikbanken) eller `stillinger.kode` (branche i LSK14) viser siden ledighedstal for faget. Nye job behøver ikke disse felter.
+27 af jobsiderne har egen tekst: felterne `fag`, `description`, `kortSvar`, `tekst`, `faq` og evt. `seOgsaa`, `kilder`, `akasse` eller `stillinger`. `kilder` er en liste af `{ "navn", "url" }`, som vises under teksten. Brug den altid, når teksten nævner et tal eller en undersøgelse, og skriv årstallet i teksten. Med `akasse.kode` (tabel AUF01 i Statistikbanken) eller `stillinger.kode` (branche i LSK14) viser siden ledighedstal for faget. Nye job behøver ikke disse felter.
 
 Tidligere lå fagsiderne på `/vil-ai-overtage/<id>/`. De adresser sender nu automatisk videre til `/fag/<id>/`.
 

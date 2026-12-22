@@ -569,7 +569,7 @@ function deltKilde(f) {
   return ` Tallene er de samme som for ${liste}, fordi Danmarks Statistik kun opgør tallene pr. ${hvad} og ikke pr. fag.`;
 }
 
-// Ekstra FAQ: "Kan AI erstatte [fag]?" bygges ud fra fagets eget indhold (kun de oprindelige fagsider har FAQ).
+// Ekstra FAQ: "Kan AI erstatte [fag]?" bygges ud fra fagets eget indhold (kun jobsider med egen tekst har FAQ).
 function fagFaq(f) {
   const faq = [...(f.faq || [])];
   if (f.kortSvar && !faq.some((x) => /^(Kan|Vil) AI erstatte/i.test(x.q))) {
@@ -745,6 +745,7 @@ ${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
 ${vurderingBoks(f.vurdering, '', VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
 ${f.kortSvar ? `<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>` : ''}
 ${(f.tekst || []).map((t) => `<p>${esc(t)}</p>`).join('\n')}
+${f.kilder?.length ? `<p class="muted small">Kilder: ${f.kilder.map((k) => `<a href="${esc(k.url)}">${esc(k.navn)}</a>`).join(', ')}.</p>` : ''}
 ${f.isco ? opgaveListe(f.isco) : `${liste('Opgaver AI kan tage', f.opgaver_ai_kan_tage)}
 ${liste('Det bliver hos mennesker', f.bliver_hos_mennesker)}`}
 <p class="kendetegn-linje"><span class="muted">Det menneskelige i jobbet bygger på:</span> ${maerker(f)}</p>
@@ -766,7 +767,8 @@ ${DEL_SCRIPT}`,
 // De gamle fagsider (/vil-ai-overtage/<slug>/) sender videre til de nye jobsider. GitHub Pages kan ikke lave rigtige
 // 301-omdirigeringer; en øjeblikkelig meta refresh med canonical læses af Google som en permanent flytning.
 // Brug ikke noindex her, så taber den nye side de gamle siders placering i søgeresultaterne.
-for (const f of fag.filter((x) => x.fag)) {
+const GAMLE_FAGSIDER = ['advokater', 'bogholdere', 'chauffoerer', 'grafikere', 'haandvaerkere', 'journalister', 'jurister', 'kundeservice', 'laerere', 'marketing', 'oversaettere', 'programmoerer', 'psykologer', 'paedagoger', 'revisorer', 'sygeplejersker', 'saelgere'];
+for (const f of GAMLE_FAGSIDER.map((id) => jobById.get(id))) {
   const til = site.url + URL.fag(f);
   const ud = `${DIST}/vil-ai-overtage/${f.id}/index.html`;
   mkdirSync(dirname(ud), { recursive: true });
