@@ -1,10 +1,11 @@
 {
   "kilder": {
     "Danmarks Statistik: ledige pr. a-kasse (AUF01)": {
-      "ok": false,
+      "ok": true,
       "senesteSucces": "2026-12-22",
-      "foersteFejl": "2026-12-22T19:14:06.117Z",
-      "fejl": "fetch failed"
+      "foersteFejl": null,
+      "fejl": null,
+      "info": "2026M10"
     },
     "Danmarks Statistik: ledighed i procent (AUP01)": {
       "ok": true,
