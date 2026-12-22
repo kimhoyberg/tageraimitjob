@@ -47,7 +47,7 @@
       "senesteSucces": "2026-12-22",
       "foersteFejl": null,
       "fejl": null,
-      "info": "16 af 18 feeds svarede"
+      "info": "alle feeds svarede"
     },
     "Beregning af barometeret": {
       "ok": true,
@@ -143,16 +143,16 @@
       "fejl": null
     },
     "Folkeskolen (https://www.folkeskolen.dk/rss)": {
-      "ok": false,
+      "ok": true,
       "senesteSucces": "2026-12-22",
-      "foersteFejl": "2026-12-22T20:48:26.813Z",
-      "fejl": "fetch failed"
+      "foersteFejl": null,
+      "fejl": null
     },
     "Fagbladet 3F (https://fagbladet3f.dk/rss)": {
-      "ok": false,
+      "ok": true,
       "senesteSucces": "2026-12-22",
-      "foersteFejl": "2026-12-22T20:48:26.813Z",
-      "fejl": "HTTP 520"
+      "foersteFejl": null,
+      "fejl": null
     },
     "Avisen.dk (https://www.avisen.dk/rss.aspx)": {
       "ok": true,
