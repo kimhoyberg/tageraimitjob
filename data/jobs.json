@@ -534,10 +534,43 @@
         "Lær de digitale systemer til drift og energi.",
         "Byg videre på dine praktiske færdigheder."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "vicevært",
         "pedel"
+      ],
+      "fag": "ejendomsserviceteknikere",
+      "description": "Kort svar: Nej. AI kan svare beboere og styre varmen, men ikke reparere en dør. Se hvad AI betyder for viceværter og ejendomsservice.",
+      "kortSvar": "Nej. AI kan hjælpe med skemaer, beskeder og varmestyring, men bygninger skal stadig passes af mennesker.",
+      "tekst": [
+        "En ejendomsservicetekniker laver lidt af det hele: små reparationer, grønne områder, varme og kontakt med beboerne. Den blanding er svær at overlade til AI.",
+        "Det, der kan flytte, er mest det skriftlige. AI kan tage imod enkle henvendelser, udfylde skemaer og holde øje med varme og energi. Så kan den også sige til, før noget går i stykker.",
+        "Men nogen skal stadig gå ned i kælderen, skifte pakningen og tale med beboeren, der er vred over larmen.",
+        "{ansatte: fuldtidsansatte med drift og service af ejendomme}"
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte ejendomsserviceteknikere?",
+          "a": "Nej. AI kan hjælpe med planlægning, beskeder og styring af energi, men reparationer og kontakt med beboere kræver mennesker."
+        },
+        {
+          "q": "Hvad betyder AI for en vicevært?",
+          "a": "Mest at en del af henvendelserne og papirarbejdet bliver lettere, og at bygningen selv kan melde fejl. Det praktiske arbejde er det samme."
+        },
+        {
+          "q": "Hvad bør en ejendomsservicetekniker lære nu?",
+          "a": "De digitale systemer til varme, ventilation og energi. Dem kommer der flere af, og nogen skal kunne forstå dem, når de driller."
+        }
+      ],
+      "seOgsaa": [
+        "vvs-installatoer",
+        "rengoeringsassistent"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "5153"
     },
@@ -563,7 +596,49 @@
         "Brug AI til tilbud og papirarbejde, så du får mere tid ude.",
         "Hold dig opdateret på solceller, ladestandere og styring."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "elektrikere",
+      "description": "Kort svar: Nej. AI kan hjælpe med tilbud og papirarbejde, men ikke trække kabler. Se løn, opgaver og hvad AI betyder for elektrikere.",
+      "kortSvar": "Nej. AI kan hjælpe med tilbud og dokumentation, men installationerne skal laves af mennesker på stedet.",
+      "tekst": [
+        "En elektriker arbejder i bygninger, der sjældent er ens. Kabler skal trækkes, fejl skal findes, og det hele skal være sikkert. Det er meget svært for både AI og robotter.",
+        "Der bliver snarere brug for flere. En analyse fra Arbejderbevægelsens Erhvervsråd og Dansk El-Forbund viser, at der i 2035 kan mangle omkring 7.500 elektrikere. Det skyldes blandt andet solceller, varmepumper, ladestandere og et større elnet. Det er en beregning og ikke en sikker spådom.",
+        "{ansatte: fuldtidsansatte med elektrikerarbejde}",
+        "AI kan til gengæld spare tid ved skrivebordet, fx med tilbud, materialelister og dokumentation til kunden."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte elektrikere?",
+          "a": "Nej. AI kan hjælpe med tilbud, regler og dokumentation, men installation og fejlfinding kræver en elektriker på stedet."
+        },
+        {
+          "q": "Er elektriker et godt valg i en tid med AI?",
+          "a": "Ja, risikoen fra AI er lav, og der kan komme til at mangle elektrikere. Undersøg også mulighederne for læreplads. I 2025 var 61 % af de nye aftaler på elektrikeruddannelsen korte aftaler, som kun dækker en del af læretiden."
+        },
+        {
+          "q": "Hvad kan en elektriker bruge AI til?",
+          "a": "Til udkast til tilbud, materialelister og dokumentation. Tjek altid regler og tekniske data i de officielle kilder, for AI kan tage fejl."
+        }
+      ],
+      "stillinger": {
+        "kode": "F",
+        "navn": "Byggeri og anlæg",
+        "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen, ikke kun elektrikere."
+      },
+      "seOgsaa": [
+        "vvs-installatoer",
+        "maskinmester"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Fagbevægelsens Hovedorganisation om mangel på elektrikere (september 2026)",
+          "url": "https://fho.dk/blog/2026/09/18/groen-omstilling-kraever-tusindvis-af-elektrikere-men-laerepladserne-mangler/"
+        }
+      ],
       "isco": "7411"
     },
     {
@@ -588,10 +663,52 @@
         "Lær de nye systemer til skadesbehandling.",
         "Byg viden om de svære sager og kunderådgivning."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "skadebehandler",
         "forsikringsrådgiver"
+      ],
+      "fag": "forsikringsmedarbejdere",
+      "description": "Kort svar: Delvist. AI kan behandle enkle skader på få sekunder, men svære sager kræver mennesker. Se opgaver, løn og hvad du kan gøre nu.",
+      "kortSvar": "Delvist. AI kan behandle mange af de enkle sager, men tvivl, store skader og mennesker i en svær situation kræver stadig en medarbejder.",
+      "tekst": [
+        "Forsikring er tal, regler og skemaer. Derfor hører faget til dem, hvor AI kan klare flest af opgaverne.",
+        "Det sker allerede. Topdanmark fortalte i 2024, at deres AI selv kan behandle anmeldelser om ulykker, fx en brækket arm, og på få sekunder afgøre, om kunden er dækket. Er der tvivl, eller er skaden ikke dækket, overtager en medarbejder sagen.",
+        "{ansatte: fuldtidsansatte med kontorarbejde inden for forsikring, finans og statistik}",
+        "De enkle sager bliver altså færre, og de svære fylder mere. Det kan gøre jobbet mere spændende, men også hårdere, for det er her, kunderne er kede af det, vrede eller uenige."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte forsikringsmedarbejdere?",
+          "a": "Delvist. AI kan behandle enkle skader og beregne priser, men store skader, tvivl og samtaler med kunder i en svær situation kræver stadig mennesker."
+        },
+        {
+          "q": "Kan AI afvise min skade?",
+          "a": "Det afhænger af selskabet. Hos Topdanmark skulle en medarbejder tage over, når skaden ikke var dækket, da løsningen kom i 2024. Du kan altid spørge, om et menneske har set på din sag, og klage over en afgørelse."
+        },
+        {
+          "q": "Hvad bør en forsikringsmedarbejder lære nu?",
+          "a": "At tjekke og forklare de afgørelser, systemet foreslår. Byg også viden om et område med svære sager, fx personskader, byggeskader eller erhverv."
+        }
+      ],
+      "stillinger": {
+        "kode": "L",
+        "navn": "Finansiering og forsikring",
+        "forbehold": "Tallet dækker alle ledige stillinger i banker, forsikring og pension, ikke kun i forsikring."
+      },
+      "seOgsaa": [
+        "bankraadgiver",
+        "kundeservice"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Topdanmark: AI-værktøj skal give skadesramte lynhurtig afklaring (maj 2024)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/13844656/ai-vaerktoj-skal-give-skadesramte-danskere-lynhurtig-afklaring?publisherId=13559199&lang=da"
+        }
       ],
       "isco": "4312"
     },
@@ -788,10 +905,51 @@
         "Byg viden om reglerne for brug af AI i rekruttering, så det foregår fair.",
         "Styrk dine evner i samtaler og forandringer."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "personalekonsulent",
         "HR-konsulent"
+      ],
+      "fag": "HR-medarbejdere",
+      "description": "Kort svar: Delvist. AI kan skrive jobopslag og svare på regler, men ikke føre de svære samtaler. Se hvad AI betyder for HR-medarbejdere.",
+      "kortSvar": "Delvist. AI kan tage en del af papirarbejdet, men samtaler, konflikter og ansættelser kræver stadig mennesker.",
+      "tekst": [
+        "HR er både papir og mennesker. AI kan skrive jobopslag, lave udkast til kontrakter og svare på spørgsmål om ferie og regler.",
+        "Brugen er vokset hurtigt. Ifølge konsulenthuset Ballisager brugte 32 % af virksomhederne AI i rekrutteringen i 2025 mod 2 % i 2023. Men kun 3 til 5 % af de private virksomheder brugte AI til at sortere i ansøgerne.",
+        "Ansøgerne bruger den også. I en undersøgelse fra Lederne siger 57 % af lederne, at kandidaterne bruger AI mere end før. Lidt over halvdelen af dem synes, det gør det sværere at vurdere den enkelte.",
+        "{ansatte: fuldtidsansatte med analyse og rådgivning inden for HR}"
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte HR-medarbejdere?",
+          "a": "Delvist. AI kan skrive opslag, kontrakter og svar på enkle spørgsmål, men svære samtaler, konflikter og vurdering af mennesker kræver stadig HR."
+        },
+        {
+          "q": "Må HR bruge AI til at vælge mellem ansøgere?",
+          "a": "Det er et følsomt område. EU har særlige regler for AI, der vurderer ansøgere, og reglerne for persondata gælder også. Et menneske bør altid se på ansøgningen og tage beslutningen."
+        },
+        {
+          "q": "Hvad bør en HR-medarbejder lære nu?",
+          "a": "At bruge AI til udkast og overblik, at kende reglerne for AI i rekruttering og at opdage, når et system behandler folk uretfærdigt."
+        }
+      ],
+      "seOgsaa": [
+        "loenbogholder",
+        "leder"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "HK om Ballisagers analyse af rekruttering (november 2025)",
+          "url": "https://www.hk.dk/aktuelt/nyheder/2025/11/14/laeser-ai-dit-cv-saadan-goer-du-dig-laekker-for-robotterne"
+        },
+        {
+          "navn": "Lederne: Rekruttering i forandring",
+          "url": "https://www.lederne.dk/politik-og-presse/politik-og-analyser/rekruttering-i-forandring"
+        }
       ],
       "isco": "2423"
     },
@@ -1406,11 +1564,53 @@
         "Tag truckcertifikat og kurser i lagersystemer.",
         "Lær at arbejde sammen med robotter på lageret."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "lagerarbejder",
         "truckfører",
         "lagerekspedient"
+      ],
+      "fag": "lagermedarbejdere",
+      "description": "Kort svar: Nej, ikke helt. Robotter tager mere af arbejdet på store lagre, men ikke det hele. Se løn, opgaver og hvad du kan gøre nu.",
+      "kortSvar": "Nej, ikke helt. AI alene kan ikke flytte varer, men robotter tager mere af arbejdet på de store lagre.",
+      "tekst": [
+        "AI på en computer kan hjælpe med lagerregnskab og bestillinger, men den kan ikke flytte en palle. Derfor har faget lav risiko på vores liste, som kun måler det, AI kan på en computer.",
+        "Robotter er noget andet, og på lagre er de langt fremme, fordi varer og reoler kan gøres ens. Byggekæden STARK fortalte i marts 2026, at dens nye lager i Brøndby får et fuldautomatisk anlæg, hvor robotter henter varerne frem til pakning.",
+        "{ansatte: fuldtidsansatte med lagerarbejde}",
+        "Store lagre med mange ens varer er mest udsatte. På mindre lagre og med tunge, skæve eller skrøbelige varer er der længere til, at robotter kan tage over."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte lagermedarbejdere?",
+          "a": "Nej, ikke helt. AI kan styre lagerregnskab og bestillinger, og robotter kan hente varer på store lagre, men der er stadig brug for mennesker til meget af arbejdet."
+        },
+        {
+          "q": "Hvorfor står lagermedarbejder til lav risiko, når der kommer robotter?",
+          "a": "Mærket bygger på ILO, som måler, hvad AI på en computer kan. Det tæller ikke lagerrobotter med. Derfor kan ændringerne i faget godt blive større, end mærket viser."
+        },
+        {
+          "q": "Hvad bør en lagermedarbejder lære nu?",
+          "a": "Truckkort, lagersystemer og hvordan man arbejder sammen med robotter og holder dem kørende. Det gør det også lettere at skifte til et andet lager."
+        }
+      ],
+      "stillinger": {
+        "kode": "H",
+        "navn": "Transport",
+        "forbehold": "Tallet dækker alle ledige stillinger i transportbranchen, ikke kun på lagre. Mange lagermedarbejdere arbejder desuden i handel og industri."
+      },
+      "seOgsaa": [
+        "logistikmedarbejder",
+        "chauffoerer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "STARK om nyt robotlager (marts 2026)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/14830184/stark-investerer-i-topmoderne-robotlager-til-nyt-distributionscenter?publisherId=13560859&lang=da"
+        }
       ],
       "isco": "4321"
     },
@@ -1464,11 +1664,53 @@
         "Lær selv at bruge AI, så du kan lede andre i at bruge det.",
         "Lav klare regler for brug af AI sammen med medarbejderne."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "chef",
         "mellemleder",
         "direktør"
+      ],
+      "fag": "ledere",
+      "description": "Kort svar: Nej. AI kan lave rapporter og overblik, men ikke tage ansvar for mennesker. Se hvad AI betyder for ledere i Danmark.",
+      "kortSvar": "Nej. AI kan hjælpe med tal, planer og rapporter, men beslutninger og ansvar for mennesker ligger hos lederen.",
+      "tekst": [
+        "AI kan samle tal, forberede møder og skrive udkast. Men en leder skal vælge en retning, tage ansvaret og få andre med. Det kan ikke gives videre til et program.",
+        "Ledere bruger AI mere end andre. I en undersøgelse fra CBS fra marts 2026 brugte 70 % af afdelingscheferne og 56 % af topledelsen AI i jobbet mod 32 % af medarbejderne uden ledelsesansvar.",
+        "Mange mangler dog en plan. I samme undersøgelse sagde 84 % af topledelsen, at virksomheden ikke har en strategi for AI. Kun hver tredje afdelingschef havde fået egentlig undervisning i AI.",
+        "{ansatte: fuldtidsansatte i øverste virksomhedsledelse} Opgavelisten og lønnen her på siden gælder også topledere. Mellemledere er delt ud på mange andre grupper i statistikken."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte ledere?",
+          "a": "Nej. AI kan give overblik og skrive udkast, men beslutninger, konflikter og ansvar for medarbejdere kræver mennesker."
+        },
+        {
+          "q": "Er mellemledere mere udsatte end topledere?",
+          "a": "Det kan de være, hvis jobbet mest er at samle tal og sende rapporter videre, for det kan AI hjælpe meget med. Bruger du tiden på at lede og udvikle mennesker, er du mindre udsat."
+        },
+        {
+          "q": "Hvad bør en leder gøre nu?",
+          "a": "Prøv selv værktøjerne, lav enkle regler for brugen sammen med medarbejderne, og sørg for undervisning. Tal åbent om, hvad AI skal bruges til, og hvad den ikke skal."
+        }
+      ],
+      "akasse": {
+        "kode": "21",
+        "navn": "Ledernes a-kasse",
+        "forbehold": "A-kassen dækker mange ledere og betroede medarbejdere, men langt fra alle ledere er medlem."
+      },
+      "seOgsaa": [
+        "projektleder",
+        "hr-medarbejder"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "CBS: AI i hverdagen og på arbejdspladsen (marts 2026)",
+          "url": "https://www.cbs.dk/sites/default/files/2026-04/AI%20i%20hverdagen%20og%20pa%CC%8A%20arbejdspladsen%2C%20CBS%20unders%C3%B8gelse%20marts%202026.pdf"
+        }
       ],
       "isco": "1120"
     },
@@ -1598,10 +1840,51 @@
         "Bliv god til de nye tale-til-tekst-værktøjer, så du kan tjekke dem.",
         "Byg videre på koordinering og patientkontakt, hvor du er svær at erstatte."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "sundhedsadministrativ koordinator",
         "sekretær"
+      ],
+      "fag": "lægesekretærer",
+      "description": "Kort svar: Delvist. AI kan skrive journalen ud fra tale, men ikke holde styr på hele forløbet. Se hvad AI betyder for lægesekretærer.",
+      "kortSvar": "Delvist. AI kan tage meget af skrivearbejdet, men koordinering og kontakt med patienterne kræver stadig mennesker.",
+      "tekst": [
+        "At skrive journaler efter lægens diktat har været en stor del af arbejdet. Den opgave kan talegenkendelse nu tage, og det bliver brugt i alle Danmarks regioner.",
+        "Men arbejdet forsvinder ikke bare. En forsker fra Københavns Universitet har i to år fulgt et dansk hospital. Da lægerne selv begyndte at tale journalen ind, fik de også opgaver, som sekretærerne før klarede, fx at bestille tider til røntgen. Og de brugte tid på at rette fejl.",
+        "{ansatte: fuldtidsansatte lægesekretærer}",
+        "Jobbet flytter sig derfor fra at skrive til at koordinere, tjekke og hjælpe patienten videre. Det er de dele, der er sværest at overlade til AI."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte lægesekretærer?",
+          "a": "Delvist. AI kan skrive journalnotater og hjælpe med tider og breve, men koordinering af forløb og kontakt med patienter kræver stadig mennesker."
+        },
+        {
+          "q": "Hvad sker der, når lægerne selv taler journalen ind?",
+          "a": "Så flytter en del af arbejdet over til lægerne. Forskning fra et dansk hospital viser, at lægerne bruger tid på at rette fejl og får opgaver, som sekretærerne plejede at tage."
+        },
+        {
+          "q": "Hvad bør en lægesekretær lære nu?",
+          "a": "At tjekke tekst, som AI har skrevet, og at koordinere patientforløb. Kendskab til kodning, regler og it-systemer gør dig også sværere at undvære."
+        }
+      ],
+      "akasse": {
+        "kode": "15",
+        "navn": "HK's a-kasse",
+        "forbehold": "Mange lægesekretærer er medlem af HK, men HK dækker også butik, kontor og meget andet."
+      },
+      "seOgsaa": [
+        "laege"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Kristeligt Dagblad om forskningen fra Københavns Universitet (marts 2026)",
+          "url": "https://www.kristeligt-dagblad.dk/danmark/ai-loesning-tager-tid-fra-patienter-og-oeger-presset-paa-laeger"
+        }
       ],
       "isco": "3344"
     },
@@ -2751,10 +3034,47 @@
         "Brug AI til tilbud og planlægning.",
         "Byg videre på dine faglige kompetencer, fx renovering og energi."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "snedker",
         "bygningssnedker"
+      ],
+      "fag": "tømrere",
+      "description": "Kort svar: Nej. AI kan regne på materialer og skrive tilbud, men ikke bygge et hus. Se løn, opgaver og hvad AI betyder for tømrere.",
+      "kortSvar": "Nej. AI kan hjælpe med tilbud og beregninger, men selve byggeriet kræver hænder og erfaring.",
+      "tekst": [
+        "Som tømrer arbejder du med hænderne, ofte i huse, hvor intet er helt lige. Du skal måle, tilpasse og finde en løsning på stedet. Det er noget af det, AI og robotter har sværest ved.",
+        "Noget kan flytte fra byggepladsen til fabrikken, hvor vægge og tage bliver bygget færdige med maskiner. Men de skal stadig sættes op, og gamle huse skal stadig repareres.",
+        "{ansatte: fuldtidsansatte med tømrer- og snedkerarbejde}",
+        "Antallet af job afhænger mest af, hvor meget der bliver bygget og renoveret. Det svinger med økonomien og renten, ikke med AI."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte tømrere?",
+          "a": "Nej. AI kan hjælpe med tilbud, beregninger og planer, men arbejdet på byggepladsen kræver hænder og vurderinger på stedet."
+        },
+        {
+          "q": "Kan robotter bygge huse?",
+          "a": "Maskiner kan lave dele af et hus på en fabrik, fx vægge og spær. På en almindelig byggeplads, og især i gamle huse, er opgaverne for forskellige til, at robotter kan overtage arbejdet i dag."
+        },
+        {
+          "q": "Hvad kan en tømrer bruge AI til?",
+          "a": "Til udkast til tilbud, materialelister og mails til kunden. Tjek altid mål og byggeregler selv."
+        }
+      ],
+      "stillinger": {
+        "kode": "F",
+        "navn": "Byggeri og anlæg",
+        "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen, ikke kun tømrere."
+      },
+      "seOgsaa": [
+        "bygningskonstruktoer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "7115"
     },
@@ -2835,9 +3155,51 @@
         "Brug AI-værktøjer til kode hver dag, og lær deres svagheder.",
         "Bliv stærk i kravsforståelse, arkitektur og sikkerhed."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "frontendudvikler"
+      ],
+      "fag": "webudviklere",
+      "description": "Kort svar: Delvist. AI kan bygge enkle hjemmesider og skrive kode, men ikke tage ansvaret. Se hvad AI betyder for webudviklere.",
+      "kortSvar": "Delvist. AI kan bygge meget af det enkle, men nogen skal stadig forstå behovet, tjekke koden og holde siden sikker.",
+      "tekst": [
+        "Webudvikling er et af de fag, hvor AI kan klare flest af opgaverne. Den kan skrive kode, lave design og bygge en enkel hjemmeside på kort tid.",
+        "{ansatte: fuldtidsansatte med web- og multimedieudvikling}",
+        "Det ser især ud til at ramme nye i faget. Prosabladet skrev i 2025 om skolen HackYourFuture, som uddanner flygtninge og indvandrere til it-job. Skolen oplevede færre stillinger til webudviklere og mindre behov for begyndere. Det er én skole og ikke et tal for hele landet.",
+        "Kan du kun bygge det, som en kunde nu selv kan lave med AI, er du mest udsat. Kan du også klare sikkerhed, betaling, data og drift, er der mere brug for dig."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte webudviklere?",
+          "a": "Delvist. AI kan lave enkle sider og meget almindelig kode, men mennesker skal stadig forstå behovet, tjekke koden og have ansvar for sikkerhed og drift."
+        },
+        {
+          "q": "Kan det betale sig at lære webudvikling nu?",
+          "a": "Ja, hvis du lærer mere end at skrive kode. Lær, hvordan det hele hænger sammen, og hvordan du tjekker det, AI laver. Regn med, at det første job kan være sværere at få end før."
+        },
+        {
+          "q": "Hvad bør en webudvikler lære nu?",
+          "a": "Sikkerhed, databaser, drift og tilgængelighed. Brug AI-værktøjer hver dag, så du ved, hvor de tager fejl."
+        }
+      ],
+      "stillinger": {
+        "kode": "K",
+        "navn": "IT og telekommunikation",
+        "forbehold": "Tallet dækker alle ledige stillinger i it-branchen, ikke kun webudviklere."
+      },
+      "seOgsaa": [
+        "webdesigner",
+        "programmoerer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Prosabladet: Færre webudvikler-stillinger (august 2025)",
+          "url": "https://prosabladet.dk/nyheder/nyhed/faerre-webudvikler-stillinger-og-mindre-behov-for-juniorstillinger-specialisering-og-ai-forstaaelse-vejen-frem"
+        }
       ],
       "isco": "2513",
       "aendringer": [
@@ -2868,11 +3230,57 @@
         "Brug AI til at arbejde hurtigere med data, men tjek resultaterne.",
         "Bliv stærk i at forklare og rådgive."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "controller",
         "analytiker",
         "cand.merc."
+      ],
+      "fag": "økonomer",
+      "description": "Kort svar: Delvist. AI kan hente tal, lave prognoser og skrive notater, men ikke tage ansvaret. Se hvad AI betyder for økonomer.",
+      "kortSvar": "Delvist. AI kan tage meget af arbejdet med tal og tekst, men vurderingen og ansvaret for et råd ligger stadig hos mennesker.",
+      "tekst": [
+        "Økonomer arbejder med tal, modeller og notater. Det er opgaver, som AI kan hjælpe meget med, og derfor har faget høj risiko på vores liste.",
+        "Mange er glade for hjælpen. I en analyse fra Djøf fra oktober 2026 svarede 69 % af medlemmerne i job, at AI er godt for deres trivsel på arbejdet. Men andelen, der er bange for at miste jobbet til AI, steg fra 6 % i 2024 til 18 % i 2026. Djøf har både økonomer, jurister og andre som medlemmer.",
+        "{ansatte: fuldtidsansatte med arbejde inden for samfundsøkonomi} Mange med en økonomisk uddannelse har andre titler, fx controller eller revisor, og tæller med dér.",
+        "De nyuddannede kan mærke det først. Nationalbanken har fundet, at virksomheder, der begynder at bruge AI, især ansætter færre yngre og færre med en længere uddannelse."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte økonomer?",
+          "a": "Delvist. AI kan bearbejde tal, lave udkast til prognoser og skrive notater, men nogen skal vælge metoden, vurdere resultatet og stå inde for rådet."
+        },
+        {
+          "q": "Er det svært at få job som nyuddannet økonom?",
+          "a": "Mange frygter det. I Djøfs analyse fra oktober 2026 var 60 % af de kandidatstuderende bekymrede for at finde deres første fuldtidsjob mod 45 % i 2024. Det er en bekymring og ikke et tal for, hvor mange der ender uden job."
+        },
+        {
+          "q": "Hvad bør en økonom lære nu?",
+          "a": "At bruge AI til data og udkast og at finde fejlene i det, den laver. Bliv også god til at forklare tal til folk, der ikke er økonomer."
+        }
+      ],
+      "akasse": {
+        "kode": "39",
+        "navn": "Økonomernes a-kasse (CA)",
+        "forbehold": "CA dækker mange med en økonomisk uddannelse, men en del økonomer er i andre a-kasser, så tallet er kun et groft billede."
+      },
+      "seOgsaa": [
+        "dataanalytiker",
+        "revisorer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Djøf: AI gør arbejdslivet lettere, men bekymringen vokser (oktober 2026)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/15200374/djof-ai-gor-arbejdslivet-lettere-men-bekymringen-for-fremtidens-job-vokser?publisherId=8514784&lang=da"
+        },
+        {
+          "navn": "Nationalbankens analyse kort fortalt",
+          "url": "/guides/virksomheder-med-ai-ansaetter-faerre/"
+        }
       ],
       "isco": "2631",
       "aendringer": [

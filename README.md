@@ -89,7 +89,7 @@ Skriv ændringen i `aendringer` på jobbet (eller uddannelsen i `data/uddannelse
 
 Ændringen vises nederst på jobbets side og samlet under "Ændringslog for vurderingerne" på metodesiden. Den nyeste står øverst.
 
-27 af jobsiderne har egen tekst: felterne `fag`, `description`, `kortSvar`, `tekst`, `faq` og evt. `seOgsaa`, `kilder`, `akasse` eller `stillinger`. `kilder` er en liste af `{ "navn", "url" }`, som vises under teksten. Brug den altid, når teksten nævner et tal eller en undersøgelse, og skriv årstallet i teksten.
+37 af jobsiderne har egen tekst: felterne `fag`, `description`, `kortSvar`, `tekst`, `faq` og evt. `seOgsaa`, `kilder`, `akasse` eller `stillinger`. `kilder` er en liste af `{ "navn", "url" }`, som vises under teksten. Brug den altid, når teksten nævner et tal eller en undersøgelse, og skriv årstallet i teksten.
 
 Antal ansatte skrives ikke i hånden. Skriv fx `{ansatte: fuldtidsansatte med salgsarbejde i butik}` i `tekst`, så indsætter siden selv antallet nu og i 2022, forskellen i procent og tallet for hele arbejdsmarkedet. Tallene ligger i `data/loen.json` og hentes hver mandag, så teksten skifter af sig selv, når Danmarks Statistik udgiver et nyt år (normalt i september). Skriv ikke andre steder i teksten, at faget vokser eller bliver mindre, for det kan ændre sig. Med `akasse.kode` (tabel AUF01 i Statistikbanken) eller `stillinger.kode` (branche i LSK14) viser siden ledighedstal for faget. Nye job behøver ikke disse felter.
 
