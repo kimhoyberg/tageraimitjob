@@ -2,7 +2,8 @@
 import { readFileSync, rmSync, mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { createHash } from 'node:crypto';
-import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, tal, pct } from './lib/util.mjs';
+import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, aaretFoer, tal, pct } from './lib/util.mjs';
+import { beregn, niveau as niveauFor } from './lib/barometer.mjs';
 import { jobIkkeAI, laerAI, ansoegning, om, betydning } from '../content/sider.mjs';
 import { guidesOversigt, jobsamtale, vejledning, eksperter2026, nationalbanken } from '../content/guides.mjs';
 
@@ -32,6 +33,8 @@ const sitemap = [];
 const URL = {
   forside: '/',
   metode: '/sadan-beregnes-barometeret/',
+  maalinger: '/jobtemperaturen/',
+  maaling: (periode) => `/jobtemperaturen/${periodeTekst(periode).replace(' ', '-')}/`,
   fagOversigt: '/vil-ai-overtage/',
   fag: (f) => `/fag/${f.id}/`,
   udd: (u) => `/uddannelse/${u.id}/`,
@@ -55,6 +58,12 @@ const NAV = [
   ['Guides', URL.guides],
   ['Om', URL.om],
 ];
+
+// Månederne med deres egen side: dem, siden selv har målt (data/history.json), med den dato, vi første gang så tallet.
+// Nyeste først. En ny måned får automatisk en side, når Danmarks Statistik udgiver nye tal.
+const maaltDato = {};
+for (const x of readJson('data/history.json', [])) if (x.dataPeriode && !maaltDato[x.dataPeriode]) maaltDato[x.dataPeriode] = x.dato;
+const maalteMaaneder = (baro?.historik ?? []).map((h) => h.periode).filter((m) => maaltDato[m]).reverse();
 
 const dataDato = baro ? baro.beregnet : new Date().toISOString();
 const fejlKilder = Object.entries(status.kilder).filter(([, s]) => !s.ok);
@@ -210,13 +219,14 @@ function aiMaaler() {
 </section>`;
 }
 
+const niveauFarve = (niveau) => ({ 'Køligere end normalt': 'rolig', Normal: 'normal', 'Varmere end normalt': 'varm', 'Meget varmere end normalt': 'ophedet' })[niveau] || 'normal';
+
 // "Koster AI job?": jobtemperaturen som måler med et niveau i ord (ikke et tal).
 function jobMaaler() {
   if (!baro) {
     return `<section class="card maal" aria-labelledby="job-titel"><p class="baro-label" id="job-titel">Koster AI job?</p><p>Jobtemperaturen er ved at blive beregnet. Kom tilbage lidt senere.</p></section>`;
   }
-  const niv = { 'Køligere end normalt': 'rolig', Normal: 'normal', 'Varmere end normalt': 'varm', 'Meget varmere end normalt': 'ophedet' }[baro.niveau] || 'normal';
-  return `<section class="card maal maal-job" data-niveau="${niv}" aria-labelledby="job-titel">
+  return `<section class="card maal maal-job" data-niveau="${niveauFarve(baro.niveau)}" aria-labelledby="job-titel">
 <p class="baro-label" id="job-titel">Koster AI job?</p>
 <div class="maal-visuel maal-maaler">${maalerSvg({ vaerdi: baro.vaerdi, bredde: 220, streg: 22, animer: true, zoner: TEMP_ZONER, farver: TEMP_FARVER, titel: `Jobtemperaturen: ${baro.niveau}.` })}</div>
 <p class="maal-navn">Jobtemperaturen</p>
@@ -228,7 +238,7 @@ function jobMaaler() {
 }
 
 // Kurve over jobtemperaturen. Det grå bånd viser det normale udsving før ChatGPT.
-function kurve(historik) {
+function kurve(historik, niveauNavn = baro.niveau) {
   if (!historik || historik.length < 2) return '';
   const W = 600, H = 120;
   const x = (i) => (i / (historik.length - 1)) * W;
@@ -240,7 +250,7 @@ function kurve(historik) {
 <div class="chart-y chart-y-ord" aria-hidden="true"><span style="top:16.7%">Varmere</span><span style="top:50%">Normal</span><span style="top:83.3%">Køligere</span></div>
 <div class="chart-area">
 <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-labelledby="kurve-titel">
-<title id="kurve-titel">Jobtemperaturen fra ${periodeTekst(historik[0].periode)} til ${periodeTekst(last.periode)}. Seneste måling: ${esc(baro.niveau)}.</title>
+<title id="kurve-titel">Jobtemperaturen fra ${periodeTekst(historik[0].periode)} til ${periodeTekst(last.periode)}. Seneste måling: ${esc(niveauNavn)}.</title>
 <rect x="0" y="${y(66.7)}" width="${W}" height="${y(33.3) - y(66.7)}" fill="#f1efe9"/>
 <line x1="0" x2="${W}" y1="${y(50)}" y2="${y(50)}" stroke="var(--line)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
 <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -264,12 +274,12 @@ function fejlNotits() {
   return `<p class="notice">Nogle data kunne ikke hentes ved seneste opdatering. Vi viser de seneste gyldige tal.</p>`;
 }
 
-function udviklingKort() {
+function udviklingKort(medLink = true) {
   if (!baro) return '';
   return `<section class="card udv" aria-labelledby="udv-titel">
 <p class="baro-label" id="udv-titel">Jobtemperaturen over tid</p>
 ${kurve(baro.historik)}
-<p class="meta meta-tekst">${udvikling() ? `${udvikling()}. ` : ''}Tal til og med ${periodeTekst(baro.periode)}, opdateret <time datetime="${baro.beregnet}">${datoTekst(baro.beregnet)}</time>.</p>
+<p class="meta meta-tekst">${udvikling() ? `${udvikling()}. ` : ''}Tal til og med ${periodeTekst(baro.periode)}, opdateret <time datetime="${baro.beregnet}">${datoTekst(baro.beregnet)}</time>.${medLink && maaltDato[baro.periode] ? ` <a href="${URL.maaling(baro.periode)}">Læs om målingen for ${periodeTekst(baro.periode)}</a>.` : ''}</p>
 ${fejlNotits()}
 </section>`;
 }
@@ -1264,8 +1274,138 @@ ${kildeStatus()}
 <p>Du er velkommen til at citere jobtemperaturen og tallene på siden, fx i undervisning, opgaver og artikler, med kildeangivelse og link. Teksterne må ikke kopieres i deres helhed uden tilladelse. Skriv fx:</p>
 <p class="prompt">Kilde: Tager AI mit job? (tageraimitjob.dk), beregnet ud fra tal fra Danmarks Statistik. Set ${datoTekst(dataDato)}.</p>
 <p>Skriv gerne også, hvad tallet viser: Jobtemperaturen sammenligner ledigheden i fag, der er meget udsat for AI, med fag, der er lidt udsat, og med tiden før ChatGPT. Den kan ikke vise, om AI er årsagen.</p>
+${maalteMaaneder.length ? `<p>Hver måling har sin egen side med tal og en tekst, der er klar til at citere: <a href="${URL.maalinger}">Jobtemperaturen måned for måned</a>.</p>` : ''}
 </div>`,
 });
+
+// ---------- Jobtemperaturen måned for måned: /jobtemperaturen/ og /jobtemperaturen/<måned>-<år>/ ----------
+// Hver måned regnes ud med de samme regler som forsiden, men kun med ledighedstal til og med den måned.
+const maalingFor = (periode) => {
+  const tilOgMed = (kilde) => ({ ...kilde, perioder: kilde.perioder.filter((x) => x <= periode) });
+  const aup01 = readJson('data/sources/aup01.json');
+  return beregn({
+    udsathed: readJson('config/udsathed.json'), auf01: readJson('data/sources/auf01.json'), lsk11,
+    aup01: aup01 && tilOgMed(aup01), aup03: tilOgMed(readJson('data/sources/aup03.json')), cfg, fag: [],
+  });
+};
+const procent1 = (x) => (x == null ? 'intet tal' : `${tal(x, 1)}\u00a0%`);
+const udviklede = (x) => (Math.round(x) === 0 ? 'var stort set uændret' : `${x > 0 ? 'steg' : 'faldt'} ${tal(Math.abs(x))}\u00a0%`);
+
+// Delingsbillede for en måling: måneden til venstre og måleren til højre.
+function ogMaaling(r) {
+  const fil = `maaling-${r.periode.toLowerCase()}`;
+  const html = `<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="robots" content="noindex"><style>${css.replace(/url\(\/fonts\//g, 'url(../fonts/')}
+html,body{width:1200px;height:630px;overflow:hidden;min-height:0}
+body{display:block;background:#fff}
+.og{box-sizing:border-box;width:1200px;height:630px;padding:64px 72px;display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center}
+.og-venstre{display:flex;flex-direction:column;height:100%}
+.og-spg{font-size:36px;color:var(--muted);margin:auto 0 10px;font-family:"Newsreader",Georgia,serif}
+.og h1{font-size:76px;line-height:1.05;margin:0 0 26px;hyphens:none}
+.og-tal{font-size:28px;line-height:1.4;color:var(--muted);margin:0 0 auto}
+.og-tal strong{color:var(--text)}
+.og-navn{font-weight:600;font-size:26px;color:var(--muted);margin:0}
+.og-url{font-size:26px;font-weight:600;margin:0}
+</style></head><body><div class="og">
+<div class="og-venstre">
+<p class="og-navn">Tager AI mit job?</p>
+<p class="og-spg">Jobtemperaturen i ${esc(periodeTekst(r.periode))}</p>
+<h1>${esc(r.niveau)}</h1>
+<p class="og-tal">Ledighed i fag meget udsat for AI: <strong>${procent1(r.noegletal.udsatte.procent.udsatte)}</strong></p>
+<p class="og-url">tageraimitjob.dk</p>
+</div>
+${maalerSvg({ vaerdi: r.vaerdi, bredde: 440, streg: 26, zoner: TEMP_ZONER, farver: TEMP_FARVER })}
+</div></body></html>`;
+  mkdirSync(`${DIST}/og`, { recursive: true });
+  writeFileSync(`${DIST}/og/${fil}.html`, html);
+  copyFileSync(p('src/og-image.png'), `${DIST}/og/${fil}.png`);
+  return {
+    billede: `/og/${fil}.png?v=${createHash('sha1').update(html).digest('hex').slice(0, 8)}`,
+    alt: `Jobtemperaturen i ${periodeTekst(r.periode)}: ${r.niveau.toLowerCase()}.`,
+  };
+}
+
+function maalingSide(periode, i) {
+  const r = maalingFor(periode);
+  const maaned = periodeTekst(periode), niv = r.niveau.toLowerCase();
+  const u = r.noegletal.udsatte.procent, unge = r.noegletal.unge?.procent, land = r.noegletal.ledighed;
+  // Teksten på forsiden står i nutid. Her handler den om en måned, der er gået.
+  const betyder = betydning[r.niveau][u.udsatte < u.udsatteFoer ? 'falder' : 'stiger']
+    .replace(/\bstiger\b/g, 'steg').replace(/\bfalder\b/g, 'faldt').replace(/\budvikler\b/g, 'udviklede');
+  const ledighedTekst = `Ledigheden i fag, der er meget udsat for AI, var ${procent1(u.udsatte)}, mod ${procent1(u.udsatteFoer)} et år før.`;
+  const st = r.komponenter.find((k) => k.id === 'stillinger');
+  const raekke = (navn, nu, foer) => `<tr><td>${navn}</td><td class="n"><strong>${procent1(nu)}</strong></td><td class="n">${procent1(foer)}</td></tr>`;
+  const nyere = maalteMaaneder[i - 1], aeldre = maalteMaaneder[i + 1];
+  const url = URL.maaling(periode);
+  const h1 = `Jobtemperaturen i ${maaned}: ${niv}`;
+  side({
+    url, aktiv: URL.forside, egenDato: true, opdateret: maaltDato[periode], og: ogMaaling(r),
+    title: `Jobtemperaturen i ${maaned}: ${niv}`,
+    description: `Koster AI job i Danmark? ${ledighedTekst} Se tallene for ${maaned} og hvad de betyder.`,
+    jsonld: [kruemmer(['Jobtemperaturen', URL.maalinger], [stort(maaned), url]), {
+      '@context': 'https://schema.org', '@type': 'Article', headline: h1, inLanguage: 'da', dateModified: maaltDato[periode], url: site.url + url,
+      author: { '@type': 'Person', name: 'Kim Høyberg' }, publisher: { '@type': 'Organization', name: site.navn, url: site.url },
+      isBasedOn: ['AUF01', 'AUP01', 'AUP03', cfg.stillinger.tabel].map((t) => `https://www.statistikbanken.dk/${t}`),
+    }],
+    body: `<div class="prose"><h1>${esc(h1)}</h1>
+${topLinje(URL.maalinger, 'Alle målinger')}
+<div class="card maaling-top" data-niveau="${niveauFarve(r.niveau)}">
+${maalerSvg({ vaerdi: r.vaerdi, bredde: 220, streg: 22, zoner: TEMP_ZONER, farver: TEMP_FARVER, titel: `Jobtemperaturen: ${r.niveau}.` })}
+<div><p class="maal-vaerdi">${esc(r.niveau)}</p>
+<p>${betyder}</p>
+<p class="muted small">${r.forrige ? (r.forrige.niveau === r.niveau ? `Samme niveau som i ${periodeTekst(r.forrige.periode)}. ` : `I ${periodeTekst(r.forrige.periode)} var niveauet ${r.forrige.niveau.toLowerCase().replace(/^normal$/, 'normalt')}. `) : ''}${sammenligningTekst(r.sammenligning)}</p></div>
+</div>
+
+<h2>Tallene for ${maaned}</h2>
+<table><thead><tr><th>Ledighed</th><th class="n">${kortPeriode(periode)}</th><th class="n">${kortPeriode(aaretFoer(periode))}</th></tr></thead><tbody>
+${land?.periode === periode ? raekke('Hele Danmark', land.vaerdi, land.aaretFoer) : ''}
+${raekke('Fag meget udsat for AI', u.udsatte, u.udsatteFoer)}
+${raekke('Fag lidt udsat for AI', u.lidtUdsatte, u.lidtUdsatteFoer)}
+${unge ? raekke('25–29-årige i fag meget udsat for AI', unge.udsatte, unge.udsatteFoer) + raekke('25–29-årige i fag lidt udsat for AI', unge.lidtUdsatte, unge.lidtUdsatteFoer) : ''}
+</tbody></table>
+${st ? `<p>Antallet af ledige stillinger ${udviklede(st.udsatte)} på et år i brancher, hvor AI kan mest (fx it og finans). I byggeri og industri ${udviklede(st.lidtUdsatte).replace(' ', ' det ')}. Tallet er et gennemsnit af fire kvartaler til og med ${periodeTekst(st.periode)}.</p>` : ''}
+<p class="muted small">Tallene for fagene gælder medlemmer af a-kasserne og sammenlignes med samme måned året før. Kilde: Danmarks Statistik (AUF01, AUP01, AUP03 og ${esc(cfg.stillinger.tabel)}).</p>
+
+<h2>Udviklingen til og med ${maaned}</h2>
+<div class="card udv">${kurve(r.historik, r.niveau)}</div>
+
+<h2>Hvad tallet siger, og hvad det ikke siger</h2>
+<p>Jobtemperaturen sammenligner ledigheden i fag, der er meget udsat for AI, med fag, der er lidt udsat, og med tiden før ChatGPT. Den viser, om noget afviger fra det normale. Den kan ikke vise, om AI er årsagen. <a href="${URL.metode}">Sådan beregner vi jobtemperaturen</a>.</p>
+
+<h2>Klar til at citere</h2>
+<p class="prompt">Jobtemperaturen var ${niv} i ${maaned}. ${ledighedTekst} Forskellen kan også skyldes andet end AI. Kilde: Tager AI mit job? (tageraimitjob.dk), beregnet ud fra tal fra Danmarks Statistik.</p>
+<p>Skriver du om tallene, er du velkommen til at stille spørgsmål på <a href="mailto:${esc(om.afsender.kontakt)}?subject=${encodeURIComponent(`Jobtemperaturen i ${maaned}`)}">${esc(om.afsender.kontakt)}</a>. Alle måneder ligger som <a href="/data/jobtemperatur.csv" download>CSV-fil</a>.</p>
+
+${aeldre || nyere ? `<p>${[aeldre && `<a href="${URL.maaling(aeldre)}">Forrige måling: ${periodeTekst(aeldre)}</a>`, nyere && `<a href="${URL.maaling(nyere)}">Næste måling: ${periodeTekst(nyere)}</a>`].filter(Boolean).join(' · ')}</p>` : ''}
+<p class="muted small">Målt første gang <time datetime="${maaltDato[periode]}">${datoTekst(maaltDato[periode])}</time>. Siden regnes ud igen, hvis Danmarks Statistik retter sine tal, eller vi retter metoden, så tallene kan ændre sig lidt.</p>
+</div>
+${DEL_SCRIPT}`,
+  });
+  return { periode, niveau: r.niveau, udsatte: u.udsatte };
+}
+
+if (maalteMaaneder.length) {
+  const maalinger = maalteMaaneder.map(maalingSide);
+  side({
+    url: URL.maalinger, aktiv: URL.forside, egenDato: true, opdateret: maaltDato[maalteMaaneder[0]],
+    title: 'Jobtemperaturen måned for måned: koster AI job i Danmark?',
+    description: `Se jobtemperaturen for hver måned siden ${periodeTekst(baro.historik[0].periode)}. Den måler, om ledigheden i fag, der er meget udsat for AI, afviger fra det normale.`,
+    jsonld: [kruemmer(['Jobtemperaturen', URL.maalinger])],
+    body: `<div class="prose"><h1>Jobtemperaturen måned for måned</h1>
+<p class="lede">Jobtemperaturen viser, om ledigheden i fag, der er meget udsat for AI, afviger fra det normale. Den bliver målt, hver gang Danmarks Statistik udgiver nye tal.</p>
+${udviklingKort(false)}
+<h2>Målingerne</h2>
+<ul class="links">
+${maalinger.map((m) => `<li><a href="${URL.maaling(m.periode)}">${stort(periodeTekst(m.periode))}<small>${esc(m.niveau)}. Ledighed i fag meget udsat for AI: ${procent1(m.udsatte)}</small></a></li>`).join('\n')}
+</ul>
+<h2>Alle måneder</h2>
+<details class="forbehold"><summary>Niveauet for hver måned siden ${periodeTekst(baro.historik[0].periode)}</summary>
+<table><thead><tr><th>Måned</th><th>Niveau</th></tr></thead><tbody>
+${[...baro.historik].reverse().map((h) => `<tr><td>${stort(periodeTekst(h.periode))}</td><td>${esc(niveauFor(h.z, cfg))}</td></tr>`).join('\n')}
+</tbody></table></details>
+<p>Vil du have besked om nye målinger, kan du følge vores <a href="/opdateringer.xml">RSS-feed</a>. <a href="${URL.metode}">Sådan beregner vi jobtemperaturen</a>.</p>
+</div>`,
+  });
+}
 
 // 404
 side({
@@ -1329,9 +1469,8 @@ mkdirSync(`${DIST}/data`, { recursive: true });
 if (existsSync(p('data/barometer.json'))) copyFileSync(p('data/barometer.json'), `${DIST}/data/barometer.json`);
 // Jobtemperaturen pr. måned som CSV (semikolon og komma som decimaltegn, så filen åbner rigtigt i dansk Excel).
 if (baro?.historik?.length) {
-  const niv = (z) => cfg.niveauer.find((n) => n.til == null || z < n.til).navn;
   const linjer = ['maaned;niveau;afvigelse_i_normale_udsving;vaerdi_0_100',
-    ...baro.historik.map((h) => [h.periode.replace('M', '-'), niv(h.z), h.z.toFixed(2).replace('.', ','), h.vaerdi].join(';'))];
+    ...baro.historik.map((h) => [h.periode.replace('M', '-'), niveauFor(h.z, cfg), h.z.toFixed(2).replace('.', ','), h.vaerdi].join(';'))];
   writeFileSync(`${DIST}/data/jobtemperatur.csv`, '\uFEFF' + linjer.join('\r\n') + '\r\n');
 }
 
@@ -1365,6 +1504,7 @@ Siden er lavet med AI-værktøjet Claude Code og redigeret af ${om.afsender?.nav
 ## Vigtigste sider
 
 - [Jobtemperaturen](${site.url}/): status lige nu for det danske arbejdsmarked
+- [Jobtemperaturen måned for måned](${site.url}${URL.maalinger}): én side pr. måling${maalteMaaneder[0] ? `, senest [${periodeTekst(maalteMaaneder[0])}](${site.url}${URL.maaling(maalteMaaneder[0])})` : ''}
 - [Dit fag](${site.url}${URL.fagOversigt}): ${fag.length} job og ${uddannelser.length} uddannelser
 - [Job AI ikke kan overtage](${site.url}${URL.jobIkkeAI})
 - [Sådan beregnes tallene](${site.url}${URL.metode}): metode, kilder, forbehold og ændringslog
@@ -1397,13 +1537,10 @@ ${uddannelser.map((u) => `- [${u.navn}](${site.url}${URL.udd(u)}): ${VURDERING[u
 {
   const xmlEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const rfc = (d) => new Date(`${d}T12:00:00Z`).toUTCString();
-  const set = {};
-  for (const x of readJson('data/history.json', [])) if (x.dataPeriode && !set[x.dataPeriode]) set[x.dataPeriode] = x.dato;
-  const niv = (z) => cfg.niveauer.find((n) => n.til == null || z < n.til).navn;
-  const maalinger = (baro?.historik || []).filter((h) => set[h.periode]).map((h) => ({
-    titel: `Jobtemperaturen i ${periodeTekst(h.periode)}: ${niv(h.z).toLowerCase()}`,
+  const maalinger = (baro?.historik || []).filter((h) => maaltDato[h.periode]).map((h) => ({
+    titel: `Jobtemperaturen i ${periodeTekst(h.periode)}: ${niveauFor(h.z, cfg).toLowerCase()}`,
     tekst: 'Ny måling af jobtemperaturen ud fra Danmarks Statistiks tal for ledighed og ledige stillinger.',
-    link: `${site.url}/`, guid: `${site.url}/#maaling-${h.periode}`, dato: set[h.periode],
+    link: site.url + URL.maaling(h.periode), guid: `${site.url}/#maaling-${h.periode}`, dato: maaltDato[h.periode],
   }));
   const log = [...fag.map((f) => ({ navn: stort(f.titel), url: URL.fag(f), x: f })), ...uddannelser.map((u) => ({ navn: u.navn, url: URL.udd(u), x: u }))]
     .flatMap(({ navn, url, x }) => aendringer(x).map((e) => ({ titel: `${navn}: vurderingen er ændret`, tekst: e.tekst, link: site.url + url, guid: `${site.url}${url}#${e.dato}`, dato: e.dato })));

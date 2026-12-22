@@ -26,7 +26,7 @@ const job = readJson('data/jobs.json').job[0];
 const udd = readJson('data/uddannelser.json').uddannelser[0];
 const SIDER = [
   '/', '/vil-ai-overtage/', `/fag/${job.id}/`, `/uddannelse/${udd.id}/`, '/job-ai-ikke-kan-overtage/', '/nyheder/',
-  '/guides/', '/guides/undervisning-og-vejledning/', '/guides/eksperter-om-ai-og-job-2026/', '/sadan-beregnes-barometeret/', '/om/', '/findes-ikke/',
+  '/jobtemperaturen/', '/guides/', '/guides/undervisning-og-vejledning/', '/guides/eksperter-om-ai-og-job-2026/', '/sadan-beregnes-barometeret/', '/om/', '/findes-ikke/',
 ];
 
 // En lille webserver, der viser dist/ som på GitHub Pages.

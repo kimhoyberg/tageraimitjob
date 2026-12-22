@@ -74,11 +74,23 @@ export async function hentFeed(url) {
   return items;
 }
 
+// Mediets eget artikelnummer, hvis det står i adressen (fx computerworld.dk/art/298147/… og avisen.dk/…_846241.aspx).
+// Nummeret er det samme, selvom mediet skriver en helt ny overskrift. null, når adressen ikke har et nummer.
+export function artikelNr(link) {
+  try {
+    const { hostname, pathname } = new URL(link);
+    const m = /\/(\d{5,})(?=\/|$)|_(\d{5,})\.aspx$/.exec(pathname);
+    return m ? `${hostname}/${m[1] ?? m[2]}` : null;
+  } catch { return null; }
+}
+
 // To overskrifter regnes for samme artikel, hvis de næsten har de samme ord (fx når et medie retter
 // et ord i overskriften, eller når Version2 og Ingeniøren bringer samme artikel).
 const ordI = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9æøåéäöü]+/g, ' ').trim().split(' ').filter((o) => o.length > 1));
 export function sammeArtikel(a, b) {
   if (a.link && a.link === b.link) return true;
+  const nr = artikelNr(a.link);
+  if (nr && nr === artikelNr(b.link)) return true;
   const x = ordI(a.title), y = ordI(b.title);
   // Korte overskrifter skal være helt ens. Ét ords forskel kan være en helt anden historie.
   if (x.size < 6 || y.size < 6) return [...x].sort().join(' ') === [...y].sort().join(' ');

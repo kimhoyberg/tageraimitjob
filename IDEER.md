@@ -25,7 +25,6 @@ Kun hvis målingerne viser, at der er brug for det.
 
 - **Nyheder på jobsiderne.** "Seneste nyheder om lærere" osv. bygget ud fra nyhedsarkivet. Venter på, at der kommer nok fagspecifikke nyheder.
 - **Sammenlign to job.** Vælg to job og se dem side om side. Kun hvis tallene viser, at folk ser på flere job efter hinanden.
-- **Månedens udvikling i ord.** En kort, automatisk tekst, når Danmarks Statistik udgiver nye tal: "Ledigheden i de udsatte fag steg fra 3,9 til 4,2 %". Kun tal, ingen tolkning. Skal erstatte en eksisterende linje, ikke lægges oveni.
 - **AI-udbredelse og Danmark og EU** på metodesiden, ikke forsiden: tidsserier fra ITAV28 (virksomheder: 15 % i 2023, 59 % i 2026) og BEBRIT09 (befolkningen: 36 % i 2024, 68 % i 2026), og Eurostat-tallene, der allerede hentes. Opdateres én gang om året i september. Skriv altid definitionen, fordi DI og Dansk Erhverv måler 70–80 % på en anden måde.
 - **RSS-feed med vores egne udvalgte nyheder.**
 
@@ -46,6 +45,8 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **En side pr. måling af jobtemperaturen** (december 2026): `/jobtemperaturen/` og fx `/jobtemperaturen/oktober-2026/` med tal, kurve, delingsbillede og en tekst, der er klar til at citere. Bygges automatisk, når der kommer nye tal. Forsiden har kun fået et link i en linje, der var der i forvejen.
+- **Samme artikel vises ikke to gange, når mediet skifter overskrift** (december 2026): nyhedsfilteret sammenligner nu også artiklens nummer i adressen.
 - **Lettere at citere for søgemaskiner og AI-assistenter** (december 2026): spørgsmål og svar med ILO-tal og løn på alle jobsider, åbne data for alle job (`/data/job.json` og `/data/job.csv`, markeret som datasæt) og `/llms.txt`.
 - **Løn pr. job** (december 2026): gennemsnitlig månedsløn fra Danmarks Statistik (LONS20) på jobsiderne, hentet hver mandag. Vises kun med mindst 1.000 fuldtidsansatte bag tallet.
 - **8 nye job** (december 2026): advokatsekretær, lønbogholder, bibliotekar, tekstforfatter, politibetjent, tjener, farmaceut og sundhedsplejerske.

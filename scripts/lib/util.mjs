@@ -32,7 +32,7 @@ export function periodeTekst(periode) {
 
 export function kortPeriode(periode) {
   const m = /^(\d{4})M(\d{2})$/.exec(periode);
-  if (m) return `${MAANEDER[Number(m[2]) - 1].slice(0, 3)}. ${m[1]}`;
+  if (m) return `${MAANEDER[Number(m[2]) - 1].slice(0, 3)}${m[2] === '05' ? '' : '.'} ${m[1]}`; // "maj" er ikke forkortet
   return periodeTekst(periode);
 }
 

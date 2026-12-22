@@ -261,6 +261,15 @@ h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .del-knap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .del-knap[hidden]{display:none}
 @media (max-width:639px){footer{line-height:1.8}footer p,.fod-linje span{margin:0}}
+/* Månedens måling af jobtemperaturen */
+.maaling-top{display:grid;gap:20px 32px;align-items:center;justify-items:center;background:color-mix(in srgb,var(--niv-bg) 35%,#fff)}
+.maaling-top>.maaler{width:100%;max-width:220px}
+.maaling-top .maal-vaerdi{color:var(--niv)}
+.maaling-top p{margin:0 0 12px}
+.maaling-top p:last-child{margin-bottom:0}
+@media (min-width:640px){.maaling-top{grid-template-columns:220px 1fr}}
+.prose .udv .chart{margin-top:0}
+th.n{text-align:right;white-space:nowrap}
 /* Citater (Guides) */
 .citat{margin:0 0 28px;padding:22px 24px;background:var(--card);border-radius:var(--radius);box-shadow:var(--skygge)}
 .citat blockquote{margin:0}
