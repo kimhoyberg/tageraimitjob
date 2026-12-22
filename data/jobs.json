@@ -84,7 +84,44 @@
         "Brug AI til skitser og visualiseringer, så du kan prøve flere idéer.",
         "Styrk din dialog med bygherrer og din faglige vurdering."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "arkitekter",
+      "description": "Kort svar: Nej. AI kan lave skitser og billeder på få sekunder, men ikke tegne et hus, der virker. Se hvad AI betyder for arkitekter.",
+      "kortSvar": "Nej. AI kan lave skitser og tekster hurtigt, men helheden, stedet og ansvaret kræver en arkitekt.",
+      "tekst": [
+        "AI kan tegne et flot hus på et øjeblik. Men huset skal også kunne bygges, passe til grunden, overholde reglerne og holde sig inden for prisen. Dér begynder arkitektens arbejde for alvor.",
+        "Branchen er i gang. I en undersøgelse fra Danske Arkitektvirksomheder fra april 2026 var omkring halvdelen ved at prøve AI af eller se på mulighederne, mens knap en tredjedel slet ikke brugte den. Blandt dem, der brugte AI, sagde halvdelen, at den gør dem mere effektive.",
+        "{ansatte: fuldtidsansatte med bygningsarkitektur}",
+        "Antallet af job afhænger også meget af, hvor meget der bliver bygget."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte arkitekter?",
+          "a": "Nej. AI kan lave skitser, billeder og tekster, men behov, helhed, regler og ansvar kræver en arkitekt."
+        },
+        {
+          "q": "Kan jeg få AI til at tegne mit hus?",
+          "a": "Du kan få gode idéer og billeder. Men tegninger til en byggetilladelse skal overholde reglerne og kunne bygges, og det skal en fagperson stå inde for."
+        },
+        {
+          "q": "Hvad bør en arkitekt lære nu?",
+          "a": "At bruge AI til at prøve mange idéer hurtigt og til de tunge beskrivelser. Bliv samtidig stærk i dialogen med bygherren og i det, der sker på byggepladsen."
+        }
+      ],
+      "seOgsaa": [
+        "bygningskonstruktoer",
+        "ingenioer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Danske Arkitektvirksomheder: Brugen af AI vokser frem (april 2026)",
+          "url": "https://www.danskeark.dk/sites/default/files/2026-04/Analyse%20-%20Brugen%20af%20AI%20vokser%20frem%20i%20arkitektbranchen_2.pdf"
+        }
+      ],
       "isco": "2161",
       "aendringer": [
         {
@@ -322,7 +359,45 @@
         "Lær de nye AI-funktioner i tegne- og modelprogrammerne.",
         "Byg erfaring med projektledelse og byggeplads."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "bygningskonstruktører",
+      "description": "Kort svar: Nej. AI kan regne på mængder og lave tegninger, men ikke styre et byggeri. Se hvad AI betyder for bygningskonstruktører.",
+      "kortSvar": "Nej. AI kan hjælpe med mængder, tegninger og udbud, men byggeriet skal ledes af mennesker.",
+      "tekst": [
+        "En bygningskonstruktør står midt imellem tegnestuen og byggepladsen. Halvdelen af jobbet er tegninger, mængder og beskrivelser. Den anden halvdel er at få det til at lykkes i virkeligheden.",
+        "AI kan mest hjælpe med den første del. At beregne materialer og pris er den opgave i faget, som den er tættest på at kunne klare. Men regner den forkert, bliver der bestilt forkert, så tallene skal tjekkes.",
+        "{ansatte: fuldtidsansatte teknikere inden for byggeri og anlæg}",
+        "Når murstenene kommer for sent, og elektrikeren står og venter, er der brug for en, der kan ringe rundt og finde en løsning."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte bygningskonstruktører?",
+          "a": "Nej. AI kan hjælpe med tegninger, mængder og udbud, men ledelse af byggeriet og ansvar for kvaliteten kræver mennesker."
+        },
+        {
+          "q": "Hvad kan AI bruges til på en byggesag?",
+          "a": "Til udkast til beskrivelser, beregning af mængder, referater og overblik over mange dokumenter. Tjek altid mål, regler og priser."
+        },
+        {
+          "q": "Hvad bør en bygningskonstruktør lære nu?",
+          "a": "De nye AI-funktioner i tegne- og modelprogrammerne og styring af byggeplads, tid og økonomi. Erfaring fra pladsen gør dig svær at undvære."
+        }
+      ],
+      "stillinger": {
+        "kode": "F",
+        "navn": "Byggeri og anlæg",
+        "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen, ikke kun bygningskonstruktører."
+      },
+      "seOgsaa": [
+        "arkitekt",
+        "ingenioer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
+      ],
       "isco": "3112",
       "aendringer": [
         {
@@ -409,10 +484,43 @@
         "Lær at bruge AI til analyser, men tjek altid resultaterne.",
         "Byg viden om det område, dataene handler om."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "data analyst",
         "BI-konsulent"
+      ],
+      "fag": "dataanalytikere",
+      "description": "Kort svar: Delvist. AI kan skrive kode og lave grafer, men ikke stille det rigtige spørgsmål. Se hvad AI betyder for dataanalytikere.",
+      "kortSvar": "Delvist. AI kan lave meget af det tekniske, men nogen skal vælge spørgsmålet og vurdere, om svaret holder.",
+      "tekst": [
+        "En dataanalytiker henter tal, renser dem, finder et mønster og forklarer det. AI kan nu hjælpe med alle fire dele, og den er hurtigst til de første.",
+        "Faren er, at det ser rigtigt ud. Et forkert tal i en flot graf er værre end ingen graf, for så tager nogen en beslutning på det. Du skal vide, hvor tallene kommer fra, og hvad de ikke kan svare på.",
+        "{ansatte: fuldtidsansatte med statistik og matematiske metoder} Mange dataanalytikere har andre titler og tæller med dér.",
+        "Når kolleger selv kan spørge AI om tal, får du måske færre enkle opgaver og flere, hvor du skal rydde op i svarene."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte dataanalytikere?",
+          "a": "Delvist. AI kan skrive kode, lave grafer og finde mønstre, men spørgsmål, kontrol og forklaring kræver stadig mennesker."
+        },
+        {
+          "q": "Skal man stadig lære at kode som dataanalytiker?",
+          "a": "Ja. AI kan skrive koden, men du skal kunne læse den og se, når den regner forkert. Det er svært, hvis du ikke selv kan det grundlæggende."
+        },
+        {
+          "q": "Hvad bør en dataanalytiker lære nu?",
+          "a": "Statistik, datakvalitet og det fag, dataene handler om. Øv dig også i at forklare et resultat for folk, der ikke arbejder med tal."
+        }
+      ],
+      "seOgsaa": [
+        "oekonom",
+        "programmoerer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "2120",
       "aendringer": [
@@ -443,11 +551,44 @@
         "Brug AI til idéer og skitser, men gør resultatet til dit eget.",
         "Byg viden om materialer, produktion og bæredygtighed."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "produktdesigner",
         "modedesigner",
         "designteknolog"
+      ],
+      "fag": "designere",
+      "description": "Kort svar: Nej. AI kan lave hundrede skitser på kort tid, men ikke vælge den rigtige. Se løn, opgaver og hvad AI betyder for designere.",
+      "kortSvar": "Nej. AI kan lave skitser og billeder, men valg, materialer og prototyper kræver en designer.",
+      "tekst": [
+        "En stol skal kunne bære et menneske. En jakke skal kunne syes, vaskes og sælges. Derfor er produkt- og tøjdesign mere end et flot billede.",
+        "AI er god til begyndelsen, hvor man leder efter idéer, og til slutningen, hvor designet skal beskrives for fabrikken. Imellem ligger det, der tager tid: prøver, materialer, fejl og nye forsøg.",
+        "{ansatte: fuldtidsansatte med produkt- og tøjdesign}",
+        "Pas på med at lade AI bestemme stilen. Den er trænet på det, andre har lavet, og kan komme tæt på noget, som en anden har rettighederne til."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte designere?",
+          "a": "Nej. AI kan lave idéer og billeder, men materialer, prototyper og valget af det, der passer til brugeren, kræver en designer."
+        },
+        {
+          "q": "Må jeg sælge et design, som AI har lavet?",
+          "a": "Vær forsigtig. Det kan ligne andres arbejde, og det er usikkert, om du selv kan få ophavsret til noget, AI har lavet alene. Få råd, før du sætter det i produktion."
+        },
+        {
+          "q": "Hvad bør en designer lære nu?",
+          "a": "At bruge AI til idéer uden at miste sin egen stil. Viden om materialer, produktion og bæredygtighed gør dig nyttig, også når alle kan lave flotte billeder."
+        }
+      ],
+      "seOgsaa": [
+        "grafikere",
+        "arkitekt"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "2163",
       "aendringer": [
@@ -479,7 +620,40 @@
         "Følg med i nye værktøjer til diagnose.",
         "Byg videre på det praktiske og rådgivningen."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "dyrlæger",
+      "description": "Kort svar: Nej. AI kan hjælpe med billeder og journal, men ikke undersøge et sygt dyr. Se opgaver, løn og hvad AI betyder for dyrlæger.",
+      "kortSvar": "Nej. AI kan hjælpe med prøvesvar og journal, men undersøgelse og behandling af dyr kræver en dyrlæge.",
+      "tekst": [
+        "Et dyr kan ikke fortælle, hvor det gør ondt. Dyrlægen må se, mærke og lytte, og patienten kan både bide og sparke. Det gør faget svært for AI.",
+        "Hjælpen ligger omkring behandlingen: at læse et røntgenbillede en ekstra gang, skrive journal og regning og minde ejeren om vaccinen.",
+        "I stalden kan sensorer og kameraer holde øje med mange dyr på én gang og melde, når en ko æder mindre. Så kan dyrlægen komme tidligere, men skal stadig finde ud af, hvad der er galt.",
+        "{ansatte: fuldtidsansatte dyrlæger}"
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte dyrlæger?",
+          "a": "Nej. AI kan hjælpe med billeder, prøvesvar og journal, men undersøgelse, operationer og rådgivning kræver en dyrlæge."
+        },
+        {
+          "q": "Kan jeg spørge AI, hvad min hund fejler?",
+          "a": "Du kan få generel viden, men AI kan ikke undersøge hunden. Ring til dyrlægen, hvis den er sløj, har ondt eller måske har spist noget giftigt."
+        },
+        {
+          "q": "Hvad bør en dyrlæge lære nu?",
+          "a": "At bruge data fra sensorer og billedværktøjer og kende deres fejl. Samtalen med ejeren om pris, håb og behandling bliver ved med at være din."
+        }
+      ],
+      "seOgsaa": [
+        "landmand",
+        "laege"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
+      ],
       "isco": "2250"
     },
     {
@@ -504,7 +678,49 @@
         "Brug AI til tekster og beregninger, men tjek altid tallene.",
         "Byg videre på kontakten og forhandlingen."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "ejendomsmæglere",
+      "description": "Kort svar: Nej. AI kan skrive boligannoncen og regne på prisen, men ikke lande handlen. Se hvad AI betyder for ejendomsmæglere.",
+      "kortSvar": "Nej. AI kan skrive annoncer og hjælpe med prisen, men fremvisning, forhandling og ansvar kræver en mægler.",
+      "tekst": [
+        "For de fleste er en bolig det dyreste, de nogensinde køber. Derfor vil de gerne have et menneske at spørge, når de er i tvivl.",
+        "Annoncen kan AI til gengæld hurtigt skrive, og den kan vise, hvordan en slidt stue ser ud med nye gulve. Det sidste er ikke uden problemer. I august 2026 advarede Boliga om, at den slags billeder kan give købere et forkert indtryk af boligen.",
+        "{ansatte: fuldtidsansatte med salg og administration af ejendomme} Mæglere, der har deres egen forretning, tæller ikke med.",
+        "Mægleren har ansvar for, at oplysningerne er rigtige. Det gælder også, når det er AI, der har skrevet dem."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte ejendomsmæglere?",
+          "a": "Nej. AI kan skrive annoncer og hjælpe med beregninger, men fremvisning, forhandling og ansvar for handlen kræver en mægler."
+        },
+        {
+          "q": "Kan jeg sælge min bolig selv med hjælp fra AI?",
+          "a": "Det kan du godt, og AI kan hjælpe med teksten. Men du skal selv have styr på pris, papirer og regler, så få en fagperson til at se handlen igennem."
+        },
+        {
+          "q": "Hvad bør en ejendomsmægler lære nu?",
+          "a": "At bruge AI til tekst og overblik og tydeligt mærke billeder, der er lavet med AI. Lokalkendskab og forhandling er det, kunderne betaler for."
+        }
+      ],
+      "stillinger": {
+        "kode": "M",
+        "navn": "Handel, udlejning og administration af ejendomme",
+        "forbehold": "Tallet dækker alle ledige stillinger i branchen, også inden for udlejning og drift af ejendomme."
+      },
+      "seOgsaa": [
+        "bankraadgiver",
+        "saelgere"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Boliga: Advarer mod AI-billeder i boligannoncer (august 2026)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/15085325/advarer-mod-ai-billeder-i-boligannoncer-kan-oversaelge-boligen"
+        }
+      ],
       "isco": "3334",
       "aendringer": [
         {
@@ -734,7 +950,34 @@
         "Brug AI til opslag på sociale medier og bookinger.",
         "Byg videre på dit håndværk og dine kunderelationer."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "frisører",
+      "description": "Kort svar: Nej. AI kan booke tider og vise frisurer på et billede, men ikke klippe hår. Se opgaver og hvad AI betyder for frisører.",
+      "kortSvar": "Nej. AI kan booke tider og give idéer, men klip, farve og en god snak kræver en frisør.",
+      "tekst": [
+        "Hår er aldrig ens. Det er tykt, tyndt, krøllet eller farvet derhjemme, og kunden kan flytte sig. At klippe tæt på et øre med en skarp saks er ikke noget, man giver til en robot.",
+        "Kalenderen er en anden sag. Booking og betaling er langt den lettest automatiserede del af faget, og mange kunder booker allerede selv på nettet.",
+        "AI kan også vise kunden med kort hår eller ny farve, før saksen kommer frem. Det er sjovt og nyttigt, men sig ærligt, hvis håret ikke kan holde til det.",
+        "Vi viser ikke et tal for ansatte, for der er for få i lønstatistikken. Mange frisører har egen salon eller lejer en stol."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte frisører?",
+          "a": "Nej. AI kan booke tider og vise forslag, men klip, farve og kontakt med kunden kræver en frisør."
+        },
+        {
+          "q": "Er frisør et godt valg i en tid med AI?",
+          "a": "I forhold til AI ja, for risikoen er lav. Se også på løn, arbejdstid og belastning af hænder og ryg, før du vælger."
+        },
+        {
+          "q": "Hvad kan en frisør bruge AI til?",
+          "a": "Til opslag på sociale medier, svar på beskeder og idéer til frisurer. Spørg altid kunden, før du lægger et billede ind i en AI-app."
+        }
+      ],
+      "seOgsaa": [
+        "maler",
+        "tjener"
+      ],
       "isco": "5141"
     },
     {
@@ -758,10 +1001,47 @@
         "Brug AI til research og første udkast, men tjek altid kilderne.",
         "Bliv skarp på at vurdere og prioritere, ikke kun på at skrive."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "akademisk medarbejder",
         "specialkonsulent"
+      ],
+      "fag": "fuldmægtige",
+      "description": "Kort svar: Nej, ikke helt. AI kan skrive notater og udkast, men ikke vurdere det politiske. Se hvad AI betyder for fuldmægtige.",
+      "kortSvar": "Nej, ikke helt. AI kan skrive mange af udkastene, men vurdering, samarbejde og ansvar ligger stadig hos mennesker.",
+      "tekst": [
+        "Fuldmægtige skriver notater, svar til ministre og indstillinger. AI kan lave et første udkast til det meste. Faget ligger lige under grænsen til middel risiko, så det er ikke et fag, hvor intet sker.",
+        "Det svære er ikke sætningerne. Det er at vide, hvad der er vigtigt, hvem der skal høres, og hvad en minister ikke må komme til at sige.",
+        "{ansatte: fuldtidsansatte med strategi og politik i det offentlige og private}",
+        "Mange er spændte og urolige på samme tid. I en analyse fra Djøf fra oktober 2026 var 18 % af medlemmerne i job bange for at miste jobbet til AI mod 6 % i 2024. Djøf har mange fuldmægtige som medlemmer, men også andre."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte fuldmægtige?",
+          "a": "Nej, ikke helt. AI kan skrive udkast og opsummere rapporter, men faglig vurdering, politisk forståelse og ansvar kræver stadig mennesker."
+        },
+        {
+          "q": "Er det svært at få job som nyuddannet fuldmægtig?",
+          "a": "Det kan være sværere end før, for nogle af begynderopgaverne er dem, AI kan hjælpe med. Vis i ansøgningen, at du kan vurdere og prioritere og ikke kun skrive."
+        },
+        {
+          "q": "Hvad bør en fuldmægtig lære nu?",
+          "a": "At bruge AI til research og udkast, men altid gå tilbage til loven, tallene og kilden. Øv dig i at skære et langt notat ned til det, der betyder noget."
+        }
+      ],
+      "seOgsaa": [
+        "jurister",
+        "sagsbehandler"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Djøf: AI gør arbejdslivet lettere, men bekymringen vokser (oktober 2026)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/15200374/djof-ai-gor-arbejdslivet-lettere-men-bekymringen-for-fremtidens-job-vokser?publisherId=8514784&lang=da"
+        }
       ],
       "isco": "2422",
       "aendringer": [
@@ -793,7 +1073,45 @@
         "Brug AI til at skrive og planlægge, så du får mere tid til behandling.",
         "Styrk din undersøgelse og din kontakt med patienterne."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "fysioterapeuter",
+      "description": "Kort svar: Nej. AI kan lave træningsprogrammer og skrive journal, men ikke behandle kroppen. Se hvad AI betyder for fysioterapeuter.",
+      "kortSvar": "Nej. AI kan skrive programmer og journal, men undersøgelse og behandling kræver hænder og kontakt.",
+      "tekst": [
+        "Et træningsprogram kan AI skrive på få sekunder. Men den kan ikke mærke, hvor en skulder låser, eller se, at patienten snyder med øvelsen, fordi det gør ondt.",
+        "Det mest udsatte er det skriftlige. At skrive journal er den opgave i faget, som AI er tættest på at kunne klare. Selve behandlingen ligger i den anden ende af listen.",
+        "{ansatte: fuldtidsansatte fysioterapeuter og afspændingspædagoger}",
+        "Apps med øvelser kan hjælpe folk med lette skavanker derhjemme. For fysioterapeuten kan det betyde flere patienter med svære forløb, hvor det handler om at finde årsagen og holde modet oppe."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte fysioterapeuter?",
+          "a": "Nej. AI kan lave forslag til øvelser og skrive journal, men undersøgelse, behandling og motivation kræver en fysioterapeut."
+        },
+        {
+          "q": "Kan jeg bruge AI til genoptræning?",
+          "a": "AI kan forklare øvelser, men den kan ikke undersøge dig. Har du mange smerter, eller bliver det værre, så tal med en fysioterapeut eller læge."
+        },
+        {
+          "q": "Hvad bør en fysioterapeut lære nu?",
+          "a": "At bruge AI til journal og hjemmeøvelser, så der er mere tid til patienten. Byg videre på undersøgelse og samtale, for det er dér, du gør forskellen."
+        }
+      ],
+      "akasse": {
+        "kode": "06",
+        "navn": "Din Sundhedsfaglige A-kasse",
+        "forbehold": "A-kassen dækker sygeplejersker og flere andre sundhedsfag, ikke kun fysioterapeuter."
+      },
+      "seOgsaa": [
+        "sygeplejersker",
+        "laege"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
+      ],
       "isco": "2264"
     },
     {
@@ -879,7 +1197,44 @@
         "Lær, hvordan eleverne bruger AI, så du kan lave gode opgaver.",
         "Brug AI til forberedelse, så du får mere tid til eleverne."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "gymnasielærere",
+      "description": "Kort svar: Nej. AI kan lave opgaver og feedback, men ikke undervise en klasse. Se løn, opgaver og hvad AI betyder for gymnasielærere.",
+      "kortSvar": "Nej. AI ændrer både opgaver og eksamen, men undervisning og bedømmelse kræver stadig en lærer.",
+      "tekst": [
+        "AI har allerede ændret hverdagen i gymnasiet. Når eleverne kan få skrevet en stil på et minut, siger stilen ikke længere så meget om, hvad de kan.",
+        "Reglerne er på vej til at blive ændret. I december 2026 kom Undervisningsministeriet med en plan, hvor mundtlige oplæg bliver kortere, og samtalen længere. Fra skoleåret 2027/2028 må elever bruge AI som hjælp i de store skriftlige opgaver, men ikke til at skrive selve teksten.",
+        "{ansatte: fuldtidsansatte med almen undervisning efter grundskolen}",
+        "Læreren bliver altså ikke mindre vigtig. Men mere af arbejdet kan komme til at handle om samtaler, vejledning og opgaver, der ikke kan løses af en maskine."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte gymnasielærere?",
+          "a": "Nej. AI kan hjælpe med materialer og feedback, men undervisning, motivation og karakterer kræver en lærer."
+        },
+        {
+          "q": "Må gymnasieelever bruge AI?",
+          "a": "Det afhænger af opgaven og skolens regler. Fra skoleåret 2027/2028 må AI efter planen bruges som hjælp i de store skriftlige opgaver, men ikke til at skrive teksten. Spørg altid din lærer."
+        },
+        {
+          "q": "Hvad bør en gymnasielærer lære nu?",
+          "a": "Hvordan eleverne bruger AI i dit fag, og hvordan du laver opgaver, hvor de skal vise, at de selv har forstået stoffet. Bliv også stærk i den faglige samtale."
+        }
+      ],
+      "seOgsaa": [
+        "laerere",
+        "paedagoger"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Undervisningsministeriet: Ny AI-strakspakke til gymnasiet (december 2026)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/15355946/ny-ai-strakspakke-aendrer-proverne-og-undervisningen-i-gymnasiet?publisherId=13559324"
+        }
+      ],
       "isco": "2330"
     },
     {
@@ -1027,9 +1382,42 @@
         "Lær at bruge AI til analyser af priser og lager.",
         "Styrk dine evner til forhandling og samarbejde."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "indkøbsassistent"
+      ],
+      "fag": "indkøbere",
+      "description": "Kort svar: Nej, ikke helt. AI kan sammenligne priser og skrive ordrer, men ikke forhandle for dig. Se hvad AI betyder for indkøbere.",
+      "kortSvar": "Nej, ikke helt. AI kan tage meget af det faste, men forhandling, tillid og valg af leverandør kræver mennesker.",
+      "tekst": [
+        "En indkøber bruger meget tid på tal: lager, priser, mængder og leveringstider. Det er den del, AI kan hjælpe mest med, og den kan bestille faste varer næsten af sig selv.",
+        "Men den billigste leverandør er ikke altid den bedste. Holder varen? Kommer den til tiden? Bliver folk på fabrikken behandlet ordentligt? Det kræver spørgsmål, besøg og erfaring.",
+        "{ansatte: fuldtidsansatte indkøbere}",
+        "Har du mest faste bestillinger, bør du kigge mod de svære opgaver. Når et skib er forsinket, eller en leverandør går konkurs, er det en indkøber med et godt netværk, der finder en vej."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte indkøbere?",
+          "a": "Nej, ikke helt. AI kan sammenligne priser, lave prognoser og skrive ordrer, men forhandling og valg af leverandører kræver stadig mennesker."
+        },
+        {
+          "q": "Kan AI forhandle en pris?",
+          "a": "Den kan forberede dig og skrive udkast til mails. Men en god aftale bygger på tillid og på at vide, hvad den anden part har brug for, og det er du bedre til."
+        },
+        {
+          "q": "Hvad bør en indkøber lære nu?",
+          "a": "Forhandling, kontrakter og krav til miljø og arbejdsforhold hos leverandører. Lær også at læse de prognoser, AI laver, og sige fra, når de er forkerte."
+        }
+      ],
+      "seOgsaa": [
+        "logistikmedarbejder",
+        "saelgere"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "3323",
       "aendringer": [
@@ -1060,9 +1448,47 @@
         "Lær de digitale styringer og robotter i produktionen.",
         "Tag efteruddannelse i automatik, hvis du kan."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "procesoperatør"
+      ],
+      "fag": "industrioperatører",
+      "description": "Kort svar: Nej. AI kan overvåge maskiner, men nogen skal stadig passe dem. Se løn, opgaver og hvad AI betyder for industrioperatører.",
+      "kortSvar": "Nej. AI kan holde øje med maskinerne, men opstilling, fejl og kvalitet kræver en operatør.",
+      "tekst": [
+        "Industrioperatører har arbejdet sammen med maskiner i mange år. Derfor er AI ikke så fremmed her som i mange andre fag. Det er endnu et lag oven på de skærme og styringer, der allerede er der.",
+        "{ansatte: fuldtidsansatte operatører inden for kemiske produkter} Tallet dækker blandt andet medicinalindustrien, men ikke operatører i fx fødevarer og metal.",
+        "AI kan opdage, at en temperatur er på vej op, før et menneske ser det. Men når linjen stopper, skal nogen finde ud af hvorfor, rense, justere og starte igen.",
+        "Vil du sikre dig, så søg mod automatik og vedligehold. Så er du den, der holder robotterne kørende."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte industrioperatører?",
+          "a": "Nej. AI kan overvåge og foreslå indstillinger, men maskinerne skal stadig stilles op, passes og renses af mennesker."
+        },
+        {
+          "q": "Er robotter en større trussel end AI i industrien?",
+          "a": "Ja, i mange tilfælde. Mærket her på siden bygger på, hvad AI på en computer kan, og tæller ikke robotter med. Faste opgaver, der gentages, er lettest at give til en robot."
+        },
+        {
+          "q": "Hvad bør en industrioperatør lære nu?",
+          "a": "Automatik, fejlfinding og at læse data fra maskinerne. Kendskab til kvalitet og hygiejne er også vigtigt, især i medicin og fødevarer."
+        }
+      ],
+      "stillinger": {
+        "kode": "C",
+        "navn": "Industri",
+        "forbehold": "Tallet dækker alle ledige stillinger i industrien, ikke kun operatører."
+      },
+      "seOgsaa": [
+        "produktionsmedarbejder",
+        "maskinmester"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "8131"
     },
@@ -1087,10 +1513,47 @@
         "Lær de AI-værktøjer, der kommer i dine fagprogrammer.",
         "Byg erfaring i at lede projekter og samarbejde."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "civilingeniør",
         "diplomingeniør"
+      ],
+      "fag": "ingeniører",
+      "description": "Kort svar: Nej. AI kan regne, simulere og skrive rapporter, men ikke tage ansvaret for en bro. Se hvad AI betyder for ingeniører.",
+      "kortSvar": "Nej. AI kan regne og skrive rapporter, men nogen skal stille opgaven rigtigt og stå inde for, at det holder.",
+      "tekst": [
+        "Ingeniører har altid fået nye regneværktøjer, fra regnestok til computer. AI er det næste. Den kan lave udkast til beregninger, finde standarder og skrive den rapport, ingen gider skrive.",
+        "Men et svar, der næsten er rigtigt, er ikke godt nok, når det gælder en maskine, en bro eller et elnet. En ingeniør skal kunne se, om resultatet giver mening, og sige fra, hvis det ikke gør.",
+        "{ansatte: fuldtidsansatte ingeniører inden for industri og produktion} Ingeniører i byggeri, el og it står i andre grupper i statistikken og er ikke med i tallet."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte ingeniører?",
+          "a": "Nej. AI kan hjælpe med beregninger, simuleringer og rapporter, men valg af løsning, sikkerhed og ansvar kræver ingeniører."
+        },
+        {
+          "q": "Er ingeniør stadig en god uddannelse?",
+          "a": "Ja, risikoen fra AI er lav for faget. Vælg en retning, du kan holde til at grave dig ned i, og lær at bruge AI undervejs uden at springe det grundlæggende over."
+        },
+        {
+          "q": "Hvad bør en ingeniør lære nu?",
+          "a": "At kontrollere AI med overslag og sund fornuft, og at bruge de AI-funktioner, der kommer i fagprogrammerne. Projektledelse og samarbejde bliver også ved med at tælle."
+        }
+      ],
+      "akasse": {
+        "kode": "48",
+        "navn": "Akademikernes a-kasse",
+        "forbehold": "A-kassen har mange ingeniører, men dækker også jurister, læger og mange andre."
+      },
+      "seOgsaa": [
+        "programmoerer",
+        "bygningskonstruktoer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "2141",
       "aendringer": [
@@ -1190,7 +1653,45 @@
         "Lær de digitale overvågningsværktøjer godt at kende.",
         "Byg videre på det kliniske og menneskelige arbejde."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "jordemødre",
+      "description": "Kort svar: Nej. AI kan hjælpe med journal og målinger, men ikke tage imod et barn. Se opgaver, løn og hvad AI betyder for jordemødre.",
+      "kortSvar": "Nej. AI kan hjælpe med papirarbejde og målinger, men en fødsel kræver erfaring, hænder og ro.",
+      "tekst": [
+        "Ingen fødsel ligner helt den forrige. Jordemoderen skal holde øje, berolige og handle hurtigt, når noget ændrer sig. Derfor er risikoen fra AI lav.",
+        "Ser man på de enkelte opgaver, er forskellen tydelig. Indberetning af fødsler er let at overlade til en computer. At lindre smerter under fødslen er det modsatte.",
+        "{ansatte: fuldtidsansatte jordemødre}",
+        "AI kan også komme til at hjælpe med at læse kurverne over barnets hjertelyd. Men så skal jordemoderen kende værktøjet godt nok til at se, hvornår det tager fejl."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte jordemødre?",
+          "a": "Nej. AI kan hjælpe med journal, information og målinger, men undersøgelser, fødsler og tryghed kræver en jordemoder."
+        },
+        {
+          "q": "Hvilke opgaver kan AI hjælpe en jordemoder med?",
+          "a": "Især indberetninger, notater og skriftlig information til gravide. Teksterne skal altid læses igennem, før de bliver brugt."
+        },
+        {
+          "q": "Hvad bør en jordemoder lære nu?",
+          "a": "At bruge digitale målinger og AI-værktøjer med sund skepsis. Den erfaring, du får ved fødslerne, er det, der gør dig i stand til at opdage fejl."
+        }
+      ],
+      "akasse": {
+        "kode": "06",
+        "navn": "Din Sundhedsfaglige A-kasse",
+        "forbehold": "A-kassen dækker sygeplejersker og flere andre sundhedsfag, ikke kun jordemødre."
+      },
+      "seOgsaa": [
+        "sundhedsplejerske",
+        "laege"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
+      ],
       "isco": "2222"
     },
     {
@@ -1335,10 +1836,48 @@
         "Brug AI til menuplaner og indkøb, så du får mere tid ved komfuret.",
         "Byg videre på dit håndværk."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "gastronom",
         "køkkenchef"
+      ],
+      "fag": "kokke",
+      "description": "Kort svar: Nej. AI kan skrive opskriften og regne på indkøb, men ikke smage maden til. Se løn, opgaver og hvad AI betyder for kokke.",
+      "kortSvar": "Nej. AI kan hjælpe med menu og indkøb, men maden skal laves og smages til af mennesker.",
+      "tekst": [
+        "AI kan skrive en opskrift på få sekunder. Den har bare aldrig smagt på noget. En kok mærker, om dejen er rigtig, og kan redde en sauce, der er ved at skille, midt i en travl aften.",
+        "Det kedelige er der hjælp til: indkøb, vagtplaner, lister over allergener og et bud på, hvor mange gæster der kommer på torsdag. Det kan også give mindre madspild.",
+        "{ansatte: fuldtidsansatte kokke} Køkkenchefer er ikke med i tallet.",
+        "I store køkkener, der laver den samme mad hver dag, kan maskiner tage mere. Jo mere du laver fra bunden, jo længere væk er de."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte kokke?",
+          "a": "Nej. AI kan lave menuforslag og beregne indkøb, men at lave mad, smage til og styre et travlt køkken kræver kokke."
+        },
+        {
+          "q": "Kan man stole på AI, når det gælder allergi?",
+          "a": "Nej, ikke alene. AI kan overse en ingrediens. Tjek altid varens egen mærkning, og lad en person have ansvaret for allergener."
+        },
+        {
+          "q": "Hvad kan en kok bruge AI til?",
+          "a": "Til menuplaner, indkøbslister, omregning af opskrifter og idéer til rester. Smag altid selv på resultatet, før det kommer på kortet."
+        }
+      ],
+      "stillinger": {
+        "kode": "I",
+        "navn": "Overnatning og restauranter",
+        "forbehold": "Tallet dækker alle ledige stillinger på hoteller og restauranter, ikke kun kokke."
+      },
+      "seOgsaa": [
+        "tjener",
+        "landmand"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "5120"
     },
@@ -1363,10 +1902,52 @@
         "Brug AI til udkast, men giv teksten din egen stemme.",
         "Byg videre på strategi, rådgivning og relationer."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "kommunikationskonsulent",
         "tekstforfatter"
+      ],
+      "fag": "kommunikationsmedarbejdere",
+      "description": "Kort svar: Delvist. AI kan skrive opslag og nyheder, men ikke rådgive i en svær sag. Se hvad AI betyder i kommunikation.",
+      "kortSvar": "Delvist. AI kan skrive mange af teksterne, men idé, vinkel og rådgivning kræver stadig mennesker.",
+      "tekst": [
+        "I kommunikation er AI allerede en del af hverdagen. I en undersøgelse fra fagforeningen DM fra 2025 havde 54 % AI eller automatisk tekst som en del af jobbet. To år før var det 20 %.",
+        "De fleste er ikke modløse. Blandt dem, der arbejdede med AI, var 72 % optimistiske om, hvad den kan betyde for branchen.",
+        "{ansatte: fuldtidsansatte med PR og kommunikation}",
+        "Når alle kan skrive en pæn tekst, bliver den pæne tekst mindre værd. Så tæller det mere at finde den rigtige historie, kende organisationen og sige til ledelsen, når noget er en dårlig idé."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte kommunikationsmedarbejdere?",
+          "a": "Delvist. AI kan skrive udkast, korte tekster og opslag, men vinkel, rådgivning og ansvar for budskabet kræver stadig mennesker."
+        },
+        {
+          "q": "Skal man fortælle, at en tekst er skrevet med AI?",
+          "a": "Det kan der være krav om i nogle tilfælde, og EU har fået regler på området. Uanset loven er det klogt at være åben, hvis læseren ellers kunne føle sig snydt."
+        },
+        {
+          "q": "Hvad bør en kommunikationsmedarbejder lære nu?",
+          "a": "At lave klare regler for brugen af AI, at redigere hårdt og at rådgive i svære sager. Halvdelen i DM's undersøgelse sagde selv, at de har brug for at lære mere."
+        }
+      ],
+      "akasse": {
+        "kode": "41",
+        "navn": "Journalistik, Kommunikation og Sprog",
+        "forbehold": "A-kassen dækker også journalister, oversættere og andre i medier og sprog."
+      },
+      "seOgsaa": [
+        "marketing",
+        "journalister"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "DM: Kunstig intelligens som arbejdsopgave blandt kommunikatører (marts 2025)",
+          "url": "https://dm.dk/media/oqrpgvkq/notat_stor-stigning-i-kunstig-intelligens-som-arbejdsopgave-blandt-kommunikatoerer_k-fagsundersoegelse-2025-3.pdf"
+        }
       ],
       "isco": "2432",
       "aendringer": [
@@ -1531,9 +2112,42 @@
         "Lær at bruge dataværktøjer til analyse.",
         "Byg videre på det praktiske laboratoriearbejde."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "laboratorietekniker"
+      ],
+      "fag": "laboranter",
+      "description": "Kort svar: Nej. AI kan analysere resultater og skrive rapporter, men ikke udføre forsøget alene. Se hvad AI betyder for laboranter.",
+      "kortSvar": "Nej. AI kan hjælpe med data og rapporter, men forsøg, prøver og kvalitet kræver mennesker i laboratoriet.",
+      "tekst": [
+        "I et laboratorium er der allerede mange maskiner. De kan flytte dråber, måle og registrere hele natten. AI kan så læse resultaterne og lede efter mønstre.",
+        "Det gør laboranten til den, der holder styr på det hele: gør prøverne klar, sætter udstyret op og ser, når en måling ikke kan passe. En forurenet prøve giver et forkert svar, uanset hvor klog computeren er.",
+        "{ansatte: fuldtidsansatte teknikere inden for kemi, fysik og biologi}",
+        "Laboratorier med mange ens prøver er lettest at automatisere. I forskning og udvikling, hvor forsøgene hele tiden bliver lavet om, er det sværere."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte laboranter?",
+          "a": "Nej. AI kan analysere data og skrive udkast til rapporter, men forsøg, udstyr og kontrol af kvaliteten kræver laboranter."
+        },
+        {
+          "q": "Kan robotter overtage arbejdet i laboratoriet?",
+          "a": "En del af det, især ens prøver i stort antal. Men robotterne skal sættes op, passes og kontrolleres, og nye forsøg skal prøves af i hånden."
+        },
+        {
+          "q": "Hvad bør en laborant lære nu?",
+          "a": "Databehandling, automatisk udstyr og kvalitetssikring. Så kan du både udføre forsøget og forklare, om resultatet er til at stole på."
+        }
+      ],
+      "seOgsaa": [
+        "farmaceut",
+        "industrioperatoer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "3111",
       "aendringer": [
@@ -1635,10 +2249,37 @@
         "Lær de digitale værktøjer til drift og indberetning.",
         "Følg med i robotter til malkning og markarbejde."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "landbrugsmedhjælper",
         "jordbrugsassistent"
+      ],
+      "fag": "landmænd",
+      "description": "Kort svar: Nej. AI kan planlægge marken og holde øje med dyrene, men ikke drive en gård. Se opgaver og hvad AI betyder for landmænd.",
+      "kortSvar": "Nej. AI og robotter kan tage mange opgaver, men nogen skal træffe valgene og tage ansvar for dyr og jord.",
+      "tekst": [
+        "Landbruget er længere fremme med teknik, end mange tror. Robotter malker køer, traktorer kører selv lige efter satellitter, og kameraer kan kende forskel på ukrudt og roer.",
+        "AI kan samle det hele: vejr, jord, foder og priser. At vælge afgrøder og planlægge produktionen er den opgave i faget, som AI kan hjælpe mest med.",
+        "Men en syg kalv, en maskine, der står stille midt i høsten, og en regn, der kom for tidligt, skal stadig klares af et menneske.",
+        "Vi viser ikke et tal for ansatte. Mange landmænd ejer selv gården, så de er ikke med i lønstatistikken."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte landmænd?",
+          "a": "Nej. AI kan hjælpe med planer, overvågning og regnskab, men ansvar for dyr, jord og økonomi kræver en landmand."
+        },
+        {
+          "q": "Kræver landbruget færre folk på grund af robotter?",
+          "a": "Robotter til malkning, fodring og lugning kan betyde, at der skal færre hænder til den enkelte opgave. Til gengæld skal nogen kunne passe og reparere teknikken."
+        },
+        {
+          "q": "Hvad bør en landmand lære nu?",
+          "a": "At bruge data fra marker og dyr til at vælge bedre, og at bruge AI til indberetninger og regnskab. Spørg altid, hvem der ejer de data, maskinerne sender videre."
+        }
+      ],
+      "seOgsaa": [
+        "dyrlaege",
+        "mekaniker"
       ],
       "isco": "6130"
     },
@@ -1735,10 +2376,48 @@
         "Lær de planlægningsværktøjer, der bruger AI.",
         "Byg videre på kontakt og problemløsning."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "speditør",
         "disponent"
+      ],
+      "fag": "logistikmedarbejdere",
+      "description": "Kort svar: Delvist. AI kan planlægge ruter og udfylde papirer, men ikke redde en leverance. Se hvad AI betyder for logistikmedarbejdere.",
+      "kortSvar": "Delvist. AI kan planlægge og registrere meget, men problemer undervejs skal stadig løses af mennesker.",
+      "tekst": [
+        "At få biler, varer og chauffører til at gå op er en stor opgave med mange tal. Det kan AI gøre hurtigt, og den kan lave planen om, når der er kø på motorvejen.",
+        "Papirerne er også udsatte. Fragtbreve, toldpapirer og lister følger faste mønstre, og det er den slags, en computer kan udfylde.",
+        "{ansatte: fuldtidsansatte med registrering inden for transport}",
+        "Men planen holder sjældent hele dagen. En chauffør er syg, en kunde er ikke hjemme, og en container står i den forkerte havn. Så skal nogen ringe, vælge og sige undskyld. Jo mere af den slags du laver, jo mindre udsat er du."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte logistikmedarbejdere?",
+          "a": "Delvist. AI kan planlægge ruter, udfylde papirer og følge forsendelser, men uventede problemer og kontakt med kunder kræver stadig mennesker."
+        },
+        {
+          "q": "Hvilke opgaver i logistik er mest udsatte?",
+          "a": "Registrering, faste rapporter og enkel planlægning. Mindst udsat er arbejdet med at løse problemer og holde aftaler med kunder, chauffører og leverandører."
+        },
+        {
+          "q": "Hvad bør en logistikmedarbejder lære nu?",
+          "a": "De planlægningsværktøjer, der bruger AI, og hvordan du retter planen, når den ikke passer. Viden om told og farligt gods er også god at have."
+        }
+      ],
+      "stillinger": {
+        "kode": "H",
+        "navn": "Transport",
+        "forbehold": "Tallet dækker alle ledige stillinger i transportbranchen, også chauffører og lagerarbejde."
+      },
+      "seOgsaa": [
+        "chauffoerer",
+        "lagermedarbejder"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "4323",
       "aendringer": [
@@ -1965,9 +2644,47 @@
         "Brug AI til tilbud og kundemails.",
         "Byg videre på dit håndværk og din rådgivning."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "bygningsmaler"
+      ],
+      "fag": "malere",
+      "description": "Kort svar: Nej. AI kan vise farven på en skærm og skrive tilbuddet, men ikke male væggen. Se løn, opgaver og hvad AI betyder for malere.",
+      "kortSvar": "Nej. AI kan vise farver og skrive tilbud, men vægge skal stadig spartles, slibes og males af mennesker.",
+      "tekst": [
+        "De fleste tror, at malerens arbejde er at male. Men det meste af resultatet afgøres før: huller, revner, slibning og afdækning. Den del er forskellig fra rum til rum og svær at give til en maskine.",
+        "Der findes robotter, som kan sprøjte store, glatte vægge i nybyggeri. I et beboet hjem med møbler, paneler og skæve hjørner er det en helt anden sag.",
+        "{ansatte: fuldtidsansatte malere}",
+        "AI er mest nyttig i samtalen med kunden. Et billede af stuen i tre farver gør det lettere at vælge, og tilbuddet kan være skrevet, inden du kører hjem."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte malere?",
+          "a": "Nej. AI kan hjælpe med farvevalg, mængder og tilbud, men forberedelse og maling kræver en maler på stedet."
+        },
+        {
+          "q": "Kan jeg stole på farven, når AI viser den på et billede?",
+          "a": "Kun som en idé. Lys, skærm og underlag ændrer farven, så prøv altid et lille felt på væggen, før du bestemmer dig."
+        },
+        {
+          "q": "Hvad bør en maler lære nu?",
+          "a": "At bruge AI til tilbud og kundemails. Byg videre på det svære håndværk, fx gamle vinduer, tapet og fredede bygninger, hvor der er brug for erfaring."
+        }
+      ],
+      "stillinger": {
+        "kode": "F",
+        "navn": "Byggeri og anlæg",
+        "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen, ikke kun malere."
+      },
+      "seOgsaa": [
+        "murer",
+        "toemrer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "7131"
     },
@@ -2050,7 +2767,34 @@
         "Lær de digitale systemer til overvågning og energi.",
         "Byg videre på ledelse og ansvar for drift."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "maskinmestre",
+      "description": "Kort svar: Nej. AI kan forudse fejl ud fra data, men ikke få et anlæg i gang igen. Se opgaver og hvad AI betyder for maskinmestre.",
+      "kortSvar": "Nej. AI kan overvåge og advare, men drift, reparation og ansvar kræver en maskinmester.",
+      "tekst": [
+        "En maskinmester sørger for, at noget kører: et skib, et kraftværk, en fabrik eller et hospital. Når det stopper klokken tre om natten, skal nogen finde fejlen og få det i gang.",
+        "AI kan være en god hjælper. Den kan holde øje med tusindvis af målinger og sige til, når en pumpe lyder eller opfører sig anderledes. Så kan den skiftes, før den går i stykker.",
+        "Men så er der også mere data at holde styr på. Maskinmestre, der forstår både teknikken og de digitale systemer, står derfor stærkt.",
+        "Statistikken har kun en lille gruppe med skibsteknik, så vi viser ikke et tal for ansatte i faget."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte maskinmestre?",
+          "a": "Nej. AI kan overvåge anlæg og forudse fejl, men drift, reparation og ansvar for sikkerheden kræver en maskinmester."
+        },
+        {
+          "q": "Hvad bruger man AI til i drift og vedligehold?",
+          "a": "Især til at finde mønstre i målinger, fx varme, tryk og rystelser, så en fejl kan opdages tidligt. En person skal stadig vurdere advarslen og gøre noget ved den."
+        },
+        {
+          "q": "Hvad bør en maskinmester lære nu?",
+          "a": "Styring, data og energi, og hvordan man beskytter anlæg mod hackere. Ledelse af teknikere er også en god vej videre."
+        }
+      ],
+      "seOgsaa": [
+        "elektriker",
+        "industrioperatoer"
+      ],
       "isco": "3151"
     },
     {
@@ -2074,11 +2818,49 @@
         "Lær om elbiler og deres elektronik.",
         "Brug AI til at finde vejledninger hurtigere."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "automekaniker",
         "personvognsmekaniker",
         "cykelmekaniker"
+      ],
+      "fag": "mekanikere",
+      "description": "Kort svar: Nej. AI kan læse fejlkoder og finde vejledninger, men ikke skifte en bremse. Se løn, opgaver og hvad AI betyder for mekanikere.",
+      "kortSvar": "Nej. AI kan hjælpe med at finde fejlen, men bilen skal stadig skilles ad og samles af en mekaniker.",
+      "tekst": [
+        "En ny bil er halvt en computer. Den melder selv, hvad der er galt, og AI kan foreslå, hvor man skal lede. Det gør fejlfinding hurtigere.",
+        "Men en fejlkode er ikke altid årsagen. Måske er det en ledning, der er gnavet over, eller rust, som ingen måler kan se. Så skal mekanikeren ned under bilen.",
+        "{ansatte: fuldtidsansatte med mekanikerarbejde på motorkøretøjer}",
+        "Den største forandring for faget er måske ikke AI, men elbilen. Den har ingen olie og færre dele, der bliver slidt. Til gengæld kræver den viden om batterier og strøm, der kan være farlig."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte mekanikere?",
+          "a": "Nej. AI kan læse fejlkoder og finde vejledninger, men reparationer og svær fejlfinding kræver en mekaniker."
+        },
+        {
+          "q": "Hvad betyder elbiler for mekanikere?",
+          "a": "Der er færre af de klassiske opgaver, fx olieskift, og flere med elektronik, software og batterier. Det kræver efteruddannelse, blandt andet i sikkerhed."
+        },
+        {
+          "q": "Hvad bør en mekaniker lære nu?",
+          "a": "Elbiler, elektronik og digital fejlfinding. Brug AI til at finde vejledningen hurtigt, men tjek altid tal og mål i producentens egne data."
+        }
+      ],
+      "akasse": {
+        "kode": "26",
+        "navn": "Metalarbejdernes a-kasse",
+        "forbehold": "A-kassen dækker også smede, it-folk og mange andre, ikke kun mekanikere."
+      },
+      "seOgsaa": [
+        "elektriker",
+        "smed"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "7231"
     },
@@ -2103,7 +2885,45 @@
         "Brug AI til tilbud og papirarbejde.",
         "Bliv god til renovering, hvor der altid er brug for erfarne folk."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "murere",
+      "description": "Kort svar: Nej. AI kan regne på mursten, men ikke lægge dem. Murer har en af de laveste scorer på listen. Se løn, opgaver og fremtid.",
+      "kortSvar": "Nej. AI kan hjælpe med tilbud og beregninger, men murværk, puds og fliser kræver hænder og øjemål.",
+      "tekst": [
+        "Murer er et af de fag på hele vores liste, som AI kan røre mindst ved. Næsten alle opgaver handler om tunge materialer, våd mørtel og et øje for, om det er lige.",
+        "{ansatte: fuldtidsansatte murere og brolæggere} Antallet afhænger især af, hvor meget der bliver bygget og renoveret.",
+        "Der er lavet maskiner, som kan lægge mursten i lange, lige vægge. Men en stor del af arbejdet er reparationer, badeværelser og gamle facader, hvor hver opgave er ny.",
+        "Kan du renovere gammelt murværk, har du en viden, som få andre har."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte murere?",
+          "a": "Nej. AI kan hjælpe med tilbud og materialer, men at mure, pudse og lægge fliser kræver en murer på stedet."
+        },
+        {
+          "q": "Er murer et sikkert job?",
+          "a": "I forhold til AI er risikoen meget lav. Men antallet af job svinger med byggeriet, og arbejdet er hårdt for kroppen, så pas på ryg og knæ fra starten."
+        },
+        {
+          "q": "Hvad kan en murer bruge AI til?",
+          "a": "Til udkast til tilbud, materialelister og beskeder til kunden. Tjek selv mål og byggeregler, for AI kan regne forkert."
+        }
+      ],
+      "stillinger": {
+        "kode": "F",
+        "navn": "Byggeri og anlæg",
+        "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen, ikke kun murere."
+      },
+      "seOgsaa": [
+        "maler",
+        "toemrer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
+      ],
       "isco": "7112"
     },
     {
@@ -2177,10 +2997,56 @@
         "Sig ja til oplæring på nye maskiner og robotter.",
         "Overvej en uddannelse som industrioperatør."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "fabriksarbejder",
         "pakkeriarbejder"
+      ],
+      "fag": "produktionsmedarbejdere",
+      "description": "Kort svar: Nej, ikke helt. Robotter er en større trussel end AI på en computer. Se løn og hvad du kan gøre som produktionsmedarbejder.",
+      "kortSvar": "Nej, ikke helt. AI på en computer kan ikke pakke varer, men robotter kan tage flere af de faste opgaver.",
+      "tekst": [
+        "Faget har lav risiko på vores liste, men læs det med omtanke. Listen måler, hvad AI på en computer kan. Robotter tæller ikke med, og det er dem, der kan løfte, pakke og sortere.",
+        "Dansk Metal skrev i januar 2025, at der var næsten 10.000 robotter i danske virksomheder. I september 2026 lød det dog, at danske virksomheder køber færre nye robotter end før.",
+        "{ansatte: fuldtidsansatte med manuelt arbejde i produktionen} Tallet viser ikke, hvad udviklingen skyldes. Det kan være robotter, økonomien eller noget helt tredje.",
+        "Ens varer i store mængder er lettest at give til en robot. Skiftende opgaver er sværere."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte produktionsmedarbejdere?",
+          "a": "Nej, ikke helt. AI kan kontrollere kvalitet og styre maskiner, og robotter kan tage faste opgaver, men mange opgaver kræver stadig mennesker."
+        },
+        {
+          "q": "Hvorfor er risikoen lav, når der kommer robotter?",
+          "a": "Fordi mærket bygger på ILO, som ser på AI på en computer og ikke på robotter. Ændringerne på fabrikkerne kan derfor godt være større, end mærket viser."
+        },
+        {
+          "q": "Hvad bør en produktionsmedarbejder gøre nu?",
+          "a": "Sig ja til oplæring på nye maskiner, og spørg din fagforening om muligheden for at blive faglært industrioperatør. Så passer du maskinen og konkurrerer ikke med den."
+        }
+      ],
+      "stillinger": {
+        "kode": "C",
+        "navn": "Industri",
+        "forbehold": "Tallet dækker alle ledige stillinger i industrien, ikke kun produktionsmedarbejdere."
+      },
+      "seOgsaa": [
+        "industrioperatoer",
+        "lagermedarbejder"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Dansk Metal om antallet af robotter (januar 2025)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/14159066/danmark-tilbage-i-robotternes-top-10"
+        },
+        {
+          "navn": "Ingeniøren: Danmark sakker bagud i robot-kapløbet (september 2026)",
+          "url": "https://ing.dk/artikel/danmark-sakker-bagud-i-globalt-robot-kaploeb-isaer-en-slags-virksomheder-skal-loeftes"
+        }
       ],
       "isco": "9329"
     },
@@ -2496,9 +3362,41 @@
         "Lær de bookingsystemer og chatbots, der kommer, så du styrer dem.",
         "Byg videre på service og problemløsning, som kræver et menneske."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "hotelreceptionist"
+      ],
+      "fag": "receptionister",
+      "description": "Kort svar: Delvist. AI kan svare på opkald og booke tider, men ikke være vært i et hus. Se løn og hvad AI betyder for receptionister.",
+      "kortSvar": "Delvist. AI kan tage opkald, booking og faste spørgsmål, men velkomsten og de uventede problemer kræver et menneske.",
+      "tekst": [
+        "At booke en aftale er blandt de opgaver, AI er bedst til. At byde en gæst velkommen er noget, den er dårligst til. En receptionist gør begge dele hver dag.",
+        "Derfor kommer det an på stedet. En reception, der mest er telefon og kalender, er udsat. En reception, hvor du kender gæsterne, løser problemer og holder øje med, hvem der kommer ind, er det mindre.",
+        "{ansatte: fuldtidsansatte receptionister} Receptionister på hoteller tæller ikke med, for de har deres egen gruppe i statistikken."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte receptionister?",
+          "a": "Delvist. AI kan svare på opkald, booke tider og give faste oplysninger, men velkomst, sikkerhed og uventede problemer kræver stadig mennesker."
+        },
+        {
+          "q": "Kan en skærm erstatte en reception?",
+          "a": "Ja, nogle steder kan gæster selv melde sig på en skærm. Det fungerer bedst, når alt går efter planen. Går noget galt, er det rart, at der er et menneske."
+        },
+        {
+          "q": "Hvad bør en receptionist lære nu?",
+          "a": "At styre booking, adgangskort og de nye AI-telefoner, og at tage opgaver med arrangementer og service. Så er du mere end den, der tager telefonen."
+        }
+      ],
+      "seOgsaa": [
+        "kundeservice",
+        "kontorassistent"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "4226",
       "aendringer": [
@@ -2652,10 +3550,51 @@
         "Lær, hvordan AI kan hjælpe med at finde regler og skrive udkast, men tjek altid svaret.",
         "Bliv stærk i samtalen med borgerne og i de svære sager."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "sagsbehandler i kommunen",
         "kommunal sagsbehandler"
+      ],
+      "fag": "sagsbehandlere",
+      "description": "Kort svar: Delvist. AI kan finde regler og skrive udkast, men ikke stå inde for en afgørelse. Se hvad AI betyder for sagsbehandlere.",
+      "kortSvar": "Delvist. AI kan hjælpe med regler og breve, men afgørelsen og samtalen med borgeren kræver et menneske.",
+      "tekst": [
+        "Politikerne håber, at AI kan spare meget arbejde i det offentlige. Det går langsomt. I en rundspørge fra Ingeniøren i december 2026 havde 89 af landets 98 kommuner endnu ikke sparet et eneste årsværk med AI.",
+        "Den giver også nyt arbejde. I en anden undersøgelse fra Ingeniøren, fra juni 2026, havde knap fire ud af fem kommuner fået flere henvendelser og klager, som de mener er skrevet helt eller delvist med AI. Dem skal nogen læse og svare på.",
+        "{ansatte: fuldtidsansatte med arbejde inden for offentlige ydelser}",
+        "AI kan finde regler og skrive udkast. Men en afgørelse kan ændre et menneskes liv, og borgeren har krav på, at nogen kan forklare den."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte sagsbehandlere?",
+          "a": "Delvist. AI kan samle oplysninger og skrive udkast, men afgørelser, tvivl og samtaler med borgere kræver stadig en sagsbehandler."
+        },
+        {
+          "q": "Må kommunen bruge AI i min sag?",
+          "a": "Ja, inden for reglerne om persondata og god forvaltning. Du kan spørge, om der er brugt AI, få en begrundelse for afgørelsen og klage over den."
+        },
+        {
+          "q": "Hvad bør en sagsbehandler lære nu?",
+          "a": "At tjekke AI's udkast mod loven og sagens papirer. Bliv også god til de svære samtaler, for de enkle sager er dem, der er lettest at automatisere."
+        }
+      ],
+      "seOgsaa": [
+        "socialraadgiver",
+        "fuldmaegtig"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Ingeniøren: Kommuner bruger flere penge på AI, end de sparer (december 2026)",
+          "url": "https://ing.dk/artikel/kommuner-bruger-flere-penge-paa-ai-end-de-sparer"
+        },
+        {
+          "navn": "Ingeniøren om borgeres klager skrevet med AI (juni 2026)",
+          "url": "https://ing.dk/artikel/ai-boelgen-er-skyllet-ind-over-danske-kommuner-vi-har-set-klager-paa-over-300-sider"
+        }
       ],
       "isco": "3353"
     },
@@ -2680,10 +3619,48 @@
         "Lær de digitale maskiner og programmer at kende.",
         "Hold dine svejsecertifikater opdaterede."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "klejnsmed",
         "industrismed"
+      ],
+      "fag": "smede",
+      "description": "Kort svar: Nej. AI kan lave programmer til maskinerne, men ikke svejse på et skib i regnvejr. Se løn og hvad AI betyder for smede.",
+      "kortSvar": "Nej. AI kan hjælpe med tegninger, programmer og papirer, men svejsning og montage kræver en smed.",
+      "tekst": [
+        "Der er stor forskel på smede. Nogle svejser de samme emner i en hal. Andre reparerer en gylletank hos en landmand eller en trappe i en gammel ejendom.",
+        "I hallen kan svejserobotter tage de lange serier af ens emner. Ude på opgaven er intet ens, og der skal både måles, tilpasses og tænkes. Dér er faget svært at automatisere.",
+        "{ansatte: fuldtidsansatte med svejsning og skæring}",
+        "AI kan spare tid før og efter svejsningen, fx med at læse en tegning, regne materialer ud og skrive den dokumentation, kunden kræver."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte smede?",
+          "a": "Nej. AI kan hjælpe med tegninger, beregninger og dokumentation, men svejsning, montage og reparation kræver en smed."
+        },
+        {
+          "q": "Kan robotter svejse?",
+          "a": "Ja, og de er gode til mange ens emner. Men de skal sættes op og kontrolleres af en, der ved, hvordan en god svejsning ser ud, og de er dårlige til enkeltopgaver."
+        },
+        {
+          "q": "Hvad bør en smed lære nu?",
+          "a": "At programmere eller betjene svejserobotter og digitale maskiner, og at holde certifikaterne ved lige. Reparation og montage er gode områder, hvis du vil stå stærkt."
+        }
+      ],
+      "akasse": {
+        "kode": "26",
+        "navn": "Metalarbejdernes a-kasse",
+        "forbehold": "A-kassen dækker også mekanikere, it-folk og mange andre, og en del smede er i andre a-kasser."
+      },
+      "seOgsaa": [
+        "industrioperatoer",
+        "vvs-installatoer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "7212"
     },
@@ -2709,9 +3686,46 @@
         "Bliv god til de digitale systemer i dit arbejde.",
         "Byg videre på din faglige viden om sygdom og pleje."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "SOSU-assistent"
+      ],
+      "fag": "social- og sundhedsassistenter",
+      "description": "Kort svar: Nej. AI kan skrive notater og minde om opgaver, men ikke passe et menneske. Se hvad AI betyder for social- og sundhedsassistenter.",
+      "kortSvar": "Nej. AI kan hjælpe med dokumentation og planer, men pleje, medicin og omsorg kræver et menneske.",
+      "tekst": [
+        "En social- og sundhedsassistent giver medicin, plejer sår og ser, når en borger får det dårligere. Den slags kræver både hænder, faglig viden og nærvær.",
+        "Der er mangel på folk. FOA skrev i juli 2026, at der ifølge Finansministeriets seneste beregning kan mangle 23.800 social- og sundhedsansatte i 2035. Beregningen viser, hvad der sker, hvis intet bliver ændret, og er ikke en sikker spådom.",
+        "Det, AI kan tage, er især skrivearbejdet. At dokumentere borgerens tilstand er den opgave på listen, som AI er tættest på at kunne klare. Taler du dine notater ind, skal du stadig læse dem igennem, for en fejl i en journal kan gå ud over borgeren."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte social- og sundhedsassistenter?",
+          "a": "Nej. AI kan hjælpe med notater, planer og påmindelser, men pleje, medicin og observation af borgeren kræver et menneske med faglig viden."
+        },
+        {
+          "q": "Er social- og sundhedsassistent et sikkert job?",
+          "a": "Risikoen fra AI er lav, og der er mangel på personale i ældreplejen. Arbejdet kan dog være hårdt, så se også på vagter og arbejdsforhold, når du vælger."
+        },
+        {
+          "q": "Hvad bør en social- og sundhedsassistent lære nu?",
+          "a": "At bruge de digitale systemer til dokumentation og at tjekke tekst, som AI har skrevet. Viden om sygdom, medicin og demens gør dig også stærkere."
+        }
+      ],
+      "akasse": {
+        "kode": "44",
+        "navn": "FOA's a-kasse",
+        "forbehold": "A-kassen dækker også mange andre i pleje, køkken og dagtilbud."
+      },
+      "seOgsaa": [
+        "social-og-sundhedshjaelper",
+        "sygeplejersker"
+      ],
+      "kilder": [
+        {
+          "navn": "FOA om mangel på personale i ældreplejen (juli 2026)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/15039469/sadan-kan-vi-skaffe-1200-flere-sosuer-til-aeldreplejen?lang=da"
+        }
       ],
       "isco": "3221"
     },
@@ -2985,7 +3999,45 @@
         "Lær klinikkens nye digitale systemer.",
         "Byg videre på det kliniske arbejde og patientkontakten."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "tandklinikassistenter",
+      "description": "Kort svar: Nej. AI kan booke tider og sende beskeder, men ikke assistere ved stolen. Se løn og hvad AI betyder for tandklinikassistenter.",
+      "kortSvar": "Nej. AI kan tage en del af beskederne og bookingen, men arbejdet ved stolen kræver et menneske.",
+      "tekst": [
+        "En tandklinikassistent har to slags opgaver. Ved stolen rækker du instrumenter, holder hygiejnen og beroliger patienten. Ved skranken tager du telefon, tider og beskeder.",
+        "Det er skranken, AI kan ændre. Patienter kan selv booke, og påmindelser kan sendes uden hjælp. Arbejder du mest med det, er du mere udsat, end mærket her på siden viser.",
+        "{ansatte: fuldtidsansatte med arbejde inden for tandpleje} Tandplejere tæller også med i tallet.",
+        "Vil du stå stærkere, så gå efter flere opgaver i klinikken, fx røntgen, forebyggelse og vejledning af patienter."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte tandklinikassistenter?",
+          "a": "Nej. AI kan hjælpe med tider, beskeder og notater, men assistance, hygiejne og patientkontakt kræver et menneske på klinikken."
+        },
+        {
+          "q": "Hvilke opgaver på klinikken kan AI tage?",
+          "a": "Især booking, påmindelser og enkle spørgsmål. Nogen skal stadig hjælpe de patienter, der ikke kan bruge løsningen, eller som har akut ondt."
+        },
+        {
+          "q": "Hvad bør en tandklinikassistent lære nu?",
+          "a": "Klinikkens digitale systemer til billeder og journal samt flere opgaver ved stolen. Så er du med til det, som AI ikke kan."
+        }
+      ],
+      "akasse": {
+        "kode": "15",
+        "navn": "HK's a-kasse",
+        "forbehold": "Mange klinikassistenter er medlem af HK, men HK dækker også butik, kontor og meget andet."
+      },
+      "seOgsaa": [
+        "tandlaege",
+        "laegesekretaer"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
+      ],
       "isco": "3251"
     },
     {
@@ -3010,7 +4062,40 @@
         "Lær de nye værktøjer til billeder og planlægning.",
         "Fokuser på patientkontakten og det praktiske håndværk."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
+      "fag": "tandlæger",
+      "description": "Kort svar: Nej. AI kan hjælpe med at læse røntgenbilleder, men ikke bore en tand. Se opgaver, løn og hvad AI betyder for tandlæger.",
+      "kortSvar": "Nej. AI kan hjælpe med billeder og journal, men behandlingen i munden kræver en tandlæges hænder.",
+      "tekst": [
+        "Tandlægens arbejde foregår på få millimeter i munden på et levende menneske, som måske er bange. Det er blandt det, AI er dårligst til.",
+        "Billeder er noget andet. AI kan pege på steder på et røntgenbillede, hvor der måske er et hul. Det kan være en god ekstra kontrol, men den kan også se noget, der ikke er der. Tandlægen skal vælge, om der skal bores.",
+        "{ansatte: fuldtidsansatte tandlæger} Tandlæger, der ejer deres egen klinik, er ikke ansatte og tæller derfor ikke med.",
+        "Journal, breve og indkaldelser er de opgaver, hvor klinikken lettest kan spare tid."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte tandlæger?",
+          "a": "Nej. AI kan hjælpe med at læse røntgenbilleder og skrive journal, men undersøgelse, behandling og valg sammen med patienten kræver en tandlæge."
+        },
+        {
+          "q": "Kan AI finde huller i tænderne?",
+          "a": "Den kan pege på mistænkelige steder på et røntgenbillede. Den kan også tage fejl, så tandlægen skal altid selv vurdere billedet og tanden."
+        },
+        {
+          "q": "Hvad bør en tandlæge lære nu?",
+          "a": "At bruge billedværktøjer som en ekstra kontrol og ikke som facit. Lær også at forklare patienten, hvad værktøjet viser, og hvorfor du er enig eller uenig."
+        }
+      ],
+      "seOgsaa": [
+        "tandklinikassistent",
+        "laege"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
+      ],
       "isco": "2261"
     },
     {
@@ -3099,10 +4184,56 @@
         "Brug AI til papirarbejdet.",
         "Hold dig opdateret på varmepumper og energi."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "VVS'er",
         "blikkenslager"
+      ],
+      "fag": "VVS'ere",
+      "description": "Kort svar: Nej. AI kan skrive tilbuddet, men ikke finde lækagen under gulvet. Se løn, opgaver og hvad AI betyder for VVS'ere.",
+      "kortSvar": "Nej. AI kan tage noget af papirarbejdet, men rør, vand og varme skal installeres af mennesker.",
+      "tekst": [
+        "Når der drypper vand fra loftet, hjælper en chatbot ikke ret længe. Nogen skal komme, finde lækagen og reparere den i et hus, der måske er hundrede år gammelt.",
+        "Virksomhederne bruger allerede AI til alt det andet. I en undersøgelse fra TEKNIQ fra september 2026 brugte ni ud af ti medlemmer AI. TEKNIQ nævner selv tilbud og dokumentation som gode steder at bruge den.",
+        "{ansatte: fuldtidsansatte med VVS-arbejde}",
+        "Vil du ind i faget, så undersøg lærepladserne først. Ifølge Fagbevægelsens Hovedorganisation var 63,8 % af de nye aftaler på VVS-uddannelsen i 2025 korte aftaler, som kun dækker en del af læretiden."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte VVS'ere?",
+          "a": "Nej. AI kan hjælpe med tilbud, lister og regler, men installation, reparation og fejlfinding kræver en VVS'er på stedet."
+        },
+        {
+          "q": "Kan jeg bruge AI i stedet for at ringe til en VVS'er?",
+          "a": "AI kan hjælpe dig med at forklare problemet eller finde hovedhanen. Men mange arbejder med vand, gas og varme må kun laves af autoriserede firmaer."
+        },
+        {
+          "q": "Hvad bør en VVS'er lære nu?",
+          "a": "Varmepumper, fjernvarme og styring af energi. Brug AI til tilbud og beskeder til kunden, så du får mere tid til det, der tjener pengene."
+        }
+      ],
+      "stillinger": {
+        "kode": "F",
+        "navn": "Byggeri og anlæg",
+        "forbehold": "Tallet dækker alle ledige stillinger i bygge- og anlægsbranchen, ikke kun VVS'ere."
+      },
+      "seOgsaa": [
+        "elektriker",
+        "ejendomsservicetekniker"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "TEKNIQ: 9 ud af 10 virksomheder bruger AI (september 2026)",
+          "url": "https://via.ritzau.dk/pressemeddelelse/15163076/tekniq-nu-bruger-9-ud-af-10-virksomheder-i-det-tekniske-erhvervsliv-ai"
+        },
+        {
+          "navn": "Fagbevægelsens Hovedorganisation om lærepladser (september 2026)",
+          "url": "https://fho.dk/blog/2026/09/18/groen-omstilling-kraever-tusindvis-af-elektrikere-men-laerepladserne-mangler/"
+        }
       ],
       "isco": "7126"
     },
@@ -3127,10 +4258,43 @@
         "Lær AI-værktøjerne til design og kode.",
         "Byg viden om brugeroplevelse og test."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "multimediedesigner",
         "UX-designer"
+      ],
+      "fag": "webdesignere",
+      "description": "Kort svar: Delvist. AI kan lave layout og billeder, men ikke forstå brugerne for dig. Se hvad AI betyder for webdesignere og UX-designere.",
+      "kortSvar": "Delvist. AI kan lave de første forslag, men nogen skal forstå brugerne og vælge det, der virker.",
+      "tekst": [
+        "En lille virksomhed kan i dag få AI til at lave en hel hjemmeside. Den kan være fin nok, men den kommer let til at ligne mange andre.",
+        "Der, hvor en webdesigner gør en forskel, er før og efter tegningen. Hvem skal bruge siden? Hvor går de i stå? Kan en person, der ser dårligt, også finde rundt? Det finder man ud af ved at tale med mennesker og prøve med dem.",
+        "{ansatte: fuldtidsansatte med grafisk og multimediedesign} Grafiske designere er med i samme tal.",
+        "Lever du mest af enkle sider efter en skabelon, er du mere udsat end den, der arbejder med test og store løsninger."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte webdesignere?",
+          "a": "Delvist. AI kan lave layout, billeder og enkle sider, men behov, test og valg af løsning kræver stadig mennesker."
+        },
+        {
+          "q": "Kan jeg bare lave min hjemmeside med AI?",
+          "a": "Ja, til en enkel side kan det være nok. Tjek selv, at teksten er rigtig, at siden er let at bruge, og at reglerne om persondata og cookies er fulgt."
+        },
+        {
+          "q": "Hvad bør en webdesigner lære nu?",
+          "a": "Brugertest og tilgængelighed, altså at alle kan bruge siden. Lær også AI-værktøjerne, så du kan vise kunden flere forslag hurtigere."
+        }
+      ],
+      "seOgsaa": [
+        "webudvikler",
+        "grafikere"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "2166"
     },
@@ -3313,10 +4477,48 @@
         "Byg faglig viden om et retsområde, så du kan mere end at sætte dokumenter op.",
         "Bliv den, der tjekker AI's udkast, så du står for kvaliteten."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "juridisk sekretær",
         "advokatassistent"
+      ],
+      "fag": "advokatsekretærer",
+      "description": "Kort svar: Delvist. AI kan skrive breve og læse korrektur, men ikke styre en svær sag. Se hvad AI betyder for advokatsekretærer.",
+      "kortSvar": "Delvist. AI kan tage meget af skrivearbejdet, men overblik, frister og kontakt med klienter kræver stadig mennesker.",
+      "tekst": [
+        "Møder, breve, skøder og korrektur fylder meget på et advokatkontor. Det er tekst efter faste mønstre, og det er AI god til.",
+        "{ansatte: fuldtidsansatte advokatsekretærer} Tallet viser ikke, hvad udviklingen skyldes. Det kan være AI, men også nye arbejdsgange eller andre titler.",
+        "Der er dog en grund til, at kontorerne er forsigtige. En forkert dato eller et navn, der er byttet om, kan koste klienten dyrt. Og klientens oplysninger må ikke havne i en åben AI-tjeneste.",
+        "Den, der kan kontrollere AI's udkast og holde styr på sagen, får derfor en vigtig rolle."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte advokatsekretærer?",
+          "a": "Delvist. AI kan skrive udkast, læse korrektur og planlægge møder, men overblik over sagen og kontakt med klienter kræver stadig mennesker."
+        },
+        {
+          "q": "Må et advokatkontor bruge AI til klienters sager?",
+          "a": "Kun med omtanke. Advokater har tavshedspligt, så oplysninger om klienter må ikke skrives ind i tjenester, som kontoret ikke har godkendt."
+        },
+        {
+          "q": "Hvad bør en advokatsekretær lære nu?",
+          "a": "At tjekke tekst, som AI har skrevet, og at kende ét retsområde godt, fx bolig, arv eller selskaber. Så kan du tage flere af opgaverne i sagen."
+        }
+      ],
+      "akasse": {
+        "kode": "15",
+        "navn": "HK's a-kasse",
+        "forbehold": "Mange advokatsekretærer hører til HK, men HK dækker også butik, kontor og meget andet."
+      },
+      "seOgsaa": [
+        "advokater",
+        "kontorassistent"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "3342"
     },
@@ -3342,11 +4544,49 @@
         "Byg viden om overenskomster, skat og pension, hvor reglerne er svære.",
         "Øv dig i at forklare løn, så kolleger forstår deres lønseddel."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "lønmedarbejder",
         "lønadministrator",
         "lønkonsulent"
+      ],
+      "fag": "lønbogholdere",
+      "description": "Kort svar: Delvist. AI kan regne og registrere, men ikke tolke en svær overenskomst. Se hvad AI betyder for lønbogholdere.",
+      "kortSvar": "Delvist. AI og lønsystemer kan tage det faste, men særlige aftaler, fejl og spørgsmål kræver stadig mennesker.",
+      "tekst": [
+        "Løn følger regler, og regler er noget, computere er gode til. Derfor har lønbogholder en af de højeste scorer på vores liste.",
+        "{ansatte: fuldtidsansatte med kontorarbejde inden for løn} Det tal er værd at holde øje med, for det viser, hvad der faktisk sker, og ikke kun hvad AI kan.",
+        "Det svære er alt det, der ikke passer ind: en kollega på barsel, en ny aftale om overtid eller en fratrædelse midt i måneden. Her kan et forkert tal blive en konflikt.",
+        "Lønsystemet kan regne det ud. Men nogen skal opdage, når det har regnet på det forkerte, og kunne forklare det til den, der mangler penge på kontoen."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte lønbogholdere?",
+          "a": "Delvist. Registrering og faste beregninger kan automatiseres, men særlige aftaler, kontrol og spørgsmål fra medarbejdere kræver stadig mennesker."
+        },
+        {
+          "q": "Kan AI forstå en overenskomst?",
+          "a": "Den kan finde og forklare et afsnit, men den kan misforstå undtagelser. Tjek altid i selve overenskomsten, og spørg forbundet eller arbejdsgiverforeningen ved tvivl."
+        },
+        {
+          "q": "Hvad bør en lønbogholder lære nu?",
+          "a": "Regler om ferie, barsel, pension og skat, og hvordan lønsystemet er sat op. Så bliver du den, der kontrollerer systemet."
+        }
+      ],
+      "akasse": {
+        "kode": "15",
+        "navn": "HK's a-kasse",
+        "forbehold": "Mange lønmedarbejdere er medlem af HK, men HK dækker også butik, kontor og meget andet."
+      },
+      "seOgsaa": [
+        "bogholdere",
+        "hr-medarbejder"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "4313"
     },
@@ -3372,10 +4612,43 @@
         "Byg viden om kildekritik og AI, for det får mange brug for hjælp til.",
         "Arbejd med formidling og arrangementer, der kræver et menneske."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "informationsspecialist",
         "biblioteksformidler"
+      ],
+      "fag": "bibliotekarer",
+      "description": "Kort svar: Delvist. AI kan søge og ordne materialer, men ikke erstatte mødet på biblioteket. Se hvad AI betyder for bibliotekarer.",
+      "kortSvar": "Delvist. AI kan tage meget af arbejdet med at søge og ordne, men formidling, kildekritik og hjælp til borgere kræver mennesker.",
+      "tekst": [
+        "At finde den rigtige viden har altid været bibliotekarens styrke. Nu kan alle spørge AI og få et svar med det samme. Derfor står faget til høj risiko på vores liste.",
+        "Men svaret er ikke altid sandt. AI kan finde på bøger og artikler, som ikke findes. Der er brug for nogen, der kan vise, hvordan man tjekker en kilde, og det er netop bibliotekarens fag.",
+        "{ansatte: fuldtidsansatte med bibliotekararbejde og andet informationsarbejde}",
+        "Biblioteket er også et sted, hvor folk mødes, får hjælp til det digitale og hører et foredrag. Den del kan ikke flyttes over i et program."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte bibliotekarer?",
+          "a": "Delvist. AI kan søge, ordne og beskrive materialer, men kildekritik, arrangementer og hjælp til borgere kræver stadig mennesker."
+        },
+        {
+          "q": "Hvorfor har bibliotekar høj risiko?",
+          "a": "Fordi mange af opgaverne handler om at finde og ordne information, og det er AI god til. Mærket siger, hvor meget AI kan røre ved opgaverne, og ikke hvor mange job der forsvinder."
+        },
+        {
+          "q": "Hvad bør en bibliotekar lære nu?",
+          "a": "At bruge AI til søgning og at undervise andre i, hvordan man tjekker svarene. Formidling og arrangementer er også gode at blive stærk i."
+        }
+      ],
+      "seOgsaa": [
+        "laerere",
+        "journalister"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "2622"
     },
@@ -3401,12 +4674,39 @@
         "Byg viden om et fagområde, så du kan mere end at skrive pænt.",
         "Øv dig i at redigere og vurdere tekster kritisk."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "copywriter",
         "forfatter",
         "teknisk skribent",
         "skribent"
+      ],
+      "fag": "tekstforfattere",
+      "description": "Kort svar: Delvist. AI kan skrive de enkle tekster på få sekunder, men ikke få den gode idé. Se hvad AI betyder for tekstforfattere.",
+      "kortSvar": "Delvist. AI kan skrive mange af de enkle tekster, men idé, vinkel og ansvar for indholdet kræver stadig mennesker.",
+      "tekst": [
+        "Få fag ligger så tæt på det, AI er god til, som tekstforfatterens. En varetekst, et nyhedsbrev eller et opslag kan AI skrive på få sekunder, og kunden kan ofte gøre det selv.",
+        "Det betyder ikke, at al tekst er lige let. En kampagne, der bliver husket, en tale, der lyder som den, der holder den, eller en vejledning, der ikke må misforstås, kræver mere end pæne sætninger.",
+        "Vi viser ikke, hvor mange tekstforfattere der er ansat. Mange er selvstændige eller har andre titler, så tallet i statistikken er for lille til at sige noget sikkert.",
+        "Lev derfor ikke kun af at skrive hurtigt. Det er den del, AI er billigst til."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte tekstforfattere?",
+          "a": "Delvist. AI kan skrive enkle tekster og udkast, men idéer, vinkler og ansvar for, at teksten er sand, kræver stadig mennesker."
+        },
+        {
+          "q": "Kan man stadig leve af at skrive tekster?",
+          "a": "Ja, men det kan være sværere at tage penge for enkle tekster, når kunden selv kan bruge AI. Det hjælper at kende ét område godt, fx sundhed, jura eller teknik, og at tilbyde rådgivning med."
+        },
+        {
+          "q": "Hvad bør en tekstforfatter lære nu?",
+          "a": "At bruge AI til udkast og varianter, at redigere skarpt og at tjekke fakta. Tal også med kunden om, hvordan teksten er blevet til."
+        }
+      ],
+      "seOgsaa": [
+        "kommunikationsmedarbejder",
+        "marketing"
       ],
       "isco": "2641"
     },
@@ -3433,11 +4733,52 @@
         "Lær de digitale værktøjer, politiet indfører, og deres regler.",
         "Byg viden om databeskyttelse og AI, så du ved, hvad der må bruges hvordan."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "politi",
         "betjent",
         "politiassistent"
+      ],
+      "fag": "politibetjente",
+      "description": "Kort svar: Nej. AI kan skrive rapporter og gennemgå materiale, men ikke rykke ud. Se løn, opgaver og hvad AI betyder for politiet.",
+      "kortSvar": "Nej. AI kan hjælpe med rapporter og efterforskning, men politiarbejde på gaden kræver mennesker med ansvar.",
+      "tekst": [
+        "Når politiet rykker ud, ved ingen helt, hvad der venter. Betjenten skal tale folk til ro, træffe hurtige valg og i sidste ende bruge magt. Det kan ikke gives videre til en maskine.",
+        "Ved skrivebordet er AI på vej. Ingeniøren skrev i oktober 2026, at politiet bygger sin egen sprogmodel, som skal udskrive afhøringer. En ekspert advarede om, at det handler om meget følsomme oplysninger.",
+        "Fejl kan få store følger. Britisk politi brugte i 2025 en rapport, hvor AI havde fundet på en fodboldkamp, der aldrig blev spillet.",
+        "{ansatte: fuldtidsansatte med politiarbejde}"
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte politibetjente?",
+          "a": "Nej. AI kan hjælpe med rapporter og gennemgang af materiale, men udrykning, afhøringer og brug af magt kræver betjente med ansvar."
+        },
+        {
+          "q": "Bruger dansk politi AI?",
+          "a": "Ja, politiet arbejder med flere projekter. Ifølge Ingeniøren afprøvede udvalgte medarbejdere i 2026 et værktøj, der blandt andet skal kunne udskrive afhøringer."
+        },
+        {
+          "q": "Hvad bør en politibetjent lære nu?",
+          "a": "Hvad politiets værktøjer må bruges til, og at tjekke alt, hvad AI skriver, før det havner i en sag. En rapport kan blive bevis i retten."
+        }
+      ],
+      "seOgsaa": [
+        "socialraadgiver",
+        "jurister"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        },
+        {
+          "navn": "Ingeniøren: Politiet vil udskrive afhøringer med AI (oktober 2026)",
+          "url": "https://ing.dk/artikel/politiet-vil-udskrive-afhoeringer-med-ai-bygger-egen-sprogmodel"
+        },
+        {
+          "navn": "Ingeniøren: Britisk politi fældet af AI-løgn (juni 2026)",
+          "url": "https://ing.dk/artikel/britisk-politi-faeldet-af-ai-loegn-lignende-vaerktoej-testes-i-danmark"
+        }
       ],
       "isco": "5412"
     },
@@ -3463,10 +4804,48 @@
         "Lær restaurantens booking- og kassesystemer godt.",
         "Byg viden om mad og vin, så du kan rådgive gæsterne."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "servitrice",
         "serveringsmedarbejder"
+      ],
+      "fag": "tjenere",
+      "description": "Kort svar: Nej. AI kan tage bookinger og betaling, men ikke give gæsterne en god aften. Se løn, opgaver og hvad AI betyder for tjenere.",
+      "kortSvar": "Nej. Skærme og apps kan tage bestilling og betaling, men god service ved bordet kræver et menneske.",
+      "tekst": [
+        "Du kender det sikkert: Du scanner en kode på bordet, bestiller på telefonen og betaler samme sted. Netop bestilling og betaling er de opgaver, en tjener lettest kan få taget fra sig.",
+        "Alligevel går folk ikke kun ud for at få mad. De vil have en, der ser, at glasset er tomt, at børnene er trætte, eller at det er en fødselsdag.",
+        "{ansatte: fuldtidsansatte tjenere} Mange i faget arbejder få timer om ugen, og tallet er regnet om til fuld tid.",
+        "Forskellen kommer til at ligge mellem stederne. På en café med hurtig mad kan skærme tage meget. På en restaurant er betjeningen en del af det, gæsten betaler for."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte tjenere?",
+          "a": "Nej. AI og skærme kan tage booking, bestilling og betaling, men servering, råd og god stemning kræver mennesker."
+        },
+        {
+          "q": "Kan robotter servere mad?",
+          "a": "Der findes robotter, som kan køre tallerkener ud i lokalet. De kan spare skridt, men de kan ikke tale med gæsterne eller løse et problem ved bordet."
+        },
+        {
+          "q": "Hvad bør en tjener lære nu?",
+          "a": "Viden om mad, vin og allergener, og hvordan du læser gæsterne. Lær også booking- og kassesystemet godt, så teknikken ikke stjæler tid fra bordet."
+        }
+      ],
+      "stillinger": {
+        "kode": "I",
+        "navn": "Overnatning og restauranter",
+        "forbehold": "Tallet dækker alle ledige stillinger på hoteller og restauranter, ikke kun tjenere."
+      },
+      "seOgsaa": [
+        "kok",
+        "receptionist"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "5131"
     },
@@ -3492,10 +4871,43 @@
         "Lær de AI-værktøjer, der bruges til medicinviden, og hvor de kan tage fejl.",
         "Byg viden om rådgivning og patientsikkerhed."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "apoteker",
         "cand.pharm."
+      ],
+      "fag": "farmaceuter",
+      "description": "Kort svar: Nej. AI kan finde viden om medicin, men ikke stå inde for, at den er sikker. Se opgaver, løn og hvad AI betyder for farmaceuter.",
+      "kortSvar": "Nej. AI kan finde viden og skrive udkast, men ansvaret for, at medicinen er rigtig og sikker, ligger hos mennesker.",
+      "tekst": [
+        "Farmaceuter arbejder både på apoteker, på hospitaler og i medicinalindustrien. Hvad AI betyder, afhænger derfor meget af, hvor du er ansat.",
+        "I industrien fylder dokumentation, registre og ansøgninger meget. Her kan AI skrive udkast og finde oplysninger hurtigt. På apoteket er det samtalen, der tæller: Er det den rigtige medicin til netop denne kunde, sammen med alt det andet, kunden tager?",
+        "{ansatte: fuldtidsansatte farmaceuter}",
+        "Et svar fra AI om bivirkninger kan lyde rigtigt og stadig være forkert. Så længe det er sådan, skal en farmaceut kontrollere det."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte farmaceuter?",
+          "a": "Nej. AI kan søge viden og skrive udkast, men kontrol, rådgivning og ansvar for medicinen kræver en farmaceut."
+        },
+        {
+          "q": "Kan jeg spørge AI, om to slags medicin går sammen?",
+          "a": "Brug det ikke som det eneste svar, for AI kan tage fejl. Spørg apoteket eller din læge, før du blander medicin eller ændrer en dosis."
+        },
+        {
+          "q": "Hvad bør en farmaceut lære nu?",
+          "a": "Hvilke AI-værktøjer der må bruges til medicinviden, og hvordan svarene tjekkes i de officielle kilder. Rådgivning og kvalitetssikring er gode områder at blive stærk i."
+        }
+      ],
+      "seOgsaa": [
+        "laborant",
+        "laege"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "2262"
     },
@@ -3521,9 +4933,46 @@
         "Lær de digitale journalsystemer og AI-værktøjer, din kommune indfører.",
         "Brug den tid, AI sparer på papirarbejde, på familierne."
       ],
-      "opdateret": "2026-12-21",
+      "opdateret": "2026-12-22",
       "andre_navne": [
         "sundhedsplejersker"
+      ],
+      "fag": "sundhedsplejersker",
+      "description": "Kort svar: Nej. AI kan skrive notater og finde viden, men ikke skabe tillid i en familie. Se hvad AI betyder for sundhedsplejersker.",
+      "kortSvar": "Nej. AI kan hjælpe med journal og planlægning, men besøget i familien kræver et menneske, som forældrene stoler på.",
+      "tekst": [
+        "En sundhedsplejerske ser meget, som ingen har skrevet ned: en træt mor, et barn, der ikke tager på, eller en stemning i hjemmet. Det kan et program ikke opdage alene.",
+        "Forældre spørger allerede AI om søvn, mad og feber. Svarene kan være gode, men de kan også være forkerte eller passe dårligt til netop det barn. Derfor kan en del af jobbet blive at hjælpe familier med at skille de gode råd fra de dårlige.",
+        "{ansatte: fuldtidsansatte med sygeplejerskearbejde} Tallet dækker alle sygeplejersker, for statistikken viser ikke sundhedsplejersker for sig."
+      ],
+      "faq": [
+        {
+          "q": "Vil AI erstatte sundhedsplejersker?",
+          "a": "Nej. AI kan hjælpe med notater, viden og planlægning, men besøg, tillid og vurdering af barnets trivsel kræver en sundhedsplejerske."
+        },
+        {
+          "q": "Kan forældre bruge AI i stedet for at spørge sundhedsplejersken?",
+          "a": "AI kan give generel viden, men den ser ikke barnet og kan tage fejl. Er du i tvivl om dit barns trivsel, så spørg sundhedsplejersken eller lægen."
+        },
+        {
+          "q": "Hvad bør en sundhedsplejerske lære nu?",
+          "a": "Hvad kommunens AI-værktøjer må bruges til, og hvordan du tjekker det, de skriver. Oplysninger om familier er følsomme og må ikke skrives ind i åbne AI-tjenester."
+        }
+      ],
+      "akasse": {
+        "kode": "06",
+        "navn": "Din Sundhedsfaglige A-kasse",
+        "forbehold": "A-kassen dækker sygeplejersker og flere andre sundhedsfag, ikke kun sundhedsplejersker."
+      },
+      "seOgsaa": [
+        "sygeplejersker",
+        "jordemoder"
+      ],
+      "kilder": [
+        {
+          "navn": "Danmarks Statistik: ansatte og løn pr. fag (LONS20)",
+          "url": "https://www.statistikbanken.dk/LONS20"
+        }
       ],
       "isco": "2221"
     }
