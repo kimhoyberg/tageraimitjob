@@ -37,6 +37,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Følg op senere
 
+- **Guiden "Hvad kan AI nu?"** (juni 2027, derefter hvert halve år): tjek tallene igen, især Remote Labor Index (52,9 % i december 2026) og robotterne i Føtex, som efter planen skal arbejde selv fra begyndelsen af 2027. Ret `kanAI` i `content/guides.mjs` og datoen `opdateret`.
 - **Tjek tallene fra researchrapporten** i originalerne, før de bruges (Nationalbanken er tjekket og brugt): Humlum og Vestergaard (2,8 % og 41 % → 93 %), Stanford (19 % for 22–25-årige), DØR om jobopslag, Challenger (AI-begrundede fyringer). DI's tal om 12 % højere vækst bruges ikke uden den originale analyse.
 - **Search Console om 4–8 uger:** Er de ikke-indekserede sider kommet med? Hvilke sider har mange visninger, men lav CTR på placering 1–5? Dér hjælper en bedre titel eller beskrivelse.
 - **Juli hvert år:** ufsn.dk afviser GitHubs servere, så søgetal og ledighed for nyuddannede hentes i hånden: bed Claude køre `NODE_USE_ENV_PROXY=1 node scripts/hent-uddannelser.mjs` i en session. Kørslen "Opdater uddannelsestal" bliver rød fra juli, indtil det er gjort. Nye søgetal for uddannelser. "Opdater uddannelsestal" giver besked (rød kørsel), hvis listen over de mest søgte ændrer sig. Så skal der skrives tekster til nye uddannelser i `data/uddannelser.json`.
@@ -45,6 +46,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **Guiden "Hvad kan AI nu, og hvad betyder det for dit job?"** (december 2026): seks eksempler med tal, forbehold, kilder og links til jobsiderne. Nyhedslisten holder sig fortsat til AI og arbejde; artikler om, hvad AI kan, hører til i guiden.
 - **Egen tekst på de sidste 40 jobsider** (december 2026): nu har alle 77 job kort svar, egen tekst og spørgsmål og svar. Nyheder i teksten har måned og årstal og skal rettes i hånden, hvis de bliver forældede. Fem fag har intet tal for ansatte i teksten, fordi gruppen i statistikken er for lille: maskinmester, frisør, social- og sundhedsassistent, tekstforfatter og landmand.
 - **Egen tekst på 10 jobsider mere** (december 2026): forsikringsmedarbejder, lægesekretær, økonom, HR-medarbejder, webudvikler, elektriker, leder, tømrer, ejendomsservicetekniker og lagermedarbejder. Valgt efter samme regel som de første 10.
 - **Egen tekst på 10 store jobsider** (december 2026): kontorassistent, butiksassistent, bankrådgiver, projektleder, it-supporter, social- og sundhedshjælper, rengøringsassistent, pædagogisk assistent, læge og socialrådgiver har nu kort svar, tekst, spørgsmål og svar og links til kilder (nyt felt `kilder`). Valgt som de fem største fag med høj eller middel risiko og de fem største med lav risiko. Antal ansatte (LONS20) hentes og skrives automatisk ind i teksten, også når der kommer et nyt år. Nyheder i teksten, fx om banker og robotter, har årstal og skal rettes i hånden, hvis de bliver forældede.

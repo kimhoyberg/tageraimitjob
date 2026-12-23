@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, aaretFoer, tal, pct } from './lib/util.mjs';
 import { beregn, niveau as niveauFor } from './lib/barometer.mjs';
 import { jobIkkeAI, laerAI, ansoegning, om, betydning } from '../content/sider.mjs';
-import { guidesOversigt, jobsamtale, vejledning, eksperter2026, nationalbanken } from '../content/guides.mjs';
+import { guidesOversigt, jobsamtale, vejledning, eksperter2026, nationalbanken, kanAI } from '../content/guides.mjs';
 
 const site = readJson('config/site.json');
 const cfg = readJson('config/barometer.json');
@@ -47,6 +47,7 @@ const URL = {
   vejledning: `/${vejledning.slug}/`,
   eksperter: `/${eksperter2026.slug}/`,
   nationalbanken: `/${nationalbanken.slug}/`,
+  kanAI: `/${kanAI.slug}/`,
   om: `/${om.slug}/`,
 };
 
@@ -958,6 +959,7 @@ ${kort(URL.jobsamtale, 'fag', 'Jobsamtale med AI', 'Øv spørgsmål og få feedb
 </ul>
 <h2>Hvad ved vi?</h2>
 <ul class="links">
+${kort(URL.kanAI, 'fag', 'Hvad kan AI nu?', 'Seks eksempler, og hvad de betyder for dit job')}
 ${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
 ${kort(URL.nationalbanken, 'graf', 'Virksomheder med AI ansætter færre', 'Nationalbankens analyse kort fortalt')}
 </ul>
@@ -978,6 +980,27 @@ ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 ${nationalbanken.body}
 ${faqHtml(nationalbanken.faq)}
 <p class="muted small">Kilde: <a href="${esc(nationalbanken.kilde.url)}">${esc(nationalbanken.kilde.navn)}</a></p>
+<p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
+  });
+
+  const kanAIFag = (id) => {
+    const f = jobById.get(id);
+    if (!f) throw new Error(`Ukendt job i guiden "${kanAI.h1}": ${id}`);
+    return `<a href="${URL.fag(f)}">${esc(f.titel)}</a>`;
+  };
+  side({
+    url: URL.kanAI, aktiv: URL.guides, title: kanAI.title, description: kanAI.description, opdateret: kanAI.opdateret,
+    jsonld: [kruemmer(['Guides', URL.guides], ['Hvad kan AI nu?', URL.kanAI]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: kanAI.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+    body: `<div class="prose"><h1>${esc(kanAI.h1)}</h1>
+<p class="answer"><strong>Kort svar:</strong> ${esc(kanAI.kortSvar)}</p>
+${kanAI.intro}
+${kanAI.eksempler.map((x) => `<h2 id="${x.id}">${esc(x.titel)}</h2>
+${x.tekst.map((t) => `<p>${esc(t)}</p>`).join('\n')}
+<p><strong>Forbehold:</strong> ${esc(x.mangler)}</p>
+<p><strong>Job, det rører ved:</strong> ${x.fag.map(kanAIFag).join(', ')}</p>
+<p class="muted small">${x.kilder.length > 1 ? 'Kilder' : 'Kilde'}: ${x.kilder.map((k) => `<a href="${esc(k.url)}">${esc(k.navn)}</a>`).join(', ')}.</p>`).join('\n')}
+${kanAI.efter}
+${faqHtml(kanAI.faq)}
 <p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
   });
 
@@ -1525,6 +1548,7 @@ Siden er lavet med AI-værktøjet Claude Code og redigeret af ${om.afsender?.nav
 - [Dit fag](${site.url}${URL.fagOversigt}): ${fag.length} job og ${uddannelser.length} uddannelser
 - [Job AI ikke kan overtage](${site.url}${URL.jobIkkeAI})
 - [Sådan beregnes tallene](${site.url}${URL.metode}): metode, kilder, forbehold og ændringslog
+- [Hvad kan AI nu?](${site.url}${URL.kanAI}): seks eksempler med tal, kilder og berørte job
 - [Nyheder](${site.url}${URL.nyheder}): overskrifter fra danske medier om AI og job
 - [Om siden](${site.url}${URL.om})
 

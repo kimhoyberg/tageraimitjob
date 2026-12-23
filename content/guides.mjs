@@ -7,7 +7,7 @@ export const guidesOversigt = {
   description: 'Praktiske guides til at bruge AI på jobbet og i jobsøgningen, og en opsamling af, hvad eksperterne siger om AI og job.',
   h1: 'Guides',
   lede: 'Praktiske guides til at bruge AI på jobbet og når du søger job, og artikler om, hvad vi ved om AI og arbejde.',
-  opdateret: '2026-12-17',
+  opdateret: '2026-12-23',
 };
 
 export const jobsamtale = {
@@ -275,5 +275,82 @@ export const nationalbanken = {
   faq: [
     { q: 'Fyrer virksomheder folk på grund af AI?', a: 'Ifølge Nationalbankens analyse fra september 2026 sker tilpasningen i danske virksomheder primært gennem færre nyansættelser. Antallet af medarbejdere, der stopper, følger den hidtidige udvikling.' },
     { q: 'Er ledigheden steget i Danmark på grund af AI?', a: 'Nationalbanken finder ikke tydelige tegn på, at AI samlet set har givet større ledighed eller ændret lønningerne. De, der ellers ville være blevet ansat i virksomheder med AI, har fået job andre steder.' },
+  ],
+};
+
+// Hvad kan AI nu? Eksemplerne forældes hurtigt: ret tal og `opdateret` et par gange om året.
+// `fag` er job-id'er fra data/jobs.json. Et ukendt id stopper bygningen.
+export const kanAI = {
+  slug: 'guides/hvad-kan-ai',
+  title: 'Hvad kan AI nu, og hvad betyder det for dit job?',
+  description: 'Kort svar: AI kan løse hele opgaver på en computer, forstå video og hjælpe med at læse røntgenbilleder. Se seks eksempler med tal, og hvilke job de rører ved.',
+  h1: 'Hvad kan AI nu, og hvad betyder det for dit job?',
+  opdateret: '2026-12-23',
+  kortSvar: 'AI kan i dag løse hele opgaver på en computer, forstå video og hjælpe med at læse røntgenbilleder. Men den laver stadig fejl, kan ikke tage ansvar og er langsom til arbejde med hænderne.',
+  intro: '<p>Her er seks eksempler fra virkeligheden. Ved hvert eksempel kan du se, hvor godt det virker, hvilke forbehold der er, og hvilke job det rører ved. At AI kan klare en opgave, er ikke det samme som, at jobbet forsvinder.</p><p>Eksemplerne er samlet i december 2026. Det går hurtigt, så nogle af tallene kan være ændret, når du læser dette.</p>',
+  eksempler: [
+    { id: 'hele-opgaver', titel: '1. Løse en hel opgave fra start til slut',
+      tekst: [
+        'Før skulle du bede AI om én ting ad gangen. Nu kan den få en hel opgave, arbejde selv og aflevere et færdigt resultat.',
+        'Testen Remote Labor Index bruger 240 rigtige opgaver, som freelancere er blevet betalt for, fx grafik, video, tegninger, dataanalyse og hjemmesider. Mennesker vurderer, om resultatet er mindst lige så godt som det, en fagperson har lavet. I oktober 2025 klarede den bedste AI 2,5 % af opgaverne. I december 2026 var det 52,9 %.',
+      ],
+      mangler: 'Næsten halvdelen af opgaverne blev ikke gode nok. Testen har heller ikke opgaver med fysisk arbejde eller direkte kontakt med kunden, og det er en stor del af mange job.',
+      fag: ['grafikere', 'webudvikler', 'dataanalytiker', 'tekstforfatter'],
+      kilder: [{ navn: 'Scale Labs: Remote Labor Index, rangliste', url: 'https://labs.scale.com/leaderboard/rli' }, { navn: 'Center for AI Safety om testen', url: 'https://safe.ai/blog/significant-increase-in-digital-labor-automation' }] },
+    { id: 'video', titel: '2. Forstå, hvad der sker i en video',
+      tekst: [
+        'Den nye ChatGPT, som kom i december 2026, kan analysere billede og lyd i en video samlet. DR har testet den sammen med Danmarks Medie- og Journalisthøjskole.',
+        'Uden lyd aflæste den 18 ud af 24 ord på en persons læber. Den gav også ti bud på en skjult firecifret kode ud fra håndens bevægelser, og det mest sandsynlige bud var rigtigt. Ifølge eksperten i artiklen kræver det næsten ingen viden at gøre det samme.',
+      ],
+      mangler: 'Det var kun få forsøg, og den tog fejl af hvert fjerde ord. Den slags kan også misbruges til overvågning, så der vil være mange steder, hvor det ikke må bruges.',
+      fag: ['politibetjent', 'journalister'],
+      kilder: [{ navn: 'DR Verificerer (december 2026)', url: 'https://www.dr.dk/verificerer/kan-chatgpt-s-nyeste-version-aflure-din-kode-uden-se-skaermen-vi-har-testet-den' }] },
+    { id: 'roentgenbilleder', titel: '3. Hjælpe med at læse røntgenbilleder',
+      tekst: [
+        'I Region Hovedstaden hjælper AI lægerne med at undersøge for brystkræft. Den finder de billeder, der ser mistænkelige ud.',
+        'Københavns Universitet har sammenlignet tiden før og efter. Med AI blev der fundet 82 tilfælde af brystkræft for hver 10.000 undersøgelser mod 70 før. Samtidig fik lægerne 33,4 % mindre arbejde med at vurdere billederne.',
+      ],
+      mangler: 'AI arbejder her sammen med erfarne læger. Den stiller ikke diagnosen alene, og den taler ikke med patienten. Tallene er fra 2024 og gælder kun brystkræft.',
+      fag: ['laege', 'tandlaege'],
+      kilder: [{ navn: 'Københavns Universitet (juni 2024)', url: 'https://www.ku.dk/nyheder/alle-nyheder/ai-opdager-flere-tilfaelde-af-brystkraeft-i-hovedstaden' }] },
+    { id: 'tale', titel: '4. Skrive ned, hvad du siger',
+      tekst: [
+        'AI kan lave tale om til tekst, og det bliver brugt på hospitaler i alle regioner. Lægen taler, og journalen bliver skrevet.',
+        'En forsker fra Københavns Universitet har fulgt et dansk hospital i to år. Skrivearbejdet forsvandt ikke bare. Lægerne brugte tid på at rette fejl og fik også opgaver, som sekretærerne før tog sig af.',
+      ],
+      mangler: 'Teksten skal læses igennem, for en fejl i en journal kan være farlig. Eksemplet viser også, at arbejde kan flytte fra én person til en anden i stedet for at forsvinde.',
+      fag: ['laegesekretaer', 'laege', 'social-og-sundhedsassistent'],
+      kilder: [{ navn: 'Kristeligt Dagblad (marts 2026)', url: 'https://www.kristeligt-dagblad.dk/danmark/ai-loesning-tager-tid-fra-patienter-og-oeger-presset-paa-laeger' }] },
+    { id: 'sager', titel: '5. Behandle enkle sager',
+      tekst: [
+        'Følger en sag faste regler, kan AI nogle gange klare den helt selv. Topdanmark fortalte i 2024, at deres AI på få sekunder kan sige ja til at dække en ulykke, fx en brækket arm.',
+        'I kommunerne går det langsommere. Ingeniøren spurgte i december 2026 landets 98 kommuner. 89 af dem havde endnu ikke sparet et eneste årsværk med AI.',
+      ],
+      mangler: 'Hos Topdanmark tager en medarbejder over, når der er tvivl, eller når skaden ikke er dækket. Et nej skal kunne forklares, og nogen skal stå inde for det.',
+      fag: ['forsikringsmedarbejder', 'sagsbehandler', 'bankraadgiver'],
+      kilder: [{ navn: 'Topdanmark (maj 2024)', url: 'https://via.ritzau.dk/pressemeddelelse/13844656/ai-vaerktoj-skal-give-skadesramte-danskere-lynhurtig-afklaring?publisherId=13559199&lang=da' }, { navn: 'Ingeniøren (december 2026)', url: 'https://ing.dk/artikel/kommuner-bruger-flere-penge-paa-ai-end-de-sparer' }] },
+    { id: 'robotter', titel: '6. Fylde varer på hylderne',
+      tekst: [
+        'I en Føtex ved København øver robotter, der ligner mennesker, sig i at sætte varer på plads. Målet er, at de kan gøre det selv om natten fra begyndelsen af 2027.',
+        'Der er meget arbejde i det. Ifølge Føtex bruger de ansatte 40 til 50 % af tiden på at fylde hylder op.',
+      ],
+      mangler: 'I oktober 2026 blev hver bevægelse stadig styret af et menneske, og robotterne var langsommere end de ansatte. Loven skal også ændres, før de må gå selv rundt mellem kunderne.',
+      fag: ['butiksassistent', 'lagermedarbejder', 'produktionsmedarbejder'],
+      kilder: [{ navn: 'Africanews/AP (oktober 2026)', url: 'https://www.africanews.com/amp/2026/10/11/denmark-tests-humanoid-robots-in-supermarkets-to-help-to-ease-staff-workload-at-night/' }] },
+  ],
+  efter: `
+<h2>Hvad betyder det for dit job?</h2>
+<ul>
+<li><strong>Arbejder du mest ved en computer,</strong> kan AI klare flere af dine opgaver nu end for et år siden. Bliv god til at give den opgaver og til at kontrollere resultatet.</li>
+<li><strong>Arbejder du med hænderne eller med mennesker,</strong> kan AI især tage papirarbejdet. Robotter er på vej, men de er langt fra at kunne det samme som dig.</li>
+<li><strong>Uanset hvad</strong> bliver det vigtigere at kunne se, når AI tager fejl. Det kræver, at du selv kan dit fag.</li>
+</ul>
+<p>Risikomærkerne på vores jobsider bygger på en vurdering fra FN's arbejdsorganisation ILO fra 2025. AI er blevet bedre siden, og robotter tæller ikke med. Derfor kan et job godt ændre sig mere, end mærket viser.</p>
+<p><a href="/vil-ai-overtage/">Find dit job</a> · <a href="/laer-at-bruge-ai/">Lær at bruge AI</a></p>
+`,
+  faq: [
+    { q: 'Hvad kan AI ikke?', a: 'AI kan ikke tage ansvar for en beslutning, og den kan give forkerte svar, som lyder rigtige. Den har også svært ved arbejde med hænderne på steder, der hele tiden ændrer sig, og ved at skabe tillid mellem mennesker.' },
+    { q: 'Betyder det, at AI kan tage halvdelen af alle job?', a: 'Nej. I testen Remote Labor Index klarede den bedste AI 52,9 % af opgaverne i december 2026. Men det er udvalgte freelanceopgaver på en computer. Et job består af mange opgaver, og en del af dem kræver samarbejde, ansvar eller fysisk arbejde.' },
+    { q: 'Hvor hurtigt bliver AI bedre?', a: 'På opgaver ved en computer går det hurtigt. I samme test gik den bedste AI fra 2,5 % i oktober 2025 til 52,9 % i december 2026. Ingen ved, om det fortsætter i samme tempo.' },
   ],
 };
