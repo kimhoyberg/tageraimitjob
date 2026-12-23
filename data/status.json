@@ -1,32 +1,28 @@
 {
   "kilder": {
     "Danmarks Statistik: ledige pr. a-kasse (AUF01)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-23",
-      "foersteFejl": null,
-      "fejl": null,
-      "info": "2026M10"
+      "foersteFejl": "2026-12-23T15:41:34.600Z",
+      "fejl": "fetch failed"
     },
     "Danmarks Statistik: ledighed i procent (AUP01)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-23",
-      "foersteFejl": null,
-      "fejl": null,
-      "info": "2026M10"
+      "foersteFejl": "2026-12-23T15:41:34.600Z",
+      "fejl": "fetch failed"
     },
     "Danmarks Statistik: ledighed i procent pr. a-kasse (AUP03)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-23",
-      "foersteFejl": null,
-      "fejl": null,
-      "info": "2026M10"
+      "foersteFejl": "2026-12-23T15:41:34.600Z",
+      "fejl": "fetch failed"
     },
     "Danmarks Statistik: brug af AI (ITAV28, KV2AI2)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-23",
-      "foersteFejl": null,
-      "fejl": null,
-      "info": "virksomheder 2026, arbejde 2025"
+      "foersteFejl": "2026-12-23T15:41:34.600Z",
+      "fejl": "fetch failed"
     },
     "Eurostat: brug af AI (isoc_eb_ai, isoc_ai_iaiu)": {
       "ok": true,
@@ -36,11 +32,10 @@
       "info": "ok"
     },
     "Danmarks Statistik: ledige stillinger (LSK14)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-23",
-      "foersteFejl": null,
-      "fejl": null,
-      "info": "2026K3"
+      "foersteFejl": "2026-12-23T15:41:34.600Z",
+      "fejl": "fetch failed"
     },
     "Nyheder (RSS)": {
       "ok": true,
