@@ -1,7 +1,7 @@
 // Henter data fra alle kilder, gemmer dem i data/ og regner barometeret ud.
 // Fejler en kilde, beholdes de senest gemte data for den, og fejlen skrives i data/status.json.
 // Scriptet afslutter altid uden fejl, så siden kan bygges. scripts/check-status.mjs melder fejl bagefter.
-import { readJson, writeJson, p, sortPerioder } from './lib/util.mjs';
+import { readJson, writeJson, p, sortPerioder, fejlTekst } from './lib/util.mjs';
 import { hentTabel, tabelInfo } from './lib/dst.mjs';
 import { hentFeed, lavFilter, lavUdeluk, sammeArtikel } from './lib/news.mjs';
 import { beregn } from './lib/barometer.mjs';
@@ -34,8 +34,8 @@ async function kilde(navn, fn) {
     status.kilder[navn] = tilstand(forrigeStatus.kilder?.[navn], null, info);
     console.log(`✓ ${navn}${info ? ': ' + info : ''}`);
   } catch (e) {
-    status.kilder[navn] = tilstand(forrigeStatus.kilder?.[navn], String(e.message || e));
-    console.log(`✗ ${navn}: ${e.message || e}`);
+    status.kilder[navn] = tilstand(forrigeStatus.kilder?.[navn], fejlTekst(e));
+    console.log(`✗ ${navn}: ${fejlTekst(e)}`);
   }
 }
 
@@ -166,7 +166,7 @@ await kilde('Nyheder (RSS)', async () => {
       }
     } catch (e) {
       fejl.push(feedNavn);
-      status.feeds[feedNavn] = tilstand(forrigeStatus.feeds?.[feedNavn], e.message);
+      status.feeds[feedNavn] = tilstand(forrigeStatus.feeds?.[feedNavn], fejlTekst(e));
     }
   }
   // Betalingsmur pr. artikel: for medier med "betalingsmurTegn" kigger vi én gang på artiklens side

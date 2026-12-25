@@ -1,15 +1,32 @@
 // Hentning fra Danmarks Statistiks Statistikbank-API (gratis, ingen nøgle, CC BY 4.0).
 const API = 'https://api.statbank.dk/v1';
 
+// Ventetid før hvert nyt forsøg. Korte udfald hos Danmarks Statistik skal ikke gøre kørslen rød.
+const PAUSER = [5_000, 15_000];
+// Svarer serveren slet ikke efter alle forsøg, prøver resten af kørslen kun én gang pr. kald, så den ikke trækker ud.
+let nede = false;
+
 async function hent(url, body) {
-  const res = await fetch(url, {
-    method: body ? 'POST' : 'GET',
-    headers: { 'content-type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(60_000),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status} fra ${url}: ${(await res.text()).slice(0, 200)}`);
-  return res;
+  for (let forsoeg = 0; ; forsoeg++) {
+    let fejl;
+    try {
+      const res = await fetch(url, {
+        method: body ? 'POST' : 'GET',
+        headers: { 'content-type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined,
+        signal: AbortSignal.timeout(60_000),
+      });
+      if (res.ok) { nede = false; return res; }
+      fejl = new Error(`HTTP ${res.status} fra ${url}: ${(await res.text()).slice(0, 200)}`);
+      // 4xx er en fejl i vores forespørgsel (fx en ændret tabel). Den bliver ikke bedre af at prøve igen.
+      if (res.status < 500 && res.status !== 429) throw Object.assign(fejl, { endelig: true });
+    } catch (e) {
+      if (e.endelig) throw e;
+      fejl = e;
+    }
+    if (nede || forsoeg >= PAUSER.length) { nede = true; throw fejl; }
+    await new Promise((ok) => setTimeout(ok, PAUSER[forsoeg]));
+  }
 }
 
 export async function tabelInfo(tabel) {

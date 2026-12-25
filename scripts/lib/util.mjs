@@ -17,6 +17,9 @@ export function writeJson(file, data) {
   writeFileSync(f, JSON.stringify(data, null, 2) + '\n');
 }
 
+// Fejltekst med årsag. Nodes fetch siger kun "fetch failed"; den egentlige årsag (fx ECONNREFUSED) ligger i cause.
+export const fejlTekst = (e) => `${e?.message || e}${e?.cause?.code ? ` (${e.cause.code})` : ''}`;
+
 export const clamp = (x, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, x));
 
 // Perioder fra Danmarks Statistik: "2026M09" (måned) og "2026K2" (kvartal).

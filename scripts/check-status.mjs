@@ -19,5 +19,11 @@ for (const [navn, s] of alle) {
 }
 if (roed) {
   console.error(`\n${roed} kilde(r) har fejlet i over ${GRAENSE_TIMER} timer. Siden viser de senest gyldige data.`);
+  // Fejler alle tabeller fra Danmarks Statistik på én gang, er det deres server og ikke vores kode.
+  const dst = Object.entries(status.kilder ?? {}).filter(([n]) => n.startsWith('Danmarks Statistik'));
+  const besked = dst.length && dst.every(([, s]) => !s.ok && /fetch failed|timeout|HTTP 5/.test(s.fejl))
+    ? 'Danmarks Statistiks server svarer ikke. Siden er udgivet med de senest hentede tal, og kørslen bliver grøn igen, når serveren svarer. Er statistikbanken.dk oppe, så tjek, om API-adressen er ændret.'
+    : `${roed} kilde(r) har fejlet i over ${GRAENSE_TIMER} timer. Siden er udgivet med de senest hentede data. Se listen i trinnet "Tjek datakilder".`;
+  console.log(`::error title=Datakilder fejler::${besked}`); // vises øverst på kørslens side på GitHub
   process.exit(1);
 }

@@ -31,7 +31,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 
 ## Sådan ser du, om den fejler
 
-- Fanen **Actions** på GitHub: en rød kørsel betyder, at mindst én kilde fejlede. Trinnet *Tjek datakilder* viser hvilken.
+- Fanen **Actions** på GitHub: en rød kørsel betyder, at mindst én kilde fejlede. Trinnet *Tjek datakilder* viser hvilken og hvorfor. Siden bliver stadig udgivet med de senest hentede tal. Er Danmarks Statistiks server nede, står det øverst på kørslens side; så skal du ikke gøre noget, for kørslen bliver grøn af sig selv, når serveren svarer. Hvert kald til Danmarks Statistik prøves op til tre gange.
 - GitHub sender som standard en mail, når et planlagt workflow fejler.
 - `data/status.json` viser for hver kilde, hvornår den sidst virkede, og den seneste fejl.
 - Undersiden "Sådan beregnes barometeret" viser også status for hver kilde.
