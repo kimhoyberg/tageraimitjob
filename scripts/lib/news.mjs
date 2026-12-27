@@ -56,6 +56,13 @@ export function lavFilter(cfg) {
   };
 }
 
+// Nævner overskrift eller manchet AI? Bruges kun til loggen.
+export function lavAiFilter(cfg) {
+  const ai = new RegExp(`(^|[^${BOGSTAV}])(${cfg.aiOrd.map(escRe).join('|')})`, 'i');
+  const aiStore = new RegExp(`(^|[^${BOGSTAV}])(${cfg.aiOrdStoreBogstaver.map(escRe).join('|')})(?![${BOGSTAV}])`);
+  return (i) => { const t = `${i.title} ${i.description}`; return ai.test(t) || aiStore.test(t); };
+}
+
 // Bruges til også at rydde allerede gemte artikler, når udelukkelsesordene ændres.
 export function lavUdeluk(cfg) {
   if (!cfg.udelukOrd?.length) return () => false;

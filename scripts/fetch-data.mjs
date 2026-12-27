@@ -3,7 +3,7 @@
 // Scriptet afslutter altid uden fejl, så siden kan bygges. scripts/check-status.mjs melder fejl bagefter.
 import { readJson, writeJson, p, sortPerioder, fejlTekst } from './lib/util.mjs';
 import { hentTabel, tabelInfo } from './lib/dst.mjs';
-import { hentFeed, lavFilter, lavUdeluk, sammeArtikel } from './lib/news.mjs';
+import { hentFeed, lavFilter, lavAiFilter, lavUdeluk, sammeArtikel } from './lib/news.mjs';
 import { planlaegAlarm, serverNede } from './lib/alarm.mjs';
 import { beregn } from './lib/barometer.mjs';
 
@@ -146,6 +146,9 @@ await kilde('Nyheder (RSS)', async () => {
   for (const i of [...arkiv.items].sort((a, b) => Date.parse(a.firstSeen) - Date.parse(b.firstSeen))) if (!udelukket(i.title)) tilfoej(i);
   arkiv.items = unikke;
   const match = lavFilter(nyhedCfg);
+  // Kun til loggen: hvor friskt hvert feed er, og hvilke nye AI-artikler filteret sorterer fra. Så kan man se, om det er for stramt.
+  const omAI = lavAiFilter(nyhedCfg);
+  const nyligt = (d) => Date.now() - Date.parse(d) < 5 * 24 * 3.6e6;
   const fejl = [];
   let nye = 0, okFeeds = 0;
   for (const k of nyhedCfg.kilder) {
@@ -153,6 +156,9 @@ await kilde('Nyheder (RSS)', async () => {
     try {
       const items = await hentFeed(k.url);
       okFeeds++;
+      const datoer = items.map((i) => i.date).filter(Boolean).sort();
+      console.log(`  ${feedNavn}: ${items.length} artikler, ${datoer[0]?.slice(0, 16)} til ${datoer.at(-1)?.slice(0, 16)}`);
+      for (const i of items) if (nyligt(i.date) && omAI(i)) console.log(`    ${match(i) ? 'med' : 'ude'} ${i.date.slice(0, 10)} ${i.title}`);
       status.feeds[feedNavn] = tilstand(forrigeStatus.feeds?.[feedNavn]);
       for (const it of items) {
         if (!match(it)) {
