@@ -174,7 +174,9 @@ for (const [navn, fn] of dele) {
     if (navn === 'søgning') kontrol.soegning = res;
     if (navn === 'tilgang') kontrol.tilgang = res;
   } catch (e) {
-    fejl.push(`${navn}: ${e.message}`);
+    // Er Danmarks Statistiks server nede, melder "Opdater data og publicér" det allerede. De gamle tal beholdes.
+    if (e.dstNede) console.log(`::warning title=${navn}::Danmarks Statistiks server svarer ikke. De gamle tal beholdes, og næste kørsel prøver igen.`);
+    else fejl.push(`${navn}: ${e.message}`);
   }
 }
 

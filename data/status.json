@@ -4,25 +4,29 @@
       "ok": false,
       "senesteSucces": "2026-12-23",
       "foersteFejl": "2026-12-23T15:41:34.600Z",
-      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "meldt": "2026-12-26T18:50:19.000Z"
     },
     "Danmarks Statistik: ledighed i procent (AUP01)": {
       "ok": false,
       "senesteSucces": "2026-12-23",
       "foersteFejl": "2026-12-23T15:41:34.600Z",
-      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "meldt": "2026-12-26T18:50:19.000Z"
     },
     "Danmarks Statistik: ledighed i procent pr. a-kasse (AUP03)": {
       "ok": false,
       "senesteSucces": "2026-12-23",
       "foersteFejl": "2026-12-23T15:41:34.600Z",
-      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "meldt": "2026-12-26T18:50:19.000Z"
     },
     "Danmarks Statistik: brug af AI (ITAV28, KV2AI2)": {
       "ok": false,
       "senesteSucces": "2026-12-23",
       "foersteFejl": "2026-12-23T15:41:34.600Z",
-      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "meldt": "2026-12-26T18:50:19.000Z"
     },
     "Eurostat: brug af AI (isoc_eb_ai, isoc_ai_iaiu)": {
       "ok": true,
@@ -35,7 +39,8 @@
       "ok": false,
       "senesteSucces": "2026-12-23",
       "foersteFejl": "2026-12-23T15:41:34.600Z",
-      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+      "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "meldt": "2026-12-26T18:50:19.000Z"
     },
     "Nyheder (RSS)": {
       "ok": true,

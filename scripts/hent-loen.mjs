@@ -18,7 +18,13 @@ const job = readJson('data/jobs.json').job;
 // Feltet disco på et job bruges, hvor Danmark har sin egen kode for faget (fx 2343 for pædagoger).
 const koder = [...new Set(job.map((j) => j.disco || j.isco))].sort();
 
-const info = await tabelInfo(TABEL);
+// Er Danmarks Statistiks server nede, melder "Opdater data og publicér" det allerede. De gamle tal beholdes.
+const nede = (e) => {
+  if (!e.dstNede) throw e;
+  console.log('::warning title=Løn pr. fag::Danmarks Statistiks server svarer ikke. De gamle tal beholdes, og næste kørsel prøver igen.');
+  process.exit(0);
+};
+const info = await tabelInfo(TABEL).catch(nede);
 const arbf = info.variables.find((v) => v.id === 'ARBF').values;
 const findes = new Set(arbf.map((v) => v.id));
 const navn = Object.fromEntries(arbf.map((v) => [v.id, v.text.replace(/^\d+\s+/, '').replace(/ - basis$/, '')]));
@@ -28,7 +34,7 @@ const { rows } = await hentTabel(TABEL, {
   ARBF: ['TOT', ...hentKoder],
   LONGRP: ['VOK'],
   'LØNMÅL': ['MDRSNIT', 'ANTAL'],
-});
+}).catch(nede);
 
 // Seneste år med et tal for hver kode.
 const senest = {};

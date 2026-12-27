@@ -4,6 +4,7 @@
 import { readJson, writeJson, p, sortPerioder, fejlTekst } from './lib/util.mjs';
 import { hentTabel, tabelInfo } from './lib/dst.mjs';
 import { hentFeed, lavFilter, lavUdeluk, sammeArtikel } from './lib/news.mjs';
+import { planlaegAlarm, serverNede } from './lib/alarm.mjs';
 import { beregn } from './lib/barometer.mjs';
 
 const cfg = readJson('config/barometer.json');
@@ -25,6 +26,8 @@ function tilstand(forrige = {}, fejl = null, info) {
     senesteSucces: forrige.senesteSucces ?? null,
     foersteFejl: forrige.ok === false && forrige.foersteFejl ? forrige.foersteFejl : nu,
     fejl,
+    // Hvornår fejlen sidst gav en rød kørsel. Går den fra nedbrud til en anden fejl (fx HTTP 404), skal den meldes på ny.
+    ...(forrige.ok === false && forrige.meldt && !(serverNede(forrige.fejl) && !serverNede(fejl)) && { meldt: forrige.meldt }),
   };
 }
 
@@ -234,4 +237,5 @@ await kilde('Beregning af barometeret', async () => {
   return `${res.vaerdi} (${res.niveau})`;
 });
 
+planlaegAlarm(status, nu);
 writeJson('data/status.json', status);

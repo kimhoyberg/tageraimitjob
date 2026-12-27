@@ -26,7 +26,10 @@ jobs:
       built: ${{ steps.build.outcome }}
       noegle: ${{ steps.noegle.outputs.noegle }}
     steps:
+      # Hent altid det nyeste på grenen. Har kørslen stået i kø, er dens eget commit forældet, og så ville "Gem" støde sammen.
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v5
         with:

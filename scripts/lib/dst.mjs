@@ -24,7 +24,8 @@ async function hent(url, body) {
       if (e.endelig) throw e;
       fejl = e;
     }
-    if (nede || forsoeg >= PAUSER.length) { nede = true; throw fejl; }
+    // dstNede: slet ingen forbindelse. En serverfejl på en enkelt tabel (HTTP 5xx) tæller ikke som nedbrud.
+    if (nede || forsoeg >= PAUSER.length) { nede = true; throw Object.assign(fejl, { dstNede: fejl.message === 'fetch failed' }); }
     await new Promise((ok) => setTimeout(ok, PAUSER[forsoeg]));
   }
 }
