@@ -1,11 +1,17 @@
 name: Opdater data og publicér
 
-# GitHub springer ofte planlagte kørsler over, når deres servere har travlt. Derfor prøver vi hver halve time
+# GitHub springer ofte planlagte kørsler over, når deres servere har travlt. Derfor starter halvtimes.yml også denne
+# kørsel hver halve time. Tidsplanen her er reserven, hvis halvtimes.yml går i stå. Den prøver også hver halve time
 # (på skæve minutter, hvor der er mindre pres). Kørsler uden nye data stopper efter hentningen, så de er billige.
 on:
   schedule:
     - cron: '17,47 * * * *'  # hver halve time
   workflow_dispatch:          # kør manuelt fra fanen Actions (bygger altid)
+    inputs:
+      automatisk:
+        description: Startet af halvtimes.yml. Byg kun, hvis der er nye data.
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths-ignore: ['data/**', '**.md']
@@ -60,7 +66,7 @@ jobs:
 
       - name: Er siden allerede udgivet med de samme data i dag?
         id: udgivet
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.automatisk
         uses: actions/cache/restore@v4
         with:
           path: .udgivet

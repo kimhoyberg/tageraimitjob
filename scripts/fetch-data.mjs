@@ -18,6 +18,14 @@ const status = { kilder: {}, feeds: {} };
 const nu = new Date().toISOString();
 const idag = nu.slice(0, 10);
 
+// Gemmer en kildes tal. Er de ens med dem, vi har, beholdes det gamle hentetidspunkt, så filen er uændret,
+// og kørslen ikke gemmer og udgiver siden igen uden grund.
+function gemKilde(fil, data) {
+  const { hentet, ...foer } = readJson(fil) ?? {};
+  const { hentet: _, ...efter } = data;
+  writeJson(fil, hentet && JSON.stringify(foer) === JSON.stringify(efter) ? { ...data, hentet } : data);
+}
+
 // Tilstand for én kilde: hvornår den sidst virkede (dato), og hvornår den begyndte at fejle (tidspunkt).
 function tilstand(forrige = {}, fejl = null, info) {
   if (!fejl) return { ok: true, senesteSucces: idag, foersteFejl: null, fejl: null, ...(info !== undefined && { info }) };
@@ -57,7 +65,7 @@ async function hentAkasser(tabel, fil) {
   for (const r of rows) ((r.ALDER === '25-29' ? unge : series)[r.AKASSE] ??= {})[r.tid] = r.vaerdi;
   for (const k of koder) if (!series[k]) throw new Error(`A-kasse ${k} mangler i svaret`);
   const perioder = sortPerioder(new Set(rows.map((r) => r.tid)));
-  writeJson(fil, { hentet: nu, opdateretHosKilden: info.updated, perioder, series, unge });
+  gemKilde(fil, { hentet: nu, opdateretHosKilden: info.updated, perioder, series, unge });
   return perioder.at(-1);
 }
 
@@ -69,7 +77,7 @@ await kilde('Danmarks Statistik: ledighed i procent (AUP01)', async () => {
   const { info, rows } = await hentTabel('AUP01');
   const series = Object.fromEntries(rows.map((r) => [r.tid, r.vaerdi]));
   const perioder = sortPerioder(Object.keys(series));
-  writeJson('data/sources/aup01.json', { hentet: nu, opdateretHosKilden: info.updated, perioder, series });
+  gemKilde('data/sources/aup01.json', { hentet: nu, opdateretHosKilden: info.updated, perioder, series });
   return perioder.at(-1);
 });
 
@@ -82,7 +90,7 @@ await kilde('Danmarks Statistik: brug af AI (ITAV28, KV2AI2)', async () => {
   const p = await hentTabel('KV2AI2', { FORMAAAL: ['42920'] });
   const virksomheder = Object.fromEntries(v.rows.map((r) => [r.tid, r.vaerdi]));
   const arbejde = Object.fromEntries(p.rows.map((r) => [r.tid, r.vaerdi]));
-  writeJson('data/sources/ai-brug.json', {
+  gemKilde('data/sources/ai-brug.json', {
     hentet: nu, virksomheder, arbejde,
     forklaring: { virksomheder: v.info.text, arbejde: p.info.text, enhedVirksomheder: v.info.variables.map((x) => x.text).join(' / '), enhedArbejde: p.info.variables.map((x) => x.text).join(' / ') },
   });
@@ -100,7 +108,7 @@ await kilde('Eurostat: brug af AI (isoc_eb_ai, isoc_ai_iaiu)', async () => {
   };
   const virksomheder = await hent('isoc_eb_ai', 'indic_is=E_AI_TANY&size_emp=GE10&unit=PC_ENT&geo=DK&geo=EU27_2020');
   const arbejde = await hent('isoc_ai_iaiu', 'indic_is=I_IUAIWP&ind_type=IND_TOTAL&unit=PC_IND&geo=DK&geo=EU27_2020');
-  writeJson('data/sources/eurostat-ai.json', { hentet: nu, virksomheder, arbejde });
+  gemKilde('data/sources/eurostat-ai.json', { hentet: nu, virksomheder, arbejde });
   return 'ok';
 });
 
@@ -120,7 +128,7 @@ await kilde('Danmarks Statistik: ledige stillinger (LSK14)', async () => {
   }]));
   for (const r of rows) if (brancher[r[key]]) brancher[r[key]].values[r.tid] = r.vaerdi;
   const perioder = sortPerioder(new Set(rows.map((r) => r.tid)));
-  writeJson('data/sources/stillinger.json', {
+  gemKilde('data/sources/stillinger.json', {
     hentet: nu, tabel: st.tabel, opdateretHosKilden: info.updated, perioder, brancher,
     udsatte: Object.keys(st.udsatte), lidtUdsatte: Object.keys(st.lidtUdsatte), itKode: st.itKode,
   });

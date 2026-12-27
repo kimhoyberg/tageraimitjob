@@ -32,6 +32,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 ## Sådan ser du, om den fejler
 
 - Fanen **Actions** på GitHub: en rød kørsel betyder, at mindst én kilde har fejlet i over et døgn (tre døgn, når Danmarks Statistiks server er nede). Trinnet *Tjek datakilder* viser hvilken og hvorfor. Siden bliver stadig udgivet med de senest hentede tal. Det samme nedbrud gør kun én kørsel rød og derefter højst en om ugen (`scripts/lib/alarm.mjs`); kørslerne imellem er grønne med en advarsel. Er Danmarks Statistiks server nede, står det øverst på kørslens side; så skal du ikke gøre noget. Hvert kald til Danmarks Statistik prøves op til tre gange.
+- **Hver halve time:** `.github/workflows/halvtimes.yml` starter opdateringen hver halve time, fordi GitHub springer de fleste planlagte kørsler over. Det kræver, at *Wait timer* er sat til 30 minutter for miljøet *halvtime* under **Settings**, **Environments**. Er den ikke sat, stopper kørslen sig selv, og kun den almindelige tidsplan bruges.
 - GitHub sender som standard en mail, når et planlagt workflow fejler.
 - `data/status.json` viser for hver kilde, hvornår den sidst virkede, og den seneste fejl.
 - Undersiden "Sådan beregnes barometeret" viser også status for hver kilde.

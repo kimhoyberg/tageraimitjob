@@ -1,0 +1,52 @@
+name: Start opdatering hver halve time
+
+# GitHub springer de fleste planlagte kørsler over (vi får 3-6 i døgnet af 48). Så når vi ikke de korte nyhedsfeeds:
+# Berlingskes viser kun de seneste 10 artikler. Denne kørsel venter en halv time, starter "Opdater data og publicér"
+# og starter så sig selv igen. Ventetiden ligger i miljøet "halvtime" (Settings, Environments, Wait timer: 30 minutter)
+# og bruger ingen server imens.
+# Stop: vælg "Disable workflow" for denne kørsel under Actions.
+on:
+  schedule:
+    - cron: '23 */6 * * *'  # sætter kæden i gang igen, hvis den er gået i stå
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+# Højst én kæde ad gangen.
+concurrency:
+  group: halvtimes
+  cancel-in-progress: false
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    environment: halvtime
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      API: repos/${{ github.repository }}/actions
+    steps:
+      # Uden ventetid ville kørslen starte sig selv igen med det samme. Så stop kæden i stedet.
+      - name: Tjek, at der er ventet
+        id: ventet
+        run: |
+          startet=$(gh api "$API/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          minutter=$(( ($(date +%s) - $(date -d "$startet" +%s)) / 60 ))
+          echo "Ventet $minutter minutter."
+          if [ "$minutter" -ge 20 ]; then
+            echo "ok=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Halvtimeskørslen er ikke slået til::Sæt Wait timer til 30 minutter for miljøet halvtime under Settings, Environments. Indtil da bruges den almindelige tidsplan."
+          fi
+
+      - name: Start opdateringen
+        if: steps.ventet.outputs.ok == 'ja'
+        run: gh api -X POST "$API/workflows/update.yml/dispatches" -f ref="$GITHUB_REF_NAME" -F 'inputs[automatisk]=true'
+
+      # Står der allerede en kørsel i kø (fra tidsplanen), fortsætter den kæden.
+      - name: Start næste halve time
+        if: ${{ !cancelled() && steps.ventet.outputs.ok == 'ja' }}
+        run: |
+          koe=$(gh api "$API/workflows/halvtimes.yml/runs?status=pending" --jq .total_count)
+          if [ "$koe" = 0 ]; then gh api -X POST "$API/workflows/halvtimes.yml/dispatches" -f ref="$GITHUB_REF_NAME"; else echo "Næste kørsel står allerede i kø."; fi
