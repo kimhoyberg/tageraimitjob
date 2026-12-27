@@ -203,8 +203,8 @@ ol.steps li{margin-bottom:14px}
 .jobliste a:hover span:not(.rprik){text-decoration:underline}
 .udd-intro{font-size:1.05rem;margin:0 0 20px}
 .tilbage{margin:0 0 20px}
-.vurdering{display:flex;gap:14px;align-items:flex-start;padding:20px 24px;margin:8px 0 20px;background:var(--card);border-radius:var(--radius);box-shadow:var(--skygge)}
-.vurdering .rprik{width:14px;height:14px;margin-top:7px}
+.vurdering{padding:20px 24px;margin:8px 0 20px;background:var(--card);border-radius:var(--radius);box-shadow:var(--skygge)}
+.vurdering .rprik{width:14px;height:14px;margin-right:10px;vertical-align:-1px}
 .vurdering p{margin:0}
 .vurdering-navn{font-weight:700;margin-bottom:4px!important}
 .vurdering-note{margin-top:10px!important;font-size:var(--lille);color:var(--muted)}

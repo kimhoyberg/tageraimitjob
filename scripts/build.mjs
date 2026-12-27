@@ -668,7 +668,7 @@ const UDD_TEKST = {
   middel: 'I de job, uddannelsen typisk fører til, kan AI klare en del af opgaverne, men kernen kræver stadig mennesker.',
   høj: 'I de job, uddannelsen typisk fører til, kan AI allerede klare mange af opgaverne, og arbejdet ændrer sig meget.',
 };
-const vurderingBoks = (v, overskrift = '', tekst = VURDERING[v].tekst, note = '') => `<div class="vurdering vurdering-${VURDERING[v].kort}">${prik(v)}<div><p class="vurdering-navn">${overskrift}${VURDERING[v].navn}</p><p>${tekst}</p>${note ? `<p class="vurdering-note">${note}</p>` : ''}</div></div>`;
+const vurderingBoks = (v, overskrift = '', tekst = VURDERING[v].tekst, note = '') => `<div class="vurdering vurdering-${VURDERING[v].kort}"><p class="vurdering-navn">${prik(v)}${overskrift}${VURDERING[v].navn}</p><p>${tekst}</p>${note ? `<p class="vurdering-note">${note}</p>` : ''}</div>`;
 // Forklaring under mærket på jobsiderne: hvad mærket måler, og hvornår det er vurderet.
 const MAERKE_NOTE = (dato) => `Mærket bygger på ILO's vurdering af, hvor meget AI kan udføre af fagets opgaver. Det siger ikke, om jobbet forsvinder.${dato ? ` Vurderet ${datoTekst(dato)}.` : ''} <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a>`;
 // Del-knap: bruger telefonens egen delingsmenu; ellers kopieres linket. Vises kun, når JavaScript kører.
