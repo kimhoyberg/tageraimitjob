@@ -571,27 +571,9 @@ function deltKilde(f) {
   return ` Tallene er de samme som for ${liste}, fordi Danmarks Statistik kun opgør tallene pr. ${hvad} og ikke pr. fag.`;
 }
 
-// Ekstra FAQ: "Kan AI erstatte [fag]?" bygges ud fra fagets eget indhold (kun jobsider med egen tekst har FAQ).
-function fagFaq(f) {
-  const faq = [...(f.faq || [])];
-  if (f.kortSvar && !faq.some((x) => /^(Kan|Vil) AI erstatte/i.test(x.q))) {
-    const smaa = (t) => t.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
-    const svar = [`${f.kortSvar}`];
-    if (f.opgaver_ai_kan_tage?.length) svar.push(`AI kan allerede fx ${smaa(f.opgaver_ai_kan_tage[0])}.`);
-    if (f.bliver_hos_mennesker?.length) svar.push(`Men det er svært for AI: ${smaa(f.bliver_hos_mennesker[0])}.`);
-    faq.splice(1, 0, { q: `Kan AI erstatte ${f.fag || f.titel}?`, a: svar.join(' ') });
-  }
-  // Tallene i hele sætninger, så de kan citeres (også af søgemaskiner og AI-assistenter).
-  const i = ilo.fag[f.isco];
-  if (i) {
-    const s = [...i.opgaver].sort((a, b) => b.score - a.score);
-    const smaa = (t) => t.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
-    faq.push({ q: `Hvor udsat er job som ${f.titel} for AI?`, a: `Ifølge FN's arbejdsorganisation ILO kan generativ AI i gennemsnit udføre ${tal(i.snit, 2)} af opgaverne i faget ${i.navn} på en skala fra 0 (slet ikke) til 1 (helt). Det svarer til ${VURDERING[f.vurdering].navn.toLowerCase()} på denne side. Mest udsat er at ${smaa(s[0].tekst)} (${tal(s[0].score, 2)}), mindst udsat er at ${smaa(s.at(-1).tekst)} (${tal(s.at(-1).score, 2)}). Kilde: Gmyrek m.fl. (2025), ILO Working Paper 140.` });
-  }
-  const l = loenTal(f);
-  if (l) faq.push({ q: `Hvad tjener en ${f.titel}?`, a: `Den gennemsnitlige månedsløn i faget “${l.navn}” var ${tal(l.kr)} kr. før skat i ${l.aar}, inkl. pension. Lønnen varierer meget med erfaring og arbejdsgiver. Kilde: Danmarks Statistik, tabel LONS20.` });
-  return faq;
-}
+// Spørgsmål og svar på jobsiden. "Vil AI erstatte ...?" vises ikke her, fordi det korte svar øverst allerede svarer på det
+// (spørgsmålet bruges stadig som sidens titel, se jobTitel).
+const fagFaq = (f) => (f.faq || []).filter((x) => !/^(Kan|Vil) AI erstatte/i.test(x.q));
 
 // Løn i faget fra Danmarks Statistik (LONS20). Vises kun, hvor mindst 1.000 fuldtidsansatte ligger bag tallet.
 const loen = readJson('data/loen.json', { fag: {} });
@@ -610,34 +592,41 @@ function medAnsatte(t, f) {
     return `Danmarks Statistiks lønstatistik viser ${tal(a.antal)} ${hvem} i ${a.aar} mod ${tal(a.foer)} i ${a.foerAar}, året hvor ChatGPT kom. Det er ${p ? ord(p) : 'stort set det samme'}.${hele}`;
   }).trim();
 }
-function loenKort(f) {
-  const l = loenTal(f);
-  if (!l) return '';
-  const gruppe = l.kode.length < 4 ? ', hele gruppen' : '';
-  return `<div class="card loen-kort">
-<p style="margin:0">Gennemsnitlig månedsløn: <strong>${tal(l.kr)} kr.</strong> før skat i ${esc(l.aar)}, inkl. pension.</p>
-<p class="muted small" style="margin:10px 0 0">Gælder faget “${esc(l.navn)}” (DISCO ${esc(l.kode)}${gruppe}) med ${tal(l.antal)} fuldtidsansatte. Elever og unge under 18 år er ikke med, og lønnen varierer meget med erfaring og arbejdsgiver. Kilde: <a href="${esc(loen.url)}">Danmarks Statistik (LONS20)</a>.</p>
-</div>`;
-}
+// "Tal for faget": et kort med de vigtigste tal. Forbehold og detaljer kan foldes ud under "Om tallene".
+const talRaekke = (navn, note, vaerdi) => `<div><dt>${navn}<small>${note.replace(/ %/g, '&nbsp;%')}</small></dt><dd>${vaerdi}</dd></div>`;
+const mere = (titel, indhold, klasse = '') => `<details class="mere${klasse}"><summary>${titel}</summary>${indhold}</details>`;
 function fagTal(f) {
-  const l = loenKort(f);
-  if (!f.akasse && !f.stillinger) return l ? `<h2>Tal for faget</h2>${l}` : '';
-  let t = baro?.fag?.[f.id];
+  const raekker = [], korte = [], om = [];
+  const l = loenTal(f);
+  if (l) {
+    const gruppe = l.kode.length < 4;
+    raekker.push(talRaekke('Månedsløn', `gennemsnit før skat i ${esc(l.aar)}, inkl. pension${gruppe ? ', for hele faggruppen' : ''}`, `${tal(l.kr)} kr.`));
+    om.push(`<strong>Løn:</strong> Tallet gælder faget “${esc(l.navn)}” (DISCO ${esc(l.kode)}${gruppe ? ', hele gruppen' : ''}) med ${tal(l.antal)} fuldtidsansatte. Elever og unge under 18 år er ikke med, og lønnen varierer meget med erfaring og arbejdsgiver. Kilde: <a href="${esc(loen.url)}">Danmarks Statistik (LONS20)</a>.`);
+  }
+  let t = f.akasse || f.stillinger ? baro?.fag?.[f.id] : null;
   // Data skal passe til fagets kilde (kan være ude af trit lige efter, at et fag er ændret).
   if (t && (t.type === 'stillinger' ? !f.stillinger : !f.akasse)) t = null;
-  if (!t) return `<h2>Tal for faget</h2><p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">jobtemperaturen</a> for hele Danmark.</p>${l}`;
-  if (t.type === 'stillinger') {
-    return `<h2>Tal for faget</h2><div class="card">
-<p style="margin:0">Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}: <strong>${tal(t.stillinger)}</strong> pr. kvartal i gennemsnit fra ${periodeTekst(t.periodeFra)} til ${periodeTekst(t.periode)}. Det er ${pct(t.aendring)} i forhold til året før.</p>
-<p class="muted small" style="margin:10px 0 0">${esc(f.stillinger.forbehold)}${deltKilde(f)} Tallene bygger på en stikprøve, derfor viser vi et gennemsnit for et helt år. Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).</p>
-</div>${l}`;
+  if (t?.type === 'stillinger') {
+    raekker.push(talRaekke(`Ledige stillinger i ${esc(f.stillinger.navn.toLowerCase())}`, `pr. kvartal i gennemsnit, ${pct(t.aendring)} på et år`, tal(t.stillinger)));
+    korte.push('Stillingerne gælder hele branchen, ikke kun faget.');
+    om.push(`<strong>Ledige stillinger:</strong> Gennemsnit fra ${periodeTekst(t.periodeFra)} til ${periodeTekst(t.periode)}. ${esc(f.stillinger.forbehold)}${deltKilde(f)} Tallene bygger på en stikprøve, derfor viser vi et gennemsnit for et helt år. Kilde: Danmarks Statistik (${esc(cfg.stillinger.tabel)}).`);
+  } else if (t) {
+    const sammenlign = t.landsAendring == null ? '' : ` I hele Danmark: ${pct(t.landsAendring)}.`;
+    if (t.procent != null) {
+      const note = [periodeTekst(t.periode), t.procentFoer != null ? `for et år siden ${tal(t.procentFoer, 1)} %` : '', t.landsProcent != null ? `alle a-kasser ${tal(t.landsProcent, 1)} %` : ''].filter(Boolean);
+      raekker.push(talRaekke(`Ledighed i ${esc(f.akasse.navn)}`, note.join(', '), `${tal(t.procent, 1)} %`));
+    } else {
+      raekker.push(talRaekke(`Fuldtidsledige i ${esc(f.akasse.navn)}`, `${periodeTekst(t.periode)}, ${pct(t.aendring)} på et år`, tal(t.ledige)));
+    }
+    korte.push('Ledigheden gælder hele a-kassen, ikke kun faget.');
+    om.push(`<strong>Ledighed:</strong> Der var ${tal(t.ledige)} fuldtidsledige i a-kassen i ${periodeTekst(t.periode)}, ${pct(t.aendring)} på et år.${sammenlign} ${esc(f.akasse.forbehold)}${deltKilde(f)} Kilde: Danmarks Statistik (AUF01 og AUP03).`);
   }
-  const sammenlign = t.landsAendring == null ? '' : ` I hele Danmark: ${pct(t.landsAendring)}.`;
-  return `<h2>Tal for faget</h2><div class="card">
-<p style="margin:0 0 4px">Ledighed i ${esc(f.akasse.navn)}: <strong>${t.procent != null ? tal(t.procent, 1) + ' %' : '–'}</strong> i ${periodeTekst(t.periode)}${t.procentFoer != null ? `, mod ${tal(t.procentFoer, 1)} % for et år siden` : ''}.${t.landsProcent != null ? ` I alle a-kasser: ${tal(t.landsProcent, 1)} %.` : ''}</p>
-<p style="margin:0">Fuldtidsledige: ${tal(t.ledige)}, ${pct(t.aendring)} på et år.${sammenlign}</p>
-<p class="muted small" style="margin:10px 0 0">${esc(f.akasse.forbehold)}${deltKilde(f)} Kilde: Danmarks Statistik (AUF01 og AUP03).</p>
-</div>${l}`;
+  if (!raekker.length) return f.akasse || f.stillinger ? '<h2>Tal for faget</h2><p class="muted">Vi har endnu ingen tal, der passer godt til netop dette fag. Se i stedet <a href="/">jobtemperaturen</a> for hele Danmark.</p>' : '';
+  return `<h2>Tal for faget</h2><div class="card tal-kort">
+<dl>${raekker.join('')}</dl>
+<p class="muted small">${[...korte, "Kilde: Danmarks Statistik."].join(" ")}</p>
+${mere('Om tallene', om.map((x) => `<p class="muted small">${x}</p>`).join(''))}
+</div>`;
 }
 
 // Opgaveliste: opgaverne i jobbets fag (ISCO-08) med ILO's score for, hvor meget generativ AI kan udføre.
@@ -655,12 +644,18 @@ function opgaveListe(isco) {
   const f = ilo.fag[isco];
   if (!f) throw new Error(`Ingen ILO-opgaver for ISCO ${isco}`);
   const sorteret = [...f.opgaver].sort((a, b) => b.score - a.score);
+  const raekke = (o) => { const n = opgaveNiveau(o.score); return `<li><span>${esc(o.tekst)}</span><span class="opg opg-${n.kort}">${n.navn}<span class="opg-tal">${skjult(', score ')}${tal(o.score, 2)}</span></span></li>`; };
+  const ul = (o) => `<ul class="opgaver">${o.map(raekke).join('')}</ul>`;
+  // Lange lister: de tre mest udsatte og den mindst udsatte er synlige, resten foldes ud imellem dem.
+  const kort = sorteret.length > 5;
   const brugt = OPGAVE_AI.filter((n) => sorteret.some((o) => opgaveNiveau(o.score) === n));
-  return `<h2>Jobbets opgaver</h2>
-<p>FN's arbejdsorganisation ILO har vurderet, hvor meget generativ AI kan udføre af hver opgave i faget ${esc(f.navn)} (ISCO ${isco}). Tallet går fra 0 (AI kan ikke udføre opgaven) til 1 (AI kan udføre hele opgaven). Det viser, hvad AI teknisk kan, ikke om jobbet forsvinder.</p>
-<ul class="opgaver">${sorteret.map((o) => { const n = opgaveNiveau(o.score); return `<li><span>${esc(o.tekst)}</span><span class="opg opg-${n.kort}">${n.navn}<span class="opg-tal">${skjult(', score ')}${tal(o.score, 2)}</span></span></li>`; }).join('')}</ul>
-<p class="muted small opg-forklaring">${brugt.map((n) => `<strong>${n.navn}:</strong> ${n.tekst}`).join(' ')} Fagets gennemsnit er ${tal(f.snit, 2)}.</p>
-<p class="muted small">Kilde: <a href="${ILO_DOI}">Gmyrek m.fl. (2025), ILO Working Paper 140</a>, © ILO, <a href="${ILO_DATA}">data</a> under CC BY 4.0. ${ILO_BEARBEJDNING} <a href="${URL.metode}#opgaver">Om opgavelisterne</a></p>`;
+  return `<h2>Hvad kan AI i jobbet?</h2>
+<p>FN's arbejdsorganisation ILO har vurderet, hvor meget AI kan udføre af hver opgave, fra 0 (slet ikke) til 1 (helt).${kort ? ' Her er de tre mest udsatte opgaver og den mindst udsatte.' : ''}</p>
+${kort ? `${ul(sorteret.slice(0, 3))}${mere(`Se de ${sorteret.length - 4} andre opgaver`, ul(sorteret.slice(3, -1)), ' mere-opgaver')}${ul(sorteret.slice(-1))}` : ul(sorteret)}
+<p class="muted small opg-kilde">Kilde: <a href="${ILO_DOI}">Gmyrek m.fl. (2025), ILO Working Paper 140</a>, oversat og forkortet af os.</p>
+${mere('Om vurderingen', `<p class="muted small">Tallene gælder generativ AI og faget ${esc(f.navn)} (ISCO ${isco}). De viser, hvad AI teknisk kan, ikke om jobbet forsvinder. Fagets gennemsnit er ${tal(f.snit, 2)}.</p>
+<p class="muted small">${brugt.map((n) => `<strong>${n.navn}:</strong> ${n.tekst}`).join(' ')}</p>
+<p class="muted small">© ILO, <a href="${ILO_DATA}">data</a> under CC BY 4.0. ${ILO_BEARBEJDNING} <a href="${URL.metode}#opgaver">Om opgavelisterne</a></p>`)}`;
 }
 const liste = (titel, punkter) => (punkter?.length ? `<h2>${titel}</h2><ul>${punkter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 const UDD_TEKST = {
@@ -739,9 +734,13 @@ const ogUdd = (u) => ogBillede({
 // Jobsider: /fag/<id>/
 for (const f of fag) {
   const faq = fagFaq(f);
+  const tekst = (f.tekst || []).map((t) => medAnsatte(t, f)).filter(Boolean);
   const opd = [f.opdateret, f.akasse || f.stillinger ? dataDato.slice(0, 10) : ''].sort().at(-1);
   const seOgsaa = (f.seOgsaa || []).map((id) => jobById.get(id)).filter(Boolean);
-  const andre = fag.filter((x) => x !== f && x.gruppe === f.gruppe && !seOgsaa.includes(x));
+  // Højst fem andre job: først de håndplukkede, så de næste i samme gruppe. Vi starter efter jobbet selv, så alle job får links.
+  const gruppe = fag.filter((x) => x.gruppe === f.gruppe);
+  const plads = gruppe.indexOf(f);
+  const andre = [...seOgsaa, ...[...gruppe.slice(plads + 1), ...gruppe.slice(0, plads)].filter((x) => !seOgsaa.includes(x))].slice(0, 5);
   const udd = uddannelser.filter((u) => u['fører_til'].includes(f.id));
   side({
     url: URL.fag(f),
@@ -758,20 +757,19 @@ for (const f of fag) {
     body: `<div class="prose">
 <h1>Tager AI job som ${esc(f.titel)}?</h1>
 ${topLinje(URL.fagOversigt, 'Tilbage til Dit fag')}
-${vurderingBoks(f.vurdering, '', VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
-${f.kortSvar ? `<p class="answer"><strong>Kort svar:</strong> ${esc(f.kortSvar)}</p>` : ''}
-${(f.tekst || []).map((t) => medAnsatte(t, f)).filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('\n')}
-${f.kilder?.length ? `<p class="muted small">Kilder: ${f.kilder.map((k) => `<a href="${esc(k.url)}">${esc(k.navn)}</a>`).join(', ')}.</p>` : ''}
+${vurderingBoks(f.vurdering, '', f.kortSvar ? `<strong class="kort-svar">Kort svar:</strong> ${esc(f.kortSvar)}` : VURDERING[f.vurdering].tekst, MAERKE_NOTE(f.opdateret))}
+${liste('Det kan du gøre nu', f.det_kan_du_goere_nu)}
+<p><a href="${URL.laerAI}">Lær at bruge AI på arbejdet</a></p>
 ${f.isco ? opgaveListe(f.isco) : `${liste('Opgaver AI kan tage', f.opgaver_ai_kan_tage)}
 ${liste('Det bliver hos mennesker', f.bliver_hos_mennesker)}`}
 <p class="kendetegn-linje"><span class="muted">Det menneskelige i jobbet bygger på:</span> ${maerker(f)}</p>
-${liste('Det kan du gøre nu', f.det_kan_du_goere_nu)}
-<p><a href="${URL.laerAI}">Lær at bruge AI på arbejdet</a></p>
 ${fagTal(f)}
+${tekst.length ? `<h2>Mere om faget</h2>\n${tekst.map((t) => `<p>${esc(t).replace(/(\d) %/g, '$1&nbsp;%')}</p>`).join('\n')}` : ''}
+${f.kilder?.length ? `<p class="muted small">Kilder: ${f.kilder.map((k) => `<a href="${esc(k.url)}">${esc(k.navn)}</a>`).join(', ')}.</p>` : ''}
 ${udd.length ? `<h2>Uddannelser, der fører hertil</h2><ul class="jobliste spalter">${udd.map((u) => `<li><a href="${URL.udd(u)}">${prik(u.vurdering)}<span>${esc(u.navn)}</span>${skjult(`: ${VURDERING[u.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
 ${faq.length ? faqHtml(faq) : ''}
-${seOgsaa.length || andre.length ? `<h2>Andre job</h2><ul class="jobliste spalter">${[...seOgsaa, ...andre].map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
-${f.vurdering !== 'lav' ? `<p><a href="${URL.jobIkkeAI}">Se sikrere fag med noget af det samme</a></p>` : ''}
+${andre.length ? `<h2>Andre job</h2><ul class="jobliste spalter">${andre.map((x) => `<li><a href="${URL.fag(x)}">${prik(x.vurdering)}<span>${esc(stort(x.titel))}</span>${skjult(`: ${VURDERING[x.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>` : ''}
+<p>${f.vurdering !== 'lav' ? `<a href="${URL.jobIkkeAI}">Se sikrere fag med noget af det samme</a><br>` : ''}<a href="${URL.fagOversigt}">Se alle job</a></p>
 ${aendringsLog(f)}
 ${sidstOpdateret(opd, false)}
 ${forkertLink(f.titel)}

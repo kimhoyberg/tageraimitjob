@@ -206,6 +206,7 @@ ol.steps li{margin-bottom:14px}
 .vurdering{padding:20px 24px;margin:8px 0 20px;background:var(--card);border-radius:var(--radius);box-shadow:var(--skygge)}
 .vurdering .rprik{width:14px;height:14px;margin-right:10px;vertical-align:-1px}
 .vurdering p{margin:0}
+.kort-svar{color:var(--accent)}
 .vurdering-navn{font-weight:700;margin-bottom:4px!important}
 .vurdering-note{margin-top:10px!important;font-size:var(--lille);color:var(--muted)}
 .udd-tal dt{font-weight:600;margin-top:14px}
@@ -298,15 +299,33 @@ th.n{text-align:right;white-space:nowrap}
 .opg-tal{margin-left:7px;padding-left:7px;border-left:1px solid currentColor;font-weight:500;font-variant-numeric:tabular-nums}
 .opg-hjaelper{background:#f6eed4;color:#7a5c08}
 .opg-mennesker{background:#e1efe8;color:#2a6450}
-.loen-kort{margin-top:14px}
-.opg-forklaring{margin:14px 0 0}
-.opg-forklaring+.small{margin-top:10px}
+.opg-kilde{margin:14px 0 0}
+.mere-opgaver+.opgaver{border-top:0}
+.mere-opgaver{border-bottom:1px solid var(--line)}
+.mere-opgaver summary{padding:0 2px}
+.mere-opgaver .opgaver li:last-child{border-bottom:0}
+/* Små udfoldninger på jobsiderne: "Se de andre opgaver", "Om vurderingen" og "Om tallene" */
+.mere summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.95rem;font-weight:600;color:var(--accent)}
+.mere summary::-webkit-details-marker{display:none}
+.mere summary::after{content:"";flex:none;width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mere[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+.mere summary:hover{text-decoration:underline}
+.mere summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mere>p{margin:0 0 10px}
+/* Tal for faget */
+.tal-kort dl{margin:0}
+.tal-kort dl>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.tal-kort dt{line-height:1.4}
+.tal-kort dt small{display:block;margin-top:2px;font-size:var(--lille);color:var(--muted)}
+.tal-kort dd{flex:none;margin:0;font-size:1.25rem;font-weight:700;white-space:nowrap}
+.tal-kort>.small{margin:0}
+.tal-kort .mere{margin-bottom:-12px}
 @media (max-width:639px){.opgaver li{flex-direction:column;align-items:flex-start;gap:6px}.opgaver .opg{order:-1}}
 .print-url{display:none}
 @media print{
 @page{margin:16mm}
 body{background:#fff;color:#000;font-size:11pt;line-height:1.5;display:block;min-height:0}
-header.top,footer,.top-linje,.del-knap,.menu-knap,.find-job,.skift,.soeg-felt,.risiko-forklaring,.chart-dot,.forbehold summary::after,.faq summary::after{display:none!important}
+header.top,footer,.top-linje,.del-knap,.menu-knap,.find-job,.skift,.soeg-felt,.risiko-forklaring,.chart-dot,.forbehold summary::after,.faq summary::after,.mere summary::after{display:none!important}
 main{padding:0}
 .wrap{max-width:none;padding:0}
 h1{font-size:24pt}h2{font-size:15pt;margin:20pt 0 6pt;break-after:avoid}h3{break-after:avoid}

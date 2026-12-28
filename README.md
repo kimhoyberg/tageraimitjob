@@ -92,6 +92,8 @@ Skriv ændringen i `aendringer` på jobbet (eller uddannelsen i `data/uddannelse
 
 Alle jobsider har egen tekst: felterne `fag`, `description`, `kortSvar`, `tekst`, `faq` og evt. `seOgsaa`, `kilder`, `akasse` eller `stillinger`. `kilder` er en liste af `{ "navn", "url" }`, som vises under teksten. Brug den altid, når teksten nævner et tal eller en undersøgelse, og skriv årstallet i teksten.
 
+Jobsiden er bygget op, så det vigtigste står først: mærke og `kortSvar`, `det_kan_du_goere_nu`, opgaverne (de tre mest udsatte og den mindst udsatte, resten kan foldes ud), tal for faget, `tekst` med kilder, uddannelser, `faq` og højst fem andre job. Forbehold og metode ligger under "Om vurderingen" og "Om tallene". Spørgsmålet "Vil AI erstatte ...?" i `faq` bruges til sidens titel, men vises ikke på siden, fordi det korte svar allerede svarer på det.
+
 Antal ansatte skrives ikke i hånden. Skriv fx `{ansatte: fuldtidsansatte med salgsarbejde i butik}` i `tekst`, så indsætter siden selv antallet nu og i 2022, forskellen i procent og tallet for hele arbejdsmarkedet. Tallene ligger i `data/loen.json` og hentes hver mandag, så teksten skifter af sig selv, når Danmarks Statistik udgiver et nyt år (normalt i september). Skriv ikke andre steder i teksten, at faget vokser eller bliver mindre, for det kan ændre sig. Med `akasse.kode` (tabel AUF01 i Statistikbanken) eller `stillinger.kode` (branche i LSK14) viser siden ledighedstal for faget. Nye job behøver ikke disse felter.
 
 Tidligere lå fagsiderne på `/vil-ai-overtage/<id>/`. De adresser sender nu automatisk videre til `/fag/<id>/`.
