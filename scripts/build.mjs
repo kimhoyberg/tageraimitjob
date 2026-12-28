@@ -976,12 +976,10 @@ ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
   side({
     url: URL.nationalbanken, aktiv: URL.guides, title: nationalbanken.title, description: nationalbanken.description, opdateret: nationalbanken.opdateret,
     jsonld: [kruemmer(['Guides', URL.guides], ['Virksomheder med AI ansætter færre', URL.nationalbanken]),
-      { '@context': 'https://schema.org', '@type': 'Article', headline: nationalbanken.h1, inLanguage: 'da', dateModified: nationalbanken.opdateret, author: { '@type': 'Person', name: 'Kim Høyberg' }, isBasedOn: nationalbanken.kilde.url },
-      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: nationalbanken.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+      { '@context': 'https://schema.org', '@type': 'Article', headline: nationalbanken.h1, inLanguage: 'da', dateModified: nationalbanken.opdateret, author: { '@type': 'Person', name: 'Kim Høyberg' }, isBasedOn: nationalbanken.kilde.url }],
     body: `<div class="prose"><h1>${esc(nationalbanken.h1)}</h1>
 <p class="answer"><strong>Kort svar:</strong> ${esc(nationalbanken.kortSvar)}</p>
 ${nationalbanken.body}
-${faqHtml(nationalbanken.faq)}
 <p class="muted small">Kilde: <a href="${esc(nationalbanken.kilde.url)}">${esc(nationalbanken.kilde.navn)}</a></p>
 <p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
   });
@@ -997,12 +995,14 @@ ${faqHtml(nationalbanken.faq)}
     body: `<div class="prose"><h1>${esc(kanAI.h1)}</h1>
 <p class="answer"><strong>Kort svar:</strong> ${esc(kanAI.kortSvar)}</p>
 ${kanAI.intro}
+<ol class="hop">${kanAI.eksempler.map((x) => `<li><a href="#${x.id}">${esc(x.titel.replace(/^\d+\. /, ''))}</a></li>`).join('')}</ol>
+<p class="muted small">${esc(kanAI.friskhed)}</p>
+${kanAI.betydning}
 ${kanAI.eksempler.map((x) => `<h2 id="${x.id}">${esc(x.titel)}</h2>
 ${x.tekst.map((t) => `<p>${esc(t)}</p>`).join('\n')}
 <p><strong>Forbehold:</strong> ${esc(x.mangler)}</p>
 <p><strong>Job, det rører ved:</strong> ${x.fag.map(kanAIFag).join(', ')}</p>
 <p class="muted small">${x.kilder.length > 1 ? 'Kilder' : 'Kilde'}: ${x.kilder.map((k) => `<a href="${esc(k.url)}">${esc(k.navn)}</a>`).join(', ')}.</p>`).join('\n')}
-${kanAI.efter}
 ${faqHtml(kanAI.faq)}
 <p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
   });
@@ -1029,6 +1029,7 @@ ${faqHtml(jobsamtale.faq)}
 
   const e = eksperter2026;
   const GRUPPER = [['tech', 'Tech-direktørerne'], ['forskning', 'Forskere og internationale organisationer'], ['danmark', 'Danske stemmer']];
+  const grupper = GRUPPER.filter(([g]) => e.citater.some((c) => c.gruppe === g));
   const datoKort = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? datoTekst(d) : d);
   const citatHtml = (c) => `<figure class="citat">
 <blockquote><p>”${esc(c.citat)}”</p></blockquote>
@@ -1040,12 +1041,14 @@ ${c.original ? `<details class="citat-original"><summary>Originalt citat</summar
     url: URL.eksperter, aktiv: URL.guides, title: e.title, description: e.description, opdateret: e.opdateret,
     jsonld: [kruemmer(['Guides', URL.guides], ['Eksperterne om AI og job 2026', URL.eksperter])],
     body: `<div class="prose"><h1>${esc(e.h1)}</h1>
-<p class="lede">${esc(e.lede)}</p>
-<div class="notice"><strong>Husk:</strong> ${esc(e.forbehold)}</div>
-${GRUPPER.map(([g, titel]) => { const l = e.citater.filter((c) => c.gruppe === g); return l.length ? `<h2>${titel}</h2>${l.map(citatHtml).join('\n')}` : ''; }).join('\n')}
-<h2>Hvad viser tallene så?</h2>
+<p class="answer"><strong>Kort svar:</strong> ${esc(e.kortSvar)}</p>
+<p>Først kan du se, hvad tallene viser i Danmark. Derefter kommer nogle af de vigtigste udtalelser fra 2026:</p>
+<ul class="hop">${grupper.map(([g, titel]) => `<li><a href="#${g}">${titel}</a></li>`).join('')}</ul>
+<h2>Hvad viser tallene?</h2>
 ${e.tal}
 ${temp}
+<div class="notice"><strong>Husk, når du læser citaterne:</strong> ${esc(e.forbehold)}</div>
+${grupper.map(([g, titel]) => `<h2 id="${g}">${titel}</h2>${e.citater.filter((c) => c.gruppe === g).map(citatHtml).join('\n')}`).join('\n')}
 <p class="muted small" style="margin-top:28px">Citaterne er gengivet ordret med link til kilden. Engelske citater er oversat af os; originalen kan foldes ud under hvert citat. Mangler der en vigtig stemme? <a href="mailto:${esc(om.afsender.kontakt)}">Skriv til os</a>.</p>
 <p><a href="${URL.guides}">Se alle guides</a></p></div>`,
   });

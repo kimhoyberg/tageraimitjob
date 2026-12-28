@@ -15,7 +15,7 @@ export const jobsamtale = {
   title: 'Brug AI til at forberede en jobsamtale: sådan gør du',
   description: 'Kort svar: AI kan stille dig typiske spørgsmål og give feedback på dine svar, så du står roligere til samtalen. Se fem trin og en prompt, du kan bruge.',
   h1: 'Brug AI til at forberede en jobsamtale',
-  opdateret: '2026-12-14',
+  opdateret: '2026-12-28',
   kortSvar: 'AI er god til at stille dig spørgsmål, du kan øve dig på, og til at give feedback på dine svar. Men samtalen tager du selv, og eksemplerne skal være dine egne.',
   body: `
 <h2>Sådan gør du i fem trin</h2>
@@ -49,7 +49,6 @@ Mit CV:
 </ul>
 `,
   faq: [
-    { q: 'Kan AI hjælpe mig med at forberede en jobsamtale?', a: 'Ja. AI kan stille dig typiske spørgsmål og give feedback på dine svar, så du er bedre forberedt og føler dig mere rolig.' },
     { q: 'Må jeg bruge AI under en jobsamtale?', a: 'Nej. Samtalen handler om at lære dig at kende, så svarene skal være dine egne. Det gælder også, når samtalen foregår på video.' },
     { q: 'Kan AI hjælpe med lønforhandling?', a: 'AI kan hjælpe dig med at øve, hvad du vil sige. Spørg din fagforening om lønniveauet i dit fag, så du har tal, du kan stole på.' },
   ],
@@ -109,8 +108,8 @@ export const eksperter2026 = {
   title: 'Hvad sagde eksperterne om AI og job i 2026? Citater og tal',
   description: 'Tech-direktører, forskere og danske stemmer om AI og job i 2026. Med kilder, forbehold og de faktiske tal fra Danmark.',
   h1: 'Hvad sagde eksperterne om AI og job i 2026?',
-  opdateret: '2026-12-14',
-  lede: 'Der bliver sagt meget om, hvad AI gør ved vores job. Her har vi samlet nogle af de vigtigste udtalelser fra 2026 og sat dem op mod, hvad tallene faktisk viser i Danmark.',
+  opdateret: '2026-12-28',
+  kortSvar: 'De er ikke enige. Nogle advarer om massiv arbejdsløshed, andre siger, at AI fjerner opgaver og ikke hele job. I Danmark er der kommet flere i arbejde, siden ChatGPT kom i 2022, men virksomheder, der begynder at bruge AI, ansætter færre nye.',
   forbehold: 'Flere af dem, der citeres her, leder virksomheder, der sælger AI eller tjener på, at andre køber den. De har en interesse i at fremhæve, hvor meget AI kan. Det betyder ikke, at de tager fejl, men det er værd at have i baghovedet. Organisationer som DI og FH taler også på vegne af deres medlemmer.',
   // gruppe: tech | forskning | danmark. original: kun for citater på andre sprog end dansk.
   citater: [
@@ -220,7 +219,7 @@ export const eksperter2026 = {
     },
   ],
   tal: `
-<p>Udtalelserne peger i forskellige retninger. Tallene fra Danmark tegner et mere roligt billede:</p>
+<p>Eksperterne peger i forskellige retninger. Tallene fra Danmark tegner et mere roligt billede:</p>
 <ul>
 <li><strong>Beskæftigelsen er steget.</strong> Ifølge Nationalbanken er beskæftigelsen steget med knap 90.000 personer, siden ChatGPT kom i 2022. Virksomheder, der er begyndt at bruge AI, vokser dog langsommere end andre. Læs mere i <a href="/guides/virksomheder-med-ai-ansaetter-faerre/">Virksomheder med AI ansætter færre</a>.</li>
 <li><strong>Ingen effekt på løn og arbejdstid endnu.</strong> Humlums undersøgelse af danske lønmodtagere finder ingen målbar effekt på løn og arbejdstimer, men en stor omlægning af opgaverne.</li>
@@ -236,10 +235,17 @@ export const nationalbanken = {
   title: 'Virksomheder med AI ansætter færre: Nationalbankens analyse kort fortalt',
   description: 'Kort svar: Danske virksomheder, der begyndte at bruge AI, er vokset mindre i antal ansatte. Det skyldes især færre nyansættelser, ikke flere fyringer. Den samlede beskæftigelse er endnu ikke påvirket.',
   h1: 'Virksomheder med AI ansætter færre, men fyrer ikke flere',
-  opdateret: '2026-12-18',
+  opdateret: '2026-12-28',
   kortSvar: 'Danske virksomheder, der begyndte at bruge AI, er vokset mindre i antal ansatte end før. Det skyldes især færre nyansættelser, ikke flere fyringer. Den samlede beskæftigelse i Danmark er endnu ikke påvirket.',
   kilde: { navn: 'Danmarks Nationalbank: Kunstig intelligens og arbejdsmarkedet: Omstillingen er begyndt (Analyse nr. 16, 16. september 2026)', url: 'https://www.nationalbanken.dk/media/thjera0n/kunstig-intelligens-og-arbejdsmarkedet-omstillingen-er-begyndt.pdf' },
   body: `
+<h2>Hvad betyder det for dig?</h2>
+<ul>
+<li><strong>Er du ung eller nyuddannet,</strong> kan det blive sværere at komme ind i virksomheder, der bruger meget AI. Men indtil nu har andre virksomheder ansat i stedet.</li>
+<li><strong>Har du et job,</strong> peger Nationalbankens analyse ikke på flere fyringer. Det, der ændrer sig, er opgaverne, og hvor mange nye der ansættes.</li>
+<li><strong>Uanset hvad</strong> er det en god idé at lære at bruge AI i dit fag. Se <a href="/laer-at-bruge-ai/">Lær at bruge AI</a>.</li>
+</ul>
+
 <h2>Hvad har Nationalbanken undersøgt?</h2>
 <p>Nationalbanken har sammenlignet danske virksomheder, der begyndte at bruge AI i 2023 og 2024, med virksomheder, der ikke brugte AI. Spørgsmålet er, om antallet af ansatte udvikler sig anderledes, efter at en virksomhed tager AI i brug. Ifølge analysen bruger 59 % af virksomhederne nu AI-værktøjer.</p>
 
@@ -255,13 +261,6 @@ export const nationalbanken = {
 <p>Endnu ikke meget. Ifølge Nationalbanken er der ikke tydelige tegn på, at AI samlet set har givet større ledighed eller ændret lønningerne. Det gælder også for de yngre. De, der ellers ville være blevet ansat i virksomheder med AI, har i stedet fået job i andre virksomheder.</p>
 <p>Nationalbanken har lavet en grov beregning: Den lavere vækst i virksomhederne, der tog AI i brug i 2023, svarer til omkring 5.700 personer. Det er 0,33 % af alle nyansættelser i Danmark over to år. Nationalbanken understreger, at den faktiske effekt kan være en anden, og at usikkerheden om fremtiden er meget stor.</p>
 
-<h2>Hvad betyder det for dig?</h2>
-<ul>
-<li><strong>Er du ung eller nyuddannet,</strong> kan det blive sværere at komme ind i virksomheder, der bruger meget AI. Men indtil nu har andre virksomheder ansat i stedet.</li>
-<li><strong>Har du et job,</strong> peger analysen ikke på flere fyringer. Det, der ændrer sig, er opgaverne, og hvor mange nye der ansættes.</li>
-<li><strong>Uanset hvad</strong> er det en god idé at lære at bruge AI i dit fag. Se <a href="/laer-at-bruge-ai/">Lær at bruge AI</a>.</li>
-</ul>
-
 <h2 id="hvorfor-uenige">Hvorfor siger eksperterne forskellige ting?</h2>
 <p>Overskrifterne om AI og job kan virke modstridende. Det skyldes ofte, at undersøgelserne måler forskellige ting:</p>
 <ul>
@@ -272,10 +271,6 @@ export const nationalbanken = {
 </ul>
 <p>Se også <a href="/guides/eksperter-om-ai-og-job-2026/">Hvad siger eksperterne?</a> og <a href="/sadan-beregnes-barometeret/">metoden bag jobtemperaturen</a>.</p>
 `,
-  faq: [
-    { q: 'Fyrer virksomheder folk på grund af AI?', a: 'Ifølge Nationalbankens analyse fra september 2026 sker tilpasningen i danske virksomheder primært gennem færre nyansættelser. Antallet af medarbejdere, der stopper, følger den hidtidige udvikling.' },
-    { q: 'Er ledigheden steget i Danmark på grund af AI?', a: 'Nationalbanken finder ikke tydelige tegn på, at AI samlet set har givet større ledighed eller ændret lønningerne. De, der ellers ville være blevet ansat i virksomheder med AI, har fået job andre steder.' },
-  ],
 };
 
 // Hvad kan AI nu? Eksemplerne forældes hurtigt: ret tal og `opdateret` et par gange om året.
@@ -285,9 +280,10 @@ export const kanAI = {
   title: 'Hvad kan AI nu, og hvad betyder det for dit job?',
   description: 'Kort svar: AI kan løse hele opgaver på en computer, forstå video og hjælpe med at læse røntgenbilleder. Se seks eksempler med tal, og hvilke job de rører ved.',
   h1: 'Hvad kan AI nu, og hvad betyder det for dit job?',
-  opdateret: '2026-12-23',
+  opdateret: '2026-12-28',
   kortSvar: 'AI kan i dag løse hele opgaver på en computer, forstå video og hjælpe med at læse røntgenbilleder. Men den laver stadig fejl, kan ikke tage ansvar og er langsom til arbejde med hænderne.',
-  intro: '<p>Her er seks eksempler fra virkeligheden. Ved hvert eksempel kan du se, hvor godt det virker, hvilke forbehold der er, og hvilke job det rører ved. At AI kan klare en opgave, er ikke det samme som, at jobbet forsvinder.</p><p>Eksemplerne er samlet i december 2026. Det går hurtigt, så nogle af tallene kan være ændret, når du læser dette.</p>',
+  intro: '<p>Her er seks eksempler fra virkeligheden. At AI kan klare en opgave, er ikke det samme som, at jobbet forsvinder.</p>',
+  friskhed: 'Eksemplerne er samlet i december 2026. Det går hurtigt, så nogle af tallene kan være ændret, når du læser dette.',
   eksempler: [
     { id: 'hele-opgaver', titel: '1. Løse en hel opgave fra start til slut',
       tekst: [
@@ -338,7 +334,7 @@ export const kanAI = {
       fag: ['butiksassistent', 'lagermedarbejder', 'produktionsmedarbejder'],
       kilder: [{ navn: 'Africanews/AP (oktober 2026)', url: 'https://www.africanews.com/amp/2026/10/11/denmark-tests-humanoid-robots-in-supermarkets-to-help-to-ease-staff-workload-at-night/' }] },
   ],
-  efter: `
+  betydning: `
 <h2>Hvad betyder det for dit job?</h2>
 <ul>
 <li><strong>Arbejder du mest ved en computer,</strong> kan AI klare flere af dine opgaver nu end for et år siden. Bliv god til at give den opgaver og til at kontrollere resultatet.</li>

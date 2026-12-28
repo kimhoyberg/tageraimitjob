@@ -167,6 +167,10 @@ main .wrap>:last-child,main .prose>:last-child{margin-bottom:0}
 .faq-svar{padding:0 2px 18px}
 .faq-svar p{margin:0}
 @media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+/* Hop ned til et afsnit (guiderne) */
+.hop{margin:0 0 18px}
+.hop li{margin:0}
+.hop a{display:block;width:fit-content;padding:7px 0}
 .overblik{margin-bottom:28px}
 .overblik p{margin-bottom:12px}
 .prompt{background:#efeee9;border:0;border-radius:var(--radius);padding:16px 18px;white-space:pre-wrap;font:inherit;font-size:.95rem;line-height:1.55;margin:0 0 18px}
