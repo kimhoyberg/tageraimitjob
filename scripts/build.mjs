@@ -593,7 +593,7 @@ function medAnsatte(t, f) {
   }).trim();
 }
 // "Tal for faget": et kort med de vigtigste tal. Forbehold og detaljer kan foldes ud under "Om tallene".
-const talRaekke = (navn, note, vaerdi) => `<div><dt>${navn}<small>${note.replace(/ %/g, '&nbsp;%')}</small></dt><dd>${vaerdi}</dd></div>`;
+const talRaekke = (navn, note, vaerdi) => `<div><dt>${navn}${note ? `<small>${note.replace(/ %/g, '&nbsp;%')}</small>` : ''}</dt><dd>${vaerdi}</dd></div>`;
 const mere = (titel, indhold, klasse = '') => `<details class="mere${klasse}"><summary>${titel}</summary>${indhold}</details>`;
 function fagTal(f) {
   const raekker = [], korte = [], om = [];
@@ -657,7 +657,7 @@ ${mere('Om vurderingen', `<p class="muted small">Tallene gælder generativ AI og
 <p class="muted small">${brugt.map((n) => `<strong>${n.navn}:</strong> ${n.tekst}`).join(' ')}</p>
 <p class="muted small">© ILO, <a href="${ILO_DATA}">data</a> under CC BY 4.0. ${ILO_BEARBEJDNING} <a href="${URL.metode}#opgaver">Om opgavelisterne</a></p>`)}`;
 }
-const liste = (titel, punkter) => (punkter?.length ? `<h2>${titel}</h2><ul>${punkter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+const liste = (titel, punkter, niveau = 'h2') => (punkter?.length ? `<${niveau}>${titel}</${niveau}><ul>${punkter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 const UDD_TEKST = {
   lav: 'I de job, uddannelsen typisk fører til, kan AI kun klare en lille del af opgaverne.',
   middel: 'I de job, uddannelsen typisk fører til, kan AI klare en del af opgaverne, men kernen kræver stadig mennesker.',
@@ -797,33 +797,45 @@ function jobTitel(f) {
 }
 
 // Uddannelsessider: /uddannelse/<id>/
-// Spørgsmål og svar på uddannelsessiderne, bygget ud fra de samme data som resten af siden.
-function uddFaq(u) {
-  const n = iSaetning(u.navn);
-  const ud = [{ q: `Er ${n} fremtidssikret med AI?`, a: `${UDD_TEKST[u.vurdering]} Vurderingen er et gennemsnit af jobbene og bygger på, hvad AI kan i dag.` }];
-  if (u.job?.length) ud.push({ q: 'Hvilke job fører uddannelsen til?', a: `Typisk ${u.job.map((j) => j.titel).join(', ').replace(/, ([^,]*)$/, ' og $1')}.` });
-  if (u.dimittendledighed) ud.push({ q: `Hvor mange nyuddannede er ledige?`, a: `${tal(u.dimittendledighed.procent, 0)} % i gennemsnit 4–7 kvartaler efter endt uddannelse, målt ${u.dimittendledighed.aar}. Kilde: ${u.dimittendledighed.kilde}.` });
-  else if (u.efter_afgang) { const e = u.efter_afgang; ud.push({ q: `Hvad laver de nyuddannede bagefter?`, a: `21 måneder efter var ${e.i_job} % i job, ${e.i_uddannelse} % i gang med en ny uddannelse og ${e.ledige} % ledige. Det gælder dem, der blev færdige i ${e.aar}, i hele gruppen “${e.gruppe}”. Kilde: ${e.kilde}.` }); }
-  if (u.ai_vil_aendre?.length) ud.push({ q: 'Hvad vil AI ændre i jobbene?', a: u.ai_vil_aendre.join(' ') });
-  return ud;
-}
-
-// Nyuddannede 21 måneder efter afgang (OVGARB10). Gælder hele fagområdet, så det står på siden.
-function efterAfgangTal(u) {
-  const e = u.efter_afgang;
-  if (!e) return '';
-  return `<dt>Nyuddannede 21 måneder efter</dt>
-<dd><strong>${e.i_job} %</strong> var i job, ${e.i_uddannelse} % var i gang med en ny uddannelse, og <strong>${e.ledige} %</strong> var ledige. Det gælder dem, der blev færdige i ${esc(e.aar)}.<br><span class="muted small">Tallet dækker hele gruppen “${esc(e.gruppe)}” med ${tal(e.antal, 0)} nyuddannede, ikke kun denne uddannelse. Kilde: ${kildeLink(e)}</span></dd>
-`;
-}
 const kildeLink = (k) => `<a href="${esc(k.url)}">${esc(k.kilde)}</a>`;
-const TAL_SNART = '<span class="muted">Tal kommer snart</span>';
+// "Tal for uddannelsen": de vigtigste tal i et kort som på jobsiderne. Forbehold og kilder kan foldes ud.
+function uddTal(u) {
+  const raekker = [], korte = [], om = [], kilder = new Set();
+  const kilde = (k) => { kilder.add(esc(k.kilde.split(/[:,]/)[0])); return `Kilde: ${kildeLink(k)}.`; };
+  const { dimittendledighed: led, efter_afgang: e, soegning_udvikling: soeg } = u;
+  if (led) {
+    raekker.push(talRaekke('Ledighed blandt nyuddannede', `1 til 2 år efter endt uddannelse, målt ${esc(led.aar)}`, `${tal(led.procent, 0)} %`));
+    if (led.note) korte.push(esc(led.note).replace(/^Tallet er for/, 'Ledigheden er for'));
+    om.push(`<strong>Ledighed:</strong> Gennemsnit for 4 til 7 kvartaler efter endt uddannelse, målt ${esc(led.aar)}. ${kilde(led)}`);
+  }
+  // Nyuddannede 21 måneder efter afgang (OVGARB10). Gælder hele fagområdet, så det står på siden.
+  if (e) {
+    raekker.push(talRaekke('Nyuddannede i job', `21 måneder efter. ${e.i_uddannelse} % var i gang med en ny uddannelse, ${e.ledige} % var ledige`, `${e.i_job} %`));
+    korte.push('Tallet for nyuddannede gælder en større gruppe af uddannelser, ikke kun denne.');
+    om.push(`<strong>Nyuddannede:</strong> 21 måneder efter var ${e.i_job} % i job, ${e.i_uddannelse} % var i gang med en ny uddannelse, og ${e.ledige} % var ledige. Det gælder dem, der blev færdige i ${esc(e.aar)}, i hele gruppen “${esc(e.gruppe)}” med ${tal(e.antal, 0)} nyuddannede. ${kilde(e)}`);
+  }
+  if (!led && !e) raekker.push(talRaekke('Ledighed blandt nyuddannede', '', TAL_SNART));
+  const erhverv = u.type === 'erhvervsuddannelse';
+  // Teksten skrives af hent-uddannelser.mjs. Passer den ikke til mønsteret, står den i stedet hel under kortets tal.
+  const x = soeg?.tekst.match(/^([\d.]+) (?:søgte som 1\. prioritet|begyndte på uddannelsen) i (\d{4}) mod ([\d.]+) i (\d{4}) \(([^)]+)\)\.\s*(.*)$/);
+  const navn = erhverv ? 'Begyndte på uddannelsen' : 'Søgte som 1. prioritet';
+  if (x) raekker.push(talRaekke(navn, `i ${x[2]}, mod ${x[3]} i ${x[4]} (${x[5]})`, x[1]));
+  else if (soeg) korte.push(esc(soeg.tekst));
+  else raekker.push(talRaekke(navn, '', TAL_SNART));
+  if (soeg) om.push(`<strong>${erhverv ? 'Nye elever' : 'Søgning'}:</strong> ${x?.[6] ? `${esc(x[6])} ` : ''}${kilde(soeg)}`);
+  const kildeTekst = kilder.size ? `Kilde: ${[...kilder].join(' og ')}.` : '';
+  return `<h2>Tal for uddannelsen</h2><div class="card tal-kort">
+<dl>${raekker.join('')}</dl>
+<p class="muted small">${[...korte, kildeTekst].filter(Boolean).join(' ')}</p>
+${om.length ? mere('Om tallene', om.map((t) => `<p class="muted small">${t}</p>`).join('')) : ''}
+</div>`;
+}
+const TAL_SNART = '<span class="muted tal-snart">Tal kommer snart</span>';
 for (const u of uddannelser) {
   const led = u.dimittendledighed;
-  const soeg = u.soegning_udvikling;
   side({
     url: URL.udd(u),
-    jsonld: [kruemmer(['Dit fag', URL.fagOversigt], [u.navn, URL.udd(u)]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: uddFaq(u).map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+    jsonld: [kruemmer(['Dit fag', URL.fagOversigt], [u.navn, URL.udd(u)])],
     og: ogUdd(u),
     aktiv: URL.fagOversigt,
     title: `Er ${iSaetning(u.navn)} fremtidssikret med AI? | Tager AI mit job?`,
@@ -833,22 +845,15 @@ for (const u of uddannelser) {
     body: `<div class="prose">
 <h1>Er ${esc(iSaetning(u.navn))} fremtidssikret med AI?</h1>
 ${topLinje(`${URL.fagOversigt}?vis=uddannelser`, 'Tilbage til uddannelserne')}
-${vurderingBoks(u.vurdering, 'Retning lige nu: ', UDD_TEKST[u.vurdering])}
-${liste('Det AI vil ændre', u.ai_vil_aendre)}
-${liste('Det der bliver hos mennesker', u.bliver_hos_mennesker)}
-${u.godt_raad ? `<p class="answer"><strong>Godt råd:</strong> ${esc(u.godt_raad)}</p>` : ''}
+${vurderingBoks(u.vurdering, 'Retning lige nu: ', `${UDD_TEKST[u.vurdering]}${u.godt_raad ? `</p><p class="vurdering-raad"><strong class="kort-svar">Godt råd:</strong> ${esc(u.godt_raad)}` : ''}`, `Retningen er et gennemsnit af jobbene, som uddannelsen fører til, og bygger på, hvad AI kan i dag. <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a>`)}
 <h2>Fører typisk til</h2>
 <ul class="jobliste spalter">${u.job.map((j) => `<li><a href="${URL.fag(j)}">${prik(j.vurdering)}<span>${esc(stort(j.titel))}</span>${skjult(`: ${VURDERING[j.vurdering].navn.toLowerCase()}`)}</a></li>`).join('')}</ul>
-<h2>Tal for uddannelsen</h2>
-<dl class="udd-tal">
-${led || !u.efter_afgang ? `<dt>Ledighed blandt nyuddannede</dt>
-<dd>${led ? `<strong>${tal(led.procent, 0)} %</strong> i gennemsnit 4–7 kvartaler efter endt uddannelse, målt ${esc(led.aar)}.${led.note ? ` ${esc(led.note)}` : ''}<br><span class="muted small">Kilde: ${kildeLink(led)}</span>` : TAL_SNART}</dd>
-` : ''}${efterAfgangTal(u)}<dt>${u.type === 'erhvervsuddannelse' ? 'Elever, der begyndte' : 'Søgning'}</dt>
-<dd>${soeg ? `${esc(soeg.tekst)}<br><span class="muted small">Kilde: ${kildeLink(soeg)}</span>` : TAL_SNART}</dd>
-</dl>
-${faqHtml(uddFaq(u))}
+<h2>Hvad betyder AI for arbejdet?</h2>
+${liste('Det vil AI ændre', u.ai_vil_aendre, 'h3')}
+${liste('Det bliver hos mennesker', u.bliver_hos_mennesker, 'h3')}
+${uddTal(u)}
 ${aendringsLog(u)}
-${sidstOpdateret(uddData.opdateret)}
+${sidstOpdateret(uddData.opdateret, false)}
 ${forkertLink(iSaetning(u.navn))}
 </div>
 ${DEL_SCRIPT}`,

@@ -100,6 +100,8 @@ Tidligere lå fagsiderne på `/vil-ai-overtage/<id>/`. De adresser sender nu aut
 
 ## Sådan tilføjer du en uddannelse
 
+Uddannelsessiden viser det vigtigste først: retning og `godt_raad`, jobbene i `fører_til`, hvad AI ændrer, og hvad der bliver hos mennesker, og til sidst tallene. Kilder og forbehold ligger under "Om tallene".
+
 Alle uddannelser står i `data/uddannelser.json` under `uddannelser`. Hver post har:
 
 - `id`, `navn` og `type` (`videregående` eller `erhvervsuddannelse`).
