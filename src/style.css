@@ -30,6 +30,7 @@ nav.main li{margin:0}
 nav.main a{display:block;padding:8px 17px;color:#2a2b2c;text-decoration:none;font-weight:500;border-radius:999px}
 nav.main ul a:hover{background:rgba(255,255,255,.55)}
 nav.main a[aria-current]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+html{scroll-padding-top:20px}
 @media (min-width:640px){header.top{position:sticky;top:0;z-index:10;padding-top:18px}html{scroll-padding-top:100px}}
 @media (max-width:639px){nav.main{border-radius:24px;flex-wrap:wrap;justify-content:center}nav.main a.logo{display:none}nav.main ul{flex-wrap:wrap;justify-content:center}nav.main a{padding:7px 12px}}
 .menu-knap{display:none}
