@@ -339,23 +339,14 @@ const ABONNEMENT = new Map(nyhedCfg.kilder.filter((k) => k.abonnement).map((k) =
 const aboMaerke = (it) => { const t = it.abonnement === true ? 'Kræver abonnement' : it.abonnement === false ? '' : ABONNEMENT.get(it.source); return t ? `<span class="abo">${t}</span>` : ''; };
 const nyhedLi = (it) => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}<span class="sr-only"> (åbner i nyt vindue)</span></a><span class="src">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`;
 
-// Kun nyheder fra det seneste år vises (arkivet gemmer alt).
-const forsideNyheder = arkiv.items.filter((i) => Date.parse(i.date || i.firstSeen) >= Date.now() - 365 * 86_400_000).slice(0, 5);
-// Den nyeste overskrift øverst på forsiden, så man kan se den uden at rulle ned.
-function nyesteNyhed() {
-  const it = forsideNyheder[0];
-  if (!it) return '';
-  return `<section class="nyeste" aria-labelledby="nyeste-titel"><p class="baro-label" id="nyeste-titel">Seneste nyhed</p>
-<p class="nyeste-link"><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}<span class="sr-only"> (åbner i nyt vindue)</span></a></p>
-<p class="muted small">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time> · <a href="#nyheder">Flere nyheder</a></p></section>`;
-}
 function nyheder() {
-  const items = forsideNyheder;
+  // Kun nyheder fra det seneste år vises (arkivet gemmer alt).
+  const items = arkiv.items.filter((i) => Date.parse(i.date || i.firstSeen) >= Date.now() - 365 * 86_400_000).slice(0, 5);
   const liste = items.length
     ? `<ul class="news">${items.map(nyhedLi).join('')}</ul>`
     : '<p class="muted">Der er ingen nyheder endnu.</p>';
   const note = 'De nyeste artikler om AI og arbejde fra danske medier.';
-  return `<h2 id="nyheder">Nyheder om AI og job</h2>
+  return `<h2>Nyheder om AI og job</h2>
 ${overblikKort()}
 ${liste}
 <p class="muted small">${note} Artiklerne udvælges automatisk efter nøgleord.</p>
@@ -520,7 +511,6 @@ side({
 <p class="lede">Her kan du se, om kunstig intelligens (AI) koster job i Danmark, <br class="kun-desktop">og hvor meget af arbejdet AI laver. Tallene opdateres automatisk.</p>
 ${findJob()}
 </div>
-${nyesteNyhed()}
 <div class="maalere">
 ${jobMaaler()}
 ${aiMaaler()}
@@ -686,13 +676,24 @@ const aendringsLog = (x) => {
   const a = aendringer(x);
   return a.length ? `<h2>Ændringer i vurderingen</h2><ul>${a.map((e) => `<li><time datetime="${e.dato}">${datoTekst(e.dato)}</time>: ${esc(e.tekst)}</li>`).join('')}</ul>` : '';
 };
+// Er mange vurderinger ændret samme dag af samme grund, samles de i ét punkt, og jobbene kan foldes ud.
 function samletLog() {
   const alle = [...fag.map((f) => ({ navn: stort(f.titel), url: URL.fag(f), x: f })), ...uddannelser.map((u) => ({ navn: u.navn, url: URL.udd(u), x: u }))]
-    .flatMap(({ navn, url, x }) => aendringer(x).map((e) => ({ ...e, navn, url })))
+    .flatMap(({ navn, url, x }) => aendringer(x).map((e) => {
+      const [, hvad, grund] = /^(.+?\.)\s+(.+)$/s.exec(e.tekst) ?? [null, e.tekst, ''];
+      return { ...e, navn, url, hvad, grund };
+    }))
     .sort((a, b) => b.dato.localeCompare(a.dato));
+  const saml = (liste, noegle) => [...liste.reduce((m, e) => m.set(noegle(e), [...(m.get(noegle(e)) ?? []), e]), new Map()).values()];
+  const link = (e) => `<a href="${e.url}">${esc(e.navn)}</a>`;
+  const dato = (e) => `<time datetime="${e.dato}">${datoTekst(e.dato)}</time>`;
+  const punkter = saml(alle, (e) => `${e.dato}|${e.grund || e.tekst}`).flatMap((g) => g.length < 4
+    ? g.map((e) => `<li>${dato(e)}, ${link(e)}: ${esc(e.tekst)}</li>`)
+    : [`<li>${dato(g[0])}: ${g.length} vurderinger er ændret. ${esc(g[0].grund)}
+${mere(`Se de ${g.length} ændringer`, saml(g, (e) => e.hvad).map((h) => `<p><strong>${esc(h[0].hvad.replace(/\.$/, ''))}:</strong> ${h.map(link).join(', ')}.</p>`).join(''))}</li>`]);
   return `<h2 id="aendringslog">Ændringslog for vurderingerne</h2>
 <p>Når vi ændrer vurderingen af et job eller en uddannelse, skriver vi det her med dato og begrundelse. Ændringen står også på jobbets eller uddannelsens egen side. Du kan følge nye målinger og ændringer i en nyhedslæser via vores <a href="/opdateringer.xml">RSS-feed</a>.</p>
-${alle.length ? `<ul>${alle.map((e) => `<li><time datetime="${e.dato}">${datoTekst(e.dato)}</time>, <a href="${e.url}">${esc(e.navn)}</a>: ${esc(e.tekst)}</li>`).join('')}</ul>` : '<p class="muted">Loggen blev startet den 17. december 2026. Der er ingen ændringer endnu.</p>'}`;
+${punkter.length ? `<ul>${punkter.join('')}</ul>` : '<p class="muted">Loggen blev startet den 17. december 2026. Der er ingen ændringer endnu.</p>'}`;
 }
 const sidstOpdateret = (dato, link = true) => `<p class="muted small" style="margin-top:40px">Sidst opdateret <time datetime="${dato}">${datoTekst(dato)}</time>${link ? ` · <a href="${URL.fagOversigt}#saadan-vurderer-vi">Sådan vurderer vi</a>` : ''}</p>`;
 
@@ -1083,24 +1084,25 @@ ${grupper.map(([g, titel]) => `<h2 id="${g}">${titel}</h2>${e.citater.filter((c)
   const s = jobIkkeAI;
   const sikre = fag.filter((f) => f.vurdering === 'lav');
   const grupper = JOB_GRUPPER.map((g) => [g, sikre.filter((f) => f.gruppe === g)]).filter(([, l]) => l.length)
+    .sort((a, b) => b[1].length - a[1].length)
     .map(([g, l]) => `<details><summary>${esc(g)} <span class="antal">${l.length}</span></summary><ul class="jobliste sikker-liste">${l.map((f) => `<li><a href="${URL.fag(f)}"><span>${esc(stort(f.titel))}</span></a>${maerker(f)}</li>`).join('')}</ul></details>`).join('\n');
-  const kort = skift.map((x) => `<div class="card skift-kort">
+  const skiftKort = skift.map((x) => `<div class="card skift-kort">
 <p class="skift-fra-til">Fra <a href="${URL.fag(x.fraJob)}">${esc(x.fraJob.titel)}</a> → til <a href="${URL.fag(x.tilJob)}">${esc(x.tilJob.titel)}</a></p>
 <p>${esc(x.vej)}</p>
 ${x.udd ? `<p class="small skift-links"><a href="${URL.udd(x.udd)}">Om uddannelsen: ${esc(x.udd.navn)}</a></p>` : x.kilde ? `<p class="small skift-links"><a href="${esc(x.kilde)}" target="_blank" rel="noopener">Læs mere på UddannelsesGuiden<span class="sr-only"> (åbner i nyt vindue)</span></a></p>` : ''}
-</div>`).join('\n');
+</div>`);
   side({
     url: URL.jobIkkeAI, title: s.title, description: s.description, opdateret: s.opdateret,
     body: `<h1>${esc(s.h1)}</h1>
 <p class="lede">${esc(s.lede)}</p>
+<h2 id="liste">Job med lav risiko</h2>
+<p>De ${sikre.length} job med grøn prik på <a href="${URL.fagOversigt}">Dit fag</a>. Åbn en gruppe for at se jobbene. Mærkerne viser, hvad der gør det enkelte job svært for AI.</p>
+<div class="faq grupper">
+${grupper}
+</div>
 <h2>Det har de sikre job til fælles</h2>
 <div class="kendetegn">
 ${Object.values(KENDETEGN).map((k) => `<div class="card kendetegn-kort"><h3><span class="maerke">${k.navn}</span></h3><p>${esc(k.tekst)}</p></div>`).join('\n')}
-</div>
-<h2 id="liste">Job med lav risiko</h2>
-<p>De ${sikre.length} job med grøn prik på <a href="${URL.fagOversigt}">Dit fag</a>. Mærkerne viser, hvad der gør det enkelte job svært for AI.</p>
-<div class="faq grupper">
-${grupper}
 </div>
 <h2>Sikkert betyder ikke uændret</h2>
 <p>${esc(s.sikkert)}</p>
@@ -1108,8 +1110,9 @@ ${grupper}
 <h2>Vil du over i et sikrere fag?</h2>
 <p>${esc(s.skiftIntro)}</p>
 <div class="skift-liste">
-${kort}
+${skiftKort.slice(0, 3).join('\n')}
 </div>
+${skiftKort.length > 3 ? mere(`Se ${skiftKort.length - 3} andre eksempler`, `<div class="skift-liste">${skiftKort.slice(3).join('\n')}</div>`) : ''}
 <p class="small muted" style="margin-top:20px">Vejene er eksempler. Tal med en studievejleder eller din a-kasse om, hvad der passer til dig. Se alle job på <a href="${URL.fagOversigt}">Dit fag</a>.</p>
 `,
   });
@@ -1183,14 +1186,16 @@ ${kildeNote}`,
 const fmt = (x, d = 1) => (x == null || !Number.isFinite(x) ? '–' : tal(x, d));
 const zTekst = (z) => (z == null ? '–' : `${z > 0 ? '+' : z < 0 ? '−' : ''}${tal(Math.abs(z), 1)}`);
 
+// Brede tabeller kan trækkes til siden på telefon, så selve siden ikke bliver for bred.
+const bredTabel = (navn, tabel) => `<div class="bred-tabel" role="region" aria-label="${navn}" tabindex="0">${tabel}</div>`;
 function metodeTabel() {
   if (!baro) return '';
   const rows = baro.komponenter.map((k) => {
     const per = k.fra ? `${periodeTekst(k.fra)} til ${periodeTekst(k.periode)}` : `3 måneder til ${periodeTekst(k.periode)}`;
     return `<tr><td>${k.navn}</td><td class="n">${k.vaegt} %</td><td>${pct(k.forskel, 1).replace('%', 'point')} (${per})</td><td>${pct(k.grundlag.snit, 1).replace('%', 'point')} ± ${fmt(k.grundlag.spredning)}</td><td class="n"><strong>${zTekst(k.z)}</strong></td></tr>`;
   }).join('');
-  return `<table><thead><tr><th>Indikator</th><th class="n">Vægt</th><th>Forskel nu</th><th>Normalt før ChatGPT</th><th class="n">Udsving</th></tr></thead><tbody>${rows}
-<tr><td><strong>Jobtemperaturen</strong></td><td></td><td colspan="2">${esc(baro.niveau)}</td><td class="n"><strong>${zTekst(baro.z)}</strong></td></tr></tbody></table>`;
+  return bredTabel('Beregningen for den seneste måned', `<table><thead><tr><th>Indikator</th><th class="n">Vægt</th><th>Forskel nu</th><th>Normalt før ChatGPT</th><th class="n">Udsving</th></tr></thead><tbody>${rows}
+<tr><td><strong>Jobtemperaturen</strong></td><td></td><td colspan="2">${esc(baro.niveau)}</td><td class="n"><strong>${zTekst(baro.z)}</strong></td></tr></tbody></table>`);
 }
 
 function gruppeTabel() {
@@ -1202,7 +1207,7 @@ function gruppeTabel() {
     const gruppe = udsatte.has(a.kode) ? '<strong>Meget udsat</strong>' : lidt.has(a.kode) ? '<strong>Lidt udsat</strong>' : 'Midt imellem (indgår ikke)';
     return `<tr><td>${esc(a.navn)}</td><td class="small">${fagListe}</td><td class="n">${tal(a.score, 2)}</td><td>${gruppe}</td></tr>`;
   }).join('');
-  return `<table><thead><tr><th>A-kasse</th><th>Typiske fag (ISCO-08) og ILO-score</th><th class="n">Snit</th><th>Gruppe</th></tr></thead><tbody>${rows}</tbody></table>`;
+  return bredTabel('A-kasserne og deres fag', `<table><thead><tr><th>A-kasse</th><th>Typiske fag (ISCO-08) og ILO-score</th><th class="n">Snit</th><th>Gruppe</th></tr></thead><tbody>${rows}</tbody></table>`);
 }
 
 function aiAfsnit() {
@@ -1231,7 +1236,7 @@ function nyeTalHosKilden(navn) {
 function kildeStatus() {
   const rows = Object.entries(status.kilder).filter(([n]) => !n.startsWith('Beregning')).map(([navn, s]) =>
     `<tr><td>${esc(navn)}</td><td>${s.ok ? 'OK' : 'Fejl ved seneste forsøg'}</td><td>${nyeTalHosKilden(navn)}</td><td>${s.senesteSucces ? datoTekst(s.senesteSucces) : 'aldrig'}</td></tr>`).join('');
-  return rows ? `<table><thead><tr><th>Kilde</th><th>Status</th><th>Nye tal hos kilden</th><th>Senest hentet</th></tr></thead><tbody>${rows}</tbody></table>` : '';
+  return rows ? bredTabel('Datakilder', `<table><thead><tr><th>Kilde</th><th>Status</th><th>Nye tal hos kilden</th><th>Senest hentet</th></tr></thead><tbody>${rows}</tbody></table>`) : '';
 }
 
 const g = cfg.grundlag;
@@ -1251,12 +1256,25 @@ side({
 <li><strong>Koster AI job? (jobtemperaturen)</strong> Vi ser, om ledigheden udvikler sig dårligere i fag, som ifølge FN's arbejdsorganisation (ILO) er meget udsat for AI, end i fag, der er lidt udsat. Vi sammenligner med, hvordan det plejede at være før ChatGPT. Kun det, der er usædvanligt i forhold til før, tæller.</li>
 </ul>
 
-<h2>Hvor meget arbejde laver AI?</h2>
+<h2>På denne side</h2>
+<ul class="hop">
+<li><a href="#arbejde">Hvor meget arbejde laver AI?</a></li>
+<li><a href="#jobtemperaturen">Koster AI job? (jobtemperaturen)</a></li>
+<li><a href="#ikke-vise">Det kan tallene ikke vise</a></li>
+<li><a href="#forbehold">Forbehold</a></li>
+<li><a href="#opgaver">Opgavelisterne</a></li>
+<li><a href="#ai-bag-siden">AI bag siden</a></li>
+<li><a href="#datakilder">Opdatering og datakilder</a></li>
+<li><a href="#citer">Sådan citerer du tallene</a></li>
+<li><a href="#aendringslog">Ændringslog for vurderingerne</a></li>
+</ul>
+
+<h2 id="arbejde">Hvor meget arbejde laver AI?</h2>
 ${aiAfsnit()}
 <p>Andelen af danskere, der bruger AI i forbindelse med arbejde, kommer fra Danmarks Statistik (tabel <a href="https://www.statistikbanken.dk/KV2AI2">KV2AI2</a>). Tidsbesparelsen kommer fra en dansk undersøgelse af 25.000 ansatte i 11 udsatte fag: Brugerne sparede i gennemsnit 2,8 % af arbejdstiden og op til ca. 7 %, hvor arbejdspladsen opfordrede til at bruge AI (<a href="https://www.nber.org/papers/w33777">Humlum &amp; Vestergaard, NBER-arbejdspapir, første version 2025</a>). Den opdaterede version fra 2026 finder fortsat ingen forskel i løn og arbejdstimer for dem, der bruger AI (<a href="https://www.rfberlin.com/research-insights/still-waters-rapid-currents/">RFBerlin, juli 2026</a>). Virksomhedernes brug kommer fra Danmarks Statistik (<a href="https://www.statistikbanken.dk/ITAV28">ITAV28</a>) og Eurostat. Tallene opdateres én gang om året.</p>
 <p>Skønnet er groft. Andelen af brugere gælder hele befolkningen, ikke kun dem i job, og tidsbesparelsen er målt i udvalgte fag. Men selv hvis vi tager fejl med en faktor to, laver AI stadig kun en lille del af arbejdet.</p>
 
-<h2>Koster AI job? (jobtemperaturen)</h2>
+<h2 id="jobtemperaturen">Koster AI job? (jobtemperaturen)</h2>
 <h3>1. Hvilke fag er udsat for AI?</h3>
 <p>Vi bruger ILO's forskningsbaserede indeks for, hvor meget generativ AI kan påvirke opgaverne i hvert fag (<a href="https://doi.org/10.54394/HETP0387">Gmyrek m.fl., 2025</a>, CC BY 4.0). Indekset giver hvert fag en score fra 0 til 1.</p>
 <p>Danske ledighedstal findes pr. a-kasse, ikke pr. fag. Derfor har vi koblet hver a-kasse til de 1–6 fag, de fleste medlemmer typisk har, og taget gennemsnittet af fagenes score. Den tredjedel af a-kasserne med højest score er “meget udsat”, og den tredjedel med lavest er “lidt udsat”. A-kasserne i midten indgår ikke.</p>
@@ -1293,7 +1311,7 @@ ${cfg.niveauer.map((n, i, arr) => {
 ${metodeTabel()}
 </details>
 
-<h2>Det kan tallene ikke vise</h2>
+<h2 id="ikke-vise">Det kan tallene ikke vise</h2>
 <ul>
 <li><strong>Om AI er årsagen.</strong> Vi kan se, om det går usædvanligt dårligt for de udsatte fag, men ikke hvorfor. Fx kan færre offentlige ansættelser, renten eller en svag økonomi ramme kontor- og akademikerfag mere end andre.</li>
 <li><strong>Hvad der sker i det enkelte fag eller på den enkelte arbejdsplads.</strong> En a-kasse rummer mange forskellige job.</li>
@@ -1301,7 +1319,7 @@ ${metodeTabel()}
 <li><strong>Hvad der sker i fremtiden.</strong> Tallene viser udviklingen indtil nu.</li>
 </ul>
 
-<h2>Forbehold</h2>
+<h2 id="forbehold">Forbehold</h2>
 <ul>
 <li>Koblingen mellem a-kasser og fag er et skøn. ILO's indeks er lavet for hele verden og passer ikke nødvendigvis præcist på danske job.</li>
 <li>Perioden før ChatGPT er kort (fra 2018), så det “normale” er usikkert bestemt.</li>
@@ -1316,12 +1334,10 @@ ${metodeTabel()}
 
 <h2 id="ai-bag-siden">AI bag siden</h2>
 <p>Siden er lavet med AI-værktøjet Claude Code fra Anthropic. Det gælder koden, den automatiske hentning af data, koblingen af job til ILO's fag, oversættelsen af ILO's opgaver og teksterne. Kim har gennemgået siden og står inde for beregningerne og for, hvordan tallene bliver fortalt. Kim er derimod ikke ekspert i de enkelte fag.</p>
-<p>Tallene finder AI ikke på. Jobtemperaturen og de andre tal hentes automatisk fra Danmarks Statistik og andre åbne kilder og beregnes efter de faste regler på denne side. Det gælder også risikomærket og opgavelisterne på jobsiderne: de kommer fra ILO. Det, AI har lavet, er koblingen af hvert job til et fag i ILO's fagliste, oversættelsen af opgaverne og teksterne om, hvad du kan gøre. Ændringer står i ændringsloggen.</p>
+<p>Tallene finder AI ikke på. Jobtemperaturen og de andre tal hentes automatisk fra Danmarks Statistik og andre åbne kilder og beregnes efter de faste regler på denne side. Det gælder også risikomærket og opgavelisterne på jobsiderne: de kommer fra ILO. Det, AI har lavet, er koblingen af hvert job til et fag i ILO's fagliste, oversættelsen af opgaverne og teksterne om, hvad du kan gøre. Ændringer står i <a href="#aendringslog">ændringsloggen</a>.</p>
 <p>Koblingerne og teksterne er endnu ikke tjekket af folk, der arbejder i fagene. Hvad AI kan i et bestemt fag, ved de bedst. Arbejder du selv i et af fagene og ser noget, der ikke passer, så <a href="mailto:${esc(om.afsender.kontakt)}?subject=${encodeURIComponent('Vurdering af et job')}">skriv til os</a>. Så retter vi det og skriver det i ændringsloggen.</p>
 
-${samletLog()}
-
-<h2>Opdatering og datakilder</h2>
+<h2 id="datakilder">Opdatering og datakilder</h2>
 <p>Data hentes automatisk flere gange i døgnet. Hvis en kilde ikke svarer, bruger vi de seneste gyldige tal og viser deres dato.</p>
 ${kildeStatus()}
 <p>Tal fra Danmarks Statistik og Eurostat er udgivet under <a href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</a>. ILO's indeks er gengivet uændret under CC BY 4.0. Du kan hente vores beregnede tal som <a href="/data/barometer.json">JSON</a> og jobtemperaturen måned for måned som <a href="/data/jobtemperatur.csv" download>CSV-fil</a>, der kan åbnes i Excel. Alle job med risikomærke, ILO-tal og løn ligger som <a href="/data/job.json">JSON</a> og <a href="/data/job.csv" download>CSV-fil</a>.</p>
@@ -1331,6 +1347,8 @@ ${kildeStatus()}
 <p class="prompt">Kilde: Tager AI mit job? (tageraimitjob.dk), beregnet ud fra tal fra Danmarks Statistik. Set ${datoTekst(dataDato)}.</p>
 <p>Skriv gerne også, hvad tallet viser: Jobtemperaturen sammenligner ledigheden i fag, der er meget udsat for AI, med fag, der er lidt udsat, og med tiden før ChatGPT. Den kan ikke vise, om AI er årsagen.</p>
 ${maalteMaaneder.length ? `<p>Hver måling har sin egen side med tal og en tekst, der er klar til at citere: <a href="${URL.maalinger}">Jobtemperaturen måned for måned</a>.</p>` : ''}
+
+${samletLog()}
 </div>`,
 });
 

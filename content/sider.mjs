@@ -5,7 +5,7 @@ export const jobIkkeAI = {
   title: 'Job AI ikke kan overtage: de sikreste fag i Danmark',
   description: 'Hvilke job kan AI ikke overtage? Se de fag, hvor hænder, omsorg og nærvær gør mennesker svære at erstatte, fx tømrer, elektriker, sygeplejerske og pædagog.',
   h1: 'Job AI ikke kan overtage',
-  opdateret: '2026-11-25',
+  opdateret: '2026-12-28',
   // Selve listen over sikre job og skiftene bygges automatisk ud fra data/jobs.json og data/skift.json.
   lede: 'AI er god til tekst, tal og skærmarbejde. Den er dårlig til arbejde, der kræver hænder, nærvær og ansvar i den virkelige verden. Her er de job, hvor mennesker er sværest at erstatte.',
   kendetegn: {
@@ -14,7 +14,7 @@ export const jobIkkeAI = {
     ansvar: { navn: 'Ansvar', tekst: 'Nogen skal stå på mål for svære beslutninger. AI kan hjælpe med at forberede dem, men ikke tage ansvaret.' },
   },
   sikkert: 'Også i de sikre job kommer AI ind i hverdagen. Sygeplejersken får hjælp til at skrive journal, elektrikeren til tilbud og fejlfinding, og læreren til at forberede undervisningen. Arbejdet med hænder, mennesker og ansvar bliver, men værktøjerne ændrer sig. Derfor er det en god idé at lære dem at kende.',
-  skiftIntro: 'Det er aldrig for sent. Her er nogle veje, andre har taget.',
+  skiftIntro: 'Du kan skifte fag, også når du er voksen. Her er nogle eksempler.',
 };
 
 export const laerAI = {

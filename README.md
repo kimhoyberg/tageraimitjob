@@ -88,7 +88,7 @@ Skriv ændringen i `aendringer` på jobbet (eller uddannelsen i `data/uddannelse
 "aendringer": [{ "dato": "2027-03-01", "tekst": "Ændret fra middel til høj risiko, fordi AI nu kan klare de fleste rutinesager." }]
 ```
 
-Ændringen vises nederst på jobbets side og samlet under "Ændringslog for vurderingerne" på metodesiden. Den nyeste står øverst.
+Ændringen vises nederst på jobbets side og samlet under "Ændringslog for vurderingerne" på metodesiden. Den nyeste står øverst. Er mindst fire vurderinger ændret samme dag med samme begrundelse, samles de i ét punkt, og jobbene kan foldes ud.
 
 Alle jobsider har egen tekst: felterne `fag`, `description`, `kortSvar`, `tekst`, `faq` og evt. `seOgsaa`, `kilder`, `akasse` eller `stillinger`. `kilder` er en liste af `{ "navn", "url" }`, som vises under teksten. Brug den altid, når teksten nævner et tal eller en undersøgelse, og skriv årstallet i teksten.
 

@@ -121,6 +121,8 @@ li{margin-bottom:6px}
 table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0 24px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600}
+.bred-tabel{overflow-x:auto}
+.bred-tabel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 td.n{text-align:right;white-space:nowrap}
 /* To målere side om side (under hinanden på mobil) */
 .maalere{display:grid;gap:16px;grid-template-columns:1fr}
@@ -151,15 +153,6 @@ td.n{text-align:right;white-space:nowrap}
 .linje-navne{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:8px}
 .udv{margin-top:16px}
 .udv+.stats{margin-top:16px}
-/* Seneste nyhed øverst på forsiden */
-.hero:has(+.nyeste) .find-job{margin-bottom:40px}
-.nyeste{max-width:680px;margin:0 auto 48px;text-align:center}
-.nyeste .baro-label{margin-bottom:6px}
-.nyeste p{margin:0}
-.nyeste-link{font-weight:500;line-height:1.45}
-.nyeste-link a{color:var(--text);text-decoration:none}
-.nyeste-link a:hover{text-decoration:underline}
-.nyeste .small{margin-top:4px}
 /* Telefon: de tre ledighedstal i ét kort med tre linjer, så statistikken fylder mindre */
 @media (max-width:639px){
 .udv .chart{margin-top:14px}
@@ -250,7 +243,9 @@ ol.steps li{margin-bottom:14px}
 .sikker-liste li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sikker-liste li a{flex:1 1 auto}
 .sikker-liste .maerker{padding:4px 0}
-.skift-liste{display:grid;gap:14px}
+.skift-liste{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.skift-kort{overflow-wrap:break-word}
+@media (max-width:360px){.skift-kort{hyphens:auto}}
 .skift-kort{padding:20px 22px}
 .skift-kort p{margin:0 0 8px}
 .skift-kort p:last-child{margin-bottom:0}
@@ -339,6 +334,8 @@ th.n{text-align:right;white-space:nowrap}
 .mere summary:hover{text-decoration:underline}
 .mere summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .mere>p{margin:0 0 10px}
+.skift-liste+.mere{margin-top:8px}
+.mere>.skift-liste{margin-top:6px}
 /* Tal for faget */
 .tal-kort dl{margin:0}
 .tal-kort dl>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
