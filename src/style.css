@@ -88,7 +88,7 @@ li{margin-bottom:6px}
 @media (min-width:640px){.stats{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto)}.stat{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}.stat .lbl:first-child{align-self:start}.stat .src{align-self:end}}
 @supports not (grid-template-rows:subgrid){@media (min-width:640px){.stat .lbl:first-child{min-height:3em}}}
 .stat{padding:24px}
-@media (max-width:639px){.stats{gap:10px;grid-auto-rows:1fr}.stat{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;column-gap:16px;padding:16px 20px}.stat .lbl:first-child{grid-column:1/-1;grid-row:1}.stat .num{grid-column:2;grid-row:2;align-self:end;margin:6px 0 0;font-size:2.1rem;line-height:1}.stat .lbl:last-child{grid-column:1;grid-row:2;align-self:end;margin:6px 0 0;font-size:var(--lille)}}
+@media (max-width:639px){.stats{gap:10px}.stat{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;column-gap:16px;padding:16px 20px}.stat .lbl:first-child{grid-column:1/-1;grid-row:1}.stat .num{grid-column:2;grid-row:2;align-self:end;margin:6px 0 0;font-size:2.1rem;line-height:1}.stat .lbl:last-child{grid-column:1;grid-row:2;align-self:end;margin:6px 0 0;font-size:var(--lille)}}
 .stat .num{font-size:2.5rem;font-weight:700;line-height:1.1;margin:10px 0 12px;letter-spacing:-.01em}
 .stats-kilde{margin:14px 0 0}
 .stat .lbl{font-size:.95rem;margin:0;line-height:1.5}
@@ -150,7 +150,28 @@ td.n{text-align:right;white-space:nowrap}
 .linje-punkt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);border:2px solid var(--card)}
 .linje-navne{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:8px}
 .udv{margin-top:16px}
-h2+.udv{margin:0 0 16px}
+.udv+.stats{margin-top:16px}
+/* Seneste nyhed øverst på forsiden */
+.hero:has(+.nyeste) .find-job{margin-bottom:40px}
+.nyeste{max-width:680px;margin:0 auto 48px;text-align:center}
+.nyeste .baro-label{margin-bottom:6px}
+.nyeste p{margin:0}
+.nyeste-link{font-weight:500;line-height:1.45}
+.nyeste-link a{color:var(--text);text-decoration:none}
+.nyeste-link a:hover{text-decoration:underline}
+.nyeste .small{margin-top:4px}
+/* Telefon: de tre ledighedstal i ét kort med tre linjer, så statistikken fylder mindre */
+@media (max-width:639px){
+.udv .chart{margin-top:14px}
+.udv .chart-area{height:120px}
+.udv .meta{margin-top:16px;padding-top:14px}
+.stats{gap:0;padding:6px 22px;background:var(--card);border-radius:28px;box-shadow:var(--skygge)}
+.stat.card{padding:14px 0;background:none;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);grid-template-rows:auto auto}
+.stat.card:last-child{border-bottom:0}
+.stat.card .lbl:first-child{grid-column:1;line-height:1.4}
+.stat.card .lbl:last-child{margin-top:2px}
+.stat.card .num{grid-row:1/3;align-self:center;margin:0;font-size:1.6rem}
+}
 .chart-plot:has(.chart-y-ord){grid-template-columns:72px 1fr}
 .chart-y-ord span{font-size:.75rem}
 .chart-x:has(+ figcaption){margin-left:32px}

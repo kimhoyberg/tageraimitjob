@@ -260,7 +260,7 @@ function kurve(historik, niveauNavn = baro.niveau) {
 </div>
 </div>
 <div class="chart-x" aria-hidden="true"><span>${kortPeriode(historik[0].periode)}</span><span>${kortPeriode(last.periode)}</span></div>
-<figcaption class="muted small">Jobtemperaturen måned for måned. Det grå bånd viser, hvor tallene normalt lå før ChatGPT. Tallene bag kurven kan hentes som <a href="/data/jobtemperatur.csv" download>CSV-fil</a>.</figcaption>
+<figcaption class="muted small">Det grå bånd viser, hvor tallene normalt lå før ChatGPT. <a href="/data/jobtemperatur.csv" download>Hent tallene (CSV)</a>.</figcaption>
 </figure>`;
 }
 
@@ -305,10 +305,8 @@ function noegletal() {
     kort.push(`<div class="card stat"><p class="lbl">${titel}</p><p class="num">${tal(pr.udsatte, 1)} %</p><p class="lbl muted">${foerTekst(pr.udsatte, pr.udsatteFoer)}</p></div>`);
   }
   const perioder = [...new Set([n.ledighed?.periode, n.udsatte?.periode, n.unge?.periode].filter(Boolean))].map(periodeTekst);
-  return `<h2>De seneste målinger</h2>
-${udviklingKort()}
-<div class="stats">${kort.join('')}</div>
-<p class="stats-kilde muted small">Kilde: Danmarks Statistik, ${perioder.join(' og ')}.</p>`;
+  return `<div class="stats">${kort.join('')}</div>
+<p class="stats-kilde muted small">Ledighed ifølge Danmarks Statistik, ${perioder.join(' og ')}.</p>`;
 }
 
 // Ugens overblik: skrives i content/ugens-overblik.md. Tom tekst = vises ikke.
@@ -341,14 +339,23 @@ const ABONNEMENT = new Map(nyhedCfg.kilder.filter((k) => k.abonnement).map((k) =
 const aboMaerke = (it) => { const t = it.abonnement === true ? 'Kræver abonnement' : it.abonnement === false ? '' : ABONNEMENT.get(it.source); return t ? `<span class="abo">${t}</span>` : ''; };
 const nyhedLi = (it) => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}<span class="sr-only"> (åbner i nyt vindue)</span></a><span class="src">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`;
 
+// Kun nyheder fra det seneste år vises (arkivet gemmer alt).
+const forsideNyheder = arkiv.items.filter((i) => Date.parse(i.date || i.firstSeen) >= Date.now() - 365 * 86_400_000).slice(0, 5);
+// Den nyeste overskrift øverst på forsiden, så man kan se den uden at rulle ned.
+function nyesteNyhed() {
+  const it = forsideNyheder[0];
+  if (!it) return '';
+  return `<section class="nyeste" aria-labelledby="nyeste-titel"><p class="baro-label" id="nyeste-titel">Seneste nyhed</p>
+<p class="nyeste-link"><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}<span class="sr-only"> (åbner i nyt vindue)</span></a></p>
+<p class="muted small">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time> · <a href="#nyheder">Flere nyheder</a></p></section>`;
+}
 function nyheder() {
-  // Kun nyheder fra det seneste år vises (arkivet gemmer alt).
-  const items = arkiv.items.filter((i) => Date.parse(i.date || i.firstSeen) >= Date.now() - 365 * 86_400_000).slice(0, 5);
+  const items = forsideNyheder;
   const liste = items.length
     ? `<ul class="news">${items.map(nyhedLi).join('')}</ul>`
     : '<p class="muted">Der er ingen nyheder endnu.</p>';
   const note = 'De nyeste artikler om AI og arbejde fra danske medier.';
-  return `<h2>Nyheder om AI og job</h2>
+  return `<h2 id="nyheder">Nyheder om AI og job</h2>
 ${overblikKort()}
 ${liste}
 <p class="muted small">${note} Artiklerne udvælges automatisk efter nøgleord.</p>
@@ -513,13 +520,15 @@ side({
 <p class="lede">Her kan du se, om kunstig intelligens (AI) koster job i Danmark, <br class="kun-desktop">og hvor meget af arbejdet AI laver. Tallene opdateres automatisk.</p>
 ${findJob()}
 </div>
+${nyesteNyhed()}
 <div class="maalere">
 ${jobMaaler()}
 ${aiMaaler()}
 </div>
 ${baro ? DEL_SCRIPT : ''}
-${nyheder()}
+${udviklingKort()}
 ${noegletal()}
+${nyheder()}
 ${forsideFaqHtml()}
 ${linkListe()}`,
 });
