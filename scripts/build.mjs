@@ -305,7 +305,9 @@ function noegletal() {
     kort.push(`<div class="card stat"><p class="lbl">${titel}</p><p class="num">${tal(pr.udsatte, 1)} %</p><p class="lbl muted">${foerTekst(pr.udsatte, pr.udsatteFoer)}</p></div>`);
   }
   const perioder = [...new Set([n.ledighed?.periode, n.udsatte?.periode, n.unge?.periode].filter(Boolean))].map(periodeTekst);
-  return `<h2>De seneste målinger</h2><div class="stats">${kort.join('')}</div>
+  return `<h2>De seneste målinger</h2>
+${udviklingKort()}
+<div class="stats">${kort.join('')}</div>
 <p class="stats-kilde muted small">Kilde: Danmarks Statistik, ${perioder.join(' og ')}.</p>`;
 }
 
@@ -516,9 +518,8 @@ ${jobMaaler()}
 ${aiMaaler()}
 </div>
 ${baro ? DEL_SCRIPT : ''}
-${udviklingKort()}
-${noegletal()}
 ${nyheder()}
+${noegletal()}
 ${forsideFaqHtml()}
 ${linkListe()}`,
 });

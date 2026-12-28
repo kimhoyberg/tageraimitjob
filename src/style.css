@@ -150,6 +150,7 @@ td.n{text-align:right;white-space:nowrap}
 .linje-punkt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);border:2px solid var(--card)}
 .linje-navne{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:8px}
 .udv{margin-top:16px}
+h2+.udv{margin:0 0 16px}
 .chart-plot:has(.chart-y-ord){grid-template-columns:72px 1fr}
 .chart-y-ord span{font-size:.75rem}
 .chart-x:has(+ figcaption){margin-left:32px}
