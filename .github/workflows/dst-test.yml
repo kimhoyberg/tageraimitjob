@@ -1,0 +1,39 @@
+# Midlertidig test: kan GitHubs maskiner nå Danmarks Statistik? Fjernes igen efter én kørsel.
+name: Test forbindelse til Danmarks Statistik
+on:
+  push:
+    branches: [claude/festive-galileo-ekjo94]
+    paths: ['.github/workflows/dst-test.yml']
+permissions: {}
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: DNS og forbindelse
+        shell: bash
+        run: |
+          cat > t.mjs <<'JS'
+          import dns from 'node:dns/promises';
+          import net from 'node:net';
+          const tcp = (ip, port) => new Promise((ok) => {
+            const t0 = Date.now();
+            const s = net.connect({ host: ip, port, timeout: 12000 });
+            const slut = (r) => { s.destroy(); ok(`${r} efter ${Date.now() - t0} ms`); };
+            s.on('connect', () => slut('FORBUNDET')); s.on('timeout', () => slut('INTET SVAR')); s.on('error', (e) => slut(e.code));
+          });
+          await Promise.all(['api.statbank.dk', 'www.statistikbanken.dk', 'www.dst.dk', 'www.dr.dk'].map(async (h) => {
+            const a = await dns.resolve4(h).catch((e) => e.code);
+            const c = await dns.resolveCname(h).catch(() => []);
+            const six = await dns.resolve6(h).catch(() => []);
+            const ip = Array.isArray(a) ? a[0] : null;
+            const r = ip ? await Promise.all([443, 80].map(async (p) => `${p}: ${await tcp(ip, p)}`)) : [];
+            console.log(`RES ${h} A=${a} CNAME=${c} AAAA=${six} | ${r.join(' | ')}`);
+          }));
+          JS
+          node t.mjs
+          curl -sS -m 15 -o /dev/null -w 'RES api http=%{http_code} ip=%{remote_ip} tid=%{time_total}\n' 'https://api.statbank.dk/v1/tableinfo/AUP01?format=JSON&lang=da' || true
