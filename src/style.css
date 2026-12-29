@@ -268,6 +268,8 @@ h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .hero .soeg{text-align:center}
 .hero .find-knap{margin-top:26px}
 .maalere .baro-label{text-align:center;letter-spacing:.14em}
+/* Computer: lidt strammere top, så de to bokse kan ses helt på en skærm i fuld HD (1920 x 1080) */
+@media (min-width:640px){.hero{margin-top:0}.hero .lede{margin-bottom:36px}.hero .find-knap{margin-top:22px}.hero .find-job{margin-bottom:72px}.maalere .maal{padding-top:24px;padding-bottom:24px}.maalere .maal-visuel{min-height:120px}}
 @media (max-width:639px){.hero{margin-top:12px}.hero h1{font-size:2.75rem;letter-spacing:-.035em;margin-bottom:18px}.hero .lede{margin-bottom:28px}.hero .find-job{margin-bottom:64px}.hero .find-knap{margin-top:18px}}
 .find-forslag{position:absolute;left:0;right:0;top:100%;z-index:5;list-style:none;margin:6px 0 0;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(31,36,40,.08)}
 .find-forslag li{margin:0}
