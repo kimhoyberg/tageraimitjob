@@ -47,7 +47,7 @@
       "senesteSucces": "2026-12-30",
       "foersteFejl": null,
       "fejl": null,
-      "info": "alle feeds svarede"
+      "info": "11 af 18 feeds svarede"
     },
     "Beregning af barometeret": {
       "ok": true,
@@ -59,34 +59,34 @@
   },
   "feeds": {
     "DR (https://www.dr.dk/nyheder/service/feeds/senestenyt)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-30",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-30T07:16:29.969Z",
+      "fejl": "HTTP 403"
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/penge)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-30",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-30T07:16:29.969Z",
+      "fejl": "HTTP 403"
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/kultur)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-30",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-30T07:16:29.969Z",
+      "fejl": "HTTP 403"
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/viden)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-30",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-30T07:16:29.969Z",
+      "fejl": "HTTP 403"
     },
     "DR (https://www.dr.dk/nyheder/service/feeds/udland)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-30",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-30T07:16:29.969Z",
+      "fejl": "HTTP 403"
     },
     "TV 2 (https://feeds.services.tv2.dk/api/feeds/nyheder/rss)": {
       "ok": true,
@@ -143,16 +143,16 @@
       "fejl": null
     },
     "Folkeskolen (https://www.folkeskolen.dk/rss)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-30",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-30T07:16:29.969Z",
+      "fejl": "fetch failed (UND_ERR_SOCKET)"
     },
     "Fagbladet 3F (https://fagbladet3f.dk/rss)": {
-      "ok": true,
+      "ok": false,
       "senesteSucces": "2026-12-30",
-      "foersteFejl": null,
-      "fejl": null
+      "foersteFejl": "2026-12-30T07:16:29.969Z",
+      "fejl": "HTTP 520"
     },
     "Avisen.dk (https://www.avisen.dk/rss.aspx)": {
       "ok": true,
