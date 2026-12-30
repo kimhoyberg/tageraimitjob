@@ -1,25 +1,40 @@
 {
-  "_forklaring": "Kun mediernes egne, offentlige RSS-feeds. Vi viser kun overskrift, kilde, dato og link. En artikel tages med, når overskriften handler om AI, og overskrift eller manchet handler om job, arbejde, fyringer eller ledighed, og ingen udelukkelsesord står i overskriften. Sæt \"abonnement\": true på medier, hvor artiklerne typisk kræver abonnement, og \"abonnement\": \"måske\", hvor kun nogle gør. Så vises et lille mærke ved artiklen, og en gratis udgave af samme artikel foretrækkes. \"betalingsmurTegn\" er en tekst, der kun står på artiklens side, når den er bag betalingsmur. Så tjekkes hver ny artikel fra det medie, og mærket sættes pr. artikel.",
+  "_forklaring": "Kun mediernes egne, offentlige RSS-feeds. Vi viser kun overskrift, kilde, dato og link. En artikel tages med, når overskriften handler om AI, og overskrift eller manchet handler om job, arbejde, fyringer eller ledighed, og ingen udelukkelsesord står i overskriften. Sæt \"abonnement\": true på medier, hvor artiklerne typisk kræver abonnement, og \"abonnement\": \"måske\", hvor kun nogle gør. Så vises et lille mærke ved artiklen, og en gratis udgave af samme artikel foretrækkes. \"betalingsmurTegn\" er en tekst, der kun står på artiklens side, når den er bag betalingsmur. Så tjekkes hver ny artikel fra det medie, og mærket sættes pr. artikel. \"mellemrubrikker\": true betyder, at vi også ser på artiklens mellemoverskrifter, når overskriften handler om AI, men ikke om job. \"noter\" er en kort linje, vi selv skriver under en artikel, når overskriften ikke fortæller, hvad den har med job at gøre. \"sammeHistorie\" samler artikler om det samme, hvis det ikke sker af sig selv; den første i listen vises som hovedartikel. Skriv adresser uden ?utm.",
+  "noter": {
+    "https://www.dr.dk/nyheder/viden/teknologi/microsofts-ai-chef-er-dybt-rystet-og-kommer-med-spaadomme-ai-naeste-aar": "Om job: Microsofts AI-chef venter, at AI i 2027 for alvor begynder at overtage arbejde foran computeren."
+  },
+  "sammeHistorie": [
+    [
+      "https://www.dr.dk/nyheder/viden/teknologi/microsofts-ai-chef-er-dybt-rystet-og-kommer-med-spaadomme-ai-naeste-aar",
+      "https://www.berlingske.dk/virksomheder/microsofts-topchef-for-kunstig-intelligens-en-katastrofe-vil-ramme-i-2027",
+      "https://www.computerworld.dk/art/298329/microsofts-ai-topchef-forudser-et-dystert-2027-det-boer-ikke-kraeve-en-katastrofe-foer-vi-handler"
+    ]
+  ],
   "kilder": [
     {
       "navn": "DR",
-      "url": "https://www.dr.dk/nyheder/service/feeds/senestenyt"
+      "url": "https://www.dr.dk/nyheder/service/feeds/senestenyt",
+      "mellemrubrikker": true
     },
     {
       "navn": "DR",
-      "url": "https://www.dr.dk/nyheder/service/feeds/penge"
+      "url": "https://www.dr.dk/nyheder/service/feeds/penge",
+      "mellemrubrikker": true
     },
     {
       "navn": "DR",
-      "url": "https://www.dr.dk/nyheder/service/feeds/kultur"
+      "url": "https://www.dr.dk/nyheder/service/feeds/kultur",
+      "mellemrubrikker": true
     },
     {
       "navn": "DR",
-      "url": "https://www.dr.dk/nyheder/service/feeds/viden"
+      "url": "https://www.dr.dk/nyheder/service/feeds/viden",
+      "mellemrubrikker": true
     },
     {
       "navn": "DR",
-      "url": "https://www.dr.dk/nyheder/service/feeds/udland"
+      "url": "https://www.dr.dk/nyheder/service/feeds/udland",
+      "mellemrubrikker": true
     },
     {
       "navn": "TV 2",

@@ -45,7 +45,7 @@ export function lavFilter(cfg) {
   // Ord, der også tæller inde i sammensatte ord (fx "branche" i "modelbranchen").
   const jobIndeni = cfg.jobOrdIndeni?.length ? new RegExp(cfg.jobOrdIndeni.map(escRe).join('|'), 'i') : null;
   const udeluk = cfg.udelukOrd?.length ? start(cfg.udelukOrd, 'i') : null;
-  return (item) => {
+  const filter = (item) => {
     if (udeluk?.test(item.title)) return false;
     const erAI = (t) => ai.test(t) || aiStore.test(t);
     const erJob = (t) => job.test(t) || !!jobIndeni?.test(t);
@@ -54,6 +54,10 @@ export function lavFilter(cfg) {
     // eller overskriften handler om job, og manchetten om AI (fx "Tendens i jobannoncer …" med "kunstig intelligens" i manchetten).
     return (erAI(item.title) && erJob(hele)) || (erJob(item.title) && erAI(item.description || ''));
   };
+  // Bruges til mellemoverskrifter: handler overskriften om AI, og står der noget om job i en mellemoverskrift?
+  filter.overskriftOmAI = (titel) => !udeluk?.test(titel) && (ai.test(titel) || aiStore.test(titel));
+  filter.omJob = (tekst) => job.test(tekst) || !!jobIndeni?.test(tekst);
+  return filter;
 }
 
 // Nævner overskrift eller manchet AI? Bruges kun til loggen.
@@ -104,4 +108,26 @@ export function sammeArtikel(a, b) {
   let faelles = 0;
   for (const o of x) if (y.has(o)) faelles++;
   return faelles / (x.size + y.size - faelles) >= 0.75;
+}
+
+// Samme historie hos to medier, selvom overskrifterne er forskellige (fx når DR og Berlingske skriver om det samme).
+// Kravet er tre fælles ord med betydning inden for halvandet døgn. Bruges kun til visningen, arkivet beholder begge artikler.
+const FYLDORD = new Set('ai og på er en et at de den det der som for til af med vil kan har ikke din dit dine vi du man om fra så nu mere hvad hvor hvordan skal bliver blive få får nye ny nyt selv sig deres sin sit men når efter over ved mange flere her hun han jeg eller også siger være var blev alle år ud op ind ned mod'.split(' '));
+const betydningsord = (t) => [...ordI(t.replace(/kunstige? intelligens/gi, 'AI'))].filter((o) => !FYLDORD.has(o));
+export function sammeHistorie(a, b) {
+  if (a.source === b.source) return false;
+  if (!(Math.abs(Date.parse(a.date || a.firstSeen) - Date.parse(b.date || b.firstSeen)) <= 36 * 3.6e6)) return false;
+  const y = new Set(betydningsord(b.title));
+  return betydningsord(a.title).filter((o) => y.has(o)).length >= 3;
+}
+
+// Adressen uden sporing (?utm_source=…), så samme artikel kan genkendes i config/nyheder.json.
+export const renLink = (link) => link.split(/[?#]/)[0].replace(/\/$/, '');
+
+// Mellemoverskrifterne i en artikel. Nogle gange handler artiklen om job, uden at overskrift eller manchet fortæller det.
+// Alt efter "Mere fra …" er links til andre artikler og tæller ikke med. Teksten gemmes ikke.
+export function mellemrubrikker(html) {
+  const alle = [...html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '').matchAll(/<h[2-4](?:\s[^>]*)?>([\s\S]*?)<\/h[2-4]>/gi)].map((m) => rens(m[1])).filter(Boolean);
+  const slut = alle.findIndex((t) => /^(mere fra|læs også)/i.test(t));
+  return slut < 0 ? alle : alle.slice(0, slut);
 }

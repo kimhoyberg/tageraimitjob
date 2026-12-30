@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, aaretFoer, tal, pct } from './lib/util.mjs';
 import { beregn, niveau as niveauFor } from './lib/barometer.mjs';
+import { sammeHistorie, renLink } from './lib/news.mjs';
 import { jobIkkeAI, laerAI, ansoegning, om, betydning } from '../content/sider.mjs';
 import { guidesOversigt, jobsamtale, vejledning, eksperter2026, nationalbanken, kanAI } from '../content/guides.mjs';
 
@@ -337,11 +338,35 @@ function overblikKort() {
 const ABONNEMENT = new Map(nyhedCfg.kilder.filter((k) => k.abonnement).map((k) => [k.navn, k.abonnement === 'måske' ? 'Kan kræve abonnement' : 'Kræver abonnement']));
 // Er artiklen selv tjekket (it.abonnement true/false), bruges det; ellers mediets standard.
 const aboMaerke = (it) => { const t = it.abonnement === true ? 'Kræver abonnement' : it.abonnement === false ? '' : ABONNEMENT.get(it.source); return t ? `<span class="abo">${t}</span>` : ''; };
-const nyhedLi = (it) => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}<span class="sr-only"> (åbner i nyt vindue)</span></a><span class="src">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span></li>`;
+// Artikler om samme historie vises som én nyhed med links til de andre medier. Arkivet gemmer dem alle.
+// Hovedartiklen er den første i "sammeHistorie" i config/nyheder.json, ellers en gratis artikel, ellers den nyeste.
+const nyhedNoter = new Map(Object.entries(nyhedCfg.noter ?? {}).map(([l, t]) => [renLink(l), t]));
+const faelles = (nyhedCfg.sammeHistorie ?? []).map((g) => g.map(renLink));
+function samlHistorier(items) {
+  const grupper = [];
+  for (const it of items) {
+    const valgt = faelles.find((g) => g.includes(renLink(it.link)));
+    const g = grupper.find((g) => g.some((x) => valgt?.includes(renLink(x.link)) || sammeHistorie(x, it)));
+    if (g) g.push(it); else grupper.push([it]);
+  }
+  return grupper.map((g) => {
+    if (g.length === 1) return g[0];
+    const valgt = faelles.find((f) => g.some((x) => f.includes(renLink(x.link))));
+    const hoved = g.find((x) => renLink(x.link) === valgt?.[0]) ?? g.find((x) => !aboMaerke(x)) ?? g[0];
+    return { ...hoved, ogsaa: g.filter((x) => x !== hoved) };
+  });
+}
+const ogsaaHos = (l) => {
+  const abo = l.every((x) => aboMaerke(x));
+  const navne = l.map((x) => `<a href="${esc(x.link)}" target="_blank" rel="noopener" title="${esc(x.title)}">${esc(x.source)}<span class="sr-only"> (åbner i nyt vindue)</span></a>${!abo && aboMaerke(x) ? ' (abonnement)' : ''}`);
+  return `<span class="src ogsaa">Også hos ${navne.length > 1 ? `${navne.slice(0, -1).join(', ')} og ${navne.at(-1)}` : navne[0]}${abo ? ' (abonnement)' : ''}</span>`;
+};
+const nyhedNote = (it) => { const t = nyhedNoter.get(renLink(it.link)) ?? (it.afsnit ? 'Artiklen har også et afsnit om arbejde.' : ''); return t ? `<span class="nyhed-note">${esc(t)}</span>` : ''; };
+const nyhedLi = (it) => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}<span class="sr-only"> (åbner i nyt vindue)</span></a>${nyhedNote(it)}<span class="src">${esc(it.source)}${aboMaerke(it)} · <time datetime="${it.date || it.firstSeen}">${kortDato(it.date || it.firstSeen)}</time></span>${it.ogsaa ? ogsaaHos(it.ogsaa) : ''}</li>`;
 
 function nyheder() {
   // Kun nyheder fra det seneste år vises (arkivet gemmer alt).
-  const items = arkiv.items.filter((i) => Date.parse(i.date || i.firstSeen) >= Date.now() - 365 * 86_400_000).slice(0, 5);
+  const items = samlHistorier(arkiv.items.filter((i) => Date.parse(i.date || i.firstSeen) >= Date.now() - 365 * 86_400_000).slice(0, 25)).slice(0, 5);
   const liste = items.length
     ? `<ul class="news">${items.map(nyhedLi).join('')}</ul>`
     : '<p class="muted">Der er ingen nyheder endnu.</p>';
@@ -1128,7 +1153,7 @@ for (const s of [laerAI]) {
   const aarAf = (it) => new Date(dato(it)).toLocaleDateString('da-DK', { year: 'numeric', timeZone: 'Europe/Copenhagen' });
   const iMaaneder = (items) => {
     const maaneder = new Map();
-    for (const it of items) {
+    for (const it of samlHistorier(items)) {
       const k = new Date(dato(it)).toLocaleDateString('da-DK', { month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
       if (!maaneder.has(k)) maaneder.set(k, []);
       maaneder.get(k).push(it);
@@ -1139,7 +1164,7 @@ for (const s of [laerAI]) {
   const aar = [...new Set(alle.map(aarAf))];
   const arkivLinks = (aktuelt) => aar.length
     ? `<p class="small" style="margin-top:32px"><strong>Arkiv:</strong> ${aar.map((a) => a === aktuelt ? `<span aria-current="page">${a}</span>` : `<a href="${URL.nyheder}${a}/">${a}</a>`).join(' · ')}</p>` : '';
-  const kildeNote = `<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Vi bruger kun mediernes egne, offentlige RSS-feeds og viser kun overskrift, kilde, dato og link. Læs hele artiklen hos mediet.</p>`;
+  const kildeNote = `<p class="muted small" style="margin-top:32px">Kilder: ${[...new Set(nyhedCfg.kilder.map((k) => k.navn))].join(', ')}. Artiklerne udvælges automatisk: overskriften skal handle om AI, og overskrift eller manchet skal handle om job eller arbejde. Hos DR ser vi også på mellemoverskrifterne. Skriver flere medier om den samme historie, samler vi dem. Vi finder artiklerne i mediernes egne, offentlige RSS-feeds og viser kun overskrift, kilde, dato og link. Nogle gange skriver vi selv en kort linje om, hvad artiklen har med job at gøre. Læs hele artiklen hos mediet.</p>`;
 
   // Forsiden af nyhederne: alle artikler fra det seneste år.
   const etAar = Date.now() - 365 * 86_400_000;

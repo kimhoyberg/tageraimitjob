@@ -53,6 +53,14 @@ Tom linje giver nyt afsnit.
 
 Teksten vises øverst på nyhedssiden og over nyhederne på forsiden. Er teksten tom, vises feltet ikke. Siden opdateres automatisk ved næste kørsel (højst en time), eller med det samme når du gemmer.
 
+## Nyheder: egne noter og samme historie
+
+Begge dele står i `config/nyheder.json`. Skriv adresserne uden `?utm…`.
+
+- `noter`: en kort linje under en artikel, når overskriften ikke fortæller, hvad den har med job at gøre. Skriv kun det, der står i artiklen.
+- `sammeHistorie`: artikler om det samme fra flere medier. Den første i listen vises, de andre får et link under "Også hos". Det sker af sig selv, når to medier inden for halvandet døgn har mindst tre betydende ord til fælles i overskriften, så listen er kun til dem, der ikke bliver fanget.
+- `mellemrubrikker: true` på en kilde: handler overskriften om AI, men ikke om job, ser scriptet også på artiklens mellemoverskrifter. Det er slået til for DR.
+
 ## Sådan tilføjer du et job
 
 Alle job står i `data/jobs.json` under `job`. Tilføj en ny post, fx:

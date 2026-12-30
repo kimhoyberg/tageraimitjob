@@ -3,7 +3,7 @@
 // Scriptet afslutter altid uden fejl, så siden kan bygges. scripts/check-status.mjs melder fejl bagefter.
 import { readJson, writeJson, p, sortPerioder, fejlTekst } from './lib/util.mjs';
 import { hentTabel, tabelInfo } from './lib/dst.mjs';
-import { hentFeed, lavFilter, lavAiFilter, lavUdeluk, sammeArtikel } from './lib/news.mjs';
+import { hentFeed, lavFilter, lavAiFilter, lavUdeluk, sammeArtikel, mellemrubrikker } from './lib/news.mjs';
 import { planlaegAlarm, serverNede } from './lib/alarm.mjs';
 import { beregn } from './lib/barometer.mjs';
 
@@ -159,6 +159,21 @@ await kilde('Nyheder (RSS)', async () => {
   const nyligt = (d) => Date.now() - Date.parse(d) < 5 * 24 * 3.6e6;
   const fejl = [];
   let nye = 0, okFeeds = 0;
+  // Medier med "mellemrubrikker": true: handler overskriften om AI, men hverken den eller manchetten om job, kigger vi én gang
+  // på artiklens mellemoverskrifter. Resultatet huskes en uge i "gennemset", så siden ikke hentes igen ved hver kørsel.
+  const gennemset = new Map((arkiv.gennemset ?? []).filter((x) => Date.parse(x.set) > Date.now() - 7 * 86_400_000).map((x) => [x.link, x]));
+  const harJobAfsnit = async (it) => {
+    if (!nyligt(it.date) || !match.overskriftOmAI(it.title)) return false;
+    if (!gennemset.has(it.link)) {
+      if (gennemset.size > 200) return false;
+      try {
+        const res = await fetch(it.link, { signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'tageraimitjob.dk nyhedsoversigt (+https://tageraimitjob.dk)' } });
+        if (!res.ok) { res.body?.cancel(); return false; }
+        gennemset.set(it.link, { link: it.link, set: nu, omJob: mellemrubrikker(await res.text()).some(match.omJob) });
+      } catch { return false; /* prøv igen næste gang */ }
+    }
+    return gennemset.get(it.link).omJob;
+  };
   for (const k of nyhedCfg.kilder) {
     const feedNavn = `${k.navn} (${k.url})`;
     try {
@@ -169,7 +184,9 @@ await kilde('Nyheder (RSS)', async () => {
       for (const i of items) if (nyligt(i.date) && omAI(i)) console.log(`    ${match(i) ? 'med' : 'ude'} ${i.date.slice(0, 10)} ${i.title}`);
       status.feeds[feedNavn] = tilstand(forrigeStatus.feeds?.[feedNavn]);
       for (const it of items) {
-        if (!match(it)) {
+        const afsnit = !match(it) && k.mellemrubrikker ? await harJobAfsnit(it) : false;
+        if (afsnit) console.log(`    med (har et afsnit om job) ${it.title}`);
+        if (!match(it) && !afsnit) {
           // Har vi allerede samme artikel fra et medie med betalingsmur, bruges denne mere frie udgave i stedet,
           // også selvom dens egen overskrift og manchet ikke ville have klaret filteret.
           const dublet = unikke.find((x) => sammeArtikel(x, it));
@@ -179,7 +196,7 @@ await kilde('Nyheder (RSS)', async () => {
           }
           continue;
         }
-        if (tilfoej({ title: it.title, link: it.link, source: k.navn, date: it.date, firstSeen: nu })) nye++;
+        if (tilfoej({ title: it.title, link: it.link, source: k.navn, date: it.date, firstSeen: nu, ...(afsnit && { afsnit: true }) })) nye++;
       }
     } catch (e) {
       fejl.push(feedNavn);
@@ -222,6 +239,7 @@ await kilde('Nyheder (RSS)', async () => {
   // Siden viser kun det seneste år, det styres i build.mjs.
   arkiv.items = arkiv.items
     .sort((a, b) => Date.parse(b.date || b.firstSeen) - Date.parse(a.date || a.firstSeen));
+  arkiv.gennemset = [...gennemset.values()];
   writeJson('data/news-archive.json', arkiv);
   if (!okFeeds) throw new Error('Ingen feeds kunne hentes: ' + fejl.join('; '));
   // Enkelte feeds, der fejler, gør ikke hele kilden rød. De følges hver for sig i status.feeds.
