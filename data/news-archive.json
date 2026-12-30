@@ -2,6 +2,15 @@
   "startet": "2026-11-21T09:57:25.578Z",
   "items": [
     {
+      "title": "Microsofts AI-chef er 'dybt rystet' og kommer med spådomme for AI for næste år",
+      "link": "https://www.dr.dk/nyheder/viden/teknologi/microsofts-ai-chef-er-dybt-rystet-og-kommer-med-spaadomme-ai-naeste-aar",
+      "source": "DR",
+      "date": "2026-12-30T19:32:00.000Z",
+      "firstSeen": "2026-12-30T21:15:17.558Z",
+      "afsnit": true,
+      "tjekket": "2026-12-30T21:15:17.558Z"
+    },
+    {
       "title": "Antallet af jobannoncer for oversættere steg med 67 procent",
       "link": "https://www.avisen.dk/antallet-af-jobannoncer-for-oversaettere-steg-med-67_846317.aspx",
       "source": "Avisen.dk",
@@ -450,6 +459,23 @@
       "firstSeen": "2026-11-21T09:57:25.578Z",
       "tjekket": "2026-12-25T20:52:29.494Z",
       "abonnement": true
+    }
+  ],
+  "gennemset": [
+    {
+      "link": "https://www.dr.dk/nyheder/viden/teknologi/microsofts-ai-chef-er-dybt-rystet-og-kommer-med-spaadomme-ai-naeste-aar",
+      "set": "2026-12-30T21:15:17.558Z",
+      "omJob": true
+    },
+    {
+      "link": "https://www.dr.dk/nyheder/viden/teknologi/metas-ai-chef-beklager-udtalelser-om-menneskers-intelligens",
+      "set": "2026-12-30T21:15:17.558Z",
+      "omJob": false
+    },
+    {
+      "link": "https://www.dr.dk/nyheder/udland/hacker-har-stjaalet-kode-fra-af-googles-ai-modeller",
+      "set": "2026-12-30T21:15:17.558Z",
+      "omJob": false
     }
   ]
 }
