@@ -287,8 +287,8 @@ h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .del-knap:hover{border-color:var(--accent);color:var(--accent)}
 .del-knap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .del-knap[hidden]{display:none}
-/* Telefon: ingen streg, og god luft mellem sætningerne i bunden */
-@media (max-width:639px){footer{font-size:.82rem;line-height:1.5}footer .wrap::before{display:none}footer p{margin:0}.fod-tekst span,.fod-linje span,.fod-linje span:last-child{display:block;margin:0 0 30px}.fod-linje span:last-child{margin-bottom:0}}
+/* Telefon: centreret, ingen streg, og god luft mellem sætningerne i bunden */
+@media (max-width:639px){footer{font-size:.82rem;line-height:1.5;text-align:center}footer .wrap::before{display:none}footer p{margin:0}.fod-tekst span,.fod-linje span,.fod-linje span:last-child{display:block;margin:0 0 30px}.fod-linje span:last-child{margin-bottom:0}}
 /* Månedens måling af jobtemperaturen */
 .maaling-top{display:grid;gap:20px 32px;align-items:center;justify-items:center;background:color-mix(in srgb,var(--niv-bg) 35%,#fff)}
 .maaling-top>.maaler{width:100%;max-width:220px}
