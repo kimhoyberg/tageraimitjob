@@ -122,7 +122,7 @@ ${egenDato ? '' : opdateret ? `<p class="muted small" style="margin-top:40px">Op
 <p class="print-url">${esc(canonical)}</p>
 <script>addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})})</script>
 <footer><div class="wrap">
-<p>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0).<br class="kun-mobil"> Nyheder linker til de oprindelige medier.</p>
+<p class="fod-tekst"><span>Tal fra <a href="https://www.statistikbanken.dk">Danmarks Statistik</a> (CC BY 4.0).</span> <span>Nyheder linker til de oprindelige medier.</span></p>
 <p class="fod-linje"><span><a href="${URL.metode}">Sådan beregner vi jobtemperaturen</a></span><span>Ingen cookies og ingen sporing</span><span><a href="https://kimhoyberg.com">Lavet af Kim</a></span></p>
 </div></footer>
 </body>
