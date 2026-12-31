@@ -5,8 +5,8 @@ import { createHash } from 'node:crypto';
 import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, aaretFoer, tal, pct } from './lib/util.mjs';
 import { beregn, niveau as niveauFor } from './lib/barometer.mjs';
 import { sammeHistorie, renLink } from './lib/news.mjs';
-import { jobIkkeAI, laerAI, ansoegning, om, betydning } from '../content/sider.mjs';
-import { guidesOversigt, jobsamtale, vejledning, eksperter2026, nationalbanken, kanAI } from '../content/guides.mjs';
+import { jobIkkeAI, laerAI, soegJob, om, betydning } from '../content/sider.mjs';
+import { guidesOversigt, eksperter, nationalbanken, kanAI } from '../content/guides.mjs';
 
 const site = readJson('config/site.json');
 const cfg = readJson('config/barometer.json');
@@ -42,11 +42,9 @@ const URL = {
   jobIkkeAI: `/${jobIkkeAI.slug}/`,
   laerAI: `/${laerAI.slug}/`,
   nyheder: '/nyheder/',
-  ansoegning: `/${ansoegning.slug}/`,
+  soegJob: `/${soegJob.slug}/`,
   guides: `/${guidesOversigt.slug}/`,
-  jobsamtale: `/${jobsamtale.slug}/`,
-  vejledning: `/${vejledning.slug}/`,
-  eksperter: `/${eksperter2026.slug}/`,
+  eksperter: `/${eksperter.slug}/`,
   nationalbanken: `/${nationalbanken.slug}/`,
   kanAI: `/${kanAI.slug}/`,
   om: `/${om.slug}/`,
@@ -385,7 +383,6 @@ const IKON = {
   fag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 13h18"/>',
   haandvaerk: '<path d="M14.5 5.5a4 4 0 0 0-4.9 5.3L4 16.4a1.9 1.9 0 0 0 2.7 2.7l5.6-5.6a4 4 0 0 0 5.3-4.9l-2.4 2.4-2.1-.6-.6-2.1z"/>',
   laer: '<path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v10.5a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v10.5a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
-  samtale: '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19.5 9H20a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2.5L17 18h-4"/>',
   graf: '<path d="M3 7l6 6 4-4 8 8"/><path d="M15 18h6v-6"/>',
   maaler: '<path d="M3 16.5a9 9 0 1 1 18 0"/><path d="M12 16.5l4-5.5"/><circle cx="12" cy="16.5" r="1.3"/><path d="M5.6 10.1l1.2.9M12 7.5V9M18.4 10.1l-1.2.9"/>',
 };
@@ -395,7 +392,7 @@ function linkListe() {
   const kort = (href, ik, titel, under) => `<li><a class="med-ikon" href="${href}">${ikon(ik)}<span>${titel}<small>${under}</small></span></a></li>`;
   return `<h2>Læs mere</h2>
 <ul class="links">
-${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
+${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater og danske tal')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 </ul>`;
 }
@@ -818,12 +815,16 @@ ${DEL_SCRIPT}`,
 // 301-omdirigeringer; en øjeblikkelig meta refresh med canonical læses af Google som en permanent flytning.
 // Brug ikke noindex her, så taber den nye side de gamle siders placering i søgeresultaterne.
 const GAMLE_FAGSIDER = ['advokater', 'bogholdere', 'chauffoerer', 'grafikere', 'haandvaerkere', 'journalister', 'jurister', 'kundeservice', 'laerere', 'marketing', 'oversaettere', 'programmoerer', 'psykologer', 'paedagoger', 'revisorer', 'sygeplejersker', 'saelgere'];
-for (const f of GAMLE_FAGSIDER.map((id) => jobById.get(id))) {
-  const til = site.url + URL.fag(f);
-  const ud = `${DIST}/vil-ai-overtage/${f.id}/index.html`;
+function sendVidere(fra, til, titel) {
+  const ud = `${DIST}${fra}index.html`;
+  const adresse = (site.basePath || '') + til;
   mkdirSync(dirname(ud), { recursive: true });
-  writeFileSync(ud, `<!doctype html><html lang="da"><head><meta charset="utf-8"><title>Tager AI job som ${esc(f.titel)}?</title><link rel="canonical" href="${til}"><meta http-equiv="refresh" content="0; url=${(site.basePath || '') + URL.fag(f)}"></head><body><p><a href="${(site.basePath || '') + URL.fag(f)}">Gå til Tager AI job som ${esc(f.titel)}?</a></p></body></html>\n`);
+  writeFileSync(ud, `<!doctype html><html lang="da"><head><meta charset="utf-8"><title>${esc(titel)}</title><link rel="canonical" href="${site.url + til.split('#')[0]}"><meta http-equiv="refresh" content="0; url=${adresse}"></head><body><p><a href="${adresse}">Gå til ${esc(titel)}</a></p></body></html>\n`);
 }
+for (const f of GAMLE_FAGSIDER.map((id) => jobById.get(id))) sendVidere(`/vil-ai-overtage/${f.id}/`, URL.fag(f), `Tager AI job som ${f.titel}?`);
+// Guider, der er lagt sammen med andre eller fjernet (31. december 2026).
+sendVidere('/guides/jobsamtale-med-ai/', `${URL.soegJob}#jobsamtale`, 'Søg job med AI');
+sendVidere('/guides/undervisning-og-vejledning/', URL.guides, 'Guides');
 
 // Sidetitel på jobsiderne: et spørgsmål, som folk søger på. Sidens navn kommer kun med, hvis der er plads (ca. 60 tegn).
 function jobTitel(f) {
@@ -972,18 +973,18 @@ if(q){var felt=document.querySelector('[data-visning=job] [data-soeg-felt]');fel
 }
 
 // Faste sider
-// Guide: AI til jobansøgning
+// Guide: søg job med AI
 side({
-  url: URL.ansoegning, title: ansoegning.title, description: ansoegning.description, opdateret: ansoegning.opdateret, aktiv: URL.guides,
-  jsonld: [kruemmer(['Guides', URL.guides], ['Ansøgning med AI', URL.ansoegning]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ansoegning.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
-  body: `<div class="prose"><h1>${esc(ansoegning.h1)}</h1>
-<p class="answer"><strong>Kort svar:</strong> ${esc(ansoegning.kortSvar)}</p>
-${ansoegning.body}
-${faqHtml(ansoegning.faq.slice(1))}
+  url: URL.soegJob, title: soegJob.title, description: soegJob.description, opdateret: soegJob.opdateret, aktiv: URL.guides,
+  jsonld: [kruemmer(['Guides', URL.guides], ['Søg job med AI', URL.soegJob]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: soegJob.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+  body: `<div class="prose"><h1>${esc(soegJob.h1)}</h1>
+<p class="answer"><strong>Kort svar:</strong> ${esc(soegJob.kortSvar)}</p>
+${soegJob.body}
+${faqHtml(soegJob.faq)}
 <p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
 });
 
-// Guides: oversigt, jobsamtale og årets ekspertopsamling
+// Guides: oversigt og artikler
 {
   const kort = (href, ikonNavn, titel, tekst) => `<li><a class="med-ikon" href="${href}">${ikon(ikonNavn)}<span>${titel}<small>${tekst}</small></span></a></li>`;
   side({
@@ -993,18 +994,13 @@ ${faqHtml(ansoegning.faq.slice(1))}
 <h2>Kom i gang med AI</h2>
 <ul class="links">
 ${kort(URL.laerAI, 'laer', 'Lær at bruge AI', 'Fem trin og gode første opgaver')}
-${kort(URL.ansoegning, 'pen', 'Ansøgning med AI', 'Fem trin og en prompt')}
-${kort(URL.jobsamtale, 'fag', 'Jobsamtale med AI', 'Øv spørgsmål og få feedback')}
+${kort(URL.soegJob, 'pen', 'Søg job med AI', 'Ansøgning og jobsamtale')}
 </ul>
 <h2>Hvad ved vi?</h2>
 <ul class="links">
 ${kort(URL.kanAI, 'fag', 'Hvad kan AI nu?', 'Seks eksempler, og hvad de betyder for dit job')}
-${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater fra 2026 og tallene')}
+${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater og danske tal')}
 ${kort(URL.nationalbanken, 'graf', 'Virksomheder med AI ansætter færre', 'Nationalbankens analyse kort fortalt')}
-</ul>
-<h2>Til undervisere og vejledere</h2>
-<ul class="links">
-${kort(URL.vejledning, 'samtale', 'Undervisning og vejledning', 'Forløb og spørgsmål til samtalen')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
 </ul>`,
   });
@@ -1027,7 +1023,7 @@ ${nationalbanken.body}
   };
   side({
     url: URL.kanAI, aktiv: URL.guides, title: kanAI.title, description: kanAI.description, opdateret: kanAI.opdateret,
-    jsonld: [kruemmer(['Guides', URL.guides], ['Hvad kan AI nu?', URL.kanAI]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: kanAI.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
+    jsonld: [kruemmer(['Guides', URL.guides], ['Hvad kan AI nu?', URL.kanAI])],
     body: `<div class="prose"><h1>${esc(kanAI.h1)}</h1>
 <p class="answer"><strong>Kort svar:</strong> ${esc(kanAI.kortSvar)}</p>
 ${kanAI.intro}
@@ -1039,32 +1035,11 @@ ${x.tekst.map((t) => `<p>${esc(t)}</p>`).join('\n')}
 <p><strong>Forbehold:</strong> ${esc(x.mangler)}</p>
 <p><strong>Job, det rører ved:</strong> ${x.fag.map(kanAIFag).join(', ')}</p>
 <p class="muted small">${x.kilder.length > 1 ? 'Kilder' : 'Kilde'}: ${x.kilder.map((k) => `<a href="${esc(k.url)}">${esc(k.navn)}</a>`).join(', ')}.</p>`).join('\n')}
-${faqHtml(kanAI.faq)}
 <p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
   });
 
-  side({
-    url: URL.vejledning, aktiv: URL.guides, title: vejledning.title, description: vejledning.description, opdateret: vejledning.opdateret,
-    jsonld: [kruemmer(['Guides', URL.guides], ['Undervisning og vejledning', URL.vejledning]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: vejledning.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
-    body: `<div class="prose"><h1>${esc(vejledning.h1)}</h1>
-<p class="answer"><strong>Kort svar:</strong> ${esc(vejledning.kortSvar)}</p>
-${vejledning.body}
-${faqHtml(vejledning.faq)}
-<p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
-  });
-
-  side({
-    url: URL.jobsamtale, aktiv: URL.guides, title: jobsamtale.title, description: jobsamtale.description, opdateret: jobsamtale.opdateret,
-    jsonld: [kruemmer(['Guides', URL.guides], ['Jobsamtale med AI', URL.jobsamtale]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: jobsamtale.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }],
-    body: `<div class="prose"><h1>${esc(jobsamtale.h1)}</h1>
-<p class="answer"><strong>Kort svar:</strong> ${esc(jobsamtale.kortSvar)}</p>
-${jobsamtale.body}
-${faqHtml(jobsamtale.faq)}
-<p style="margin-top:32px"><a href="${URL.ansoegning}">Skriv ansøgningen med AI</a> · <a href="${URL.guides}">Se alle guides</a></p></div>`,
-  });
-
-  const e = eksperter2026;
-  const GRUPPER = [['tech', 'Tech-direktørerne'], ['forskning', 'Forskere og internationale organisationer'], ['danmark', 'Danske stemmer']];
+  const e = eksperter;
+  const GRUPPER = [['tech', 'Tech-direktørerne'], ['forskning', 'Forskere'], ['danmark', 'Danske stemmer']];
   const grupper = GRUPPER.filter(([g]) => e.citater.some((c) => c.gruppe === g));
   const datoKort = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? datoTekst(d) : d);
   const citatHtml = (c) => `<figure class="citat">
@@ -1075,10 +1050,10 @@ ${c.original ? `<details class="citat-original"><summary>Originalt citat</summar
   const temp = baro ? `<p>Lige nu står jobtemperaturen på <strong>${esc(baro.niveau.toLowerCase())}</strong>. <a href="/">Se den på forsiden</a>.</p>` : '';
   side({
     url: URL.eksperter, aktiv: URL.guides, title: e.title, description: e.description, opdateret: e.opdateret,
-    jsonld: [kruemmer(['Guides', URL.guides], ['Eksperterne om AI og job 2026', URL.eksperter])],
+    jsonld: [kruemmer(['Guides', URL.guides], ['Hvad siger eksperterne?', URL.eksperter])],
     body: `<div class="prose"><h1>${esc(e.h1)}</h1>
 <p class="answer"><strong>Kort svar:</strong> ${esc(e.kortSvar)}</p>
-<p>Først kan du se, hvad tallene viser i Danmark. Derefter kommer nogle af de vigtigste udtalelser fra 2026:</p>
+<p>Først kan du se, hvad tallene viser i Danmark. Derefter kommer nogle af de vigtigste udtalelser. De er alle fra 2026:</p>
 <ul class="hop">${grupper.map(([g, titel]) => `<li><a href="#${g}">${titel}</a></li>`).join('')}</ul>
 <h2>Hvad viser tallene?</h2>
 ${e.tal}

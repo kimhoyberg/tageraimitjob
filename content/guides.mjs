@@ -7,108 +7,16 @@ export const guidesOversigt = {
   description: 'Praktiske guides til at bruge AI på jobbet og i jobsøgningen, og en opsamling af, hvad eksperterne siger om AI og job.',
   h1: 'Guides',
   lede: 'Praktiske guides til at bruge AI på jobbet og når du søger job, og artikler om, hvad vi ved om AI og arbejde.',
-  opdateret: '2026-12-23',
+  opdateret: '2026-12-31',
 };
 
-export const jobsamtale = {
-  slug: 'guides/jobsamtale-med-ai',
-  title: 'Brug AI til at forberede en jobsamtale: sådan gør du',
-  description: 'Kort svar: AI kan stille dig typiske spørgsmål og give feedback på dine svar, så du står roligere til samtalen. Se fem trin og en prompt, du kan bruge.',
-  h1: 'Brug AI til at forberede en jobsamtale',
-  opdateret: '2026-12-28',
-  kortSvar: 'AI er god til at stille dig spørgsmål, du kan øve dig på, og til at give feedback på dine svar. Men samtalen tager du selv, og eksemplerne skal være dine egne.',
-  body: `
-<h2>Sådan gør du i fem trin</h2>
-<ol class="steps">
-<li><strong>Saml stillingsopslaget og dit CV.</strong> Fjern CPR-nummer, adresse og andre personlige oplysninger, før du deler noget med en chatbot.</li>
-<li><strong>Bed om de spørgsmål, du sandsynligvis får.</strong> Både om faget og om dig som person, fx samarbejde, fejl du har lært af, og hvorfor du søger jobbet.</li>
-<li><strong>Øv dig højt.</strong> Svar med dine egne ord, gerne med et konkret eksempel: hvad var situationen, hvad gjorde du, og hvordan gik det?</li>
-<li><strong>Bed om ærlig feedback.</strong> Er svaret klart? Er det for langt? Mangler der et eksempel?</li>
-<li><strong>Forbered dine egne spørgsmål.</strong> Bed AI om forslag til gode spørgsmål til arbejdsgiveren, og vælg dem, der betyder noget for dig.</li>
-</ol>
-
-<h2>Eksempel på en prompt</h2>
-<p>Kopiér teksten, og udskift det i kantede parenteser:</p>
-<pre class="prompt">Jeg skal til jobsamtale. Her er stillingsopslaget og mit CV.
-Stil mig ét spørgsmål ad gangen, som en arbejdsgiver typisk vil stille til netop dette job.
-Vent på mit svar, og giv mig derefter kort og ærlig feedback: Hvad var godt, og hvad kan jeg gøre bedre?
-Brug et enkelt og venligt sprog.
-
-Stillingsopslag:
-[indsæt stillingsopslaget]
-
-Mit CV:
-[indsæt dit CV uden CPR-nummer og adresse]</pre>
-
-<h2>Pas på</h2>
-<ul>
-<li><strong>AI kender ikke virksomheden indefra.</strong> Læs selv virksomhedens hjemmeside, og tjek de fakta, AI nævner.</li>
-<li><strong>Lær ikke svarene udenad.</strong> Indøvede AI-svar lyder hurtigt ens. Brug feedbacken til at gøre dine egne svar bedre.</li>
-<li><strong>Del ikke fortrolige oplysninger</strong> fra dit nuværende eller tidligere job.</li>
-<li><strong>Brug AI før samtalen, ikke under den.</strong> Også ved en videosamtale skal svarene være dine egne.</li>
-</ul>
-`,
-  faq: [
-    { q: 'Må jeg bruge AI under en jobsamtale?', a: 'Nej. Samtalen handler om at lære dig at kende, så svarene skal være dine egne. Det gælder også, når samtalen foregår på video.' },
-    { q: 'Kan AI hjælpe med lønforhandling?', a: 'AI kan hjælpe dig med at øve, hvad du vil sige. Spørg din fagforening om lønniveauet i dit fag, så du har tal, du kan stole på.' },
-  ],
-};
-
-export const vejledning = {
-  slug: 'guides/undervisning-og-vejledning',
-  title: 'Brug Tager AI mit job? i undervisning og vejledning',
-  description: 'Kort svar: Siden er et godt sted at starte, når man vil tale om AI og fremtidens job i udskolingen, på ungdomsuddannelser og i vejledning. Se forslag til forløb og spørgsmål.',
-  h1: 'Brug siden i undervisning og vejledning',
-  opdateret: '2026-12-17',
-  kortSvar: 'Siden er et godt sted at starte, når man vil tale om AI og job. Men vurderingerne er skøn, ikke facit.',
-  body: `
-<h2>Hvem er siden til?</h2>
-<p>Siden er skrevet til alle, der er nysgerrige på AI og job. Den kan også bruges af lærere i udskolingen og på ungdomsuddannelser, af studie- og erhvervsvejledere og af jobkonsulenter. Teksterne er korte og skrevet i almindeligt sprog.</p>
-
-<h2>Et forslag til et forløb</h2>
-<ol class="steps">
-<li><strong>Start med jobtemperaturen på <a href="/">forsiden</a>.</strong> Den viser, om ledigheden i de fag, hvor AI kan mest, udvikler sig anderledes end før ChatGPT. Snak om, hvad tallene kan, og hvad de ikke kan: De viser en udvikling, ikke en årsag.</li>
-<li><strong>Find et job på <a href="/vil-ai-overtage/">Dit fag</a>.</strong> Lad eleverne vælge et job, de kender eller drømmer om. Hvilke opgaver kan AI tage, og hvad bliver hos mennesker?</li>
-<li><strong>Se på uddannelserne.</strong> Uddannelsessiderne viser ledigheden blandt nyuddannede og søgningen til uddannelsen, med links til kilderne.</li>
-<li><strong>Kig på de sikreste fag.</strong> <a href="/job-ai-ikke-kan-overtage/">Job AI ikke kan overtage</a> viser, hvad der gør et job svært for AI: hænder, nærvær og ansvar.</li>
-<li><strong>Øv kildekritik med <a href="/nyheder/">nyhederne</a>.</strong> Sammenlign overskrifter om samme emne fra forskellige medier. Hvem udtaler sig, og hvad bygger påstandene på?</li>
-</ol>
-
-<h2>Spørgsmål til samtalen</h2>
-<ul>
-<li>Hvilke opgaver i dit drømmejob kunne AI hjælpe med? Hvilke ville du helst selv lave?</li>
-<li>Hvorfor er et job, der er udsat for AI, ikke det samme som et job, der forsvinder?</li>
-<li>Hvorfor kan vi ikke se ud fra ledighedstallene alene, om det er AI, der er årsagen?</li>
-<li>Hvad har job, som AI har svært ved, til fælles?</li>
-<li>Eksperterne er uenige om, hvad AI vil betyde for job. Hvordan kan man forholde sig til det? Se <a href="/guides/eksperter-om-ai-og-job-2026/">Hvad siger eksperterne?</a></li>
-</ul>
-
-<h2>Til vejledning</h2>
-<ul>
-<li><strong>Brug siden som samtalestarter, ikke som facit.</strong> Vurderingerne af job og uddannelser er skøn, der bygger på, hvad AI kan i dag.</li>
-<li><strong>Kombinér med andre kilder.</strong> <a href="https://www.ug.dk">UddannelsesGuiden</a> har adgangskrav og jobmuligheder, og a-kasser og fagforeninger kender arbejdsmarkedet i deres fag.</li>
-<li><strong>Fokusér på det, man selv kan gøre.</strong> Hver jobside har et afsnit med konkrete råd, og <a href="/laer-at-bruge-ai/">Lær at bruge AI</a> giver gode første skridt.</li>
-</ul>
-
-<h2>Godt at vide</h2>
-<ul>
-<li>Siden er gratis og kræver intet login. Du må gerne linke til den og vise den i undervisningen.</li>
-<li>Til matematik og samfundsfag kan jobtemperaturen hentes måned for måned som en CSV-fil, der kan åbnes i Excel. Linket står på <a href="/sadan-beregnes-barometeret/">metodesiden</a>, som også forklarer beregningen.</li>
-</ul>
-`,
-  faq: [
-    { q: 'Hvilke klassetrin passer siden til?', a: 'Teksterne er skrevet i almindeligt sprog og kan bruges fra udskolingen og op. Metodesiden og tallene passer bedst til ungdomsuddannelser og voksne.' },
-    { q: 'Kan eleverne stole på vurderingerne?', a: 'Vurderingerne er skøn, der bygger på forskning og på, hvad AI kan i dag. Brug dem til at sætte en samtale i gang, ikke som et endeligt svar.' },
-  ],
-};
-
-// Opsamling af, hvad eksperterne har sagt om AI og job i året. Opdateres hvert år.
-export const eksperter2026 = {
+// Hvad eksperterne siger om AI og job. Skift gamle citater ud med nye. Adressen beholdes, så links til siden virker.
+export const eksperter = {
   slug: 'guides/eksperter-om-ai-og-job-2026',
-  title: 'Hvad sagde eksperterne om AI og job i 2026? Citater og tal',
-  description: 'Tech-direktører, forskere og danske stemmer om AI og job i 2026. Med kilder, forbehold og de faktiske tal fra Danmark.',
-  h1: 'Hvad sagde eksperterne om AI og job i 2026?',
-  opdateret: '2026-12-28',
+  title: 'Hvad siger eksperterne om AI og job? Citater og tal',
+  description: 'Tech-direktører, forskere og danske stemmer om AI og job. Med kilder, forbehold og de faktiske tal fra Danmark.',
+  h1: 'Hvad siger eksperterne om AI og job?',
+  opdateret: '2026-12-31',
   kortSvar: 'De er ikke enige. Nogle advarer om massiv arbejdsløshed, andre siger, at AI fjerner opgaver og ikke hele job. I Danmark er der kommet flere i arbejde, siden ChatGPT kom i 2022, men virksomheder, der begynder at bruge AI, ansætter færre nye.',
   forbehold: 'Flere af dem, der citeres her, leder virksomheder, der sælger AI eller tjener på, at andre køber den. De har en interesse i at fremhæve, hvor meget AI kan. Det betyder ikke, at de tager fejl, men det er værd at have i baghovedet. Organisationer som DI og FH taler også på vegne af deres medlemmer.',
   // gruppe: tech | forskning | danmark. original: kun for citater på andre sprog end dansk.
@@ -147,17 +55,6 @@ export const eksperter2026 = {
       interesse: 'Anthropic laver AI-modellen Claude og sælger den til virksomheder. I 2025 advarede Amodei om, at AI kunne fjerne halvdelen af indgangsjobbene for funktionærer; i 2026 har han nuanceret det budskab.',
     },
     {
-      gruppe: 'tech',
-      navn: 'Satya Nadella',
-      rolle: 'administrerende direktør, Microsoft',
-      dato: '2026-01-22',
-      citat: 'Jeg tror, vi hurtigt vil miste samfundets accept af at bruge en knap ressource som energi til at generere [AI-svar], hvis det ikke forbedrer sundhed, uddannelse, effektiviteten i den offentlige sektor og konkurrenceevnen i den private sektor på tværs af alle brancher, små som store.',
-      original: 'I think we will quickly lose the social permission to take something like energy, which is a scarce resource, and use it to generate these tokens, if these tokens are not improving health outcomes, education outcomes, public sector efficiency, private sector competitiveness across all sectors, small and large.',
-      kilde: 'The Register, 22. januar 2026 (World Economic Forum i Davos)',
-      url: 'https://www.theregister.com/2026/01/22/future_ai_jobs_tech_bigshots/',
-      interesse: 'Microsoft sælger AI-værktøjer som Copilot og er storaktionær i OpenAI.',
-    },
-    {
       gruppe: 'forskning',
       navn: 'Geoffrey Hinton',
       rolle: 'AI-forsker, nobelprisvinder i fysik 2024 og professor emeritus ved University of Toronto',
@@ -170,16 +67,6 @@ export const eksperter2026 = {
     },
     {
       gruppe: 'forskning',
-      navn: 'Kristalina Georgieva',
-      rolle: 'administrerende direktør, Den Internationale Valutafond (IMF)',
-      dato: '2026-01-24',
-      citat: 'Vågn op. […] AI er virkelig, og den forandrer vores verden hurtigere, end vi kan nå at få styr på det.',
-      original: 'Wake up. […] AI is for real and it is transforming our world faster than we are getting a handle.',
-      kilde: 'Fortune, 24. januar 2026 (World Economic Forum i Davos)',
-      url: 'https://fortune.com/2026/01/24/ai-productivity-economic-spillover-low-wage-workers-imf-chief-kristalina-georgieva/',
-    },
-    {
-      gruppe: 'forskning',
       navn: 'Anders Humlum',
       rolle: 'dansk økonom ved University of Chicago, der har undersøgt AI-brugen blandt 25.000 danske lønmodtagere',
       dato: '2026',
@@ -187,15 +74,6 @@ export const eksperter2026 = {
       original: 'The fastest technology adoption in recent history has rapidly reshaped how people do their jobs — but two years in, those changes have not yet surfaced in workers’ paychecks. Looking only at headline employment and wage numbers will miss the transformation already underway.',
       kilde: 'Rockwool Foundation Berlin, 2026',
       url: 'https://www.rfberlin.com/research-insights/still-waters-rapid-currents/',
-    },
-    {
-      gruppe: 'danmark',
-      navn: 'Danmarks Nationalbank',
-      rolle: 'analyse af AI og det danske arbejdsmarked',
-      dato: '2026-09-16',
-      citat: 'På baggrund af unikke danske data findes der klare indikationer på, at virksomheder, som implementerer AI, efterfølgende har en lavere beskæftigelsesvækst end øvrige sammenlignelige virksomheder. Omvendt er der dog ikke sket større ændringer i den samlede beskæftigelse.',
-      kilde: 'Danmarks Nationalbank, 16. september 2026',
-      url: 'https://www.nationalbanken.dk/da/viden-og-nyheder/publikationer-og-taler/analyse/2026/kunstig-intelligens-og-arbejdsmarkedet-omstillingen-er-begyndt',
     },
     {
       gruppe: 'danmark',
@@ -280,7 +158,7 @@ export const kanAI = {
   title: 'Hvad kan AI nu, og hvad betyder det for dit job?',
   description: 'Kort svar: AI kan løse hele opgaver på en computer, forstå video og hjælpe med at læse røntgenbilleder. Se seks eksempler med tal, og hvilke job de rører ved.',
   h1: 'Hvad kan AI nu, og hvad betyder det for dit job?',
-  opdateret: '2026-12-28',
+  opdateret: '2026-12-31',
   kortSvar: 'AI kan i dag løse hele opgaver på en computer, forstå video og hjælpe med at læse røntgenbilleder. Men den laver stadig fejl, kan ikke tage ansvar og er langsom til arbejde med hænderne.',
   intro: '<p>Her er seks eksempler fra virkeligheden. At AI kan klare en opgave, er ikke det samme som, at jobbet forsvinder.</p>',
   friskhed: 'Eksemplerne er samlet i december 2026. Det går hurtigt, så nogle af tallene kan være ændret, når du læser dette.',
@@ -344,9 +222,4 @@ export const kanAI = {
 <p>Risikomærkerne på vores jobsider bygger på en vurdering fra FN's arbejdsorganisation ILO fra 2025. AI er blevet bedre siden, og robotter tæller ikke med. Derfor kan et job godt ændre sig mere, end mærket viser.</p>
 <p><a href="/vil-ai-overtage/">Find dit job</a> · <a href="/laer-at-bruge-ai/">Lær at bruge AI</a></p>
 `,
-  faq: [
-    { q: 'Hvad kan AI ikke?', a: 'AI kan ikke tage ansvar for en beslutning, og den kan give forkerte svar, som lyder rigtige. Den har også svært ved arbejde med hænderne på steder, der hele tiden ændrer sig, og ved at skabe tillid mellem mennesker.' },
-    { q: 'Betyder det, at AI kan tage halvdelen af alle job?', a: 'Nej. I testen Remote Labor Index klarede den bedste AI 52,9 % af opgaverne i december 2026. Men det er udvalgte freelanceopgaver på en computer. Et job består af mange opgaver, og en del af dem kræver samarbejde, ansvar eller fysisk arbejde.' },
-    { q: 'Hvor hurtigt bliver AI bedre?', a: 'På opgaver ved en computer går det hurtigt. I samme test gik den bedste AI fra 2,5 % i oktober 2025 til 52,9 % i december 2026. Ingen ved, om det fortsætter i samme tempo.' },
-  ],
 };
