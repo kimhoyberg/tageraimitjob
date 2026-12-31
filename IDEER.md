@@ -9,14 +9,14 @@ Siden skal give et roligt og enkelt svar. Derfor:
 - **Forsiden får ikke flere dele.** Kommer der noget nyt på, skal noget andet ud.
 - **Ingen nye hovedtal.** Jobtemperaturen og "Hvor meget arbejde laver AI?" er nok. Hvert nyt tal skal forklares, have forbehold og være sandt, uanset hvilken vej det går.
 - **Gør det eksisterende dybere.** Nye ting skal helst gøre job- og uddannelsessiderne bedre, for det er dem, folk søger efter.
-- **Mål før vi bygger mere.** Se i Search Console (og evt. GoatCounter), hvilke sider der bruges, før større ting sættes i gang.
+- **Siden er selvstændig.** Ingen løsninger, der kræver en konto hos en anden tjeneste eller et abonnement.
+- **Mål før vi bygger mere.** Se i Search Console, hvilke sider der bruges, før større ting sættes i gang.
 - **Tænk på vedligehold.** Én person holder siden ved lige. Alt nyt skal kunne køre af sig selv eller kræve meget lidt.
 
 ## Næste skridt
 
 - **Bed folk fra fagene læse med.** Risikomærket og opgavelisterne kommer nu fra ILO, men koblingen af job til ILO's fag og teksterne er lavet med AI. Send fx en mail til nogle fagforeninger med links til deres jobsider.
-- **Mål brugen.** Se Search Console om 4–8 uger (se *Følg op senere*). Overvej GoatCounter: det er bygget ind og kræver kun en gratis konto på goatcounter.com og koden i `config/site.json`. Slås det til, skal "Ingen cookies og ingen sporing" i sidefoden ændres (fx "Ingen cookies. Vi tæller besøg anonymt"), og Om-siden skal forklare, hvad der tælles.
-- **Side om "Hvad vi ved, og hvad vi ikke ved"** med Yale Budget Lab som forbillede. Passer til sidens ærlige tone og gør ikke andre sider tungere.
+- **Mål brugen.** Se Search Console om 4–8 uger (se *Følg op senere*).
 - **De Økonomiske Råd i boksen "Hvorfor er eksperterne uenige?"** i Nationalbank-artiklen. Bruges først, når tallene er tjekket i DØR, kapitel II.
 
 ## Måske senere
@@ -37,8 +37,9 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Følg op senere
 
+- **Siden "Hvad ved vi om AI og job?"** (når De Økonomiske Råd, Nationalbanken, Stanford eller Yale kommer med nyt, og mindst hvert halve år): ret `hvadVed` i `content/guides.mjs` og datoen `opdateret`.
 - **Guiden "Hvad kan AI nu?"** (juni 2027, derefter hvert halve år): tjek tallene igen, især Remote Labor Index (52,9 % i december 2026) og robotterne i Føtex, som efter planen skal arbejde selv fra begyndelsen af 2027. Ret `kanAI` i `content/guides.mjs` og datoen `opdateret`.
-- **Tjek tallene fra researchrapporten** i originalerne, før de bruges (Nationalbanken er tjekket og brugt): Humlum og Vestergaard (2,8 % og 41 % → 93 %), Stanford (19 % for 22–25-årige), DØR om jobopslag, Challenger (AI-begrundede fyringer). DI's tal om 12 % højere vækst bruges ikke uden den originale analyse.
+- **Tjek tallene fra researchrapporten** i originalerne, før de bruges (Nationalbanken, De Økonomiske Råd og Stanford er tjekket og brugt): Humlum og Vestergaard (2,8 % og 41 % → 93 %), Challenger (AI-begrundede fyringer). DI's tal om 12 % højere vækst bruges ikke uden den originale analyse.
 - **Search Console om 4–8 uger:** Er de ikke-indekserede sider kommet med? Hvilke sider har mange visninger, men lav CTR på placering 1–5? Dér hjælper en bedre titel eller beskrivelse.
 - **Juli hvert år:** ufsn.dk afviser GitHubs servere, så søgetal og ledighed for nyuddannede hentes i hånden: bed Claude køre `NODE_USE_ENV_PROXY=1 node scripts/hent-uddannelser.mjs` i en session. Kørslen "Opdater uddannelsestal" bliver rød fra juli, indtil det er gjort. Nye søgetal for uddannelser. "Opdater uddannelsestal" giver besked (rød kørsel), hvis listen over de mest søgte ændrer sig. Så skal der skrives tekster til nye uddannelser i `data/uddannelser.json`.
 - **Altinget og Politiken:** Tjek mærkerne, når de første artikler fra dem kommer i nyhedslisten. Politikens tegn er sikkert, men ikke prøvet på en rigtig artikel. Altingets tegn bygger på ét gratis debatindlæg ud af 12, så et betalt indlæg kan ved en fejl stå uden mærke.
@@ -46,6 +47,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **Siden "Hvad ved vi om AI og job, og hvad ved vi ikke?"** (december 2026): forskningen delt op i det, vi ved, det, der er tegn på, og det, ingen ved, med kilde ved hvert svar.
 - **Guiden "Hvad kan AI nu, og hvad betyder det for dit job?"** (december 2026): seks eksempler med tal, forbehold, kilder og links til jobsiderne. Nyhedslisten holder sig fortsat til AI og arbejde; artikler om, hvad AI kan, hører til i guiden.
 - **Egen tekst på de sidste 40 jobsider** (december 2026): nu har alle 77 job kort svar, egen tekst og spørgsmål og svar. Nyheder i teksten har måned og årstal og skal rettes i hånden, hvis de bliver forældede. Fem fag har intet tal for ansatte i teksten, fordi gruppen i statistikken er for lille: maskinmester, frisør, social- og sundhedsassistent, tekstforfatter og landmand.
 - **Egen tekst på 10 jobsider mere** (december 2026): forsikringsmedarbejder, lægesekretær, økonom, HR-medarbejder, webudvikler, elektriker, leder, tømrer, ejendomsservicetekniker og lagermedarbejder. Valgt efter samme regel som de første 10.
@@ -85,6 +87,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Valgt fra
 
+- **Mail med besked, når et fag ændrer sig, og besøgstal fra GoatCounter** (december 2026). Begge dele kræver en konto hos en anden tjeneste, og siden skal være selvstændig.
 - **Ungeindikator som et ekstra termometer** (december 2026). Et tredje hovedtal gør forsiden sværere at læse, og der er ingen åben dansk tabel med beskæftigelse fordelt på både alder og fag. Nyuddannedes tal fra OVGARB10 står i stedet på uddannelsessiderne.
 - **To mål pr. job** (hvad AI kan, og hvad AI faktisk bruges til, efter Anthropics "observed exposure"). Bygger på amerikanske opgaver og én platform og er svært at forklare kort.
 - **Indlejrbart badge med jobtemperaturen.** Mere at holde ved lige, og tallet står uden de forbehold, der hører til.

@@ -6,7 +6,7 @@ import { readJson, p, esc, datoTekst, kortDato, periodeTekst, kortPeriode, aaret
 import { beregn, niveau as niveauFor } from './lib/barometer.mjs';
 import { sammeHistorie, renLink } from './lib/news.mjs';
 import { jobIkkeAI, laerAI, soegJob, om, betydning } from '../content/sider.mjs';
-import { guidesOversigt, eksperter, nationalbanken, kanAI } from '../content/guides.mjs';
+import { guidesOversigt, eksperter, nationalbanken, kanAI, hvadVed } from '../content/guides.mjs';
 
 const site = readJson('config/site.json');
 const cfg = readJson('config/barometer.json');
@@ -47,6 +47,7 @@ const URL = {
   eksperter: `/${eksperter.slug}/`,
   nationalbanken: `/${nationalbanken.slug}/`,
   kanAI: `/${kanAI.slug}/`,
+  hvadVed: `/${hvadVed.slug}/`,
   om: `/${om.slug}/`,
 };
 
@@ -384,6 +385,7 @@ const IKON = {
   haandvaerk: '<path d="M14.5 5.5a4 4 0 0 0-4.9 5.3L4 16.4a1.9 1.9 0 0 0 2.7 2.7l5.6-5.6a4 4 0 0 0 5.3-4.9l-2.4 2.4-2.1-.6-.6-2.1z"/>',
   laer: '<path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v10.5a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v10.5a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
   graf: '<path d="M3 7l6 6 4-4 8 8"/><path d="M15 18h6v-6"/>',
+  spoerg: '<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.5c-.9.5-1.3 1-1.3 2"/><path d="M12 16.8v.1"/>',
   maaler: '<path d="M3 16.5a9 9 0 1 1 18 0"/><path d="M12 16.5l4-5.5"/><circle cx="12" cy="16.5" r="1.3"/><path d="M5.6 10.1l1.2.9M12 7.5V9M18.4 10.1l-1.2.9"/>',
 };
 const ikon = (navn) => `<span class="ikon ikon-${navn}" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IKON[navn]}</svg></span>`;
@@ -997,9 +999,10 @@ ${faqHtml(soegJob.faq)}
 ${kort(URL.laerAI, 'laer', 'Lær at bruge AI', 'Fem trin og gode første opgaver')}
 ${kort(URL.soegJob, 'pen', 'Søg job med AI', 'Ansøgning og jobsamtale')}
 </ul>
-<h2>Hvad ved vi?</h2>
+<h2>Forstå udviklingen</h2>
 <ul class="links">
 ${kort(URL.kanAI, 'fag', 'Hvad kan AI nu?', 'Seks eksempler, og hvad de betyder for dit job')}
+${kort(URL.hvadVed, 'spoerg', 'Hvad ved vi om AI og job?', 'Og hvad ved vi ikke?')}
 ${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater og danske tal')}
 ${kort(URL.nationalbanken, 'graf', 'Virksomheder med AI ansætter færre', 'Nationalbankens analyse kort fortalt')}
 ${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
@@ -1036,6 +1039,20 @@ ${x.tekst.map((t) => `<p>${esc(t)}</p>`).join('\n')}
 <p><strong>Forbehold:</strong> ${esc(x.mangler)}</p>
 <p><strong>Job, det rører ved:</strong> ${x.fag.map(kanAIFag).join(', ')}</p>
 <p class="muted small">${x.kilder.length > 1 ? 'Kilder' : 'Kilde'}: ${x.kilder.map((k) => `<a href="${esc(k.url)}">${esc(k.navn)}</a>`).join(', ')}.</p>`).join('\n')}
+<p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
+  });
+
+  // Hvad ved vi? Tre grupper efter, hvor sikkert svaret er, og status for jobtemperaturen lige nu.
+  const kilder = (k) => `<span class="muted small ved-kilde">${k.length > 1 ? 'Kilder' : 'Kilde'}: ${k.map((x) => `<a href="${esc(x.url)}">${esc(x.navn)}</a>`).join(', ')}</span>`;
+  side({
+    url: URL.hvadVed, aktiv: URL.guides, title: hvadVed.title, description: hvadVed.description, opdateret: hvadVed.opdateret,
+    jsonld: [kruemmer(['Guides', URL.guides], ['Hvad ved vi, og hvad ved vi ikke?', URL.hvadVed])],
+    body: `<div class="prose"><h1>${esc(hvadVed.h1)}</h1>
+<p class="answer"><strong>Kort svar:</strong> ${esc(hvadVed.kortSvar)}</p>
+${hvadVed.afsnit.map((a) => `<h2 id="${a.id}">${esc(a.titel)}</h2>
+<ul class="ved">${a.punkter.map((x) => `<li><strong>${esc(x.titel)}</strong> ${esc(x.tekst)}${x.link === 'job' ? ` <a href="${URL.fagOversigt}">Find dit job</a>` : ''}${x.kilder ? kilder(x.kilder) : ''}</li>`).join('\n')}</ul>`).join('\n')}
+${hvadVed.tegn}
+${baro ? `<p><strong>Lige nu er jobtemperaturen ${esc(baro.niveau.toLowerCase())}.</strong> ${esc(betydningNu(baro.niveau))} Det siger ikke, om AI er grunden. <a href="${URL.forside}">Se jobtemperaturen</a></p>` : ''}
 <p style="margin-top:32px"><a href="${URL.guides}">Se alle guides</a></p></div>`,
   });
 
@@ -1584,6 +1601,7 @@ Siden er lavet med AI-værktøjet Claude Code og redigeret af ${om.afsender?.nav
 - [Job AI ikke kan overtage](${site.url}${URL.jobIkkeAI})
 - [Sådan beregnes tallene](${site.url}${URL.metode}): metode, kilder, forbehold og ændringslog
 - [Hvad kan AI nu?](${site.url}${URL.kanAI}): seks eksempler med tal, kilder og berørte job
+- [Hvad ved vi om AI og job, og hvad ved vi ikke?](${site.url}${URL.hvadVed}): forskningen kort fortalt med kilder
 - [Nyheder](${site.url}${URL.nyheder}): overskrifter fra danske medier om AI og job
 - [Om siden](${site.url}${URL.om})
 

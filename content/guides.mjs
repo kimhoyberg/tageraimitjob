@@ -147,7 +147,7 @@ export const nationalbanken = {
 <li><strong>Hvad tæller som “AI-brug”?</strong> Nogle undersøgelser tæller alle, der har prøvet en chatbot. Andre tæller kun virksomheder, der bruger AI fast. Derfor kan tallene for, hvor mange der bruger AI, være meget forskellige.</li>
 <li><strong>Kort tid.</strong> ChatGPT kom i slutningen af 2022. Effekter på arbejdsmarkedet tager tid, og de første tal bliver ofte rettet senere.</li>
 </ul>
-<p>Se også <a href="/guides/eksperter-om-ai-og-job-2026/">Hvad siger eksperterne?</a> og <a href="/sadan-beregnes-barometeret/">metoden bag jobtemperaturen</a>.</p>
+<p>Se også <a href="/guides/hvad-ved-vi-om-ai-og-job/">Hvad ved vi, og hvad ved vi ikke?</a>, <a href="/guides/eksperter-om-ai-og-job-2026/">Hvad siger eksperterne?</a> og <a href="/sadan-beregnes-barometeret/">metoden bag jobtemperaturen</a>.</p>
 `,
 };
 
@@ -222,4 +222,42 @@ export const kanAI = {
 <p>Risikomærkerne på vores jobsider bygger på en vurdering fra FN's arbejdsorganisation ILO fra 2025. AI er blevet bedre siden, og robotter tæller ikke med. Derfor kan et job godt ændre sig mere, end mærket viser.</p>
 <p><a href="/vil-ai-overtage/">Find dit job</a> · <a href="/laer-at-bruge-ai/">Lær at bruge AI</a></p>
 `,
+};
+
+// Hvad ved vi, og hvad ved vi ikke? Alle tal er læst i originalerne (december 2026). Tjek dem igen, når DØR, Nationalbanken,
+// Stanford eller Yale kommer med nyt. Status for jobtemperaturen sættes ind af build.mjs, så den altid passer.
+const DOERS = { navn: 'De Økonomiske Råd, efterår 2026', url: 'https://dors.dk/files/media/E26_Disk_Kapitel%20II.pdf' };
+const NB = { navn: 'Nationalbanken, september 2026', url: nationalbanken.kilde.url };
+export const hvadVed = {
+  slug: 'guides/hvad-ved-vi-om-ai-og-job',
+  title: 'AI og job: Hvad ved vi, og hvad ved vi ikke?',
+  description: 'Kort svar: AI har ændret opgaverne på mange arbejdspladser, men indtil nu er der ikke tegn på, at vi samlet er færre i arbejde i Danmark. Se, hvad vi ved, hvad der er tegn på, og hvad ingen ved.',
+  h1: 'Hvad ved vi om AI og job, og hvad ved vi ikke?',
+  opdateret: '2026-12-31',
+  kortSvar: 'AI har ændret opgaverne på mange arbejdspladser, men indtil nu er der ikke tegn på, at vi samlet er færre i arbejde i Danmark. Der er tegn på, at virksomheder med AI ansætter færre unge. Hvordan det ser ud om fem år, ved ingen.',
+  afsnit: [
+    { id: 'det-ved-vi', titel: 'Det ved vi', punkter: [
+      { titel: 'AI er kommet hurtigt ud på arbejdspladserne.', tekst: '59 % af danske virksomheder bruger nu AI-værktøjer.', kilder: [NB] },
+      { titel: 'Der er blevet flere ansatte i de mest udsatte stillinger, ikke færre.', tekst: 'Fra november 2022 til november 2025 steg antallet med ca. 5 %. I hele landet steg det med 7,5 %, så de udsatte stillinger vokser langsommere end resten.', kilder: [DOERS] },
+      { titel: 'Opgaverne ændrer sig før lønnen.', tekst: 'En undersøgelse af 25.000 danskere i 11 udsatte fag fandt ingen målbar forskel i løn og arbejdstid for dem, der bruger AI. Men nogle havde fået helt nye opgaver. Tallene går til og med 2024.', kilder: [{ navn: 'Humlum og Vestergaard, 2026', url: 'https://www.rfberlin.com/research-insights/still-waters-rapid-currents/' }] },
+    ] },
+    { id: 'det-er-der-tegn-paa', titel: 'Det er der tegn på', punkter: [
+      { titel: 'Virksomheder med AI ansætter færre unge.', tekst: 'Danske virksomheder, der begyndte at bruge AI i 2023 og 2024, er siden vokset langsommere. Det handler næsten kun om de 18 til 30-årige. Ser man på hele landet, er der ikke færre unge i arbejde. En analyse fra Dansk Industri peger den anden vej: Virksomheder, der bruger AI systematisk, er vokset mere end andre.', kilder: [NB, DOERS] },
+      { titel: 'Unge i USA har sværere ved at komme ind i udsatte job.', tekst: 'Der er ca. 19 % færre 22 til 25-årige i de mest udsatte job, end der ville have været, hvis de havde fulgt andre unge. Forskerne siger selv, at de ikke kan vide, hvor meget der skyldes AI. Andre undersøgelser har ikke entydigt fundet det samme.', kilder: [{ navn: 'Stanford, august 2026', url: 'https://digitaleconomy.stanford.edu/news/canariesaug26/' }, DOERS] },
+    ] },
+    { id: 'det-ved-vi-ikke', titel: 'Det ved vi ikke', punkter: [
+      { titel: 'Om det er AI, der er grunden.', tekst: 'Job, hvor AI kan meget, var også anderledes før ChatGPT. De kræver fx oftere en lang uddannelse og bliver ramt mindre, når økonomien går dårligt. Derfor er det svært at vide, hvad der skyldes AI, og hvad der skyldes noget andet.', kilder: [{ navn: 'Yale Budget Lab, maj 2026', url: 'https://budgetlab.yale.edu/research/what-we-do-and-dont-know-about-how-ai-affecting-labor-market' }] },
+      { titel: 'Hvordan det ser ud om fem år.', tekst: 'Undersøgelserne dækker kun de første år, og AI er blevet meget bedre undervejs. Nationalbanken kan ikke afvise, at der samlet bliver færre i arbejde. Der kan også blive flere.', kilder: [DOERS, NB] },
+      { titel: 'Hvor mange nye job der kommer.', tekst: 'AI kan både fjerne opgaver og skabe nye, fx at kontrollere det, AI laver. Vi har ikke fundet et sikkert tal for, hvad der fylder mest.', kilder: [DOERS] },
+      { titel: 'Hvad der sker med netop dit job.', tekst: 'Vores risikomærker viser, hvor meget AI kan udføre af opgaverne. De viser ikke, om din arbejdsplads bruger AI, eller om jobbet forsvinder.', link: 'job' },
+    ] },
+  ],
+  tegn: `
+<h2 id="hvad-kan-aendre-svaret">Hvad kan ændre svaret?</h2>
+<p>Tre ting ville gøre os mere bekymrede:</p>
+<ul>
+<li>Ledigheden bliver ved med at stige mere i de fag, hvor AI kan mest.</li>
+<li>Færre unge kommer i arbejde i hele landet, ikke kun i virksomheder med AI.</li>
+<li>Lønnen begynder at falde i de fag, hvor AI kan mest.</li>
+</ul>`,
 };

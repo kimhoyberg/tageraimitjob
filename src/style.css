@@ -118,6 +118,7 @@ li{margin-bottom:6px}
 .ikon-maaler{background:#f8e5df;color:#b0503a}
 .ikon-pen{background:#ece8f4;color:#6a5a8e}
 .ikon-graf{background:#f6ecd6;color:#9a6510}
+.ikon-spoerg{background:#e9e6f4;color:#5b4b91}
 .ikon-avis{background:#eaedf0;color:#55616c}
 .ikon-samtale{background:#e1efec;color:#2f6f63}
 .answer{font-size:1.125rem;padding:20px 24px;background:var(--card);border-radius:var(--radius);box-shadow:var(--skygge);margin:24px 0 32px}
@@ -296,6 +297,8 @@ h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .maaling-top p{margin:0 0 12px}
 .maaling-top p:last-child{margin-bottom:0}
 @media (min-width:640px){.maaling-top{grid-template-columns:220px 1fr}}
+/* Hvad ved vi?: hvert svar med sin kilde på egen linje */
+.prose .ved{list-style:none;padding:0}.ved li{margin:0 0 24px}.ved li>strong:first-child{display:block;margin-bottom:4px}.ved-kilde{display:block;margin-top:6px}
 .prose .udv .chart{margin-top:0}
 th.n{text-align:right;white-space:nowrap}
 /* Citater (Guides) */
