@@ -193,13 +193,13 @@ main .wrap>:last-child,main .prose>:last-child{margin-bottom:0}
 .overblik p{margin-bottom:12px}
 .prompt{background:#efeee9;border:0;border-radius:var(--radius);padding:16px 18px;white-space:pre-wrap;font:inherit;font-size:.95rem;line-height:1.55;margin:0 0 18px}
 .notice{font-size:.9rem;background:#faf9f7;border:1px dashed var(--line);border-radius:var(--radius);padding:12px 16px;margin-top:20px}
-footer{padding:0 0 calc(72px + env(safe-area-inset-bottom));font-size:.88rem;color:var(--muted)}
-footer .wrap::before{content:"";display:block;border-top:1px solid #d9d7d0;margin-bottom:32px}
-footer p{margin:0 0 6px}
-footer p:last-child,.fod-linje span:last-child{margin-bottom:0}
-@media (max-width:639px){footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
-.fod-linje span{display:block;margin-bottom:6px}
-@media (min-width:640px){.fod-linje span{display:inline;margin:0}.fod-linje span+span::before{content:"·";margin:0 10px;color:#a9aeb3}}
+/* Bunden: centreret i to små grupper. Computer: én linje pr. gruppe. Telefon: to linjer pr. gruppe. */
+footer{padding:0 0 calc(72px + env(safe-area-inset-bottom));font-size:.82rem;line-height:1.5;text-align:center;color:var(--muted)}
+footer p{margin:0}
+.fod-linje{margin-top:14px}
+.fod-linje span+span::before{content:"·";margin:0 10px;color:#a9aeb3}
+@media (max-width:639px){footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))}.fod-tekst span,.fod-linje span:first-child{display:block}.fod-tekst span+span{margin-top:6px}.fod-linje{margin-top:22px}.fod-linje span:first-child{margin-bottom:6px}.fod-linje span:nth-child(2)::before{display:none}.fod-linje span+span::before{margin:0 8px}}
+@media (max-width:350px){.fod-linje span{display:block}.fod-linje span:last-child{margin-top:6px}.fod-linje span+span::before{display:none}}
 ol.steps li{margin-bottom:14px}
 @media (max-width:480px){main{padding-top:56px}.lede{margin-bottom:36px}h1{font-size:2.45rem}h2{margin-top:64px;font-size:1.75rem}.prose h2{margin-top:48px}.card{padding:22px}}
 /* Dit fag: job og uddannelser */
@@ -287,8 +287,6 @@ h1{text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .del-knap:hover{border-color:var(--accent);color:var(--accent)}
 .del-knap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .del-knap[hidden]{display:none}
-/* Telefon: centreret, ingen streg, og god luft mellem sætningerne i bunden */
-@media (max-width:639px){footer{font-size:.82rem;line-height:1.5;text-align:center}footer .wrap::before{display:none}footer p{margin:0}.fod-tekst span,.fod-linje span,.fod-linje span:last-child{display:block;margin:0 0 30px}.fod-linje span:last-child{margin-bottom:0}}
 /* Månedens måling af jobtemperaturen */
 .maaling-top{display:grid;gap:20px 32px;align-items:center;justify-items:center;background:color-mix(in srgb,var(--niv-bg) 35%,#fff)}
 .maaling-top>.maaler{width:100%;max-width:220px}
