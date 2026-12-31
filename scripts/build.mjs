@@ -392,9 +392,10 @@ function linkListe() {
   const kort = (href, ik, titel, under) => `<li><a class="med-ikon" href="${href}">${ikon(ik)}<span>${titel}<small>${under}</small></span></a></li>`;
   return `<h2>Læs mere</h2>
 <ul class="links">
-${kort(URL.eksperter, 'avis', 'Hvad siger eksperterne?', 'Citater og danske tal')}
-${kort(URL.metode, 'maaler', 'Metoden bag tallene', 'Kilder og forbehold')}
-</ul>`;
+${kort(URL.kanAI, 'fag', 'Hvad kan AI nu?', 'Seks eksempler, og hvad de betyder for dit job')}
+${kort(URL.laerAI, 'laer', 'Lær at bruge AI', 'Fem trin og gode første opgaver')}
+</ul>
+<p style="margin-top:20px"><a href="${URL.guides}">Se alle guides</a></p>`;
 }
 
 // Strukturerede data (schema.org/Dataset), så barometeret kan findes i fx Google Dataset Search.
