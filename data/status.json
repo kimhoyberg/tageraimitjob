@@ -28,19 +28,19 @@
       "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "meldt": "2027-01-01T11:12:17.994Z"
     },
-    "Eurostat: brug af AI (isoc_eb_ai, isoc_ai_iaiu)": {
-      "ok": true,
-      "senesteSucces": "2027-01-01",
-      "foersteFejl": null,
-      "fejl": null,
-      "info": "ok"
-    },
     "Danmarks Statistik: ledige stillinger (LSK14)": {
       "ok": false,
       "senesteSucces": "2026-12-23",
       "foersteFejl": "2026-12-23T15:41:34.600Z",
       "fejl": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "meldt": "2027-01-01T11:12:17.994Z"
+    },
+    "Eurostat: brug af AI (isoc_eb_ai, isoc_ai_iaiu)": {
+      "ok": true,
+      "senesteSucces": "2027-01-01",
+      "foersteFejl": null,
+      "fejl": null,
+      "info": "ok"
     },
     "Nyheder (RSS)": {
       "ok": true,
