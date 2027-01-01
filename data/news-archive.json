@@ -245,7 +245,7 @@
       "source": "Computerworld",
       "date": "2026-12-11T06:41:00.000Z",
       "firstSeen": "2026-12-11T17:09:11.547Z",
-      "tjekket": "2026-12-25T20:52:29.494Z",
+      "tjekket": "2027-01-01T21:15:43.493Z",
       "abonnement": true
     },
     {
@@ -438,7 +438,7 @@
       "source": "Version2",
       "date": "2026-11-23T08:20:00.000Z",
       "firstSeen": "2026-11-23T12:07:16.952Z",
-      "tjekket": "2026-12-25T20:52:29.494Z",
+      "tjekket": "2027-01-01T21:15:43.493Z",
       "abonnement": true
     },
     {
@@ -447,7 +447,7 @@
       "source": "Ingeniøren",
       "date": "2026-11-21T11:00:00.000Z",
       "firstSeen": "2026-11-22T07:33:17.738Z",
-      "tjekket": "2026-12-25T20:52:29.494Z",
+      "tjekket": "2027-01-01T21:15:43.493Z",
       "abonnement": false
     },
     {
@@ -456,7 +456,7 @@
       "source": "Computerworld",
       "date": "2026-11-20T08:47:00.000Z",
       "firstSeen": "2026-11-21T09:57:25.578Z",
-      "tjekket": "2026-12-25T20:52:29.494Z",
+      "tjekket": "2027-01-01T21:15:43.493Z",
       "abonnement": true
     },
     {
@@ -465,7 +465,7 @@
       "source": "Version2",
       "date": "2026-11-04T15:00:00.000Z",
       "firstSeen": "2026-11-21T09:57:25.578Z",
-      "tjekket": "2026-12-25T20:52:29.494Z",
+      "tjekket": "2027-01-01T21:15:43.493Z",
       "abonnement": true
     }
   ],
