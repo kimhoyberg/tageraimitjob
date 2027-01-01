@@ -18,7 +18,7 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 | `content/guides.mjs` | Guides og artikler under "Guides" (oversigt, "Hvad kan AI nu?", "Hvad ved vi om AI og job?", eksperternes citater og Nationalbankens analyse). Guiden "Søg job med AI" ligger i `content/sider.mjs` |
 | `content/sider.mjs` | Tekster til "Job AI ikke kan overtage", "Lær at bruge AI" og "Hvad betyder det?" |
 | `data/` | Hentede data og beregnet barometer (skrives automatisk, ret ikke i hånden). Undtagelse: `jobs.json` og `uddannelser.json` |
-| `scripts/` | Hentning (`fetch-data.mjs` hver halve time, `hent-uddannelser.mjs` hver mandag), byg (`build.mjs`) og tjek (`check-status.mjs`) |
+| `scripts/` | Hentning (`fetch-data.mjs` hver halve time, `hent-uddannelser.mjs` hver mandag, `hent-dst.mjs` og `reserve/` på din egen computer), byg (`build.mjs`) og tjek (`check-status.mjs`) |
 | `src/` | CSS og skrifttyperne Inter og Newsreader (`fonts/`, SIL Open Font License). Logo og favicon tegnes af `build.mjs` (måleren). `og-image.png` er kun en reserve, se nedenfor. |
 
 ## Sådan kører dataopdateringen
@@ -36,6 +36,27 @@ Siden er helt statisk (ren HTML og CSS, ingen JavaScript-biblioteker). En GitHub
 - GitHub sender som standard en mail, når et planlagt workflow fejler.
 - `data/status.json` viser for hver kilde, hvornår den sidst virkede, og den seneste fejl.
 - Undersiden "Sådan beregnes barometeret" viser også status for hver kilde.
+
+## Reserven: tal fra Danmarks Statistik via din egen computer
+
+Danmarks Statistiks server svarer ikke altid GitHub, men den svarer en almindelig dansk internetforbindelse. Derfor kan en Linux-computer (fx Fedora) hente tallene i stedet. Den lægger dem på GitHub, og resten sker som normalt: GitHub regner jobtemperaturen ud og udgiver siden inden for cirka en halv time.
+
+**Sæt op (én gang).** Kør i en terminal, som dig selv:
+
+```
+sudo dnf install git nodejs openssh-clients curl
+git clone --depth 1 https://github.com/kimhoyberg/tageraimitjob.git /tmp/tageraimitjob
+bash /tmp/tageraimitjob/scripts/reserve/installer.sh
+```
+
+Undervejs viser programmet en linje, som du sætter ind på GitHub som en *deploy key* med skriveadgang. Den gælder kun dette repo. Den hemmelige del bliver på computeren.
+
+- **Hvornår:** klokken 8.20, 12.20 og 18.20. Var computeren slukket, henter den, næste gang du logger ind.
+- **Se, om den virker:** `journalctl --user -u tageraimitjob-reserve -n 20`. `data/sources/reserve.json` viser, hvornår den sidst meldte sig (fornys hver uge).
+- **Hent nu:** `systemctl --user start tageraimitjob-reserve`
+- **Fjern:** kør `bash ~/.local/share/tageraimitjob-reserve/repo/scripts/reserve/installer.sh --fjern`, og slet nøglen på GitHub under **Settings**, **Deploy keys**.
+- **Alarmen:** har reserven meldt sig inden for to uger, tæller Danmarks Statistik som i orden, selvom serveren ikke svarer GitHub. Går den i stå, bliver kørslerne røde igen.
+- **Sikkerhed:** koden fra repoet må kun læse repoets mappe og skrive i dens `data/`. Den kan ikke læse nøglen eller andre filer og ikke starte programmer. `hent.sh` ændres kun på computeren, når du selv kører `installer.sh` igen.
 
 ## Sådan skriver du ugens overblik
 

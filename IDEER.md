@@ -47,6 +47,7 @@ Kun hvis målingerne viser, at der er brug for det.
 
 ## Lavet
 
+- **Reserve til tal fra Danmarks Statistik** (januar 2027): et lille program på en Linux-computer henter tallene, når Danmarks Statistik ikke svarer GitHub. Se README.
 - **Siden "Hvad ved vi om AI og job, og hvad ved vi ikke?"** (december 2026): forskningen delt op i det, vi ved, det, der er tegn på, og det, ingen ved, med kilde ved hvert svar.
 - **Guiden "Hvad kan AI nu, og hvad betyder det for dit job?"** (december 2026): seks eksempler med tal, forbehold, kilder og links til jobsiderne. Nyhedslisten holder sig fortsat til AI og arbejde; artikler om, hvad AI kan, hører til i guiden.
 - **Egen tekst på de sidste 40 jobsider** (december 2026): nu har alle 77 job kort svar, egen tekst og spørgsmål og svar. Nyheder i teksten har måned og årstal og skal rettes i hånden, hvis de bliver forældede. Fem fag har intet tal for ansatte i teksten, fordi gruppen i statistikken er for lille: maskinmester, frisør, social- og sundhedsassistent, tekstforfatter og landmand.
